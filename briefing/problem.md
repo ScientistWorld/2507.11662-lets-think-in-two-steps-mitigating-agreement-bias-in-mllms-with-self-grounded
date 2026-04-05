@@ -1,17 +1,22 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can we reliably use Multimodal Large Language Models (MLLMs) as verifiers to judge whether AI agents have successfully completed tasks in open-ended environments (web navigation, computer use, robotics)? Specifically, when agents produce trajectories of actions and observations, can we get MLLMs to accurately identify both when agents succeed AND when they fail?
 
 ## Why It Matters
+MLLMs are increasingly used as verifiers for agent behavior in applications like:
+- Self-improvement pipelines (Reflexion): verifier provides feedback to help agents learn from failures
+- Online supervision: verifier monitors agents during execution and steers them toward success
+- Trajectory filtering: verifier selects good trajectories for fine-tuning
+- Agent benchmarking: verifier scores agent performance
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+If MLLM verifiers systematically over-validate agent behavior (judging flawed trajectories as successful), these applications fail precisely when they're most needed — when agents make mistakes. This undermines agent reliability in real-world tasks.
 
 ## Success Criteria
+A good MLLM verifier must:
+1. **Identify successes correctly**: High true positive rate (TPR) — correctly flag successful trajectories as successful
+2. **Identify failures correctly**: High true negative rate (TNR) — correctly flag failed trajectories as failed
+3. **Have balanced output distribution**: Not systematically over-validate agent behavior
+4. **Improve downstream applications**: When used as feedback, verifier corrections should actually improve agent task completion rates
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The central challenge is **failure detection**: the TNR metric is what distinguishes a useful verifier from a rubber-stamping one.

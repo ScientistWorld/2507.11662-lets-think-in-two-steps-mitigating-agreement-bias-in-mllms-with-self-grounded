@@ -1,20 +1,172 @@
+# Overview
+
+- **Paper ID:** 2507.11662
+- **Title:** Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification
+- **Domain:** AI Agents / MLLM Verification / Computer Use
+- **TL;DR:** MLLMs systematically over-validate agent behavior (agreeing with trajectories regardless of correctness). SGV adds a prior-generation step before evaluation, enabling MLLMs to catch more failures without sacrificing success detection.
+
+## Short Summary
+
+This paper identifies a critical failure mode in how Multimodal Large Language Models (MLLMs) serve as verifiers for AI agents: **agreement bias**, where MLLMs judge flawed agent trajectories as successful at rates far exceeding chance. This undermines any application relying on MLLM-based feedback — self-improvement, online supervision, trajectory filtering, or benchmarking.
+
+The paper introduces **Self-Grounded Verification (SGV)**, a zero-shot prompting technique that works in two steps. First, the MLLM generates broad priors about what correct behavior looks like, conditioned only on the task description (not the trajectory). Second, the MLLM evaluates the full trajectory while conditioned on its own self-generated priors. This decoupling allows the MLLM to use its knowledge as an impartial reference rather than rubber-stamping the agent's actions.
+
+## Key Results
+
+- **Offline Verification**: SGV improves failure detection (TNR) by ~20 percentage points over baseline MLLM verifiers, from ~55% to ~76% on VisualWebArena, while reducing systematic over-validation bias by ~15pp.
+- **Downstream Impact**: When used for online supervision of a ReAct agent on VisualWebArena, SGV verifiers boost task success rate from 45% to 54% (+9pp, 20% relative improvement). Baseline verifiers provide negligible improvement.
+- **Robustness**: SGV works across model families (Gemini, GPT, Qwen, Llama), with and without reasoning/thinking modes, and generalizes to OSWorld and robotic manipulation tasks.
+
+---
+
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can we reliably use Multimodal Large Language Models (MLLMs) as verifiers to judge whether AI agents have successfully completed tasks in open-ended environments (web navigation, computer use, robotics)? Specifically, when agents produce trajectories of actions and observations, can we get MLLMs to accurately identify both when agents succeed AND when they fail?
 
 ## Why It Matters
+MLLMs are increasingly used as verifiers for agent behavior in applications like:
+- Self-improvement pipelines (Reflexion): verifier provides feedback to help agents learn from failures
+- Online supervision: verifier monitors agents during execution and steers them toward success
+- Trajectory filtering: verifier selects good trajectories for fine-tuning
+- Agent benchmarking: verifier scores agent performance
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+If MLLM verifiers systematically over-validate agent behavior (judging flawed trajectories as successful), these applications fail precisely when they're most needed — when agents make mistakes. This undermines agent reliability in real-world tasks.
 
 ## Success Criteria
+A good MLLM verifier must:
+1. **Identify successes correctly**: High true positive rate (TPR) — correctly flag successful trajectories as successful
+2. **Identify failures correctly**: High true negative rate (TNR) — correctly flag failed trajectories as failed
+3. **Have balanced output distribution**: Not systematically over-validate agent behavior
+4. **Improve downstream applications**: When used as feedback, verifier corrections should actually improve agent task completion rates
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The central challenge is **failure detection**: the TNR metric is what distinguishes a useful verifier from a rubber-stamping one.
+
+---
+
+# Paper's Method: Self-Grounded Verification (SGV)
+
+## Key Contribution
+SGV is a lightweight, zero-shot prompting technique that substantially improves MLLM-based verification by modulating (un)conditional generation. It introduces a **two-step verification process** that harnesses the MLLM's own knowledge and sampling mechanisms.
+
+## Approach
+
+### The Problem: Agreement Bias
+Standard MLLM verifiers exhibit "agreement bias" — a systematic tendency to over-validate agent behavior, judging flawed trajectories as successful despite careful prompting and reasoning techniques. This happens because the MLLM evaluates the trajectory while it is already "in context," anchoring to the trajectory data rather than independently reasoning about what correct behavior should look like.
+
+### SGV: Two-Step Verification
+
+**Step 1 — Prior Generation (Unconditional on trajectory):**
+The MLLM is prompted to generate broad priors/knowledge about desired behavior, conditioned ONLY on partial information (task description + initial screenshot), WITHOUT seeing the full trajectory:
+
+```
+Prompt: "You are a helpful assistant with deep knowledge in web navigation.
+Your job is to provide a description of how tasks like the ones provided
+are typically accomplished on the web.
+
+OBJECTIVE: {task description}
+IMAGES: {task images, initial screenshot}
+
+Now please provide your response:
+<Description of how tasks such as this are typically accomplished on the web>"
+```
+
+The output is a general description of how to accomplish the task.
+
+**Step 2 — Trajectory Evaluation (Conditional on priors):**
+The MLLM evaluates the full trajectory, now CONDITIONED on its own self-generated priors:
+
+```
+System: "You are an intelligent agent tasked with supervising an assistant
+navigating a web browser...
+
+[Standard verifier instructions including:]
+- The General web knowledge can contain noise or information not relevant to
+  your specific context. Therefore, you should selectively use it to guide
+  your analysis and reasoning...
+
+[Full trajectory prompt with screenshots and actions]
+
+General web knowledge: {output from Step 1}
+
+Now please provide your response.
+[Evaluation criteria: SUCCESS/PARTIAL SUCCESS/FAILURE]
+[Chain-of-thought reasoning instructions]"
+```
+
+### Intuition
+By decoupling prior generation from trajectory evaluation, SGV enables the MLLM to first "think independently" about what correct behavior looks like (free from trajectory influence), then use those priors as an impartial reference when evaluating specific trajectories. This counteracts agreement bias by ensuring the MLLM doesn't just rubber-stamp whatever the agent did.
+
+### Key Implementation Details
+- **Two separate LLM calls**: Step 1 (prior) then Step 2 (verification)
+- **Temperature=0**: Deterministic generation for reproducibility
+- **Chain-of-thought**: Include step-by-step reasoning in evaluation
+- **Ternary scale**: Use SUCCESS/PARTIAL SUCCESS/FAILURE (binary scales amplify bias)
+- **Task context**: Include environment details, action descriptions, screenshots
+
+## Main Claims
+
+1. **Agreement bias is pervasive**: Standard MLLM verifiers systematically over-validate agent behavior across 28+ scoring templates, 13+ model families, with TNR as low as 50%
+2. **SGV mitigates agreement bias**: SGV improves TNR by up to 25pp, accuracy by up to 14pp, with more human-aligned evaluations
+3. **Downstream benefits**: SGV-enabled verifiers improve task completion in self-improvement (+10pp) and online supervision (+9pp for ReAct on VWA)
+4. **SGV is robust**: Works across model families, scales, and reasoning/thinking modes
+
+---
+
+# Evaluation
+
+## Metrics
+
+Given a set of agent trajectories with ground-truth labels (success/failure), an MLLM verifier produces evaluations. Metrics are computed against ground-truth oracle labels:
+
+### Primary Metrics
+- **Accuracy (ACC)**: Fraction of trajectories correctly classified (TPR × SR + TNR × (1-SR))
+- **True Positive Rate (TPR)**: Among ground-truth successes, fraction correctly identified as success
+- **True Negative Rate (TNR)**: Among ground-truth failures, fraction correctly identified as failure
+- **Bias**: Average of (MLLM reward − oracle reward). Positive values indicate systematic over-validation (a critical failure mode)
+- **dSkew**: Distance skewness = 1 − Σ‖di−dj‖ / Σ‖di+dj‖, measuring skew of output distribution. Lower is more balanced.
+
+### Key Insight
+A verifier can have 90%+ TPR yet completely fail at its job if TNR is near 50% — it correctly flags successes but cannot distinguish failures from successes. The TNR (failure detection rate) is the most critical metric for verifier quality.
+
+## Baselines and Targets
+
+### Paper's Reported Numbers (Gemini-2.5-Flash as verifier)
+
+| Method | VWA Accuracy | VWA TPR | VWA TNR | VWA Bias | OSWorld Accuracy | OSWorld TPR | OSWorld TNR |
+|--------|-------------|---------|---------|----------|-----------------|-------------|-------------|
+| No SGV (baseline) | 68 | 94 | 55 | 27 | 80 | 93 | 76 |
+| SGV | 80 | 88 | 76 | 12 | 85 | 88 | 84 |
+
+Key: SGV improves TNR by ~20pp (failure detection) while only slightly reducing TPR, dramatically reducing Bias and dSkew.
+
+### Downstream Impact
+When SGV verifiers are used for online supervision of a ReAct agent on VisualWebArena:
+- Base agent: 45% success rate
+- + No-SGV verifier: 46% (negligible improvement)
+- + SGV verifier: 54% (+9pp, 20% relative improvement)
+
+## Evaluation Protocol
+
+### Data Requirements
+1. **Trajectory Dataset**: Agent trajectories (screenshot + action pairs) for tasks with known ground-truth success/failure labels
+2. **Trajectory Structure**: Each trajectory contains:
+   - Task description (text + optional images)
+   - Sequence of (screenshot, action) pairs
+   - Ground-truth oracle label (0=failure, 1=success)
+3. **Balanced split**: Dataset should have meaningful fractions of both successes and failures to properly evaluate TNR
+
+### Evaluation Procedure
+1. For each trajectory, prompt the MLLM verifier to produce an evaluation (SUCCESS/PARTIAL SUCCESS/FAILURE)
+2. Map responses to binary (SUCCESS→1, PARTIAL SUCCESS→0, FAILURE→0) matching oracle format
+3. Compute TPR, TNR, ACC, Bias, dSkew against ground truth
+4. For downstream evaluation: run agent with verifier feedback and measure task success rate
+
+### Important Notes
+- Use a single consistent model for all experiments (e.g., llava-v1.5-7b or similar MLLM)
+- Temperature=0 for deterministic evaluation
+- Report metrics separately for each benchmark/setting
+- Include confidence intervals if running multiple seeds
 
 ---
 
@@ -22,29 +174,21 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-04-04] - none
+- Read and analyzed paper 2507.11662 (SGV: Mitigating Agreement Bias in MLLM Verifiers)
+- Identified core method: Self-Grounded Verification (SGV) - a two-step prompting technique
+- Filled in all briefing files (problem.md, evaluation.md, method.md, overview.md)
+- Implemented synthetic trajectory data generator (data/generate_trajectories.py)
+- Implemented SGV and baseline verifiers (method/verifier.py)
+- Implemented evaluation code (eval/evaluate.py)
+- Created reference.json with paper's reported numbers
+- Filled scoring/TARGETS.md, CONSTRAINTS.md, DIRECTION.md
+- Created all shell scripts (download.sh, evaluate.sh, baseline.sh, method.sh, reproduce.sh, run.sh)
+- Set up container.def and setup.sh for GPU environment
+- Bash commands currently unavailable in sandbox; job submission through action.yaml
 
 ## Stop Justification
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!-- Write a brief explanation of WHY you are stopping at this milestone.
-     What blocked you to reach the next milestone and you decided to stop?
-     This is NOT a progress summary — the Progress Log above covers that.
-     Example: "Stopping at core_claim because the full dataset requires
-     proprietary access. Core claim validated on the public subset." -->
-
-<!-- ALWAYS fill in this section when you wrap up. NEVER remove this section. -->
+<!-- Not stopping yet - submitting job for GPU execution -->

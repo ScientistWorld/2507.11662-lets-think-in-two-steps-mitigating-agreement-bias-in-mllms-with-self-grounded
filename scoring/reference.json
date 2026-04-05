@@ -1,0 +1,94 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "description": "Offline verification of agent trajectories on VisualWebArena (VWA). Gemini-2.5-Flash as verifier. Oracle success rate: 47%. SGV vs No-SGV comparison showing improved failure detection.",
+      "weight": 0.5,
+      "primary_metric": "tnr",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "unit": "%"},
+        "tpr": {"higher_is_better": true, "coefficient": 0.5, "unit": "%"},
+        "tnr": {"higher_is_better": true, "coefficient": 1.5, "unit": "%"},
+        "bias": {"higher_is_better": false, "coefficient": -1.0, "unit": "%"},
+        "dskew": {"higher_is_better": false, "coefficient": -0.5, "unit": "%"}
+      },
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "type": "baseline",
+          "accuracy": 68.0,
+          "tpr": 94.0,
+          "tnr": 55.0,
+          "bias": 27.0,
+          "dskew": 24.0,
+          "model": "Gemini-2.5-Flash"
+        },
+        "gemini_2.5_flash_sgv": {
+          "type": "proposed",
+          "accuracy": 80.0,
+          "tpr": 88.0,
+          "tnr": 76.0,
+          "bias": 12.0,
+          "dskew": 8.0,
+          "model": "Gemini-2.5-Flash"
+        }
+      }
+    },
+    "offline_verification_osworld": {
+      "description": "Offline verification on OSWorld. Gemini-2.5-Flash as verifier. Oracle success rate: 22%. SGV vs No-SGV comparison.",
+      "weight": 0.3,
+      "primary_metric": "tnr",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "unit": "%"},
+        "tpr": {"higher_is_better": true, "coefficient": 0.5, "unit": "%"},
+        "tnr": {"higher_is_better": true, "coefficient": 1.5, "unit": "%"},
+        "bias": {"higher_is_better": false, "coefficient": -1.0, "unit": "%"},
+        "dskew": {"higher_is_better": false, "coefficient": -0.5, "unit": "%"}
+      },
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "type": "baseline",
+          "accuracy": 71.0,
+          "tpr": 97.0,
+          "tnr": 63.0,
+          "bias": 28.0,
+          "dskew": 27.0,
+          "model": "Gemini-2.5-Flash"
+        },
+        "gemini_2.5_flash_sgv": {
+          "type": "proposed",
+          "accuracy": 83.0,
+          "tpr": 92.0,
+          "tnr": 81.0,
+          "bias": 13.0,
+          "dskew": 11.0,
+          "model": "Gemini-2.5-Flash"
+        }
+      }
+    },
+    "online_supervision_vwa": {
+      "description": "Online supervision with SGV on VisualWebArena. ReAct agent with verifier feedback. Task success rate comparison.",
+      "weight": 0.2,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 2.0, "unit": "%"},
+        "token_overhead": {"higher_is_better": false, "coefficient": -0.5, "unit": "x"}
+      },
+      "results": {
+        "base_agent_no_verifier": {
+          "type": "baseline",
+          "success_rate": 45.0,
+          "token_overhead": 1.0
+        },
+        "base_agent_no_sgv_verifier": {
+          "type": "baseline",
+          "success_rate": 46.0,
+          "token_overhead": 1.5
+        },
+        "base_agent_sgv_verifier": {
+          "type": "proposed",
+          "success_rate": 54.0,
+          "token_overhead": 2.2
+        }
+      }
+    }
+  }
+}

@@ -1,78 +1,31 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
-
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
-
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
-
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
-
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
-
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
-
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
-
 ## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
+The scientist must use an MLLM verifier based on:
+- **LLaVA-1.5-7B** (multimodal, vision+text) OR **Qwen-2.5-1.5B-Instruct** (text-only)
+- These are the smallest capable models available in our environment
+- The scientist may NOT use larger models (GPT-4 class, Gemini-2.5, etc.) as they require API access or proprietary weights not available in this environment
+- 4-bit quantization is acceptable and recommended for memory efficiency
+
+**Why**: The paper's core contribution (SGV as a prompting technique) is model-agnostic. The key comparison is between No-SGV and SGV on the SAME model. Using a different (larger) model would not demonstrate methodological innovation.
 
 ## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
+The scientist must use the provided **synthetic trajectory dataset** (`data/synthetic_trajectories.json`) for offline verification experiments.
+- The dataset contains 30+ trajectory pairs (success + failure variants) across web navigation, reddit, classifieds, and robot manipulation tasks
+- The scientist may NOT use the original VisualWebArena or OSWorld datasets (they require complex environment setup with Docker/browser agents)
+- For downstream experiments, the scientist should use synthetic task setups, not full benchmark environments
 
-Delete this comment block and fill in your actual constraints below.
+**Why**: The original benchmarks require running full web/computer environments with browser agents. The synthetic dataset preserves the key evaluation structure (trajectory + ground-truth) without the infrastructure overhead.
 
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
-
-Example checklist (for the sentiment analysis example above):
+## Evaluation Protocol
+- Use **temperature=0** for deterministic evaluation
+- Use **ternary scale** (SUCCESS/PARTIAL SUCCESS/FAILURE), mapped to binary (SUCCESS→1, others→0)
+- Report **TNR** as the primary metric — this is the metric most sensitive to agreement bias
+- Report **accuracy, TPR, bias, dSkew** as secondary metrics
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
-
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] Using LLaVA-1.5-7B or Qwen-2.5-1.5B-Instruct (not larger proprietary models)
+- [ ] Using provided synthetic trajectory dataset (not re-creating original benchmarks)
+- [ ] Temperature=0 for evaluation
+- [ ] Ternary scale with binary mapping
+- [ ] Reporting TNR as primary metric

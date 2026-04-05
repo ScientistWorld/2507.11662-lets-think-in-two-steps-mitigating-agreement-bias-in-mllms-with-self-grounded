@@ -1,24 +1,61 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# End-to-end reproduction script.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# Runs:
+# 1. Generate synthetic dataset
+# 2. Run baseline verifier (No SGV)
+# 3. Run SGV verifier
+# 4. Compare and score
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Usage:
+#   bash scripts/reproduce.sh [--backend qwen|llava]
 
 set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+BACKEND="${BACKEND:-qwen}"
+
+echo "=========================================="
+echo "SGV Reproduction - Full Pipeline"
+echo "=========================================="
+
+# Step 1: Generate dataset
+echo ""
+echo "Step 1: Generating synthetic dataset..."
+python3 data/generate_trajectories.py \
+    --n_samples 60 \
+    --output data/synthetic_trajectories.json \
+    --seed 42
+
+# Step 2: Run baseline
+echo ""
+echo "Step 2: Running baseline verifier (No SGV)..."
+bash scripts/baseline.sh --backend "$BACKEND"
+
+# Step 3: Run SGV
+echo ""
+echo "Step 3: Running SGV verifier..."
+bash scripts/method.sh --backend "$BACKEND"
+
+# Step 4: Evaluate and compare
+echo ""
+echo "Step 4: Evaluating and comparing results..."
+python3 - << 'PYTHON_SCRIPT'
+import sys
+sys.path.insert(0, '/home/user/eval')
+from evaluate import evaluate_comparison
+
+evaluate_comparison(
+    '/home/user/checkpoints/results_baseline_no_sgv.json',
+    '/home/user/checkpoints/results_sgv.json',
+    '/home/user/data/synthetic_trajectories.json',
+    '/home/user/scoring/scores.json'
+)
+PYTHON_SCRIPT
+
+echo ""
+echo "=========================================="
+echo "Reproduction complete!"
+echo "Results: scoring/scores.json"
+echo "=========================================="
