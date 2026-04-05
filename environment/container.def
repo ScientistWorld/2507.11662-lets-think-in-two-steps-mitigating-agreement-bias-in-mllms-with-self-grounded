@@ -1,7 +1,7 @@
 # Apptainer definition file for SGV paper reproduction.
 # GPU support from host via --nv flag at runtime.
 
-Bootstrap: docker
+Bootstrap: oras
 From: ghcr.io/linuxserver/ubuntu:22.04
 
 %post
