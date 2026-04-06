@@ -1,8 +1,10 @@
 # Apptainer definition file for SGV paper reproduction.
-# GPU support from host via --nv flag at runtime.
+#
+# GPU support from host NVIDIA drivers via --nv flag at runtime.
+# Uses AWS ECR public registry (no auth required).
 
-Bootstrap: oras
-From: ghcr.io/linuxserver/ubuntu:22.04
+Bootstrap: docker
+From: public.ecr.aws/ubuntu/ubuntu:22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
@@ -20,7 +22,3 @@ From: ghcr.io/linuxserver/ubuntu:22.04
     export PYTHONUNBUFFERED=1
 
 %files
-    method/ /home/user/method/
-    eval/ /home/user/eval/
-    scripts/ /home/user/scripts/
-    scoring/ /home/user/scoring/
