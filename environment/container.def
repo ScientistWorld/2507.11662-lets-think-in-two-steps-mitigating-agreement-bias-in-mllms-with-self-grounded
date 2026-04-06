@@ -1,10 +1,10 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses AWS ECR public registry (no auth required).
+# Uses ORAS bootstrap with AWS ECR public Ubuntu image (no auth required).
 
-Bootstrap: docker
-From: docker://ubuntu:22.04
+Bootstrap: oras
+From: public.ecr.aws/ubuntu/ubuntu:22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
