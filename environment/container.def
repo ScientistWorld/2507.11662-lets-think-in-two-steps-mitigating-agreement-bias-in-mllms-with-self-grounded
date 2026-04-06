@@ -1,10 +1,10 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses GitHub Container Registry (ghcr.io) with linuxserver Ubuntu image.
+# Uses library:// for a cached base image, then installs dependencies.
 
-Bootstrap: docker
-From: docker://ghcr.io/linuxserver/ubuntu:latest
+Bootstrap: library
+From: ubuntu:22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
