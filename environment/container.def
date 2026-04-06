@@ -4,7 +4,7 @@
 # Uses AWS ECR public registry (no auth required).
 
 Bootstrap: docker
-From: public.ecr.aws/ubuntu/ubuntu:22.04
+From: docker://ubuntu:22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
