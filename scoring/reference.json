@@ -18,8 +18,7 @@
           "tpr": 94.0,
           "tnr": 55.0,
           "bias": 27.0,
-          "dskew": 24.0,
-          "model": "Gemini-2.5-Flash"
+          "dskew": 24.0
         },
         "gemini_2.5_flash_sgv": {
           "type": "proposed",
@@ -27,8 +26,7 @@
           "tpr": 88.0,
           "tnr": 76.0,
           "bias": 12.0,
-          "dskew": 8.0,
-          "model": "Gemini-2.5-Flash"
+          "dskew": 8.0
         }
       }
     },
@@ -50,8 +48,7 @@
           "tpr": 97.0,
           "tnr": 63.0,
           "bias": 28.0,
-          "dskew": 27.0,
-          "model": "Gemini-2.5-Flash"
+          "dskew": 27.0
         },
         "gemini_2.5_flash_sgv": {
           "type": "proposed",
@@ -59,8 +56,7 @@
           "tpr": 92.0,
           "tnr": 81.0,
           "bias": 13.0,
-          "dskew": 11.0,
-          "model": "Gemini-2.5-Flash"
+          "dskew": 11.0
         }
       }
     },
