@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "First SGV reproduction job: generate synthetic data, run baseline vs SGV verifiers with Qwen-2.5-1.5B-Instruct, evaluate metrics."
+notes: "Retry job after fixing container.def: Bootstrap: oras + public.ecr.aws/ubuntu/ubuntu:22.04 (previous Bootstrap: docker failed)"
