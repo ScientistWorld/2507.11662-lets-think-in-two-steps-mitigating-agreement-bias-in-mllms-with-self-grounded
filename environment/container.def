@@ -1,18 +1,17 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses DEBOOTSTRAP for faster builds and standard Debian image.
+# Uses ORAS bootstrap with Red Hat UBI image (no auth, proper OCI layers).
 
-Bootstrap: debootstrap
-From: debian:bookworm-slim
+Bootstrap: oras
+From: registry.access.redhat.com/ubi9/ubi9:latest
 
 %post
-    apt-get update && apt-get install -y --no-install-recommends \
-        python3 python3-pip python3-dev \
-        libomp-dev libgl1-mesa-glx libglib2.0-0 \
-        tmux nano vim-tiny less curl wget git sudo && \
-    ln -sf /usr/bin/vim.tiny /usr/bin/vim && \
-    rm -rf /var/lib/apt/lists/*
+    dnf update && dnf install -y --no-install-recommends \
+        python3 python3-pip python3-devel \
+        libomp-devel libgl1-mesa-glx libglib2 \
+        tmux nano vim-minimal less curl wget git && \
+    rm -rf /var/cache/dnf/*
 
     mkdir -p /home/user/data /home/user/checkpoints /home/user/logs /home/user/scoring
     chmod 755 /home/user
