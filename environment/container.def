@@ -1,12 +1,12 @@
 # Apptainer definition file for SGV paper reproduction.
 #
-# Minimal scratch bootstrap - no network fetch required.
+# GPU support from host NVIDIA drivers via --nv flag at runtime.
+# Uses DEBOOTSTRAP for faster builds and standard Debian image.
 
-Bootstrap: localimage
-From: scratch
+Bootstrap: debootstrap
+From: debian:bookworm-slim
 
 %post
-    # Install minimal system
     apt-get update && apt-get install -y --no-install-recommends \
         python3 python3-pip python3-dev \
         libomp-dev libgl1-mesa-glx libglib2.0-0 \
