@@ -1,17 +1,18 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses library bootstrap with alpine image (minimal, no auth).
+# Uses ORAS bootstrap with Docker Hub library image (no auth).
 
-Bootstrap: library
-From: alpine:latest
+Bootstrap: oras
+From: docker.io/library/python:3.11-slim
 
 %post
-    apk add --no-cache python3 py3-pip python3-dev \
-        openldap-dev libomp \
-        mesa-gl mesa-glu libglib \
+    apt-get update && apt-get install -y --no-install-recommends \
+        python3-dev \
+        libomp-dev libgl1-mesa-glx libglib2.0-0 \
         tmux nano vim-tiny less curl wget git sudo && \
-    rm -rf /var/cache/apk/*
+    ln -sf /usr/bin/vim.tiny /usr/bin/vim && \
+    rm -rf /var/lib/apt/lists/*
 
     mkdir -p /home/user/data /home/user/checkpoints /home/user/logs /home/user/scoring
     chmod 755 /home/user
