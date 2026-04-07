@@ -1,10 +1,10 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses ORAS bootstrap with Quay registry (no auth).
+# Uses ORAS bootstrap with Docker Hub library image (no auth).
 
 Bootstrap: oras
-From: quay.io/sylabsed/lolcow:latest
+From: library/ubuntu:22.04
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
