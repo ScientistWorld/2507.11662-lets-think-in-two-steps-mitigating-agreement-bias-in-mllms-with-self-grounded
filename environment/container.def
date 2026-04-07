@@ -1,10 +1,10 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses library:// for a cached base image, then installs dependencies.
+# Uses ORAS bootstrap with Docker Hub image (no authentication required).
 
-Bootstrap: library
-From: ubuntu:22.04
+Bootstrap: oras
+From: ghcr.io/linuxserver/ubuntu:latest
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
