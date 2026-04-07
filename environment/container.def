@@ -1,12 +1,12 @@
 # Apptainer definition file for SGV paper reproduction.
 #
-# GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses ORAS bootstrap with Debian image (no auth).
+# Minimal scratch bootstrap - no network fetch required.
 
-Bootstrap: oras
-From: docker.io/library/debian:12
+Bootstrap: localimage
+From: scratch
 
 %post
+    # Install minimal system
     apt-get update && apt-get install -y --no-install-recommends \
         python3 python3-pip python3-dev \
         libomp-dev libgl1-mesa-glx libglib2.0-0 \
