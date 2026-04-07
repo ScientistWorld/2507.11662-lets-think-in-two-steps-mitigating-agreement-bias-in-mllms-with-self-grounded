@@ -1,10 +1,10 @@
 # Apptainer definition file for SGV paper reproduction.
 #
 # GPU support from host NVIDIA drivers via --nv flag at runtime.
-# Uses Docker Hub python:3.11-slim base image (no auth required).
+# Uses local Docker daemon to fetch python:3.11-slim image.
 
-Bootstrap: docker
-From: docker://python:3.11-slim
+Bootstrap: docker-daemon
+From: python:3.11-slim
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
