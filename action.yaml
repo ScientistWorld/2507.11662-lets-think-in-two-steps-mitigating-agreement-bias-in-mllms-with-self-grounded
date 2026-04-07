@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Retry with oras bootstrap (ghcr.io/linuxserver/ubuntu:latest) - previous attempts: docker:// failed DNS, library:// failed endpoint, oras ECR failed mediatype"
+notes: "Retry with oras docker.io/library/python:3.11-slim - previous: library://alpine failed (no library client), docker:// failed DNS, oras ghcr.io auth denied, oras ECR failed mediatype"
