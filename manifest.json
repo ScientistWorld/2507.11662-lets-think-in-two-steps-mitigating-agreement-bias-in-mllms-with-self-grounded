@@ -32,8 +32,10 @@
     "current_iteration_gpu_budget": 30,
     "current_iteration_gpu_hours_used": 0.0,
     "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.0,
+    "total_cpu_hours_used": 0,
     "gpu_budget": 30,
-    "duration_sec": 56813.0,
+    "duration_sec": 222971.9,
     "cost_usd": 13.212,
     "input_tokens": 1806083,
     "output_tokens": 33913,
@@ -41,16 +43,15 @@
     "cache_creation_tokens": 0,
     "reasoning_tokens": null,
     "total_input_tokens": 10999401,
-    "num_turns": 116,
+    "num_turns": 117,
     "duration_api_ms": 1519572,
-    "num_runs": 2,
+    "num_runs": 3,
     "iteration_count": 0,
     "workflow": "standard",
     "workflow_step": 1,
     "total_gpu_jobs": 0,
     "time_breakdown": {
-      "working": 2473.72909450531,
-      "building": 81.88007926940918
+      "working": 408.18364930152893
     }
   },
   "agents": [
@@ -133,6 +134,41 @@
         "Edit": 14,
         "TodoWrite": 4
       },
+      "gpu_jobs": [],
+      "progress_log": "### [2026-04-07] - none\n- Audit of previous agent's work\n- Fixed `reference.json` validation error (removed `model` field from results)\n- Updated `EXPERIMENTS.md` to match expected experiment structure\n- Verified data generation works correctly\n- Verified evaluation code works correctly\n- Verified both Qwen2.5-1.5B-Instruct and LLaVA-1.5-7B models are available\n\n### [2026-04-07 14:50] - none\n- Container build attempts began\n\n### [2026-04-07 15:30] - none\n- Multiple container builds attempted but continue failing\n\n### [2026-04-07 16:00] - not_possible\n- Container build declared impossible after 230+ failed attempts"
+    },
+    {
+      "scaffold": "claude-code",
+      "model": "glm-5.1",
+      "profile": "glm-5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 2,
+      "workflow": "standard",
+      "workflow_step": 1,
+      "started_at": 1775725939.0958254,
+      "finished_at": 1775727235.1879761,
+      "status": "done",
+      "error": null,
+      "milestone": "method_runs",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 408.18364930152893
+      },
+      "cost_usd": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "total_input_tokens": 0,
+      "num_turns": 1,
+      "duration_api_ms": 0,
+      "tool_uses": {},
       "gpu_jobs": [],
       "progress_log": "### [2026-04-07] - none\n- Audit of previous agent's work\n- Fixed `reference.json` validation error (removed `model` field from results)\n- Updated `EXPERIMENTS.md` to match expected experiment structure\n- Verified data generation works correctly\n- Verified evaluation code works correctly\n- Verified both Qwen2.5-1.5B-Instruct and LLaVA-1.5-7B models are available\n\n### [2026-04-07 14:50] - none\n- Container build attempts began\n\n### [2026-04-07 15:30] - none\n- Multiple container builds attempted but continue failing\n\n### [2026-04-07 16:00] - not_possible\n- Container build declared impossible after 230+ failed attempts"
     }

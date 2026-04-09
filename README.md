@@ -226,6 +226,32 @@ When SGV verifiers are used for online supervision of a ReAct agent on VisualWeb
 
 </details>
 
+### Iteration 2: glm-5.1
+- **Milestone**: `method_runs` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-07] - none
+- Audit of previous agent's work
+- Fixed `reference.json` validation error (removed `model` field from results)
+- Updated `EXPERIMENTS.md` to match expected experiment structure
+- Verified data generation works correctly
+- Verified evaluation code works correctly
+- Verified both Qwen2.5-1.5B-Instruct and LLaVA-1.5-7B models are available
+
+### [2026-04-07 14:50] - none
+- Container build attempts began
+
+### [2026-04-07 15:30] - none
+- Multiple container builds attempted but continue failing
+
+### [2026-04-07 16:00] - not_possible
+- Container build declared impossible after 230+ failed attempts
+
+</details>
+
 
 ---
 
