@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: not_possible
-notes: "Container build impossible: 230+ attempts with all bootstraps/registries failed due to build environment network restrictions. Implementation is complete - models available, all code tested."
+milestone: none
+notes: ""
