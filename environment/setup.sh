@@ -1,20 +1,15 @@
 #!/bin/bash
 # Install Python packages into the container overlay.
-# These packages are needed for SGV verification with LLaVA/Qwen models.
+# SGV verification with Qwen/LLaVA models.
 set -e
 
 echo "Installing Python packages..."
 
-# PyTorch with CUDA 12.1 support
-uv pip install --system torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# PyTorch with CUDA 12.1 — essential for GPU model inference
+# Using cu121 index (smallest CUDA-enabled build)
+uv pip install --system torch --index-url https://download.pytorch.org/whl/cu121
 
-# Core ML libraries
-uv pip install --system transformers accelerate sentencepiece tiktoken pillow scipy numpy pandas
-
-# Model quantization (for running 7B models on single GPU)
-uv pip install --system bitsandbytes safetensors
-
-# Additional utilities
-uv pip install --system einops
+# Core packages for model loading, quantization, and inference
+uv pip install --system transformers accelerate bitsandbytes safetensors pillow
 
 echo "Package installation complete."
