@@ -252,6 +252,10 @@ When SGV verifiers are used for online supervision of a ReAct agent on VisualWeb
 
 </details>
 
+### Iteration 1: MiniMax-M2.7
+- **Milestone**: `none` | **Status**: done
+- **GPU**: 0.0h
+
 
 ---
 
