@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Full SGV reproduction job: generate data, run baseline + SGV verifiers with Qwen-2.5-1.5B, compare metrics. Expected outcome: SGV improves TNR over baseline."
+notes: "Full SGV reproduction: baseline No-SGV vs SGV verification with Qwen-2.5-1.5B-Instruct. Single consolidated script, checkpoints after each method. Expected: SGV improves TNR over baseline (~+20pp paper claim). Data: 60 synthetic trajectories (30 success, 30 failure)."
