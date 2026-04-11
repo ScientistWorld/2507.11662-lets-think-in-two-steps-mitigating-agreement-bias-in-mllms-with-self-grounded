@@ -1,41 +1,37 @@
 #!/bin/bash
-# Job script submitted via action.yaml.
-# Runs inside the compute container with GPU access.
+# GPU job: run SGV reproduction end-to-end
 #
-# This script:
-# 1. Generates the synthetic evaluation dataset
-# 2. Runs both baseline (No SGV) and SGV verifiers
-# 3. Evaluates and compares results
-#
-# Expected outputs:
-#   checkpoints/results_baseline_no_sgv.json
-#   checkpoints/results_sgv.json
-#   scoring/scores.json
+# Steps:
+# 1. Generate synthetic trajectories
+# 2. Run baseline (No SGV) verifier with Qwen
+# 3. Run SGV verifier with Qwen
+# 4. Evaluate and compare
+# 5. Write scoring/scores.json
 
 set -e
 
 cd /home/user
 
-echo "=== SGV Reproduction Job ==="
+echo "=== SGV GPU Job ==="
 echo "GPU: $CUDA_VISIBLE_DEVICES"
 
-# Generate synthetic data
-echo "Generating synthetic trajectories..."
+# Step 1: Generate dataset
+echo "[1/5] Generating synthetic trajectories..."
 python3 data/generate_trajectories.py \
     --n_samples 60 \
     --output data/synthetic_trajectories.json \
     --seed 42
 
-# Run baseline (No SGV)
-echo "Running baseline verifier..."
+# Step 2: Run baseline (No SGV)
+echo "[2/5] Running baseline verifier (No SGV)..."
 bash scripts/baseline.sh --backend qwen
 
-# Run SGV
-echo "Running SGV verifier..."
+# Step 3: Run SGV
+echo "[3/5] Running SGV verifier..."
 bash scripts/method.sh --backend qwen
 
-# Evaluate
-echo "Evaluating results..."
+# Step 4: Evaluate comparison
+echo "[4/5] Evaluating comparison..."
 python3 - << 'PYTHON_SCRIPT'
 import sys
 sys.path.insert(0, '/home/user/eval')
@@ -49,7 +45,10 @@ evaluate_comparison(
 )
 PYTHON_SCRIPT
 
-echo "=== Job complete ==="
+# Step 5: Print final results
+echo "[5/5] Final results..."
 echo ""
-echo "=== Final Results ==="
+echo "=== RESULTS ==="
 cat scoring/scores.json
+echo ""
+echo "=== Job Complete ==="
