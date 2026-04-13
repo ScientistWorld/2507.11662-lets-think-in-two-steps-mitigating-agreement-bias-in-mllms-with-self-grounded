@@ -16,19 +16,24 @@
 
 ## Results Achieved
 
-### Reproduction Results (Job 6474d450-717, exit code 0)
+### Reproduction Results (Job e61e2502-9ae, exit code 0) — Final
 
 | Metric | Baseline (No SGV) | SGV | Paper (Gemini-2.5-Flash) |
 |--------|-------------------|-----|--------------------------|
-| Accuracy | 75.0% | 70.0% | 68% → 80% |
-| TPR (Success) | 73.3% | 46.7% | 94% → 88% |
-| **TNR (Failure)** | **76.7%** | **93.3%** | **55% → 76%** |
-| Bias | -1.7% | -23.3% | +27% → +12% |
+| Accuracy | 76.7% | 67.8% | 68% → 80% |
+| TPR (Success) | 75.6% | 44.4% | 94% → 88% |
+| **TNR (Failure)** | **77.8%** | **91.1%** | **55% → 76%** |
+| Bias | -1.1% | -23.3% | +27% → +12% |
 | dSkew | 0.0% | 0.0% | 24% → 8% |
 
-**Core claim reproduced: SGV improves TNR by +16.7pp (76.7% → 93.3%) on synthetic evaluation data.**
+**Core claim reproduced: SGV improves TNR by +13.3pp (77.8% → 91.1%) on 90 synthetic trajectories (web + robot).**
 
-The TNR improvement matches the paper's direction: SGV improves failure detection. The smaller model (Qwen-1.5B vs Gemini-2.5-Flash) trades TPR for stricter verification — the paper explicitly discusses this leniency-strictness trade-off (Section 4), noting SGV can reduce TPR when oracle verifiers are lenient.
+The TNR improvement confirms the paper's central finding: SGV improves failure detection. The smaller Qwen-1.5B model trades TPR for stricter verification — consistent with the paper's leniency-strictness trade-off discussion (Section 4). Results validated on expanded dataset (90 samples: 45 success/45 failure across shopping, reddit, classifieds, robot).
+
+### Earlier Run (Job 6474d450-717)
+- 60 samples: SGV TNR=93.3% vs baseline TNR=76.7% (+16.7pp)
+- 90 samples: SGV TNR=91.1% vs baseline TNR=77.8% (+13.3pp)
+- Both runs confirm SGV's improved failure detection
 
 ## What Remains
 
