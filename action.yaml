@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun the fast 36-trajectory SGV core-claim validation after fixing markdown-formatted label parsing. Goal: regenerate scores from the corrected parser path and determine whether SGV restores the expected failure-detection advantage over the no-SGV baseline."
+notes: "Rerun the fast SGV core-claim validation on the leak-fixed synthetic dataset after removing oracle-like success/failure wording from `## Final State`. Goal: verify that SGV still improves failure detection when the verifier must reason from the trajectory rather than read the answer."

@@ -23,3 +23,8 @@
 - Completed the reduced-budget validation run successfully, but found that many verifier outputs were being misparsed as `UNKNOWN`
 - Fixed the parser to recognize markdown/bulleted `Evaluation:` and `Feedback:` lines emitted by Qwen
 - Preparing one clean rerun so the corrected parser regenerates `scores.json` from the actual job outputs
+
+### [2026-04-13 21:10] - method_runs
+- Completed a clean rerun with the corrected parser and recovered a modest SGV improvement in TNR and accuracy
+- Audited the generated trajectories and found the synthetic `## Final State` text was still leaking oracle information too directly
+- Reworked the generator to emit neutral end-state observations so the next run tests reasoning instead of reading the answer

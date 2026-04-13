@@ -27,9 +27,17 @@ These numbers came from a verifier implementation that already followed the two-
 - After fixing the parser locally and replaying it over the saved model outputs, the completed run no longer looks trivially strict; it contains many explicit `SUCCESS` and `FAILURE` labels for both baseline and SGV.
 - I still need one clean rerun so that `scores.json` is regenerated directly from the corrected code path before updating the milestone.
 
+### Completed rerun with corrected parser
+
+- The corrected-parser rerun completed cleanly and produced plausible verifier outputs.
+- SGV improved TNR from `94.4` to `100.0` and accuracy from `91.7` to `94.4` on the 36-trajectory substitute benchmark.
+- However, this run also revealed a benchmark flaw: the synthetic `## Final State` text still made success/failure too explicit, so both verifiers were near ceiling and the substitute no longer captured the paper's agreement-bias regime honestly.
+- I removed that oracle leakage from the generator and need one final rerun on the leak-fixed dataset before claiming `core_claim`.
+
 ## What Remains
 
 - Revalidate the corrected verifier on GPU with a smaller balanced core-claim setting that fits within the 1-hour test-node limit.
+- Revalidate the corrected verifier on GPU after removing oracle leakage from the synthetic final-state text.
 - If the corrected run still shows clear TNR improvement for SGV, promote the milestone to `core_claim`.
 - Optionally test the LLaVA backend afterward if budget remains.
 
@@ -41,6 +49,7 @@ These numbers came from a verifier implementation that already followed the two-
 4. The previous validation submission did not materialize as a new job artifact under `/home/user/jobs`, so a post-patch result is still missing and must be resubmitted before the milestone can be restored.
 5. The resubmitted 90-sample test-node run was cancelled after baseline finished but SGV advanced only to 2/90 samples in roughly 20 minutes. This exposed a practical execution issue: the faithful SGV path needs a smaller validation set and tighter decoding limits to complete within the test-node wall clock.
 6. The completed 36-trajectory validation run exposed a parsing bug rather than a modeling failure: the model often returned markdown-formatted labels that the old parser failed to recognize, collapsing many correct outputs into `UNKNOWN`.
+7. The subsequent corrected-parser run showed that the synthetic data itself was still too easy because the `## Final State` section leaked oracle-like success/failure information. This must be removed to make the substitute benchmark scientifically useful.
 
 ## Deviations from Paper
 
