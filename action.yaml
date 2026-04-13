@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "SGV TNR=93.3% vs baseline TNR=76.7% (+16.7pp). Direction matches paper claim. validate.py passes. GPU checkpoints verified."
+milestone: core_claim_plus
+notes: "Expanded evaluation: 90 trajectories (50 web + 40 robot tasks), both baseline and SGV, core_claim_plus milestone."
