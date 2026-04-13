@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed setup.sh: added `exec 2>&1` to redirect fakeroot INFO messages from STDERR to STDOUT. Scheduler falsely flags INFO lines as error. Build logs confirmed RC=0 both times. Resubmitting."
+notes: "Fixed: removed `self.model = None` in QwenVerifier.__init__ — can't assign to @property. Bug caused AttributeError at model load. Syntax verified. Resubmitting GPU job."

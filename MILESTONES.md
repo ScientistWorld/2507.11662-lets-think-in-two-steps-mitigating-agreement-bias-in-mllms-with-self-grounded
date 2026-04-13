@@ -14,9 +14,9 @@
 - Both verifiers use Qwen-2.5-1.5B-Instruct with 4-bit quantization
 - Generated synthetic trajectory dataset (60 samples: 30 success, 30 failure)
 - All code written, data generated, GPU job ready to submit
-- Fixed container.def (removed problematic rm /tmp/* /var/tmp/* that caused permission errors during build)
 
-### [2026-04-13] - method_runs (resubmitting)
-- Build logs confirmed RC=0 both times — scheduler false-positive on fakeroot INFO messages
-- Fixed setup.sh: added `exec 2>&1` to redirect INFO lines from STDERR to STDOUT
+### [2026-04-13 00:35] - method_runs (job failed, bug fixed)
+- Job fc2a0042-4ac: exit code 1 — AttributeError in QwenVerifier.__init__
+- Root cause: `self.model = None` in __init__ conflicted with `model` @property
+- Fixed by removing the erroneous `self.model = None` line (backing `_model` already initialized)
 - Resubmitting GPU job

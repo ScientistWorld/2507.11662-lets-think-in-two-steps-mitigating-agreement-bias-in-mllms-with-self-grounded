@@ -1,0 +1,24 @@
+{
+  "experiments": {
+    "offline_verification": {
+      "results": {
+        "baseline_no_sgv": {
+          "type": "baseline",
+          "accuracy": 75.0,
+          "tpr": 73.33333333333333,
+          "tnr": 76.66666666666667,
+          "bias": -1.6666666666666667,
+          "dskew": 0.0
+        },
+        "sgv": {
+          "type": "proposed",
+          "accuracy": 70.0,
+          "tpr": 46.666666666666664,
+          "tnr": 93.33333333333333,
+          "bias": -23.333333333333332,
+          "dskew": 0.0
+        }
+      }
+    }
+  }
+}

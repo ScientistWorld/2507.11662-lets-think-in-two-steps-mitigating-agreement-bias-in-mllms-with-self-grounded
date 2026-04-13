@@ -114,7 +114,6 @@ class QwenVerifier:
                 load_in_4bit=True,
                 bnb_4bit_compute_dtype=torch.float16,
             )
-            self.model = None  # Lazy load
             self._q_config = q_config
         else:
             self._q_config = None
