@@ -24,7 +24,8 @@ echo "=========================================="
 echo ""
 echo "Step 1: Generating synthetic dataset..."
 python3 data/generate_trajectories.py \
-    --n_samples 60 \
+    --n_samples 30 \
+    --task_family web \
     --output data/synthetic_trajectories.json \
     --seed 42
 

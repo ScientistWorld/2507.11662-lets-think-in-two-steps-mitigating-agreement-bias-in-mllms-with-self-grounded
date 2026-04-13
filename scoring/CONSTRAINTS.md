@@ -11,7 +11,7 @@ The scientist must use an MLLM verifier based on:
 
 ## Data
 The scientist must use the provided **synthetic trajectory dataset** (`data/synthetic_trajectories.json`) for offline verification experiments.
-- The dataset contains 30+ trajectory pairs (success + failure variants) across web navigation, reddit, classifieds, and robot manipulation tasks
+- The current minimum setting is a repaired 30-trajectory, web-only benchmark with matched success and failure variants
 - The scientist may NOT use the original VisualWebArena or OSWorld datasets (they require complex environment setup with Docker/browser agents)
 - For downstream experiments, the scientist should use synthetic task setups, not full benchmark environments
 

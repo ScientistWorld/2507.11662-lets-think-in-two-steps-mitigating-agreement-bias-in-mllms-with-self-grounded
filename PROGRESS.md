@@ -4,21 +4,19 @@
 
 - Read and summarized paper `2507.11662` and filled the `briefing/` documents.
 - Implemented the paper's two-step SGV verifier in [`method/verifier.py`](/home/user/method/verifier.py), alongside a no-SGV baseline on the same model.
-- Built a synthetic trajectory dataset in [`data/generate_trajectories.py`](/home/user/data/generate_trajectories.py) covering web-style and robot-style success/failure pairs.
+- Rebuilt the synthetic trajectory dataset in [`data/generate_trajectories.py`](/home/user/data/generate_trajectories.py) as explicit success/failure pairs with task-consistent action traces and neutral final observations.
 - Implemented reusable evaluation in [`eval/evaluate.py`](/home/user/eval/evaluate.py) and shell entry points in [scripts](/home/user/scripts).
-- Completed prior GPU runs showing the expected qualitative trend: SGV improves failure detection over the baseline on the synthetic substitute dataset.
 - The verifier path now includes the key fidelity fixes identified during audit: SGV step 1 uses task plus narrow partial context, and Qwen inference uses the model's chat template rather than a raw completion-style prompt.
 - The response parser now correctly handles markdown-formatted outputs such as `**Evaluation:** SUCCESS`, which the model emits frequently despite prompt constraints.
+- The paper method itself runs end-to-end; the remaining question is whether the repaired benchmark still shows the claimed SGV advantage.
 
 ## Results Achieved
 
-### Completed web-only core-claim validation
+### Current status
 
-- Job `4ebf26c2-44e` completed successfully on 2026-04-13 using the leak-fixed, web-only 30-trajectory substitute benchmark.
-- Baseline (`Qwen-2.5-1.5B-Instruct`, no SGV): accuracy `96.7`, TPR `100.0`, TNR `93.3`, bias `3.3`, dSkew `0.0`
-- SGV (`Qwen-2.5-1.5B-Instruct`): accuracy `100.0`, TPR `100.0`, TNR `100.0`, bias `0.0`, dSkew `0.0`
-- Effect: SGV removed the remaining false positives on the substitute benchmark, improving TNR by `+6.7pp` and accuracy by `+3.3pp` while reducing approval bias.
-- This is sufficient for the minimum `core_claim`: the paper's two-step SGV algorithm improves failure detection over a same-model no-SGV verifier on an offline web-verification setting.
+- `method_runs` is supported: the paper's two-step SGV algorithm executes end-to-end on the substitute offline-verification task, and the no-SGV baseline plus SGV comparison pipeline completes in prior jobs.
+- `core_claim` is not currently claimed. The previously reported near-ceiling result came from an earlier version of the synthetic benchmark that still contained task/trajectory inconsistencies and was therefore too weak as scientific evidence.
+- A repaired paired benchmark is now in place and the next submission is dedicated to recomputing `scoring/scores.json` from that corrected data only.
 
 ### Existing completed run (pre-patch verifier formatting)
 
@@ -42,10 +40,17 @@ These numbers came from a verifier implementation that already followed the two-
 - However, this run also revealed a benchmark flaw: the synthetic `## Final State` text still made success/failure too explicit, so both verifiers were near ceiling and the substitute no longer captured the paper's agreement-bias regime honestly.
 - I removed that oracle leakage from the generator and need one final rerun on the leak-fixed dataset before claiming `core_claim`.
 
+### Benchmark repair after final audit
+
+- A final audit found that several trajectories still mismatched their task descriptions, which invalidated the later `96.7` vs `100.0` result as reliable evidence even though the code path itself was functioning.
+- The generator now emits only internally consistent paired cases, with the same template used to create a success and a closely matched failure variant.
+- The repaired benchmark has 30 web trajectories with an exact `15/15` success/failure split and is the only benchmark that should be used for the next milestone decision.
+
 ## What Remains
 
-- `core_claim` is now satisfied.
-- Optional future work would be `core_claim_plus`: add a second backend or a second substitute setting and confirm the same qualitative SGV advantage.
+- Re-run the baseline and SGV comparison on the repaired 30-trajectory web benchmark.
+- If SGV still improves TNR while controlling bias, restore `core_claim` and document the new numbers in `scoring/scores.json`.
+- Optional future work after that would be `core_claim_plus`: add a second backend or a second substitute setting and confirm the same qualitative SGV advantage.
 - Optionally test the LLaVA backend afterward if budget remains.
 
 ## Issues Encountered
@@ -57,8 +62,9 @@ These numbers came from a verifier implementation that already followed the two-
 5. The resubmitted 90-sample test-node run was cancelled after baseline finished but SGV advanced only to 2/90 samples in roughly 20 minutes. This exposed a practical execution issue: the faithful SGV path needs a smaller validation set and tighter decoding limits to complete within the test-node wall clock.
 6. The completed 36-trajectory validation run exposed a parsing bug rather than a modeling failure: the model often returned markdown-formatted labels that the old parser failed to recognize, collapsing many correct outputs into `UNKNOWN`.
 7. The subsequent corrected-parser run showed that the synthetic data itself was still too easy because the `## Final State` section leaked oracle-like success/failure information. This must be removed to make the substitute benchmark scientifically useful.
-8. The latest leak-fixed rerun still tied baseline and SGV after binary mapping because the validation set mixed in non-VWA robot cases and the SGV step-2 prompt was not forcing an explicit check of each prior requirement against trajectory evidence. The next submission tightens both aspects.
-9. The successful web-only rerun still exposed one parser corner case: the model can emit `Partially Successful` instead of `PARTIAL SUCCESS`. This has now been normalized so future runs do not record equivalent labels as `UNKNOWN`.
+8. The latest leak-fixed rerun still tied baseline and SGV after binary mapping because the validation set mixed in non-VWA robot cases and the SGV step-2 prompt was not forcing an explicit check of each prior requirement against trajectory evidence. That prompted a narrower web-only setting and a stricter step-2 prompt.
+9. A later audit found that the synthetic benchmark still had deeper integrity problems: some task descriptions, success traces, and failure traces did not actually refer to the same objective. Those benchmark defects make the previously claimed web-only `core_claim` run unreliable, so the milestone has been rolled back pending a clean rerun on the repaired paired benchmark.
+10. The parser corner case where the model emits `Partially Successful` instead of `PARTIAL SUCCESS` has now been normalized so future runs do not record equivalent labels as `UNKNOWN`.
 
 ## Deviations from Paper
 

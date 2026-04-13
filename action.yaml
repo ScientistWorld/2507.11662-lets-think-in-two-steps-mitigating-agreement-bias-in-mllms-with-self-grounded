@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Core claim restored with a clean GPU validation on the leak-fixed web-only substitute benchmark. SGV improved TNR from 93.3 to 100.0 and reduced bias from 3.3 to 0.0 versus the same-model no-SGV baseline; parser hardened for equivalent 'Partially Successful' labels."
+action: submit
+gpus: 1
+test: true
+milestone: method_runs
+notes: "Re-run Qwen baseline vs SGV on the repaired 30-trajectory paired web benchmark. Previous core-claim result was rolled back after benchmark-integrity audit; this job recomputes scores.json from the corrected generator."

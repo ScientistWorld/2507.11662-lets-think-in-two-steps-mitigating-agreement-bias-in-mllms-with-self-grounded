@@ -29,10 +29,11 @@ else
         --local-dir /home/user/shared/models/llava-v1.5-7b
 fi
 
-# Generate synthetic dataset (no download needed - procedurally generated)
-echo "Generating synthetic trajectory dataset..."
+# Generate the repaired web-only substitute benchmark used for minimum validation.
+echo "Generating repaired synthetic trajectory dataset..."
 python3 /home/user/data/generate_trajectories.py \
-    --n_samples 60 \
+    --n_samples 30 \
+    --task_family web \
     --output /home/user/data/synthetic_trajectories.json \
     --seed 42
 
