@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Evaluation code for SGV verification.
+Evaluation code for offline agent-trajectory verification.
 
-This script evaluates verification results against ground-truth labels.
-It computes metrics: accuracy, TPR, TNR, bias, dSkew.
+This script evaluates verifier outputs against ground-truth labels.
+It computes accuracy, TPR, TNR, bias, and dSkew.
 
-This is the standard evaluation entry point for the SGV research gym.
+This is the standard evaluation entry point for the research gym.
 """
 
 import json
@@ -220,9 +220,9 @@ def evaluate_comparison(
     sgv_method_name: str = "gemini_2.5_flash_sgv",
 ) -> Dict[str, Any]:
     """
-    Evaluate both baseline and SGV results and compare.
+    Evaluate two verifier outputs and compare them.
 
-    This is the main evaluation entry point for the research gym.
+    This is the main comparison entry point for the research gym.
     """
     baseline_trajectories = load_trajectories(data_path)
     gt_map = {t["id"]: t["ground_truth"] for t in baseline_trajectories}

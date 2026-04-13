@@ -38,3 +38,8 @@
 - Re-audited the previously claimed `core_claim` run and found the synthetic benchmark itself still contained task/trajectory inconsistencies, making the near-ceiling result untrustworthy as evidence for the paper's claim
 - Replaced the generator with a paired benchmark whose tasks, action traces, and neutral final observations are internally consistent and balanced across success and failure cases
 - Prepared a fresh GPU validation submission so the next milestone is based on the repaired benchmark rather than stale scores
+
+### [2026-04-13 22:20] - method_runs
+- Final verification confirmed that the current dataset, checkpoint files, and `scores.json` were no longer aligned, so the workspace still cannot honestly claim `core_claim`
+- Cleaned method leakage out of problem-side and scoring-direction documents so from-scratch scientist agents only see the problem, metrics, and allowed research space
+- Removed stale checkpoint artifacts and kept the validation resubmission in place so the next completed run can restore a justified `core_claim`

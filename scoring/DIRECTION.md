@@ -3,23 +3,19 @@
 ## Research Problem
 This paper addresses a fundamental challenge in using MLLMs as verifiers for AI agents: **agreement bias**, where MLLM verifiers systematically over-validate agent behavior, judging flawed trajectories as successful at rates far exceeding chance. This undermines applications like self-improvement, online supervision, trajectory filtering, and benchmarking.
 
-## Core Contribution
-The paper's contribution is **Self-Grounded Verification (SGV)** — a prompting technique that modulates (un)conditional generation to better leverage an MLLM's own knowledge. The key innovation is a **two-step process**:
-1. Generate priors about correct behavior, conditioned on task info (NOT trajectory)
-2. Evaluate the trajectory, conditioned on self-generated priors
-
-The scientist should work on improving this class of approach: **prompting techniques that address agreement bias in LLM-based verification**.
+## Allowed Direction
+The scientist should work on **inference-time verifier improvements** for trajectory judging under the same task format, model family, and evaluation protocol. The target is better failure detection with less approval skew, not a new training regime or a different supervision source.
 
 ## Approach Scope
 The scientist may:
-- Modify the SGV prompting strategy (different prior generation approaches, different conditioning methods)
-- Change the prompt templates while preserving the two-step structure
-- Experiment with different ways to combine priors and trajectory evaluation
+- Modify prompting, decomposition, or calibration strategies used at inference time
+- Change prompt templates, decision structure, or evidence-checking procedures
+- Experiment with different ways to structure reasoning over the task and trajectory
 - Try alternative output parsing strategies
-- Explore ensemble or multi-prior approaches
+- Explore lightweight multi-pass or ensemble prompting schemes that still use the same verifier model
 
 The scientist may NOT:
-- Replace the SGV approach with a fundamentally different paradigm (e.g., training a separate reward model)
+- Replace prompting-based verification with a fundamentally different paradigm such as training a separate reward model
 - Use API-based proprietary models (Gemini, GPT-4) as the primary verifier
 - Modify the ground-truth labels or evaluation protocol
 

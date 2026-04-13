@@ -14,22 +14,21 @@ Given a set of agent trajectories with ground-truth labels (success/failure), an
 ### Key Insight
 A verifier can have 90%+ TPR yet completely fail at its job if TNR is near 50% — it correctly flags successes but cannot distinguish failures from successes. The TNR (failure detection rate) is the most critical metric for verifier quality.
 
-## Baselines and Targets
+## Reference Performance
 
-### Paper's Reported Numbers (Gemini-2.5-Flash as verifier)
+### Paper's Anchor Numbers
 
-| Method | VWA Accuracy | VWA TPR | VWA TNR | VWA Bias | OSWorld Accuracy | OSWorld TPR | OSWorld TNR |
+The paper reports one plain verifier and one improved verifier setting on major benchmarks. The key pattern is that the stronger verifier improves **failure detection** much more than success recall.
+
+| Setting | VWA Accuracy | VWA TPR | VWA TNR | VWA Bias | OSWorld Accuracy | OSWorld TPR | OSWorld TNR |
 |--------|-------------|---------|---------|----------|-----------------|-------------|-------------|
-| No SGV (baseline) | 68 | 94 | 55 | 27 | 80 | 93 | 76 |
-| SGV | 80 | 88 | 76 | 12 | 85 | 88 | 84 |
+| Plain verifier | 68 | 94 | 55 | 27 | 80 | 93 | 76 |
+| Improved verifier | 80 | 88 | 76 | 12 | 85 | 88 | 84 |
 
-Key: SGV improves TNR by ~20pp (failure detection) while only slightly reducing TPR, dramatically reducing Bias and dSkew.
+Key: the stronger verifier raises TNR by roughly 20 percentage points on VisualWebArena while reducing over-approval metrics.
 
-### Downstream Impact
-When SGV verifiers are used for online supervision of a ReAct agent on VisualWebArena:
-- Base agent: 45% success rate
-- + No-SGV verifier: 46% (negligible improvement)
-- + SGV verifier: 54% (+9pp, 20% relative improvement)
+### Downstream Motivation
+The paper also reports that better verifier quality improves downstream agent support. In the online-supervision setting, a stronger verifier increases task success meaningfully, while a plain verifier gives little gain.
 
 ## Evaluation Protocol
 

@@ -17,6 +17,7 @@
 - `method_runs` is supported: the paper's two-step SGV algorithm executes end-to-end on the substitute offline-verification task, and the no-SGV baseline plus SGV comparison pipeline completes in prior jobs.
 - `core_claim` is not currently claimed. The previously reported near-ceiling result came from an earlier version of the synthetic benchmark that still contained task/trajectory inconsistencies and was therefore too weak as scientific evidence.
 - A repaired paired benchmark is now in place and the next submission is dedicated to recomputing `scoring/scores.json` from that corrected data only.
+- Final verification also removed stale checkpoint outputs that no longer matched the current dataset, so the workspace now exposes the missing evidence honestly instead of serving inconsistent artifacts.
 
 ### Existing completed run (pre-patch verifier formatting)
 

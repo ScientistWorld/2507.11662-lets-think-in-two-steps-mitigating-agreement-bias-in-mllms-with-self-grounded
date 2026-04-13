@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Synthetic trajectory generator for a scaled SGV reproduction.
+Synthetic trajectory generator for a scaled offline-verification benchmark.
 
 The paper studies offline verification of agent trajectories in open-ended
 web/computer/robot settings. Reproducing the full VisualWebArena and OSWorld
@@ -578,7 +578,7 @@ def compute_dataset_stats(trajectories: List[Dict[str, Any]]) -> Dict[str, Any]:
 def main() -> None:
     import argparse
 
-    parser = argparse.ArgumentParser(description="Generate synthetic SGV evaluation trajectories")
+    parser = argparse.ArgumentParser(description="Generate synthetic offline-verification trajectories")
     parser.add_argument("--n_samples", type=int, default=30, help="Number of trajectories to keep after generation")
     parser.add_argument("--output", type=str, default="data/synthetic_trajectories.json", help="Output file")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
@@ -596,10 +596,9 @@ def main() -> None:
 
     output = {
         "metadata": {
-            "description": "Paired synthetic trajectory dataset for SGV offline verification",
+            "description": "Paired synthetic trajectory dataset for offline agent-trajectory verification",
             "design_goal": "Plausible final states with subtle success/failure differences in the action trace",
             "task_family": args.task_family,
-            "paper": "Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification",
             "arXiv": "2507.11662",
             "seed": args.seed,
             "stats": stats,

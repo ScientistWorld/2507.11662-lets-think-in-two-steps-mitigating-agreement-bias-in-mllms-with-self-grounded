@@ -7,7 +7,7 @@ The scientist must use an MLLM verifier based on:
 - The scientist may NOT use larger models (GPT-4 class, Gemini-2.5, etc.) as they require API access or proprietary weights not available in this environment
 - 4-bit quantization is acceptable and recommended for memory efficiency
 
-**Why**: The paper's core contribution (SGV as a prompting technique) is model-agnostic. The key comparison is between No-SGV and SGV on the SAME model. Using a different (larger) model would not demonstrate methodological innovation.
+**Why**: The paper studies verifier behavior under the same base model with different inference-time verification strategies. Swapping in a much larger model would confound method improvement with raw model scale.
 
 ## Data
 The scientist must use the provided **synthetic trajectory dataset** (`data/synthetic_trajectories.json`) for offline verification experiments.

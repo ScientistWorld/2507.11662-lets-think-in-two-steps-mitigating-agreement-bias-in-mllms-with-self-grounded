@@ -1,7 +1,7 @@
 #!/bin/bash
 # Evaluation script — the standard way to evaluate work in this environment.
 #
-# Evaluates verification results against ground-truth labels and computes metrics:
+# Evaluates verifier results against ground-truth labels and computes metrics:
 # accuracy, TPR, TNR, bias, dSkew.
 #
 # OUTPUT: scoring/scores.json with reproduced metrics per experiment.
