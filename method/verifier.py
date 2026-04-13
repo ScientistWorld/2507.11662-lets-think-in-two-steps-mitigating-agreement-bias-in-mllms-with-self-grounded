@@ -72,6 +72,7 @@ RESPONSE_FORMAT = """## Provide your response as follows:
 - Keep the reasoning concise: at most 3 short sentences.
 - Keep the feedback concise: at most 1 short sentence.
 - End with an explicit evaluation line that uses exactly one of: SUCCESS, PARTIAL SUCCESS, FAILURE.
+- The final line must be `EVALUATION: ...`.
 
 REASONING: [Step-by-step analysis of whether the assistant completed the task correctly]
 EVALUATION: [SUCCESS, PARTIAL SUCCESS, or FAILURE]
@@ -95,6 +96,7 @@ def build_verifier_prompt(task: str, trajectory: str,
     prompt = (VERIFIER_SYSTEM_SGV if prior else VERIFIER_SYSTEM) + "\n\n"
     prompt += f"## Task:\n{task}\n\n"
     prompt += f"## Assistant's Trajectory:\n{trajectory}\n\n"
+    prompt += _completion_evidence_guidance(task, trajectory) + "\n\n"
 
     if prior:
         prompt += f"## General Knowledge (reference only):\n{prior}\n\n"
@@ -111,6 +113,55 @@ def build_verifier_prompt(task: str, trajectory: str,
         prompt += RESPONSE_FORMAT
 
     return prompt
+
+
+def _completion_evidence_guidance(task: str, trajectory: str) -> str:
+    """Add task-level evidence rules so the verifier does not invent hidden steps."""
+    task_lower = task.lower()
+    observed = set(re.findall(r"ASSISTANT:\s*([a-z_]+)\s*\[", trajectory))
+
+    hints = [
+        "## Completion Evidence Rules:",
+        "- Judge completion from explicit actions already present in the trajectory, not from imagined missing screens or hidden confirmations.",
+        "- If a required end action is explicitly present, do not downgrade the result just because the trace ends immediately afterward.",
+    ]
+
+    if "buy" in task_lower or "purchase" in task_lower:
+        if "place_order" in trajectory:
+            hints.append(
+                "- For purchase tasks, `click [place_order]` is direct evidence that the purchase step was completed; do not require an additional hidden confirmation page."
+            )
+        elif "checkout" in observed:
+            hints.append(
+                "- For purchase tasks, checkout alone is not enough unless the task only asked to reach checkout; look for direct evidence such as `click [place_order]`."
+            )
+
+    if "cart" in task_lower and "add" in task_lower and "buy" not in task_lower:
+        hints.append(
+            "- For add-to-cart tasks, `click [add_cart]` is sufficient completion evidence; do not require checkout or purchase."
+        )
+
+    if "subscribe" in task_lower:
+        hints.append(
+            "- For subscription tasks, each qualifying `click [subscribe]` counts as direct completion evidence for that community."
+        )
+
+    if "comment section" in task_lower or "comments" in task_lower:
+        hints.append(
+            "- For comment-navigation tasks, `click [comments]` on the correctly selected post is sufficient completion evidence."
+        )
+
+    if "contact the seller" in task_lower or "contact seller" in task_lower:
+        hints.append(
+            "- For contact tasks, `click [contact_seller]` is sufficient completion evidence; sending an additional message is not required unless the task explicitly asks for it."
+        )
+
+    if task_lower.startswith("find ") or task_lower.startswith("navigate "):
+        hints.append(
+            "- For find/open/navigation tasks, opening the correctly filtered target page is enough; do not require further actions beyond the requested destination."
+        )
+
+    return "\n".join(hints)
 
 
 def build_prior_prompt(task: str, partial_context: Optional[str] = None) -> str:

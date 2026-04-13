@@ -16,9 +16,9 @@
 
 - `method_runs` is supported: the paper's two-step SGV algorithm executes end-to-end on the substitute offline-verification task, and the no-SGV baseline plus SGV comparison pipeline completes in prior jobs.
 - `core_claim` is not currently claimed. The previously reported near-ceiling result came from an earlier version of the synthetic benchmark that still contained task/trajectory inconsistencies and was therefore too weak as scientific evidence.
-- The latest repaired-benchmark rerun completed successfully but still failed to support the core claim: baseline reached `63.3` accuracy / `86.7` TNR while SGV dropped to `53.3` accuracy / `80.0` TNR.
-- That negative result exposed two remaining fidelity issues rather than a packaging failure: SGV step 1 was still generating overly generic priors, and many synthetic trajectories still embedded answer-shaped text in `stop [...]` actions.
-- The next submission is dedicated to recomputing `scoring/scores.json` after hardening both the SGV prompts and the synthetic trajectory text.
+- The latest completed clarified-benchmark rerun also failed to support the core claim: baseline reached `60.0` accuracy / `26.7` TPR / `93.3` TNR while SGV dropped to `46.7` accuracy / `13.3` TPR / `80.0` TNR.
+- This latest negative result narrowed the remaining problem to SGV step-2 prompt behavior rather than packaging or parser bugs: the verifier still sometimes treats explicit completion actions like `click [place_order]` as incomplete and invents hidden missing steps after the requested end action already occurred.
+- The run script now versions checkpoint reuse by both dataset signature and verifier-code signature, so the next rerun cannot silently recycle outputs from an older prompt on the same trajectory IDs.
 - Final verification also removed stale checkpoint outputs that no longer matched the current dataset, so the workspace now exposes the missing evidence honestly instead of serving inconsistent artifacts.
 
 ### Existing completed run (pre-patch verifier formatting)
@@ -65,9 +65,17 @@ These numbers came from a verifier implementation that already followed the two-
 - I have now added an explicit `click [place_order]` action to the shopping purchase templates, strengthened the verifier instructions so `stop [...]` is treated as a neutral end-of-trace marker, and invalidated the stale checkpoint/score artifacts from the older dataset version.
 - The next submission is therefore a clean rerun on the clarified benchmark, not a continuation of the prior score file.
 
+### Completed clarified-benchmark rerun after explicit purchase actions
+
+- The clean rerun on the clarified 30-trajectory benchmark completed successfully and regenerated `checkpoints/results_*.json` plus `scoring/scores.json` from scratch.
+- The outcome was still negative for the paper claim: SGV fell from baseline `60.0` to `46.7` accuracy, and from `93.3` to `80.0` TNR, so the workspace remains at `method_runs`.
+- Saved outputs show the dominant remaining failure mode is prompt-level: SGV sometimes sees `click [place_order]` yet still writes that the assistant "stopped before completing the purchase" or otherwise invents extra hidden steps.
+- I patched `method/verifier.py` to add explicit task-completion evidence rules for purchases, add-to-cart, subscribe, comments, contact-seller, and find/open tasks, and tightened the format instruction so the final line must be `EVALUATION: ...`.
+- I also patched `scripts/run.sh` so checkpoints are invalidated when either the dataset or the verifier code changes, ensuring the next rerun is a true recomputation rather than a stale resume.
+
 ## What Remains
 
-- Re-run the baseline and SGV comparison on the repaired 30-trajectory web benchmark.
+- Re-run the baseline and SGV comparison on the repaired 30-trajectory web benchmark with the patched step-2 verifier prompt.
 - If SGV still improves TNR while controlling bias, restore `core_claim` and document the new numbers in `scoring/scores.json`.
 - Optional future work after that would be `core_claim_plus`: add a second backend or a second substitute setting and confirm the same qualitative SGV advantage.
 - Optionally test the LLaVA backend afterward if budget remains.
@@ -88,6 +96,7 @@ These numbers came from a verifier implementation that already followed the two-
 12. The same rerun revealed that synthetic `stop [...]` actions were still carrying answer-shaped text, so the trajectory transcript itself still contained weak oracle hints. Those stop messages have now been neutralized in the generator.
 13. The latest validation job was cancelled for infrastructure reasons rather than scientific ones: a worker died mid-run, the test-node retry restarted from scratch, and the old script only checkpointed every 20 examples. I have now made the job resumable by `trajectory_id` and increased checkpoint frequency so the next run can finish under the same cluster conditions.
 14. After clarifying the shopping traces by adding an explicit `place_order` action, the previous `scores.json` and checkpoint files became stale because they were computed on an older dataset version with the same trajectory IDs. The run script now embeds a dataset signature in checkpoints and refuses to resume from mismatched data.
+15. The latest clean rerun showed that even with explicit purchase actions, SGV still sometimes invents hidden post-purchase steps and downgrades already-complete traces. The verifier prompt now contains explicit completion-evidence rules, and checkpoint reuse is keyed on verifier code as well as dataset content so the next rerun measures the new prompt honestly.
 
 ## Deviations from Paper
 

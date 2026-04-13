@@ -61,3 +61,9 @@
 - Auditing the saved trajectories and verifier outputs showed that the shopping purchase tasks were still ambiguous because successful traces stopped at checkout rather than an explicit order action
 - Added `click [place_order]` to the shopping purchase templates, clarified in the verifier prompt that `stop [...]` is neutral by itself, and updated the job script to reject stale checkpoints when the dataset content changes
 - Cleared the old checkpoint and score artifacts so the next submission is a clean validation on the clarified benchmark rather than a mismatched resume
+
+### [2026-04-13 23:40] - method_runs
+- The clarified 30-trajectory rerun completed successfully and regenerated fresh checkpoint plus scoring artifacts on the current dataset
+- The result was still negative for the central claim: SGV dropped from baseline `60.0` to `46.7` accuracy and from `93.3` to `80.0` TNR, so `core_claim` remains unjustified
+- Inspected saved SGV outputs and found a prompt-level failure mode: the verifier still sometimes treats explicit end actions like `click [place_order]` as incomplete and invents hidden missing steps
+- Patched the verifier with explicit completion-evidence rules and updated the run script to invalidate checkpoints when the verifier code changes, then prepared one more short validation rerun

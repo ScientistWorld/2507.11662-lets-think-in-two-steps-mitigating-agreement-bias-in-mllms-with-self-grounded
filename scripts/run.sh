@@ -36,6 +36,7 @@ import os
 import json
 import time
 import hashlib
+from pathlib import Path
 
 sys.path.insert(0, '/home/user')
 sys.path.insert(0, '/home/user/method')
@@ -59,7 +60,11 @@ print(f"Loaded {len(trajectories)} trajectories")
 dataset_signature = hashlib.sha256(
     json.dumps(trajectories, sort_keys=True).encode("utf-8")
 ).hexdigest()
+verifier_signature = hashlib.sha256(
+    Path("/home/user/method/verifier.py").read_bytes()
+).hexdigest()
 print(f"Dataset signature: {dataset_signature[:12]}")
+print(f"Verifier signature: {verifier_signature[:12]}")
 
 # Compute per-category stats
 categories = {}
@@ -72,24 +77,26 @@ def ordered_results(results_by_id):
     return [results_by_id[traj["id"]] for traj in trajectories if traj["id"] in results_by_id]
 
 
-def load_existing_results(path, expected_signature):
+def load_existing_results(path, expected_dataset_signature, expected_verifier_signature):
     if not os.path.exists(path):
         return {}, None, None
     with open(path) as f:
         payload = json.load(f)
-    signature = payload.get("dataset_signature")
-    if signature != expected_signature:
+    dataset_sig = payload.get("dataset_signature")
+    verifier_sig = payload.get("verifier_signature")
+    if dataset_sig != expected_dataset_signature or verifier_sig != expected_verifier_signature:
         print(
             f"Ignoring stale checkpoint at {path}: "
-            f"signature {signature[:12] if signature else 'missing'} "
-            f"!= current {expected_signature[:12]}"
+            f"dataset {dataset_sig[:12] if dataset_sig else 'missing'} / "
+            f"verifier {verifier_sig[:12] if verifier_sig else 'missing'} "
+            f"!= current {expected_dataset_signature[:12]} / {expected_verifier_signature[:12]}"
         )
         return {}, None, None
     results = payload.get("results", [])
     return {item["trajectory_id"]: item for item in results}, payload.get("model"), payload.get("status")
 
 
-def save_results(path, method_name, model_name, results_by_id, status, expected_signature):
+def save_results(path, method_name, model_name, results_by_id, status, expected_dataset_signature, expected_verifier_signature):
     with open(path, "w") as f:
         json.dump(
             {
@@ -97,15 +104,24 @@ def save_results(path, method_name, model_name, results_by_id, status, expected_
                 "model": model_name,
                 "method": method_name,
                 "status": status,
-                "dataset_signature": expected_signature,
+                "dataset_signature": expected_dataset_signature,
+                "verifier_signature": expected_verifier_signature,
             },
             f,
             indent=2,
         )
 
 
-baseline_existing, baseline_model, baseline_status = load_existing_results(BASELINE_PATH, dataset_signature)
-sgv_existing, sgv_model, sgv_status = load_existing_results(SGV_PATH, dataset_signature)
+baseline_existing, baseline_model, baseline_status = load_existing_results(
+    BASELINE_PATH,
+    dataset_signature,
+    verifier_signature,
+)
+sgv_existing, sgv_model, sgv_status = load_existing_results(
+    SGV_PATH,
+    dataset_signature,
+    verifier_signature,
+)
 
 needs_baseline = len(baseline_existing) < len(trajectories)
 needs_sgv = len(sgv_existing) < len(trajectories)
@@ -147,12 +163,28 @@ if needs_baseline:
         print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
         newly_completed += 1
         if newly_completed % 5 == 0:
-            save_results(BASELINE_PATH, "baseline_no_sgv", model_name, baseline_results, "partial", dataset_signature)
+            save_results(
+                BASELINE_PATH,
+                "baseline_no_sgv",
+                model_name,
+                baseline_results,
+                "partial",
+                dataset_signature,
+                verifier_signature,
+            )
             print(f"  Baseline checkpoint saved at {len(baseline_results)}/{len(trajectories)}")
 else:
     print("  Reusing existing baseline results.")
 
-save_results(BASELINE_PATH, "baseline_no_sgv", model_name, baseline_results, "complete", dataset_signature)
+save_results(
+    BASELINE_PATH,
+    "baseline_no_sgv",
+    model_name,
+    baseline_results,
+    "complete",
+    dataset_signature,
+    verifier_signature,
+)
 print(f"Baseline complete: {len(baseline_results)} results")
 
 # Run SGV
@@ -182,12 +214,28 @@ if needs_sgv:
         print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
         newly_completed += 1
         if newly_completed % 5 == 0:
-            save_results(SGV_PATH, "sgv", model_name, sgv_results, "partial", dataset_signature)
+            save_results(
+                SGV_PATH,
+                "sgv",
+                model_name,
+                sgv_results,
+                "partial",
+                dataset_signature,
+                verifier_signature,
+            )
             print(f"  SGV checkpoint saved at {len(sgv_results)}/{len(trajectories)}")
 else:
     print("  Reusing existing SGV results.")
 
-save_results(SGV_PATH, "sgv", model_name, sgv_results, "complete", dataset_signature)
+save_results(
+    SGV_PATH,
+    "sgv",
+    model_name,
+    sgv_results,
+    "complete",
+    dataset_signature,
+    verifier_signature,
+)
 print(f"SGV complete: {len(sgv_results)} results")
 
 print(f"\nAll inference complete. Total time: {time.time()-t0:.1f}s")
