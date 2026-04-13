@@ -376,6 +376,11 @@ When SGV verifiers are used for online supervision of a ReAct agent on VisualWeb
 
 </details>
 
+### Iteration 2: glm-5.1
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 39m | **GPU**: 0.0h
+- **Jobs**: 6 total (3 completed, 1 failed)
+
 
 ---
 
