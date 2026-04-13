@@ -75,11 +75,15 @@ REASONING: [Step-by-step analysis of whether the assistant completed the task co
 EVALUATION: [SUCCESS, PARTIAL SUCCESS, or FAILURE]
 FEEDBACK: [Brief feedback on the assistant's performance]"""
 
-PRIOR_SYSTEM = """You are generating general prior knowledge about how a task should be completed.
+PRIOR_SYSTEM = """You are generating task-specific verification criteria.
 
-Focus on what success requires in general.
+Infer only the concrete success requirements that are directly implied by the
+task and setup context.
 Do not evaluate a specific candidate trajectory.
-Do not mention whether a candidate succeeded or failed."""
+Do not mention whether a candidate succeeded or failed.
+Do not add generic advice such as needing internet access, monitoring trends,
+user preferences, SEO, or other background knowledge unless the task explicitly
+requires it."""
 
 
 def build_verifier_prompt(task: str, trajectory: str,
@@ -96,7 +100,8 @@ def build_verifier_prompt(task: str, trajectory: str,
             "## SGV Check:\n"
             "Before deciding, compare the trajectory against each requirement from the General Knowledge section.\n"
             "Only count a requirement as satisfied if the trajectory contains direct evidence for it.\n"
-            "If a critical requirement is missing or unverified, do not mark SUCCESS.\n\n"
+            "If a critical requirement is missing or unverified, do not mark SUCCESS.\n"
+            "Do not trust bracketed stop summaries if they merely restate the task; they must be supported by earlier actions or observations.\n\n"
         )
 
     prompt += EVALUATION_CRITERIA + "\n\n"
@@ -113,13 +118,17 @@ def build_prior_prompt(task: str, partial_context: Optional[str] = None) -> str:
     if partial_context:
         prompt += f"## Partial Context:\n{partial_context}\n\n"
     prompt += (
-        "Describe the general checks, constraints, and steps needed for correct task completion. "
-        "Keep the answer high-level and avoid discussing the candidate trajectory. "
-        "Return exactly 3 short bullet points, with at most 1 sentence per bullet.\n\n"
+        "Extract the most important verification requirements for this specific task. "
+        "Focus on named constraints, ranking/filtering conditions, and what evidence would distinguish success from a plausible-looking failure. "
+        "Do not invent extra goals beyond what the task and partial context imply. "
+        "Return exactly 3 short bullet points, with at most 1 sentence per bullet, using this template:\n"
+        "- Required result: ...\n"
+        "- Key constraint/check: ...\n"
+        "- Failure trigger: ...\n\n"
         "PRIOR:\n"
-        "- [requirement 1]\n"
-        "- [requirement 2]\n"
-        "- [requirement 3]"
+        "- Required result: [main end state]\n"
+        "- Key constraint/check: [critical filter, comparison, or condition]\n"
+        "- Failure trigger: [what missing evidence would make the trajectory fail]"
     )
     return prompt
 
@@ -314,19 +323,21 @@ class BaseVerifier:
         text-only substitute, we exclude the action trace and keep only brief
         non-action setup text to avoid leaking the answer into the prior.
         """
+        in_initial_observation = False
         lines = []
         for raw_line in trajectory.splitlines():
             line = raw_line.strip()
             if not line:
                 continue
-            if line.startswith("ASSISTANT:") or line.startswith("## Agent Actions"):
-                break
-            if line.startswith("## Final State"):
-                break
-            if line.startswith("USER:"):
+            if line == "## Initial Observation":
+                in_initial_observation = True
                 continue
+            if not in_initial_observation:
+                continue
+            if line.startswith("USER:") or line.startswith("ASSISTANT:") or line.startswith("## "):
+                break
             lines.append(line)
-            if len(lines) >= 4:
+            if len(lines) >= 3:
                 break
         return "\n".join(lines)
 
@@ -338,7 +349,7 @@ class BaseVerifier:
         avoid leaking the answer into the prior.
         """
         prior_prompt = build_prior_prompt(task, partial_context[:400] if partial_context else None)
-        return self.backend.generate(prior_prompt, max_new_tokens=96)
+        return self.backend.generate(prior_prompt, max_new_tokens=72)
 
     def verify(self, task: str, trajectory: str, prior: Optional[str] = None,
                use_prior: bool = False) -> VerificationResult:

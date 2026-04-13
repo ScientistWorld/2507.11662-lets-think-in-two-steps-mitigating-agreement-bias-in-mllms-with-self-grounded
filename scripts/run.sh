@@ -1,9 +1,11 @@
 #!/bin/bash
-# GPU job: faithful SGV core-claim validation.
+# GPU job: faithful SGV core-claim validation after prompt/data hardening.
 #
 # Runs baseline (No SGV) and SGV verification on a smaller balanced VWA-style
 # substitute set so the corrected two-step SGV implementation can finish within
 # test-node limits and produce a clean core-claim validation result.
+# This version regenerates the benchmark with neutral stop messages and uses the
+# task-anchored SGV prompts from `method/verifier.py`.
 #
 # Dataset target: 30 trajectories, yielding the 15 web templates with matched
 # success/failure variants and excluding robot-only tasks.

@@ -43,3 +43,9 @@
 - Final verification confirmed that the current dataset, checkpoint files, and `scores.json` were no longer aligned, so the workspace still cannot honestly claim `core_claim`
 - Cleaned method leakage out of problem-side and scoring-direction documents so from-scratch scientist agents only see the problem, metrics, and allowed research space
 - Removed stale checkpoint artifacts and kept the validation resubmission in place so the next completed run can restore a justified `core_claim`
+
+### [2026-04-13 22:40] - method_runs
+- The repaired 30-trajectory web-only validation job completed cleanly and regenerated consistent checkpoint plus scoring artifacts
+- SGV underperformed the plain verifier on that run, so `core_claim` is still not justified on the current benchmark
+- Diagnosed two remaining fidelity issues from the saved outputs: step-1 priors were too generic, and synthetic `stop [...]` messages were still answer-shaped
+- Tightened the SGV prompts and neutralized stop messages in the generator, then prepared one more short validation submission

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Re-run Qwen baseline vs SGV on the repaired 30-trajectory paired web benchmark. Previous core-claim result was rolled back after benchmark-integrity audit; this job recomputes scores.json from the corrected generator."
+notes: "Re-run Qwen baseline vs SGV after hardening SGV step-1 prompts and neutralizing stop-message leakage in the 30-trajectory paired web benchmark."

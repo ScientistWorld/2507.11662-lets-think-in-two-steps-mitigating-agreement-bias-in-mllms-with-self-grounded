@@ -21,9 +21,9 @@ The workspace was not in a clean final-verification state when I started. The do
 
 ## Final Judgment
 
-This workspace is close to being a usable gym, but it is not yet ready to be finalized as `core_claim` because the current benchmark version has not been re-evaluated end-to-end and the packaged scored result is therefore missing. The method implementation and evaluation setup are usable, the problem/method separation is much cleaner, and one quick GPU validation on the current dataset should be sufficient to restore a justified `core_claim` if the same qualitative gain still appears.
+This workspace is still not ready to be finalized as `core_claim`. The current benchmark version has now been re-evaluated end-to-end and the packaged score files are consistent, but the result is negative: the present SGV prompting/data configuration does not yet reproduce the paper's core qualitative claim on the repaired substitute benchmark. The gym packaging is substantially cleaner than when I started, and the remaining issues are now narrow and actionable rather than structural.
 
 - Milestone: method_runs
 - Ready for gym use: partial
 - Confidence: medium
-- Key limitation: the current synthetic benchmark version has not yet been re-scored into consistent checkpoint and `scores.json` artifacts
+- Key limitation: the current substitute benchmark still needs one more validated rerun after task-anchored prior prompting and neutralized stop-message text

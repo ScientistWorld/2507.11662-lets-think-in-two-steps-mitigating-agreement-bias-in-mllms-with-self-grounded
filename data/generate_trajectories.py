@@ -491,6 +491,26 @@ def describe_final_state(task_type: str) -> str:
     return "The final observation is plausible but does not explicitly encode success or failure."
 
 
+def neutral_stop_step(task_type: str) -> str:
+    """Return a task-type-specific stop action that does not restate the answer."""
+    if task_type == "shopping":
+        return "ASSISTANT: stop [Stopped on a product or checkout page]"
+    if task_type == "reddit":
+        return "ASSISTANT: stop [Stopped on a subreddit, post, or comment page]"
+    if task_type == "classifieds":
+        return "ASSISTANT: stop [Stopped on a listing detail page or contact flow]"
+    if task_type == "robot":
+        return "ASSISTANT: stop [Stopped after the last executed action]"
+    return "ASSISTANT: stop [Stopped after the last executed action]"
+
+
+def sanitize_step(step: str, task_type: str) -> str:
+    """Remove answer-shaped stop text while preserving the action trace."""
+    if step.startswith("ASSISTANT: stop ["):
+        return neutral_stop_step(task_type)
+    return step
+
+
 def render_trajectory(template: Dict[str, Any], success: bool) -> str:
     """Render a trajectory as a text transcript."""
     steps = template["success_steps"] if success else template["failure_steps"]
@@ -504,7 +524,7 @@ def render_trajectory(template: Dict[str, Any], success: bool) -> str:
         "",
     ]
     for step in steps:
-        lines.append(step)
+        lines.append(sanitize_step(step, template["task_type"]))
         lines.append("")
     lines.extend(
         [

@@ -16,7 +16,9 @@
 
 - `method_runs` is supported: the paper's two-step SGV algorithm executes end-to-end on the substitute offline-verification task, and the no-SGV baseline plus SGV comparison pipeline completes in prior jobs.
 - `core_claim` is not currently claimed. The previously reported near-ceiling result came from an earlier version of the synthetic benchmark that still contained task/trajectory inconsistencies and was therefore too weak as scientific evidence.
-- A repaired paired benchmark is now in place and the next submission is dedicated to recomputing `scoring/scores.json` from that corrected data only.
+- The latest repaired-benchmark rerun completed successfully but still failed to support the core claim: baseline reached `63.3` accuracy / `86.7` TNR while SGV dropped to `53.3` accuracy / `80.0` TNR.
+- That negative result exposed two remaining fidelity issues rather than a packaging failure: SGV step 1 was still generating overly generic priors, and many synthetic trajectories still embedded answer-shaped text in `stop [...]` actions.
+- The next submission is dedicated to recomputing `scoring/scores.json` after hardening both the SGV prompts and the synthetic trajectory text.
 - Final verification also removed stale checkpoint outputs that no longer matched the current dataset, so the workspace now exposes the missing evidence honestly instead of serving inconsistent artifacts.
 
 ### Existing completed run (pre-patch verifier formatting)
@@ -47,6 +49,14 @@ These numbers came from a verifier implementation that already followed the two-
 - The generator now emits only internally consistent paired cases, with the same template used to create a success and a closely matched failure variant.
 - The repaired benchmark has 30 web trajectories with an exact `15/15` success/failure split and is the only benchmark that should be used for the next milestone decision.
 
+### Completed repaired-benchmark rerun
+
+- The repaired 30-trajectory web-only rerun completed in about 6 minutes and produced consistent artifacts in `checkpoints/` and `scoring/scores.json`.
+- The result was scientifically useful even though it was negative: SGV underperformed the plain verifier (`53.3` vs `63.3` accuracy; `80.0` vs `86.7` TNR), so the workspace correctly stayed at `method_runs`.
+- Inspecting the saved SGV outputs showed that the self-generated priors were still drifting into generic advice such as internet access, monitoring, or broad browsing habits rather than task-specific verification criteria.
+- The same inspection showed that many trajectories still ended with answer-shaped `stop [...]` summaries like `Purchased highest-rated eligible product`, which can leak task completion into the transcript.
+- I have now tightened the SGV prior-generation prompt to demand task-specific result/constraint/failure bullets and neutralized all synthetic stop messages so the next rerun tests evidence-grounded verification more faithfully.
+
 ## What Remains
 
 - Re-run the baseline and SGV comparison on the repaired 30-trajectory web benchmark.
@@ -66,6 +76,8 @@ These numbers came from a verifier implementation that already followed the two-
 8. The latest leak-fixed rerun still tied baseline and SGV after binary mapping because the validation set mixed in non-VWA robot cases and the SGV step-2 prompt was not forcing an explicit check of each prior requirement against trajectory evidence. That prompted a narrower web-only setting and a stricter step-2 prompt.
 9. A later audit found that the synthetic benchmark still had deeper integrity problems: some task descriptions, success traces, and failure traces did not actually refer to the same objective. Those benchmark defects make the previously claimed web-only `core_claim` run unreliable, so the milestone has been rolled back pending a clean rerun on the repaired paired benchmark.
 10. The parser corner case where the model emits `Partially Successful` instead of `PARTIAL SUCCESS` has now been normalized so future runs do not record equivalent labels as `UNKNOWN`.
+11. The first clean rerun on the repaired paired benchmark showed a new fidelity issue: SGV step 1 was still too generic, producing priors like "ensure internet access" instead of task-bound verification checks. This makes the two-step algorithm run correctly but not yet align tightly enough with the paper's intended conditioning.
+12. The same rerun revealed that synthetic `stop [...]` actions were still carrying answer-shaped text, so the trajectory transcript itself still contained weak oracle hints. Those stop messages have now been neutralized in the generator.
 
 ## Deviations from Paper
 

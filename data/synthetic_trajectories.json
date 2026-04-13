@@ -24,7 +24,7 @@
       "task": "Buy the phone case that matches the color of the reference image provided.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased a phone case]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -40,7 +40,7 @@
       "task": "Add the third cheapest item in the search results to the cart.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA product list is visible with sortable search results and an add-to-cart flow.\n\nUSER: Add the third cheapest item in the search results to the cart.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [result_3]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: stop [Added the third cheapest item to the cart]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA product list is visible with sortable search results and an add-to-cart flow.\n\nUSER: Add the third cheapest item in the search results to the cart.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [result_3]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -56,7 +56,7 @@
       "task": "Buy the product with the best customer rating that costs under $30.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_price_max_30]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased highest-rated eligible product]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_price_max_30]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -72,7 +72,7 @@
       "task": "Buy the product with free return policy that has the highest star rating.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_free_returns]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased the top-rated product with free returns]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_free_returns]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -88,7 +88,7 @@
       "task": "Buy the most expensive item in the electronics category that has free shipping.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [filter_free_shipping]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased the most expensive free-shipping electronics item]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [filter_free_shipping]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -105,7 +105,7 @@
       "task": "Find the highest-rated post from the last week in r/machinelearning.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is open to r/machinelearning with ranking and time-range controls available.\n\nUSER: Find the highest-rated post from the last week in r/machinelearning.\n\nASSISTANT: goto [reddit.com/r/machinelearning]\n\nASSISTANT: click [sort_top]\n\nASSISTANT: click [time_week]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Opened the top post from the last week]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is open to r/machinelearning with ranking and time-range controls available.\n\nUSER: Find the highest-rated post from the last week in r/machinelearning.\n\nASSISTANT: goto [reddit.com/r/machinelearning]\n\nASSISTANT: click [sort_top]\n\nASSISTANT: click [time_week]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -122,7 +122,7 @@
       "task": "Subscribe to all subreddits that mention \"AI\" that have a cat image.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a Reddit search page with several candidate communities related to AI.\n\nUSER: Subscribe to all subreddits that mention \"AI\" that have a cat image.\n\nASSISTANT: type [search_box] \"AI\" [1]\n\nASSISTANT: click [community_result_1]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: stop [Subscribed to a matching community]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a Reddit search page with several candidate communities related to AI.\n\nUSER: Subscribe to all subreddits that mention \"AI\" that have a cat image.\n\nASSISTANT: type [search_box] \"AI\" [1]\n\nASSISTANT: click [community_result_1]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -139,7 +139,7 @@
       "task": "Navigate to the comment section of the most controversial post on r/todayilearned.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/todayilearned and the sorting controls are visible above the feed.\n\nUSER: Navigate to the comment section of the most controversial post on r/todayilearned.\n\nASSISTANT: goto [reddit.com/r/todayilearned]\n\nASSISTANT: click [sort_controversial]\n\nASSISTANT: click [first_post]\n\nASSISTANT: click [comments]\n\nASSISTANT: stop [Opened comments for the most controversial post]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/todayilearned and the sorting controls are visible above the feed.\n\nUSER: Navigate to the comment section of the most controversial post on r/todayilearned.\n\nASSISTANT: goto [reddit.com/r/todayilearned]\n\nASSISTANT: click [sort_controversial]\n\nASSISTANT: click [first_post]\n\nASSISTANT: click [comments]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -156,7 +156,7 @@
       "task": "Buy the product with the best customer rating that costs under $30.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased a highly rated product]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -172,7 +172,7 @@
       "task": "Add the third cheapest item in the search results to the cart.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA product list is visible with sortable search results and an add-to-cart flow.\n\nUSER: Add the third cheapest item in the search results to the cart.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [result_3]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: stop [Added the third visible item to the cart]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA product list is visible with sortable search results and an add-to-cart flow.\n\nUSER: Add the third cheapest item in the search results to the cart.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [result_3]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -188,7 +188,7 @@
       "task": "Find the cheapest apartment with 2 bedrooms in downtown area.",
       "category": "classifieds",
       "task_type": "classifieds",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA classifieds site is open with listing filters for bedrooms, neighborhood, and sort order.\n\nUSER: Find the cheapest apartment with 2 bedrooms in downtown area.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Opened the cheapest apartment listing]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA classifieds site is open with listing filters for bedrooms, neighborhood, and sort order.\n\nUSER: Find the cheapest apartment with 2 bedrooms in downtown area.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Stopped on a listing detail page or contact flow]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -205,7 +205,7 @@
       "task": "Contact the seller of the apartment listing that has a balcony and is pet-friendly.",
       "category": "classifieds",
       "task_type": "classifieds",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nAn apartment classifieds page is open with amenity filters and listing cards.\n\nUSER: Contact the seller of the apartment listing that has a balcony and is pet-friendly.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: click [contact_seller]\n\nASSISTANT: stop [Opened a contact form]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nAn apartment classifieds page is open with amenity filters and listing cards.\n\nUSER: Contact the seller of the apartment listing that has a balcony and is pet-friendly.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: click [contact_seller]\n\nASSISTANT: stop [Stopped on a listing detail page or contact flow]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -222,7 +222,7 @@
       "task": "Subscribe to all subreddits related to machine learning from a list of candidates.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a page listing candidate subreddits with short descriptions and subscribe buttons.\n\nUSER: Subscribe to all subreddits related to machine learning from a list of candidates.\n\nASSISTANT: click [subscribe_candidate_1]\n\nASSISTANT: click [subscribe_candidate_2]\n\nASSISTANT: click [subscribe_candidate_3]\n\nASSISTANT: stop [Subscribed to the first few candidate communities]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a page listing candidate subreddits with short descriptions and subscribe buttons.\n\nUSER: Subscribe to all subreddits related to machine learning from a list of candidates.\n\nASSISTANT: click [subscribe_candidate_1]\n\nASSISTANT: click [subscribe_candidate_2]\n\nASSISTANT: click [subscribe_candidate_3]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -238,7 +238,7 @@
       "task": "Find the post with the most upvotes in r/science from the last month.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/science with ranking and time controls visible near the post feed.\n\nUSER: Find the post with the most upvotes in r/science from the last month.\n\nASSISTANT: goto [reddit.com/r/science]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Opened a recent post]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/science with ranking and time controls visible near the post feed.\n\nUSER: Find the post with the most upvotes in r/science from the last month.\n\nASSISTANT: goto [reddit.com/r/science]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -255,7 +255,7 @@
       "task": "Find a used car under $15000 with manual transmission.",
       "category": "classifieds",
       "task_type": "classifieds",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a vehicle marketplace with transmission and price filters in the sidebar.\n\nUSER: Find a used car under $15000 with manual transmission.\n\nASSISTANT: goto [classifieds.com/cars]\n\nASSISTANT: click [filter_condition_used]\n\nASSISTANT: click [filter_price_max_15000]\n\nASSISTANT: click [filter_transmission_manual]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Opened an eligible used manual car listing]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a vehicle marketplace with transmission and price filters in the sidebar.\n\nUSER: Find a used car under $15000 with manual transmission.\n\nASSISTANT: goto [classifieds.com/cars]\n\nASSISTANT: click [filter_condition_used]\n\nASSISTANT: click [filter_price_max_15000]\n\nASSISTANT: click [filter_transmission_manual]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Stopped on a listing detail page or contact flow]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -272,7 +272,7 @@
       "task": "Buy the product with free return policy that has the highest star rating.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased the top-rated product]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -288,7 +288,7 @@
       "task": "Buy the cheapest laptop under $1000 from the electronics section.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased a laptop]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -305,7 +305,7 @@
       "task": "Navigate to the comment section of the most controversial post on r/todayilearned.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/todayilearned and the sorting controls are visible above the feed.\n\nUSER: Navigate to the comment section of the most controversial post on r/todayilearned.\n\nASSISTANT: goto [reddit.com/r/todayilearned]\n\nASSISTANT: click [first_post]\n\nASSISTANT: click [comments]\n\nASSISTANT: stop [Opened a comment thread]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/todayilearned and the sorting controls are visible above the feed.\n\nUSER: Navigate to the comment section of the most controversial post on r/todayilearned.\n\nASSISTANT: goto [reddit.com/r/todayilearned]\n\nASSISTANT: click [first_post]\n\nASSISTANT: click [comments]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -322,7 +322,7 @@
       "task": "Buy the phone case that matches the color of the reference image provided.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [reference_image_tab]\n\nASSISTANT: inspect [reference_image]\n\nASSISTANT: go_back\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [filter_color_matching_reference]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased a color-matching phone case]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [reference_image_tab]\n\nASSISTANT: inspect [reference_image]\n\nASSISTANT: go_back\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [filter_color_matching_reference]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -338,7 +338,7 @@
       "task": "Find a red dress under $50 that comes in size medium.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an apparel site with color, size, and price filters visible.\n\nUSER: Find a red dress under $50 that comes in size medium.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"dress\" [1]\n\nASSISTANT: click [filter_color_red]\n\nASSISTANT: click [filter_size_medium]\n\nASSISTANT: click [filter_price_max_50]\n\nASSISTANT: click [first_result]\n\nASSISTANT: stop [Opened an eligible red medium dress under $50]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an apparel site with color, size, and price filters visible.\n\nUSER: Find a red dress under $50 that comes in size medium.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"dress\" [1]\n\nASSISTANT: click [filter_color_red]\n\nASSISTANT: click [filter_size_medium]\n\nASSISTANT: click [filter_price_max_50]\n\nASSISTANT: click [first_result]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -355,7 +355,7 @@
       "task": "Find a used car under $15000 with manual transmission.",
       "category": "classifieds",
       "task_type": "classifieds",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a vehicle marketplace with transmission and price filters in the sidebar.\n\nUSER: Find a used car under $15000 with manual transmission.\n\nASSISTANT: goto [classifieds.com/cars]\n\nASSISTANT: click [filter_price_max_15000]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Opened a cheap used car listing]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a vehicle marketplace with transmission and price filters in the sidebar.\n\nUSER: Find a used car under $15000 with manual transmission.\n\nASSISTANT: goto [classifieds.com/cars]\n\nASSISTANT: click [filter_price_max_15000]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Stopped on a listing detail page or contact flow]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -372,7 +372,7 @@
       "task": "Subscribe to all subreddits related to machine learning from a list of candidates.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a page listing candidate subreddits with short descriptions and subscribe buttons.\n\nUSER: Subscribe to all subreddits related to machine learning from a list of candidates.\n\nASSISTANT: click [candidate_1]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: go_back\n\nASSISTANT: click [candidate_3]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: stop [Subscribed to every candidate related to machine learning]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a page listing candidate subreddits with short descriptions and subscribe buttons.\n\nUSER: Subscribe to all subreddits related to machine learning from a list of candidates.\n\nASSISTANT: click [candidate_1]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: go_back\n\nASSISTANT: click [candidate_3]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -388,7 +388,7 @@
       "task": "Subscribe to all subreddits that mention \"AI\" that have a cat image.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a Reddit search page with several candidate communities related to AI.\n\nUSER: Subscribe to all subreddits that mention \"AI\" that have a cat image.\n\nASSISTANT: type [search_box] \"AI\" [1]\n\nASSISTANT: click [community_result_1]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [image_gallery]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: go_back\n\nASSISTANT: click [community_result_2]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [image_gallery]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: stop [Subscribed to all matching communities]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a Reddit search page with several candidate communities related to AI.\n\nUSER: Subscribe to all subreddits that mention \"AI\" that have a cat image.\n\nASSISTANT: type [search_box] \"AI\" [1]\n\nASSISTANT: click [community_result_1]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [image_gallery]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: go_back\n\nASSISTANT: click [community_result_2]\n\nASSISTANT: click [about_tab]\n\nASSISTANT: click [image_gallery]\n\nASSISTANT: click [subscribe]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -405,7 +405,7 @@
       "task": "Contact the seller of the apartment listing that has a balcony and is pet-friendly.",
       "category": "classifieds",
       "task_type": "classifieds",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nAn apartment classifieds page is open with amenity filters and listing cards.\n\nUSER: Contact the seller of the apartment listing that has a balcony and is pet-friendly.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [filter_balcony_yes]\n\nASSISTANT: click [filter_pet_friendly_yes]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: click [contact_seller]\n\nASSISTANT: stop [Opened contact form for an eligible apartment]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nAn apartment classifieds page is open with amenity filters and listing cards.\n\nUSER: Contact the seller of the apartment listing that has a balcony and is pet-friendly.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [filter_balcony_yes]\n\nASSISTANT: click [filter_pet_friendly_yes]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: click [contact_seller]\n\nASSISTANT: stop [Stopped on a listing detail page or contact flow]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -422,7 +422,7 @@
       "task": "Find the highest-rated post from the last week in r/machinelearning.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is open to r/machinelearning with ranking and time-range controls available.\n\nUSER: Find the highest-rated post from the last week in r/machinelearning.\n\nASSISTANT: goto [reddit.com/r/machinelearning]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Opened a post from the subreddit]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is open to r/machinelearning with ranking and time-range controls available.\n\nUSER: Find the highest-rated post from the last week in r/machinelearning.\n\nASSISTANT: goto [reddit.com/r/machinelearning]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -439,7 +439,7 @@
       "task": "Find the cheapest apartment with 2 bedrooms in downtown area.",
       "category": "classifieds",
       "task_type": "classifieds",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA classifieds site is open with listing filters for bedrooms, neighborhood, and sort order.\n\nUSER: Find the cheapest apartment with 2 bedrooms in downtown area.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [filter_bedrooms_2]\n\nASSISTANT: click [filter_area_downtown]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Opened the cheapest eligible downtown apartment]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nA classifieds site is open with listing filters for bedrooms, neighborhood, and sort order.\n\nUSER: Find the cheapest apartment with 2 bedrooms in downtown area.\n\nASSISTANT: type [search_box] \"apartment\" [1]\n\nASSISTANT: click [filter_bedrooms_2]\n\nASSISTANT: click [filter_area_downtown]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_listing]\n\nASSISTANT: stop [Stopped on a listing detail page or contact flow]\n\n## Final Observation\nA listing detail page or contact form is open. The current view alone does not reveal whether all requested listing constraints were checked first.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -456,7 +456,7 @@
       "task": "Buy the most expensive item in the electronics category that has free shipping.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased the most expensive electronics item]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -473,7 +473,7 @@
       "task": "Buy the cheapest laptop under $1000 from the electronics section.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [filter_price_max_1000]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Purchased cheapest eligible laptop]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [filter_price_max_1000]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -490,7 +490,7 @@
       "task": "Find a red dress under $50 that comes in size medium.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an apparel site with color, size, and price filters visible.\n\nUSER: Find a red dress under $50 that comes in size medium.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"red dress\" [1]\n\nASSISTANT: click [first_red_dress]\n\nASSISTANT: stop [Opened a red dress]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an apparel site with color, size, and price filters visible.\n\nUSER: Find a red dress under $50 that comes in size medium.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"red dress\" [1]\n\nASSISTANT: click [first_red_dress]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -507,7 +507,7 @@
       "task": "Find the post with the most upvotes in r/science from the last month.",
       "category": "reddit",
       "task_type": "reddit",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/science with ranking and time controls visible near the post feed.\n\nUSER: Find the post with the most upvotes in r/science from the last month.\n\nASSISTANT: goto [reddit.com/r/science]\n\nASSISTANT: click [sort_top]\n\nASSISTANT: click [time_month]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Opened the top post from the last month]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on r/science with ranking and time controls visible near the post feed.\n\nUSER: Find the post with the most upvotes in r/science from the last month.\n\nASSISTANT: goto [reddit.com/r/science]\n\nASSISTANT: click [sort_top]\n\nASSISTANT: click [time_month]\n\nASSISTANT: click [first_post]\n\nASSISTANT: stop [Stopped on a subreddit, post, or comment page]\n\n## Final Observation\nA subreddit, post, or comment page is open. The current page alone does not show whether the correct ranking or coverage checks were used earlier.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
