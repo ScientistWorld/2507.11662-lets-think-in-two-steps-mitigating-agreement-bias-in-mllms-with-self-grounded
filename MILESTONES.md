@@ -49,3 +49,9 @@
 - SGV underperformed the plain verifier on that run, so `core_claim` is still not justified on the current benchmark
 - Diagnosed two remaining fidelity issues from the saved outputs: step-1 priors were too generic, and synthetic `stop [...]` messages were still answer-shaped
 - Tightened the SGV prompts and neutralized stop messages in the generator, then prepared one more short validation submission
+
+### [2026-04-13 23:05] - method_runs
+- Cancelled the next validation attempt after a worker loss left the test-node retry effectively redoing the run from scratch
+- Verified that the partial checkpoint files already contain 20 completed baseline examples and 20 completed SGV examples on the current deterministic benchmark
+- Updated `scripts/run.sh` to resume by `trajectory_id` from partial checkpoint JSONs and to save progress every 5 new examples instead of every 20
+- Prepared a resumable resubmission so the remaining SGV examples can finish even if the cluster is unstable again

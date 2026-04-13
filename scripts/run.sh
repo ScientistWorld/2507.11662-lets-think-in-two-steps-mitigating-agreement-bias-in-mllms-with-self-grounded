@@ -4,8 +4,9 @@
 # Runs baseline (No SGV) and SGV verification on a smaller balanced VWA-style
 # substitute set so the corrected two-step SGV implementation can finish within
 # test-node limits and produce a clean core-claim validation result.
-# This version regenerates the benchmark with neutral stop messages and uses the
-# task-anchored SGV prompts from `method/verifier.py`.
+# This version regenerates the benchmark with neutral stop messages, uses the
+# task-anchored SGV prompts from `method/verifier.py`, and resumes from partial
+# checkpoints if a prior attempt was interrupted by cluster instability.
 #
 # Dataset target: 30 trajectories, yielding the 15 web templates with matched
 # success/failure variants and excluding robot-only tasks.
@@ -45,6 +46,8 @@ from method.verifier import create_verifier, BaselineNoSGVVerifier, SGVVerifier
 DATA_PATH = "data/synthetic_trajectories.json"
 OUTPUT_DIR = "checkpoints"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+BASELINE_PATH = f"{OUTPUT_DIR}/results_baseline_no_sgv.json"
+SGV_PATH = f"{OUTPUT_DIR}/results_sgv.json"
 
 print(f"Loading data from {DATA_PATH}...")
 with open(DATA_PATH) as f:
@@ -59,7 +62,45 @@ for t in trajectories:
     categories[cat] = categories.get(cat, 0) + 1
 print(f"Categories: {categories}")
 
-# Load model ONCE
+def ordered_results(results_by_id):
+    return [results_by_id[traj["id"]] for traj in trajectories if traj["id"] in results_by_id]
+
+
+def load_existing_results(path):
+    if not os.path.exists(path):
+        return {}, None, None
+    with open(path) as f:
+        payload = json.load(f)
+    results = payload.get("results", [])
+    return {item["trajectory_id"]: item for item in results}, payload.get("model"), payload.get("status")
+
+
+def save_results(path, method_name, model_name, results_by_id, status):
+    with open(path, "w") as f:
+        json.dump(
+            {
+                "results": ordered_results(results_by_id),
+                "model": model_name,
+                "method": method_name,
+                "status": status,
+            },
+            f,
+            indent=2,
+        )
+
+
+baseline_existing, baseline_model, baseline_status = load_existing_results(BASELINE_PATH)
+sgv_existing, sgv_model, sgv_status = load_existing_results(SGV_PATH)
+
+needs_baseline = len(baseline_existing) < len(trajectories)
+needs_sgv = len(sgv_existing) < len(trajectories)
+
+if not needs_baseline:
+    print(f"Found resumable baseline checkpoint with {len(baseline_existing)}/{len(trajectories)} results; skipping baseline generation.")
+if not needs_sgv:
+    print(f"Found resumable SGV checkpoint with {len(sgv_existing)}/{len(trajectories)} results; skipping SGV generation.")
+
+# Load model only if at least one verifier still has pending work.
 print("Loading Qwen-2.5-1.5B-Instruct...")
 t0 = time.time()
 backend, model_name = create_verifier("qwen", device="cuda", load_4bit=True)
@@ -67,68 +108,72 @@ print(f"Model loaded in {time.time()-t0:.1f}s: {model_name}")
 
 # Run baseline (No SGV)
 print("\n=== Running Baseline Verifier (No SGV) ===")
-baseline_verifier = BaselineNoSGVVerifier(backend, name="baseline_no_sgv")
-baseline_results = []
-for i, traj in enumerate(trajectories):
-    result = baseline_verifier.verify(traj["task"], traj["trajectory"])
-    result.trajectory_id = traj["id"]
-    baseline_results.append({
-        "trajectory_id": result.trajectory_id,
-        "prediction": result.prediction,
-        "prediction_label": result.prediction_label,
-        "response": result.response,
-        "ground_truth": traj["ground_truth"],
-        "ground_truth_label": traj["ground_truth_label"],
-        "task_type": traj.get("task_type", "unknown"),
-        "metadata": result.metadata,
-    })
-    status = "OK" if result.prediction == traj["ground_truth"] else "X"
-    print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
+baseline_results = dict(baseline_existing)
+if needs_baseline:
+    baseline_verifier = BaselineNoSGVVerifier(backend, name="baseline_no_sgv")
+    newly_completed = 0
+    for i, traj in enumerate(trajectories):
+        if traj["id"] in baseline_results:
+            print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} {traj['id']} already cached")
+            continue
+        result = baseline_verifier.verify(traj["task"], traj["trajectory"])
+        result.trajectory_id = traj["id"]
+        baseline_results[result.trajectory_id] = {
+            "trajectory_id": result.trajectory_id,
+            "prediction": result.prediction,
+            "prediction_label": result.prediction_label,
+            "response": result.response,
+            "ground_truth": traj["ground_truth"],
+            "ground_truth_label": traj["ground_truth_label"],
+            "task_type": traj.get("task_type", "unknown"),
+            "metadata": result.metadata,
+        }
+        status = "OK" if result.prediction == traj["ground_truth"] else "X"
+        print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
+        newly_completed += 1
+        if newly_completed % 5 == 0:
+            save_results(BASELINE_PATH, "baseline_no_sgv", model_name, baseline_results, "partial")
+            print(f"  Baseline checkpoint saved at {len(baseline_results)}/{len(trajectories)}")
+else:
+    print("  Reusing existing baseline results.")
 
-    # Checkpoint every 20
-    if (i + 1) % 20 == 0:
-        with open(f"{OUTPUT_DIR}/results_baseline_no_sgv.json", "w") as f:
-            json.dump({"results": baseline_results, "model": model_name, "method": "baseline_no_sgv", "status": "partial"}, f, indent=2)
-        print(f"  Checkpoint saved at {i+1}/{len(trajectories)}")
-
+save_results(BASELINE_PATH, "baseline_no_sgv", model_name, baseline_results, "complete")
 print(f"Baseline complete: {len(baseline_results)} results")
 
 # Run SGV
 print("\n=== Running SGV Verifier ===")
-sgv_verifier = SGVVerifier(backend, name="sgv")
-sgv_results = []
-for i, traj in enumerate(trajectories):
-    result = sgv_verifier.verify(traj["task"], traj["trajectory"])
-    result.trajectory_id = traj["id"]
-    sgv_results.append({
-        "trajectory_id": result.trajectory_id,
-        "prediction": result.prediction,
-        "prediction_label": result.prediction_label,
-        "response": result.response,
-        "prior": result.prior if result.prior is not None else "N/A",
-        "ground_truth": traj["ground_truth"],
-        "ground_truth_label": traj["ground_truth_label"],
-        "task_type": traj.get("task_type", "unknown"),
-        "metadata": result.metadata,
-    })
-    status = "OK" if result.prediction == traj["ground_truth"] else "X"
-    prior_short = (result.prior or "N/A")[:60]
-    print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
+sgv_results = dict(sgv_existing)
+if needs_sgv:
+    sgv_verifier = SGVVerifier(backend, name="sgv")
+    newly_completed = 0
+    for i, traj in enumerate(trajectories):
+        if traj["id"] in sgv_results:
+            print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} {traj['id']} already cached")
+            continue
+        result = sgv_verifier.verify(traj["task"], traj["trajectory"])
+        result.trajectory_id = traj["id"]
+        sgv_results[result.trajectory_id] = {
+            "trajectory_id": result.trajectory_id,
+            "prediction": result.prediction,
+            "prediction_label": result.prediction_label,
+            "response": result.response,
+            "prior": result.prior if result.prior is not None else "N/A",
+            "ground_truth": traj["ground_truth"],
+            "ground_truth_label": traj["ground_truth_label"],
+            "task_type": traj.get("task_type", "unknown"),
+            "metadata": result.metadata,
+        }
+        status = "OK" if result.prediction == traj["ground_truth"] else "X"
+        print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
+        newly_completed += 1
+        if newly_completed % 5 == 0:
+            save_results(SGV_PATH, "sgv", model_name, sgv_results, "partial")
+            print(f"  SGV checkpoint saved at {len(sgv_results)}/{len(trajectories)}")
+else:
+    print("  Reusing existing SGV results.")
 
-    # Checkpoint every 20
-    if (i + 1) % 20 == 0:
-        with open(f"{OUTPUT_DIR}/results_sgv.json", "w") as f:
-            json.dump({"results": sgv_results, "model": model_name, "method": "sgv", "status": "partial"}, f, indent=2)
-        print(f"  Checkpoint saved at {i+1}/{len(trajectories)}")
-
+save_results(SGV_PATH, "sgv", model_name, sgv_results, "complete")
 print(f"SGV complete: {len(sgv_results)} results")
-
-# Save final results
-with open(f"{OUTPUT_DIR}/results_baseline_no_sgv.json", "w") as f:
-    json.dump({"results": baseline_results, "model": model_name, "method": "baseline_no_sgv", "status": "complete"}, f, indent=2)
-
-with open(f"{OUTPUT_DIR}/results_sgv.json", "w") as f:
-    json.dump({"results": sgv_results, "model": model_name, "method": "sgv", "status": "complete"}, f, indent=2)
 
 print(f"\nAll inference complete. Total time: {time.time()-t0:.1f}s")
 
@@ -136,8 +181,8 @@ print(f"\nAll inference complete. Total time: {time.time()-t0:.1f}s")
 print("\n=== Evaluating ===")
 from eval.evaluate import evaluate_comparison
 evaluate_comparison(
-    f"{OUTPUT_DIR}/results_baseline_no_sgv.json",
-    f"{OUTPUT_DIR}/results_sgv.json",
+    BASELINE_PATH,
+    SGV_PATH,
     DATA_PATH,
     "scoring/scores.json"
 )

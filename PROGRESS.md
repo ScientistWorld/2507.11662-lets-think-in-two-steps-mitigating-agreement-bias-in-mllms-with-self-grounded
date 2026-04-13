@@ -78,6 +78,7 @@ These numbers came from a verifier implementation that already followed the two-
 10. The parser corner case where the model emits `Partially Successful` instead of `PARTIAL SUCCESS` has now been normalized so future runs do not record equivalent labels as `UNKNOWN`.
 11. The first clean rerun on the repaired paired benchmark showed a new fidelity issue: SGV step 1 was still too generic, producing priors like "ensure internet access" instead of task-bound verification checks. This makes the two-step algorithm run correctly but not yet align tightly enough with the paper's intended conditioning.
 12. The same rerun revealed that synthetic `stop [...]` actions were still carrying answer-shaped text, so the trajectory transcript itself still contained weak oracle hints. Those stop messages have now been neutralized in the generator.
+13. The latest validation job was cancelled for infrastructure reasons rather than scientific ones: a worker died mid-run, the test-node retry restarted from scratch, and the old script only checkpointed every 20 examples. I have now made the job resumable by `trajectory_id` and increased checkpoint frequency so the next run can finish under the same cluster conditions.
 
 ## Deviations from Paper
 
