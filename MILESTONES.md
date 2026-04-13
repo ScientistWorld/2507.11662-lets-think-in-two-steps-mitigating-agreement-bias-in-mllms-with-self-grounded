@@ -13,3 +13,8 @@
 - Re-audited the workspace and confirmed the corrected SGV implementation and scoring contract are still present
 - Verified that no new post-patch job artifact exists under `/home/user/jobs`, so the validation evidence is still missing
 - Resubmitting the faithful 90-sample validation run rather than restoring `core_claim` on stale pre-patch numbers
+
+### [2026-04-13 20:15] - method_runs
+- Cancelled the 90-sample test-node validation run after confirming that baseline finished but SGV was too slow to complete within the 1-hour limit
+- Reduced generation budgets in the verifier and switched the next validation job to a smaller 30-sample balanced core-claim setting
+- Prepared a new submission aimed at completing a faithful SGV-vs-baseline comparison inside the test-node window

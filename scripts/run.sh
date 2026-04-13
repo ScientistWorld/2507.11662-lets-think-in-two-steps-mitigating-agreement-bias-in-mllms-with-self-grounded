@@ -1,28 +1,25 @@
 #!/bin/bash
-# GPU job: SGV reproduction with expanded evaluation dataset.
+# GPU job: faithful SGV core-claim validation.
 #
-# Runs baseline (No SGV) and SGV verification on 90 trajectories:
-#   - 50 web navigation tasks (shopping, reddit, classifieds)
-#   - 40 robot manipulation tasks (tool-hang, pick-place, multi-step)
+# Runs baseline (No SGV) and SGV verification on a smaller balanced substitute
+# set so the corrected two-step SGV implementation can finish within test-node
+# limits and produce a clean core-claim validation result.
 #
-# This expands beyond the minimum to include robot-domain trajectories,
-# validating that SGV works across both web and robot verification settings.
-#
-# Estimated time: ~10-15 min for model load, ~25-30 min for all inference.
-# Total: ~35-45 min (well under 24h limit).
+# Dataset: 30 trajectories (balanced success/failure, mixed domains).
+# Estimated time after prompt-budget reduction: ~25-40 min total.
 
 set -e
 
 cd /home/user
 
-echo "=== SGV GPU Job (Expanded) ==="
+echo "=== SGV GPU Job (Core-Claim Validation) ==="
 echo "GPU: $CUDA_VISIBLE_DEVICES"
 date
 
-# Generate dataset with robot tasks
-echo "[1/5] Generating synthetic trajectories (90 samples: web + robot)..."
+# Generate a smaller balanced dataset for faithful validation
+echo "[1/5] Generating synthetic trajectories (30 samples: mixed domains)..."
 python3 data/generate_trajectories.py \
-    --n_samples 90 \
+    --n_samples 30 \
     --output data/synthetic_trajectories.json \
     --seed 42
 

@@ -67,6 +67,8 @@ RESPONSE_FORMAT = """## Provide your response as follows:
 - Use plain text only.
 - Do not include code blocks, JSON, XML, or markdown tables.
 - Put each field on its own line.
+- Keep the reasoning concise: at most 3 short sentences.
+- Keep the feedback concise: at most 1 short sentence.
 - End with an explicit evaluation line that uses exactly one of: SUCCESS, PARTIAL SUCCESS, FAILURE.
 
 REASONING: [Step-by-step analysis of whether the assistant completed the task correctly]
@@ -106,7 +108,8 @@ def build_prior_prompt(task: str, partial_context: Optional[str] = None) -> str:
         prompt += f"## Partial Context:\n{partial_context}\n\n"
     prompt += (
         "Describe the general checks, constraints, and steps needed for correct task completion. "
-        "Keep the answer high-level and avoid discussing the candidate trajectory.\n\n"
+        "Keep the answer high-level and avoid discussing the candidate trajectory. "
+        "Return exactly 3 short bullet points, with at most 1 sentence per bullet.\n\n"
         "PRIOR:\n"
         "- [requirement 1]\n"
         "- [requirement 2]\n"
@@ -180,13 +183,19 @@ class QwenVerifier:
         )
         inputs = self.tokenizer(rendered, return_tensors="pt").to(self.model.device)
 
+        generation_kwargs = {
+            "max_new_tokens": max_new_tokens,
+            "do_sample": temperature > 0,
+            "pad_token_id": self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
+            "eos_token_id": self.tokenizer.eos_token_id,
+        }
+        if temperature > 0:
+            generation_kwargs["temperature"] = temperature
+
         with torch.no_grad():
             outputs = self.model.generate(
                 **inputs,
-                max_new_tokens=max_new_tokens,
-                temperature=temperature if temperature > 0 else 0.0,
-                do_sample=temperature > 0,
-                pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
+                **generation_kwargs,
             )
 
         generated_ids = outputs[0][inputs["input_ids"].shape[-1]:]
@@ -323,7 +332,7 @@ class BaseVerifier:
         avoid leaking the answer into the prior.
         """
         prior_prompt = build_prior_prompt(task, partial_context[:400] if partial_context else None)
-        return self.backend.generate(prior_prompt, max_new_tokens=256)
+        return self.backend.generate(prior_prompt, max_new_tokens=96)
 
     def verify(self, task: str, trajectory: str, prior: Optional[str] = None,
                use_prior: bool = False) -> VerificationResult:
@@ -391,7 +400,7 @@ class BaselineNoSGVVerifier(BaseVerifier):
         """Verify without using SGV (baseline)."""
         prompt = build_verifier_prompt(task, trajectory, prior=None, include_cot=True)
 
-        response = self.backend.generate(prompt, max_new_tokens=512)
+        response = self.backend.generate(prompt, max_new_tokens=160)
         evaluation, reasoning, feedback = self._parse_response(response)
         prediction = self._to_binary(evaluation)
 
@@ -427,7 +436,7 @@ class SGVVerifier(BaseVerifier):
 
         # Step 2: Evaluate with prior
         prompt = build_verifier_prompt(task, trajectory, prior=prior, include_cot=True)
-        response = self.backend.generate(prompt, max_new_tokens=512)
+        response = self.backend.generate(prompt, max_new_tokens=160)
         evaluation, reasoning, feedback = self._parse_response(response)
         prediction = self._to_binary(evaluation)
 

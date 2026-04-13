@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Resubmit the faithful SGV validation run on 90 synthetic trajectories. Goal: verify that the corrected two-step SGV implementation still improves failure recall (TNR) over the no-SGV baseline with the fixed scoring contract."
+notes: "Run a time-bounded faithful SGV core-claim validation on 30 balanced synthetic trajectories after reducing prior/evaluation decoding budgets. Goal: finish within the 1-hour test window and verify that corrected SGV still improves TNR over the no-SGV baseline."

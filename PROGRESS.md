@@ -21,7 +21,7 @@ These numbers came from a verifier implementation that already followed the two-
 
 ## What Remains
 
-- Revalidate the corrected verifier on GPU with the same offline-verification experiment.
+- Revalidate the corrected verifier on GPU with a smaller balanced core-claim setting that fits within the 1-hour test-node limit.
 - If the corrected run still shows clear TNR improvement for SGV, promote the milestone to `core_claim`.
 - Optionally test the LLaVA backend afterward if budget remains.
 
@@ -31,6 +31,7 @@ These numbers came from a verifier implementation that already followed the two-
 2. The first Qwen prompting path used plain completion-style prompting, which caused occasional format drift (`UNKNOWN` labels and prompt-echo artifacts).
 3. The scoring files were over-claiming extra experiments that were not actually run; this has been narrowed to the single offline verification experiment used for the minimum reproduction.
 4. The previous validation submission did not materialize as a new job artifact under `/home/user/jobs`, so a post-patch result is still missing and must be resubmitted before the milestone can be restored.
+5. The resubmitted 90-sample test-node run was cancelled after baseline finished but SGV advanced only to 2/90 samples in roughly 20 minutes. This exposed a practical execution issue: the faithful SGV path needs a smaller validation set and tighter decoding limits to complete within the test-node wall clock.
 
 ## Deviations from Paper
 
