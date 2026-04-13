@@ -354,7 +354,7 @@ When SGV verifiers are used for online supervision of a ReAct agent on VisualWeb
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
 - Completed at milestone `none`.
