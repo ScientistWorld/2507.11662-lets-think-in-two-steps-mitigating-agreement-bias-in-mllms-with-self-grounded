@@ -3,17 +3,17 @@
     "offline_verification_vwa": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 55.6,
-          "tpr": 11.1,
-          "tnr": 100.0,
-          "bias": -44.4,
+          "accuracy": 91.7,
+          "tpr": 88.9,
+          "tnr": 94.4,
+          "bias": -2.8,
           "dskew": 0.0
         },
         "gemini_2.5_flash_sgv": {
-          "accuracy": 63.9,
-          "tpr": 27.8,
+          "accuracy": 94.4,
+          "tpr": 88.9,
           "tnr": 100.0,
-          "bias": -36.1,
+          "bias": -5.6,
           "dskew": 0.0
         }
       }
