@@ -1,4 +1,8 @@
-action: done
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
 gpus: 1
-milestone: core_claim
-notes: "SGV TNR=91.1% vs baseline TNR=77.8% (+13.3pp) on 90 synthetic trajectories. Core claim reproduced and validated."
+test: false
+milestone: method_runs
+notes: ""
