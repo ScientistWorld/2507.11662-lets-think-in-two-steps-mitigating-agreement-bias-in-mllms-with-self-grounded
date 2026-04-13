@@ -45,7 +45,7 @@ Delete this comment block and fill in your actual experiments below.
 
 <!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
 
-## offline_verification
+## offline_verification_vwa
 
 Tests whether a Multimodal Large Language Model (MLLM) used as a verifier can accurately identify both successful and failed agent trajectories. The key challenge is detecting failures — a verifier that only recognizes successes is not useful for applications like self-improvement, online supervision, and trajectory filtering. This experiment measures how well different prompting strategies (baseline vs. proposed) perform at distinguishing successes from failures on synthetic agent trajectories.
 
