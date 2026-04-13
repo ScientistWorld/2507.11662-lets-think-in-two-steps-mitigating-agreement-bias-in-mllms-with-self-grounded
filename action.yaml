@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Clean rerun on the clarified 30-trajectory web benchmark after adding explicit purchase actions and dataset-signature checkpoint invalidation."
+notes: "Rerun the 30-trajectory SGV validation after patching completion-evidence rules in the verifier; checkpoints are now invalidated on both dataset and verifier changes."
