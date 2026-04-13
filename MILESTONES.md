@@ -55,3 +55,9 @@
 - Verified that the partial checkpoint files already contain 20 completed baseline examples and 20 completed SGV examples on the current deterministic benchmark
 - Updated `scripts/run.sh` to resume by `trajectory_id` from partial checkpoint JSONs and to save progress every 5 new examples instead of every 20
 - Prepared a resumable resubmission so the remaining SGV examples can finish even if the cluster is unstable again
+
+### [2026-04-13 23:25] - method_runs
+- The resumable validation rerun completed and confirmed that SGV now raises TNR from `93.3` to `100.0`, but it still hurts TPR and overall accuracy on the current benchmark
+- Auditing the saved trajectories and verifier outputs showed that the shopping purchase tasks were still ambiguous because successful traces stopped at checkout rather than an explicit order action
+- Added `click [place_order]` to the shopping purchase templates, clarified in the verifier prompt that `stop [...]` is neutral by itself, and updated the job script to reject stale checkpoints when the dataset content changes
+- Cleared the old checkpoint and score artifacts so the next submission is a clean validation on the clarified benchmark rather than a mismatched resume

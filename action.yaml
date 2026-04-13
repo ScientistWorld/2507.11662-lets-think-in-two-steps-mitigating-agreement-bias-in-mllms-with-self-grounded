@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Resume the 30-trajectory Qwen baseline-vs-SGV validation from partial checkpoints after test-node worker loss; new run checkpoints every 5 examples and skips completed trajectory IDs."
+notes: "Clean rerun on the clarified 30-trajectory web benchmark after adding explicit purchase actions and dataset-signature checkpoint invalidation."

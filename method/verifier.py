@@ -47,7 +47,9 @@ VERIFIER_SYSTEM = """You are an intelligent agent evaluating the quality of an A
 2. Evaluate strictly based on task completion criteria.
 3. Consider what the task actually required vs what the assistant did.
 4. If the assistant missed any critical steps, mark as FAILURE.
-5. End with exactly one final evaluation label."""
+5. Treat `stop [...]` as the end of the trace, not as evidence of failure by itself.
+6. Do not invent extra hidden steps beyond the task. If the trace already reaches the requested end state, stopping there is acceptable.
+7. End with exactly one final evaluation label."""
 
 VERIFIER_SYSTEM_SGV = VERIFIER_SYSTEM + """
 

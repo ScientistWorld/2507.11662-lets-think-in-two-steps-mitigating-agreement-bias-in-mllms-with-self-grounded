@@ -57,6 +57,14 @@ These numbers came from a verifier implementation that already followed the two-
 - The same inspection showed that many trajectories still ended with answer-shaped `stop [...]` summaries like `Purchased highest-rated eligible product`, which can leak task completion into the transcript.
 - I have now tightened the SGV prior-generation prompt to demand task-specific result/constraint/failure bullets and neutralized all synthetic stop messages so the next rerun tests evidence-grounded verification more faithfully.
 
+### Completed resumable rerun after prompt hardening
+
+- The resumable validation job completed cleanly and confirmed that the infrastructure fix worked: it resumed from cached `trajectory_id`s and finished the remaining examples without repeating the earlier worker-loss failure mode.
+- On that run, SGV improved failure detection from `93.3` to `100.0` TNR, but overall accuracy still fell from `60.0` to `56.7` because success trajectories were still being under-called.
+- Inspecting the outputs showed a concrete benchmark ambiguity rather than another parser bug: many shopping tasks said `Buy ...` but the successful traces ended only at checkout, so both verifiers often treated them as incomplete purchases.
+- I have now added an explicit `click [place_order]` action to the shopping purchase templates, strengthened the verifier instructions so `stop [...]` is treated as a neutral end-of-trace marker, and invalidated the stale checkpoint/score artifacts from the older dataset version.
+- The next submission is therefore a clean rerun on the clarified benchmark, not a continuation of the prior score file.
+
 ## What Remains
 
 - Re-run the baseline and SGV comparison on the repaired 30-trajectory web benchmark.
@@ -79,6 +87,7 @@ These numbers came from a verifier implementation that already followed the two-
 11. The first clean rerun on the repaired paired benchmark showed a new fidelity issue: SGV step 1 was still too generic, producing priors like "ensure internet access" instead of task-bound verification checks. This makes the two-step algorithm run correctly but not yet align tightly enough with the paper's intended conditioning.
 12. The same rerun revealed that synthetic `stop [...]` actions were still carrying answer-shaped text, so the trajectory transcript itself still contained weak oracle hints. Those stop messages have now been neutralized in the generator.
 13. The latest validation job was cancelled for infrastructure reasons rather than scientific ones: a worker died mid-run, the test-node retry restarted from scratch, and the old script only checkpointed every 20 examples. I have now made the job resumable by `trajectory_id` and increased checkpoint frequency so the next run can finish under the same cluster conditions.
+14. After clarifying the shopping traces by adding an explicit `place_order` action, the previous `scores.json` and checkpoint files became stale because they were computed on an older dataset version with the same trajectory IDs. The run script now embeds a dataset signature in checkpoints and refuses to resume from mismatched data.
 
 ## Deviations from Paper
 

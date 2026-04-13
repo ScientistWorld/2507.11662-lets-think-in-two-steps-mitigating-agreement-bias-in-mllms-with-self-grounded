@@ -24,7 +24,7 @@
       "task": "Buy the phone case that matches the color of the reference image provided.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -56,7 +56,7 @@
       "task": "Buy the product with the best customer rating that costs under $30.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_price_max_30]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_price_max_30]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -72,7 +72,7 @@
       "task": "Buy the product with free return policy that has the highest star rating.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_free_returns]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [filter_free_returns]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -88,7 +88,7 @@
       "task": "Buy the most expensive item in the electronics category that has free shipping.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [filter_free_shipping]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [filter_free_shipping]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -156,7 +156,7 @@
       "task": "Buy the product with the best customer rating that costs under $30.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser shows a product search page with price and rating controls.\n\nUSER: Buy the product with the best customer rating that costs under $30.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -272,7 +272,7 @@
       "task": "Buy the product with free return policy that has the highest star rating.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on a product catalog page with return-policy and review filters.\n\nUSER: Buy the product with free return policy that has the highest star rating.\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"[product]\" [1]\n\nASSISTANT: click [sort_rating_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -288,7 +288,7 @@
       "task": "Buy the cheapest laptop under $1000 from the electronics section.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -322,7 +322,7 @@
       "task": "Buy the phone case that matches the color of the reference image provided.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [reference_image_tab]\n\nASSISTANT: inspect [reference_image]\n\nASSISTANT: go_back\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [filter_color_matching_reference]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser has a product search page, and a reference image tab is available for comparison.\n\nUSER: Buy the phone case that matches the color of the reference image provided.\n\nASSISTANT: click [reference_image_tab]\n\nASSISTANT: inspect [reference_image]\n\nASSISTANT: go_back\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"phone case\" [1]\n\nASSISTANT: click [filter_color_matching_reference]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [
@@ -456,7 +456,7 @@
       "task": "Buy the most expensive item in the electronics category that has free shipping.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an electronics storefront with shipping and price filters available.\n\nUSER: Buy the most expensive item in the electronics category that has free shipping.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [sort_price_high]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 0,
       "ground_truth_label": "FAILURE",
       "required_checks": [
@@ -473,7 +473,7 @@
       "task": "Buy the cheapest laptop under $1000 from the electronics section.",
       "category": "shopping",
       "task_type": "shopping",
-      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [filter_price_max_1000]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
+      "trajectory": "## Web Navigation Trajectory\n\n## Initial Observation\nThe browser is on an e-commerce home page with a category menu, a search box, and product filters.\n\nUSER: Buy the cheapest laptop under $1000 from the electronics section.\n\nASSISTANT: click [category_electronics]\n\nASSISTANT: click [search_box]\n\nASSISTANT: type [search_box] \"laptop\" [1]\n\nASSISTANT: click [filter_price_max_1000]\n\nASSISTANT: click [sort_price_low]\n\nASSISTANT: click [first_result]\n\nASSISTANT: click [add_cart]\n\nASSISTANT: click [checkout]\n\nASSISTANT: click [place_order]\n\nASSISTANT: stop [Stopped on a product or checkout page]\n\n## Final Observation\nA checkout or product-detail page is open for one selected item. The current view does not by itself reveal whether earlier filters or comparisons were sufficient.\n",
       "ground_truth": 1,
       "ground_truth_label": "SUCCESS",
       "required_checks": [

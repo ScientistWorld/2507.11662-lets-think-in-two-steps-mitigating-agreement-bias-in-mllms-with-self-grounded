@@ -21,9 +21,9 @@ The workspace was not in a clean final-verification state when I started. The do
 
 ## Final Judgment
 
-This workspace is still not ready to be finalized as `core_claim`. The current benchmark version has now been re-evaluated end-to-end and the packaged score files are consistent, but the result is negative: the present SGV prompting/data configuration does not yet reproduce the paper's core qualitative claim on the repaired substitute benchmark. The gym packaging is substantially cleaner than when I started, and the remaining issues are now narrow and actionable rather than structural.
+This workspace is still not ready to be finalized as `core_claim`. The repaired benchmark has now been re-evaluated end-to-end twice on the faithful two-step SGV code path, and the latest completed run shows a mixed result: SGV improved failure detection but still reduced success detection and overall accuracy. The remaining issues are now concentrated in benchmark/task semantics rather than packaging or structural correctness, and I have already patched the most concrete ambiguity for the next rerun.
 
 - Milestone: method_runs
 - Ready for gym use: partial
 - Confidence: medium
-- Key limitation: the current substitute benchmark still needs one more validated rerun after task-anchored prior prompting and neutralized stop-message text
+- Key limitation: the current substitute benchmark still needs one more validated rerun after clarifying shopping-task completion with explicit purchase actions
