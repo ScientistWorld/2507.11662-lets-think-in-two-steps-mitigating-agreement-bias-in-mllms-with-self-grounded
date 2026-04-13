@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Validate the corrected SGV implementation on 90 synthetic trajectories after fixing step-1 partial-context conditioning, Qwen chat prompting, and the offline scoring contract."
+notes: "Resubmit the faithful SGV validation run on 90 synthetic trajectories. Goal: verify that the corrected two-step SGV implementation still improves failure recall (TNR) over the no-SGV baseline with the fixed scoring contract."

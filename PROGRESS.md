@@ -7,6 +7,7 @@
 - Built a synthetic trajectory dataset in [`data/generate_trajectories.py`](/home/user/data/generate_trajectories.py) covering web-style and robot-style success/failure pairs.
 - Implemented reusable evaluation in [`eval/evaluate.py`](/home/user/eval/evaluate.py) and shell entry points in [scripts](/home/user/scripts).
 - Completed prior GPU runs showing the expected qualitative trend: SGV improves failure detection over the baseline on the synthetic substitute dataset.
+- The verifier path now includes the key fidelity fixes identified during audit: SGV step 1 uses task plus narrow partial context, and Qwen inference uses the model's chat template rather than a raw completion-style prompt.
 
 ## Results Achieved
 
@@ -29,6 +30,7 @@ These numbers came from a verifier implementation that already followed the two-
 1. Early container/setup issues were fixed in prior iterations.
 2. The first Qwen prompting path used plain completion-style prompting, which caused occasional format drift (`UNKNOWN` labels and prompt-echo artifacts).
 3. The scoring files were over-claiming extra experiments that were not actually run; this has been narrowed to the single offline verification experiment used for the minimum reproduction.
+4. The previous validation submission did not materialize as a new job artifact under `/home/user/jobs`, so a post-patch result is still missing and must be resubmitted before the milestone can be restored.
 
 ## Deviations from Paper
 
