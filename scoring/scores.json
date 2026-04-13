@@ -1,7 +1,22 @@
 {
   "experiments": {
     "offline_verification_vwa": {
-      "results": {}
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 60.0,
+          "tpr": 26.7,
+          "tnr": 93.3,
+          "bias": -33.3,
+          "dskew": 0.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 46.7,
+          "tpr": 13.3,
+          "tnr": 80.0,
+          "bias": -33.3,
+          "dskew": 0.0
+        }
+      }
     }
   }
 }
