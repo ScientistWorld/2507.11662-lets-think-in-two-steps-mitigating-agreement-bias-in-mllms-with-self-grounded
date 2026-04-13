@@ -389,4 +389,4 @@ When SGV verifiers are used for online supervision of a ReAct agent on VisualWeb
 **Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
