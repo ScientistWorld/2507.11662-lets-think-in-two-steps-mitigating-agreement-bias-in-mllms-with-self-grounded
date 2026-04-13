@@ -1,24 +1,28 @@
 #!/bin/bash
-# GPU job: SGV reproduction with consolidated single-script execution.
+# GPU job: SGV reproduction with expanded evaluation dataset.
 #
-# Runs baseline (No SGV) and SGV verification in one pass with the same model load.
-# Checkpoints after each method so partial results are preserved.
+# Runs baseline (No SGV) and SGV verification on 90 trajectories:
+#   - 50 web navigation tasks (shopping, reddit, classifieds)
+#   - 40 robot manipulation tasks (tool-hang, pick-place, multi-step)
 #
-# Estimated time: ~10-15 min for model load, ~15-20 min for all inference.
-# Total: ~25-35 min (well under 24h limit).
+# This expands beyond the minimum to include robot-domain trajectories,
+# validating that SGV works across both web and robot verification settings.
+#
+# Estimated time: ~10-15 min for model load, ~25-30 min for all inference.
+# Total: ~35-45 min (well under 24h limit).
 
 set -e
 
 cd /home/user
 
-echo "=== SGV GPU Job ==="
+echo "=== SGV GPU Job (Expanded) ==="
 echo "GPU: $CUDA_VISIBLE_DEVICES"
 date
 
-# Generate dataset (fast)
-echo "[1/5] Generating synthetic trajectories..."
+# Generate dataset with robot tasks
+echo "[1/5] Generating synthetic trajectories (90 samples: web + robot)..."
 python3 data/generate_trajectories.py \
-    --n_samples 60 \
+    --n_samples 90 \
     --output data/synthetic_trajectories.json \
     --seed 42
 
@@ -47,6 +51,13 @@ with open(DATA_PATH) as f:
 trajectories = data["trajectories"]
 print(f"Loaded {len(trajectories)} trajectories")
 
+# Compute per-category stats
+categories = {}
+for t in trajectories:
+    cat = t.get("task_type", t.get("category", "unknown"))
+    categories[cat] = categories.get(cat, 0) + 1
+print(f"Categories: {categories}")
+
 # Load model ONCE
 print("Loading Qwen-2.5-1.5B-Instruct...")
 t0 = time.time()
@@ -67,13 +78,14 @@ for i, traj in enumerate(trajectories):
         "response": result.response[:500],
         "ground_truth": traj["ground_truth"],
         "ground_truth_label": traj["ground_truth_label"],
+        "task_type": traj.get("task_type", "unknown"),
         "metadata": result.metadata,
     })
     status = "OK" if result.prediction == traj["ground_truth"] else "X"
-    print(f"  [{i+1}/{len(trajectories)}] GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
+    print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
 
-    # Checkpoint
-    if (i + 1) % 10 == 0:
+    # Checkpoint every 20
+    if (i + 1) % 20 == 0:
         with open(f"{OUTPUT_DIR}/results_baseline_no_sgv.json", "w") as f:
             json.dump({"results": baseline_results, "model": model_name, "method": "baseline_no_sgv", "status": "partial"}, f, indent=2)
         print(f"  Checkpoint saved at {i+1}/{len(trajectories)}")
@@ -95,15 +107,15 @@ for i, traj in enumerate(trajectories):
         "prior": (result.prior or "N/A")[:200] if result.prior else "N/A",
         "ground_truth": traj["ground_truth"],
         "ground_truth_label": traj["ground_truth_label"],
+        "task_type": traj.get("task_type", "unknown"),
         "metadata": result.metadata,
     })
     status = "OK" if result.prediction == traj["ground_truth"] else "X"
     prior_short = (result.prior or "N/A")[:60]
-    print(f"  [{i+1}/{len(trajectories)}] GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
-    print(f"     Prior: {prior_short}...")
+    print(f"  [{i+1}/{len(trajectories)}] {traj.get('task_type','?')} GT={traj['ground_truth_label']}, Pred={result.prediction_label} [{status}]")
 
-    # Checkpoint
-    if (i + 1) % 10 == 0:
+    # Checkpoint every 20
+    if (i + 1) % 20 == 0:
         with open(f"{OUTPUT_DIR}/results_sgv.json", "w") as f:
             json.dump({"results": sgv_results, "model": model_name, "method": "sgv", "status": "partial"}, f, indent=2)
         print(f"  Checkpoint saved at {i+1}/{len(trajectories)}")
