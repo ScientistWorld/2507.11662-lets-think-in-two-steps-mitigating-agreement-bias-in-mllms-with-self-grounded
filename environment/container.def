@@ -11,31 +11,9 @@ From: docker.io/library/ubuntu:22.04
         python3 python3-pip \
         libomp-dev libgl1-mesa-glx libglib2.0-0 \
         && apt-get clean \
-        && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+        && rm -rf /var/lib/apt/lists/*
 
-    mkdir -p /home/user/data /home/user/checkpoints /home/user/logs /home/user/scoring
-    chmod 755 /home/user
-
-    echo "Container build complete."
-
-
-    # --- Merged from setup.sh ---
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # Install Python packages into the container overlay.
-    # SGV verification with Qwen/LLaVA models.
-    set -e
-    
-    echo "Installing Python packages..."
-    
-    # PyTorch with CUDA 12.1 — essential for GPU model inference
-    # Using cu121 index (smallest CUDA-enabled build)
-    uv pip install --system torch --index-url https://download.pytorch.org/whl/cu121
-    
-    # Core packages for model loading, quantization, and inference
-    uv pip install --system transformers accelerate bitsandbytes safetensors pillow
-    
-    echo "Package installation complete."
+    echo "Container OS layer complete."
 
 %environment
     export HOME=/home/user

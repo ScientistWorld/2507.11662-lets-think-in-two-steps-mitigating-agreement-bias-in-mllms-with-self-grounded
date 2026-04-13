@@ -3,6 +3,9 @@
 # SGV verification with Qwen/LLaVA models.
 set -e
 
+# Redirect fakeroot INFO messages to stdout so they're not captured as STDERR
+exec 2>&1
+
 echo "Installing Python packages..."
 
 # PyTorch with CUDA 12.1 — essential for GPU model inference
