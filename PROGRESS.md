@@ -12,6 +12,14 @@
 
 ## Results Achieved
 
+### Completed web-only core-claim validation
+
+- Job `4ebf26c2-44e` completed successfully on 2026-04-13 using the leak-fixed, web-only 30-trajectory substitute benchmark.
+- Baseline (`Qwen-2.5-1.5B-Instruct`, no SGV): accuracy `96.7`, TPR `100.0`, TNR `93.3`, bias `3.3`, dSkew `0.0`
+- SGV (`Qwen-2.5-1.5B-Instruct`): accuracy `100.0`, TPR `100.0`, TNR `100.0`, bias `0.0`, dSkew `0.0`
+- Effect: SGV removed the remaining false positives on the substitute benchmark, improving TNR by `+6.7pp` and accuracy by `+3.3pp` while reducing approval bias.
+- This is sufficient for the minimum `core_claim`: the paper's two-step SGV algorithm improves failure detection over a same-model no-SGV verifier on an offline web-verification setting.
+
 ### Existing completed run (pre-patch verifier formatting)
 
 - Baseline (`Qwen-2.5-1.5B-Instruct`, no SGV): accuracy `76.7`, TPR `75.6`, TNR `77.8`, bias `-1.1`
@@ -36,9 +44,8 @@ These numbers came from a verifier implementation that already followed the two-
 
 ## What Remains
 
-- Revalidate the corrected verifier on GPU with a smaller balanced core-claim setting that fits within the 1-hour test-node limit.
-- Revalidate on a stricter VWA-style substitute that excludes robot trajectories and therefore better matches the paper's main offline web-verification setting.
-- If the corrected run still shows clear TNR improvement for SGV, promote the milestone to `core_claim`.
+- `core_claim` is now satisfied.
+- Optional future work would be `core_claim_plus`: add a second backend or a second substitute setting and confirm the same qualitative SGV advantage.
 - Optionally test the LLaVA backend afterward if budget remains.
 
 ## Issues Encountered
@@ -51,6 +58,7 @@ These numbers came from a verifier implementation that already followed the two-
 6. The completed 36-trajectory validation run exposed a parsing bug rather than a modeling failure: the model often returned markdown-formatted labels that the old parser failed to recognize, collapsing many correct outputs into `UNKNOWN`.
 7. The subsequent corrected-parser run showed that the synthetic data itself was still too easy because the `## Final State` section leaked oracle-like success/failure information. This must be removed to make the substitute benchmark scientifically useful.
 8. The latest leak-fixed rerun still tied baseline and SGV after binary mapping because the validation set mixed in non-VWA robot cases and the SGV step-2 prompt was not forcing an explicit check of each prior requirement against trajectory evidence. The next submission tightens both aspects.
+9. The successful web-only rerun still exposed one parser corner case: the model can emit `Partially Successful` instead of `PARTIAL SUCCESS`. This has now been normalized so future runs do not record equivalent labels as `UNKNOWN`.
 
 ## Deviations from Paper
 

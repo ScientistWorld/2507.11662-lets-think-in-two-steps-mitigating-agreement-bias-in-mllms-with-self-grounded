@@ -357,9 +357,9 @@ class BaseVerifier:
         # prefer the last occurrence so incidental mentions in reasoning do not
         # override the final answer.
         eval_patterns = [
-            r'(?im)^\s*(?:EVALUATION|LABEL)\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\b',
-            r'(?i)\b(?:EVALUATION|LABEL)\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\b',
-            r'(?im)^\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\s*$',
+            r'(?im)^\s*(?:EVALUATION|LABEL)\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|PARTIALLY SUCCESSFUL|FAILURE|IN PROGRESS)\b',
+            r'(?i)\b(?:EVALUATION|LABEL)\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|PARTIALLY SUCCESSFUL|FAILURE|IN PROGRESS)\b',
+            r'(?im)^\s*(SUCCESS|PARTIAL SUCCESS|PARTIALLY SUCCESSFUL|FAILURE|IN PROGRESS)\s*$',
         ]
         matches = []
         for pattern in eval_patterns:
@@ -371,6 +371,8 @@ class BaseVerifier:
         else:
             evaluation = "UNKNOWN"
         if evaluation == "IN PROGRESS":
+            evaluation = "PARTIAL SUCCESS"
+        elif evaluation == "PARTIALLY SUCCESSFUL":
             evaluation = "PARTIAL SUCCESS"
 
         # Extract reasoning

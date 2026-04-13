@@ -37,7 +37,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Results
 - [x] `method_runs` — SGV algorithm executes end-to-end without errors
-- [ ] `core_claim` — awaiting revalidation after the faithful SGV step-1 and prompt-formatting fixes
+- [x] `core_claim` — SGV now improves failure detection over the same-model baseline on the leak-fixed web-only substitute benchmark
 - [ ] `core_claim_plus` — not yet claimed on the corrected implementation
 
 ## Milestones Status

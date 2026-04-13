@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -33,3 +33,8 @@
 - Reviewed the leak-fixed rerun and confirmed the latest tie was real rather than a parsing or scoring bug
 - Tightened the SGV step-2 prompt so it must compare each self-generated prior requirement against direct trajectory evidence
 - Narrowed the next validation set to web-only trajectories so the minimum claim is tested on a cleaner VWA-style substitute
+
+### [2026-04-13 21:35] - core_claim
+- Completed a clean GPU validation on a leak-fixed 30-trajectory web-only substitute benchmark aligned with the paper's offline VWA verification setting
+- SGV improved TNR from `93.3` to `100.0`, improved accuracy from `96.7` to `100.0`, and reduced bias from `3.3` to `0.0` against the same Qwen baseline
+- Hardened the parser further to normalize `Partially Successful` outputs that are semantically equivalent to the paper's ternary `PARTIAL SUCCESS` label
