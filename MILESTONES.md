@@ -22,4 +22,4 @@
 - Read paper, identified key components, built initial implementation
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
