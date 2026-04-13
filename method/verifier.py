@@ -92,6 +92,12 @@ def build_verifier_prompt(task: str, trajectory: str,
 
     if prior:
         prompt += f"## General Knowledge (reference only):\n{prior}\n\n"
+        prompt += (
+            "## SGV Check:\n"
+            "Before deciding, compare the trajectory against each requirement from the General Knowledge section.\n"
+            "Only count a requirement as satisfied if the trajectory contains direct evidence for it.\n"
+            "If a critical requirement is missing or unverified, do not mark SUCCESS.\n\n"
+        )
 
     prompt += EVALUATION_CRITERIA + "\n\n"
     if include_cot:

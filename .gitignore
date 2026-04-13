@@ -6,8 +6,10 @@ checkpoints/
 *.safetensors
 *.bin
 
-# Data — reproduced via scripts/download.sh, not tracked
-data/
+# Data — keep generators/loaders, ignore generated artifacts
+data/*
+!data/.gitkeep
+!data/*.py
 
 # Container artifacts (multi-GB)
 environment/container.sif

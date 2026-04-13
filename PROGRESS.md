@@ -37,7 +37,7 @@ These numbers came from a verifier implementation that already followed the two-
 ## What Remains
 
 - Revalidate the corrected verifier on GPU with a smaller balanced core-claim setting that fits within the 1-hour test-node limit.
-- Revalidate the corrected verifier on GPU after removing oracle leakage from the synthetic final-state text.
+- Revalidate on a stricter VWA-style substitute that excludes robot trajectories and therefore better matches the paper's main offline web-verification setting.
 - If the corrected run still shows clear TNR improvement for SGV, promote the milestone to `core_claim`.
 - Optionally test the LLaVA backend afterward if budget remains.
 
@@ -50,6 +50,7 @@ These numbers came from a verifier implementation that already followed the two-
 5. The resubmitted 90-sample test-node run was cancelled after baseline finished but SGV advanced only to 2/90 samples in roughly 20 minutes. This exposed a practical execution issue: the faithful SGV path needs a smaller validation set and tighter decoding limits to complete within the test-node wall clock.
 6. The completed 36-trajectory validation run exposed a parsing bug rather than a modeling failure: the model often returned markdown-formatted labels that the old parser failed to recognize, collapsing many correct outputs into `UNKNOWN`.
 7. The subsequent corrected-parser run showed that the synthetic data itself was still too easy because the `## Final State` section leaked oracle-like success/failure information. This must be removed to make the substitute benchmark scientifically useful.
+8. The latest leak-fixed rerun still tied baseline and SGV after binary mapping because the validation set mixed in non-VWA robot cases and the SGV step-2 prompt was not forcing an explicit check of each prior requirement against trajectory evidence. The next submission tightens both aspects.
 
 ## Deviations from Paper
 

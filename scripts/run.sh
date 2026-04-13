@@ -1,12 +1,12 @@
 #!/bin/bash
 # GPU job: faithful SGV core-claim validation.
 #
-# Runs baseline (No SGV) and SGV verification on a smaller balanced substitute
-# set so the corrected two-step SGV implementation can finish within test-node
-# limits and produce a clean core-claim validation result.
+# Runs baseline (No SGV) and SGV verification on a smaller balanced VWA-style
+# substitute set so the corrected two-step SGV implementation can finish within
+# test-node limits and produce a clean core-claim validation result.
 #
-# Dataset target: ~30 trajectories, yielding 36 balanced success/failure
-# examples with the current synthetic generator.
+# Dataset target: 30 trajectories, yielding the 15 web templates with matched
+# success/failure variants and excluding robot-only tasks.
 # Estimated time after prompt-budget reduction: ~25-40 min total.
 
 set -e
@@ -18,9 +18,10 @@ echo "GPU: $CUDA_VISIBLE_DEVICES"
 date
 
 # Generate a smaller balanced dataset for faithful validation
-echo "[1/5] Generating synthetic trajectories (~30 target samples; current generator yields 36 mixed-domain trajectories)..."
+echo "[1/5] Generating synthetic trajectories (30 VWA-style web trajectories)..."
 python3 data/generate_trajectories.py \
     --n_samples 30 \
+    --task_family web \
     --output data/synthetic_trajectories.json \
     --seed 42
 

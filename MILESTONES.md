@@ -28,3 +28,8 @@
 - Completed a clean rerun with the corrected parser and recovered a modest SGV improvement in TNR and accuracy
 - Audited the generated trajectories and found the synthetic `## Final State` text was still leaking oracle information too directly
 - Reworked the generator to emit neutral end-state observations so the next run tests reasoning instead of reading the answer
+
+### [2026-04-13 21:25] - method_runs
+- Reviewed the leak-fixed rerun and confirmed the latest tie was real rather than a parsing or scoring bug
+- Tightened the SGV step-2 prompt so it must compare each self-generated prior requirement against direct trajectory evidence
+- Narrowed the next validation set to web-only trajectories so the minimum claim is tested on a cleaner VWA-style substitute
