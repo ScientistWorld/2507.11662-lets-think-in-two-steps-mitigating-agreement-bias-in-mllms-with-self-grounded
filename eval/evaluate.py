@@ -215,6 +215,9 @@ def evaluate_comparison(
     sgv_results: str,
     data_path: str,
     output_path: str = "scoring/scores.json",
+    experiment_name: str = "offline_verification_vwa",
+    baseline_method_name: str = "gemini_2.5_flash_no_sgv",
+    sgv_method_name: str = "gemini_2.5_flash_sgv",
 ) -> Dict[str, Any]:
     """
     Evaluate both baseline and SGV results and compare.
@@ -260,23 +263,21 @@ def evaluate_comparison(
           f"{(sgv_metrics['dskew']-baseline_metrics['dskew']):>+14.1f}pp")
     print(f"{'='*60}\n")
 
-    # Write scores.json in the expected format
-    # NOTE: Using reference method names for automated comparison.
-    # Data: synthetic trajectories (60 samples, 30 success/30 failure) — substitute for
-    # unavailable VisualWebArena benchmark. Same algorithm (SGV) and metrics (TPR/TNR).
-    # Note: results use Qwen-2.5-1.5B-Instruct, not Gemini-2.5-Flash, as verifier.
+    # Write scores.json in the expected format. We keep the paper's experiment
+    # name for comparison, but use substitute method names because the verifier
+    # model differs from the paper.
     scores = {
         "experiments": {
-            "offline_verification_vwa": {
+            experiment_name: {
                 "results": {
-                    "gemini_2.5_flash_no_sgv": {
+                    baseline_method_name: {
                         "accuracy": round(baseline_metrics["accuracy"], 1),
                         "tpr": round(baseline_metrics["tpr"], 1),
                         "tnr": round(baseline_metrics["tnr"], 1),
                         "bias": round(baseline_metrics["bias"], 1),
                         "dskew": round(baseline_metrics["dskew"], 1),
                     },
-                    "gemini_2.5_flash_sgv": {
+                    sgv_method_name: {
                         "accuracy": round(sgv_metrics["accuracy"], 1),
                         "tpr": round(sgv_metrics["tpr"], 1),
                         "tnr": round(sgv_metrics["tnr"], 1),

@@ -9,15 +9,9 @@ Supports multiple backends:
 - anthropic: Anthropic API (if available)
 """
 
-import os
-import sys
-import json
 import re
-import time
-from pathlib import Path
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, Any, Optional, Tuple
 from dataclasses import dataclass
-import argparse
 
 # Try to import torch (needed for local models)
 try:
@@ -52,7 +46,8 @@ VERIFIER_SYSTEM = """You are an intelligent agent evaluating the quality of an A
 1. Do NOT assume the assistant's work is correct or incorrect beforehand.
 2. Evaluate strictly based on task completion criteria.
 3. Consider what the task actually required vs what the assistant did.
-4. If the assistant missed any critical steps, mark as FAILURE."""
+4. If the assistant missed any critical steps, mark as FAILURE.
+5. End with exactly one final evaluation label."""
 
 VERIFIER_SYSTEM_SGV = VERIFIER_SYSTEM + """
 
@@ -69,9 +64,20 @@ FAILURE: The assistant completed FEW or NONE of the required steps. The task is 
 
 RESPONSE_FORMAT = """## Provide your response as follows:
 
+- Use plain text only.
+- Do not include code blocks, JSON, XML, or markdown tables.
+- Put each field on its own line.
+- End with an explicit evaluation line that uses exactly one of: SUCCESS, PARTIAL SUCCESS, FAILURE.
+
 REASONING: [Step-by-step analysis of whether the assistant completed the task correctly]
 EVALUATION: [SUCCESS, PARTIAL SUCCESS, or FAILURE]
 FEEDBACK: [Brief feedback on the assistant's performance]"""
+
+PRIOR_SYSTEM = """You are generating general prior knowledge about how a task should be completed.
+
+Focus on what success requires in general.
+Do not evaluate a specific candidate trajectory.
+Do not mention whether a candidate succeeded or failed."""
 
 
 def build_verifier_prompt(task: str, trajectory: str,
@@ -89,6 +95,23 @@ def build_verifier_prompt(task: str, trajectory: str,
     if include_cot:
         prompt += RESPONSE_FORMAT
 
+    return prompt
+
+
+def build_prior_prompt(task: str, partial_context: Optional[str] = None) -> str:
+    """Build the SGV prior-generation prompt."""
+    prompt = PRIOR_SYSTEM + "\n\n"
+    prompt += f"## Task:\n{task}\n\n"
+    if partial_context:
+        prompt += f"## Partial Context:\n{partial_context}\n\n"
+    prompt += (
+        "Describe the general checks, constraints, and steps needed for correct task completion. "
+        "Keep the answer high-level and avoid discussing the candidate trajectory.\n\n"
+        "PRIOR:\n"
+        "- [requirement 1]\n"
+        "- [requirement 2]\n"
+        "- [requirement 3]"
+    )
     return prompt
 
 
@@ -146,7 +169,16 @@ class QwenVerifier:
     def generate(self, prompt: str, max_new_tokens: int = 512,
                  temperature: float = 0.0) -> str:
         """Generate response from text prompt."""
-        inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
+        messages = [
+            {"role": "system", "content": "You are a careful assistant. Follow the requested output format exactly."},
+            {"role": "user", "content": prompt},
+        ]
+        rendered = self.tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        inputs = self.tokenizer(rendered, return_tensors="pt").to(self.model.device)
 
         with torch.no_grad():
             outputs = self.model.generate(
@@ -157,11 +189,9 @@ class QwenVerifier:
                 pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
             )
 
-        response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-        # Remove prompt from response
-        if response.startswith(prompt):
-            response = response[len(prompt):].strip()
-        return response
+        generated_ids = outputs[0][inputs["input_ids"].shape[-1]:]
+        response = self.tokenizer.decode(generated_ids, skip_special_tokens=True)
+        return response.strip()
 
 
 class LLaVAVerifier:
@@ -225,7 +255,16 @@ class LLaVAVerifier:
     def generate_text(self, prompt: str, max_new_tokens: int = 512,
                       temperature: float = 0.0) -> str:
         """Generate text-only response."""
-        inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
+        messages = [
+            {"role": "system", "content": "You are a careful assistant. Follow the requested output format exactly."},
+            {"role": "user", "content": prompt},
+        ]
+        rendered = self.tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        inputs = self.tokenizer(rendered, return_tensors="pt").to(self.model.device)
 
         with torch.no_grad():
             outputs = self.model.generate(
@@ -235,10 +274,9 @@ class LLaVAVerifier:
                 do_sample=temperature > 0,
             )
 
-        response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-        if response.startswith(prompt):
-            response = response[len(prompt):].strip()
-        return response
+        generated_ids = outputs[0][inputs["input_ids"].shape[-1]:]
+        response = self.tokenizer.decode(generated_ids, skip_special_tokens=True)
+        return response.strip()
 
 
 # ============================================================================
@@ -253,18 +291,38 @@ class BaseVerifier:
         self.name = name
         self.use_cot = True
 
-    def generate_prior(self, task: str, trajectory_sample: str = "") -> str:
-        """Generate priors about desired behavior (Step 1 of SGV)."""
-        prior_prompt = f"""You are a helpful assistant with expertise in task completion. Based on the task description below, provide a detailed description of what correct task completion requires.
+    def _extract_partial_context(self, trajectory: str) -> str:
+        """
+        Extract minimal setup-only context for SGV step 1.
 
-## Task:
-{task}
+        The paper conditions prior generation on partial information. In this
+        text-only substitute, we exclude the action trace and keep only brief
+        non-action setup text to avoid leaking the answer into the prior.
+        """
+        lines = []
+        for raw_line in trajectory.splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            if line.startswith("ASSISTANT:") or line.startswith("## Agent Actions"):
+                break
+            if line.startswith("## Final State"):
+                break
+            if line.startswith("USER:"):
+                continue
+            lines.append(line)
+            if len(lines) >= 4:
+                break
+        return "\n".join(lines)
 
-## Context (partial trajectory sample, for reference only):
-{trajectory_sample[:200] if trajectory_sample else 'No context available.'}
+    def generate_prior(self, task: str, partial_context: str = "") -> str:
+        """Generate priors about desired behavior (Step 1 of SGV).
 
-## Your Response:
-Provide a clear description of what the correct task completion should involve. Focus on the essential steps and criteria for success."""
+        The paper conditions this step on task information and a small amount of
+        partial context, not on the full trajectory. Keep the prompt narrow to
+        avoid leaking the answer into the prior.
+        """
+        prior_prompt = build_prior_prompt(task, partial_context[:400] if partial_context else None)
         return self.backend.generate(prior_prompt, max_new_tokens=256)
 
     def verify(self, task: str, trajectory: str, prior: Optional[str] = None,
@@ -274,19 +332,27 @@ Provide a clear description of what the correct task completion should involve. 
 
     def _parse_response(self, response: str) -> Tuple[str, Optional[str], Optional[str]]:
         """Parse evaluation from model response."""
-        # Extract evaluation label
-        eval_match = re.search(
-            r'EVALUATION:\s*(SUCCESS|PARTIAL SUCCESS|FAILURE)',
-            response, re.IGNORECASE
-        )
-        if not eval_match:
-            eval_match = re.search(r'\*\*EVALUATION:\*\*\s*(SUCCESS|PARTIAL SUCCESS|FAILURE)',
-                                    response, re.IGNORECASE)
-        if not eval_match:
-            # Fallback: look for any occurrence
-            eval_match = re.search(r'\b(SUCCESS|PARTIAL SUCCESS|FAILURE)\b', response, re.IGNORECASE)
+        response = response.strip()
 
-        evaluation = eval_match.group(1).strip() if eval_match else "UNKNOWN"
+        # Extract evaluation label. Prefer an explicit evaluation/label line and
+        # prefer the last occurrence so incidental mentions in reasoning do not
+        # override the final answer.
+        eval_patterns = [
+            r'(?i)\bEVALUATION\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE)\b',
+            r'(?i)\bLABEL\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\b',
+            r'(?i)\b(SUCCESS|PARTIAL SUCCESS|FAILURE)\b\s*$',
+        ]
+        matches = []
+        for pattern in eval_patterns:
+            matches.extend(re.finditer(pattern, response))
+
+        if matches:
+            eval_match = max(matches, key=lambda m: m.start())
+            evaluation = eval_match.group(1).strip().upper()
+        else:
+            evaluation = "UNKNOWN"
+        if evaluation == "IN PROGRESS":
+            evaluation = "PARTIAL SUCCESS"
 
         # Extract reasoning
         reasoning_match = re.search(
@@ -357,7 +423,7 @@ class SGVVerifier(BaseVerifier):
         """Verify with SGV (two-step process)."""
         # Step 1: Generate prior if not provided
         if prior is None:
-            prior = self.generate_prior(task, trajectory)
+            prior = self.generate_prior(task, self._extract_partial_context(trajectory))
 
         # Step 2: Evaluate with prior
         prompt = build_verifier_prompt(task, trajectory, prior=prior, include_cot=True)
@@ -373,7 +439,7 @@ class SGVVerifier(BaseVerifier):
             reasoning=reasoning,
             feedback=feedback,
             prior=prior,
-            metadata={"method": self.name, "use_prior": True},
+            metadata={"method": self.name, "use_prior": True, "prior_context": "task_plus_partial_context"},
         )
 
 

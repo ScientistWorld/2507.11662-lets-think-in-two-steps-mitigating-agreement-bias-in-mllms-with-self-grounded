@@ -72,7 +72,7 @@ for i, traj in enumerate(trajectories):
         "trajectory_id": result.trajectory_id,
         "prediction": result.prediction,
         "prediction_label": result.prediction_label,
-        "response": result.response[:500],
+        "response": result.response,
         "ground_truth": traj["ground_truth"],
         "ground_truth_label": traj["ground_truth_label"],
         "metadata": result.metadata,

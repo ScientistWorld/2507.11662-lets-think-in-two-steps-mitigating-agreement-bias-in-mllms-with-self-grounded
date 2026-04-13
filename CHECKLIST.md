@@ -37,8 +37,8 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Results
 - [x] `method_runs` — SGV algorithm executes end-to-end without errors
-- [x] `core_claim` — minimum experiment: SGV TNR=93.3% vs baseline TNR=76.7% (+16.7pp)
-- [x] `core_claim_plus` — expanded to 60 samples, validated direction matches paper
+- [ ] `core_claim` — awaiting revalidation after the faithful SGV step-1 and prompt-formatting fixes
+- [ ] `core_claim_plus` — not yet claimed on the corrected implementation
 
 ## Milestones Status
 - [ ] `secondary_claims` — not yet explored
