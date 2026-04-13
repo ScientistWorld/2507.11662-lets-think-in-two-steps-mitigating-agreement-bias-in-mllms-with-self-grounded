@@ -19,12 +19,13 @@ The workspace was not in a clean final-verification state when I started. The do
 - Regenerated [`data/synthetic_trajectories.json`](/home/user/data/synthetic_trajectories.json) after cleaning its metadata.
 - Deleted stale checkpoint outputs that no longer matched the current dataset, so the workspace now fails honestly instead of presenting inconsistent packaged evidence.
 - After the latest completed rerun still underperformed, patched [`method/verifier.py`](/home/user/method/verifier.py) to state explicit completion-evidence rules for common web-task end actions and patched [`scripts/run.sh`](/home/user/scripts/run.sh) to invalidate checkpoints when either the dataset or verifier code changes.
+- Ran one final forced recomputation under the new verifier signature and confirmed that the patched SGV verifier still underperforms the no-SGV baseline on the repaired substitute benchmark.
 
 ## Final Judgment
 
-This workspace is still not ready to be finalized as `core_claim`. The repaired benchmark has now been re-evaluated end-to-end multiple times on the faithful two-step SGV code path, and the latest completed run still shows SGV underperforming the baseline on both overall accuracy and failure detection. The remaining issue is narrower now: the step-2 verifier prompt still sometimes ignores explicit completion actions and invents hidden missing steps, which is why one final rerun is warranted before concluding the substitute setting does not support the paper claim.
+This workspace is not a `core_claim` reproduction, but it is now internally consistent and honestly packaged as `method_runs`. The repaired benchmark has been re-evaluated end-to-end multiple times on the faithful two-step SGV code path, including one final forced rerun after the completion-evidence patch, and SGV still underperforms the baseline on both overall accuracy and failure detection. The environment is therefore usable as a partial gym with honest negative evidence, clean problem/method separation, and reusable evaluation, but not as a successful confirmation of the paper's central result.
 
 - Milestone: method_runs
 - Ready for gym use: partial
-- Confidence: medium
-- Key limitation: the current substitute benchmark still needs one more validated rerun after patching SGV's completion-evidence prompt
+- Confidence: high
+- Key limitation: the available substitute model-plus-benchmark setting does not reproduce the paper's core SGV advantage

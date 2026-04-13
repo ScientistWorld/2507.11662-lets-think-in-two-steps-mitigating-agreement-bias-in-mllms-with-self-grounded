@@ -67,3 +67,8 @@
 - The result was still negative for the central claim: SGV dropped from baseline `60.0` to `46.7` accuracy and from `93.3` to `80.0` TNR, so `core_claim` remains unjustified
 - Inspected saved SGV outputs and found a prompt-level failure mode: the verifier still sometimes treats explicit end actions like `click [place_order]` as incomplete and invents hidden missing steps
 - Patched the verifier with explicit completion-evidence rules and updated the run script to invalidate checkpoints when the verifier code changes, then prepared one more short validation rerun
+
+### [2026-04-13 23:55] - method_runs
+- The final rerun after the completion-evidence patch finished cleanly and recomputed both baseline and SGV outputs under the new verifier signature
+- SGV still underperformed the baseline on the repaired substitute benchmark (`50.0` vs `56.7` accuracy; `93.3` vs `100.0` TNR), so the workspace remains at `method_runs`
+- The final package now records an honest negative result for the substitute setting rather than continuing prompt-level iteration without evidence of progress
