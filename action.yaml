@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun the fast SGV core-claim validation on the leak-fixed synthetic dataset after removing oracle-like success/failure wording from `## Final State`. Goal: verify that SGV still improves failure detection when the verifier must reason from the trajectory rather than read the answer."
+notes: "Run a new fast SGV validation on the leak-fixed web-only substitute set. This submission excludes robot cases and uses a stricter SGV step-2 evidence check against self-generated priors to test whether SGV recovers the expected TNR advantage in a cleaner VWA-style setting."

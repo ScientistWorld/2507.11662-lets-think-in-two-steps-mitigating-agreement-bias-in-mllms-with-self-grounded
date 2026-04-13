@@ -97,3 +97,6 @@ environment/rootfs*/
 environment/*-rootfs*
 environment/*.tar.gz
 environment/*.tar
+
+# Auto-added by swarm
+data/
