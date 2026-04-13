@@ -13,7 +13,4 @@
 - validate.py passes all checks
 
 ## Stop Justification
-- Core claim reproduced: SGV improves TNR by 13.3pp on 90 synthetic trajectories
-- SGV TNR=91.1% vs baseline TNR=77.8%, validating paper's central finding on improved failure detection
-- Method is faithfully implemented (two-step prompting with self-generated priors)
-- All deliverables complete and validated
+- Completed at milestone `core_claim`.
