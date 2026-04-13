@@ -18,3 +18,8 @@
 - Cancelled the 90-sample test-node validation run after confirming that baseline finished but SGV was too slow to complete within the 1-hour limit
 - Reduced generation budgets in the verifier and switched the next validation job to a smaller 30-sample balanced core-claim setting
 - Prepared a new submission aimed at completing a faithful SGV-vs-baseline comparison inside the test-node window
+
+### [2026-04-13 20:55] - method_runs
+- Completed the reduced-budget validation run successfully, but found that many verifier outputs were being misparsed as `UNKNOWN`
+- Fixed the parser to recognize markdown/bulleted `Evaluation:` and `Feedback:` lines emitted by Qwen
+- Preparing one clean rerun so the corrected parser regenerates `scores.json` from the actual job outputs

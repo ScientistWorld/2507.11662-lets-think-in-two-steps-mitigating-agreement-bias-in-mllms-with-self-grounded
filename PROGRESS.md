@@ -8,6 +8,7 @@
 - Implemented reusable evaluation in [`eval/evaluate.py`](/home/user/eval/evaluate.py) and shell entry points in [scripts](/home/user/scripts).
 - Completed prior GPU runs showing the expected qualitative trend: SGV improves failure detection over the baseline on the synthetic substitute dataset.
 - The verifier path now includes the key fidelity fixes identified during audit: SGV step 1 uses task plus narrow partial context, and Qwen inference uses the model's chat template rather than a raw completion-style prompt.
+- The response parser now correctly handles markdown-formatted outputs such as `**Evaluation:** SUCCESS`, which the model emits frequently despite prompt constraints.
 
 ## Results Achieved
 
@@ -18,6 +19,13 @@
 - Effect: SGV improved TNR by `+13.3pp` on a 90-sample synthetic substitute dataset
 
 These numbers came from a verifier implementation that already followed the two-step SGV structure, but the prompt formatting for Qwen was not yet strong enough and SGV step 1 did not cleanly isolate partial context. I am re-running after correcting those issues before claiming `core_claim`.
+
+### Completed fast validation run after prompt-budget reduction
+
+- The reduced-budget 36-trajectory validation job finished successfully in about 3 minutes.
+- Reported job metrics with the old parser were misleading because most model outputs were recorded as `UNKNOWN`.
+- After fixing the parser locally and replaying it over the saved model outputs, the completed run no longer looks trivially strict; it contains many explicit `SUCCESS` and `FAILURE` labels for both baseline and SGV.
+- I still need one clean rerun so that `scores.json` is regenerated directly from the corrected code path before updating the milestone.
 
 ## What Remains
 
@@ -32,6 +40,7 @@ These numbers came from a verifier implementation that already followed the two-
 3. The scoring files were over-claiming extra experiments that were not actually run; this has been narrowed to the single offline verification experiment used for the minimum reproduction.
 4. The previous validation submission did not materialize as a new job artifact under `/home/user/jobs`, so a post-patch result is still missing and must be resubmitted before the milestone can be restored.
 5. The resubmitted 90-sample test-node run was cancelled after baseline finished but SGV advanced only to 2/90 samples in roughly 20 minutes. This exposed a practical execution issue: the faithful SGV path needs a smaller validation set and tighter decoding limits to complete within the test-node wall clock.
+6. The completed 36-trajectory validation run exposed a parsing bug rather than a modeling failure: the model often returned markdown-formatted labels that the old parser failed to recognize, collapsing many correct outputs into `UNKNOWN`.
 
 ## Deviations from Paper
 

@@ -342,18 +342,22 @@ class BaseVerifier:
     def _parse_response(self, response: str) -> Tuple[str, Optional[str], Optional[str]]:
         """Parse evaluation from model response."""
         response = response.strip()
+        normalized = response
+        normalized = normalized.replace("**", "")
+        normalized = normalized.replace("__", "")
+        normalized = re.sub(r'(?m)^\s*[-*]\s*', '', normalized)
 
         # Extract evaluation label. Prefer an explicit evaluation/label line and
         # prefer the last occurrence so incidental mentions in reasoning do not
         # override the final answer.
         eval_patterns = [
-            r'(?i)\bEVALUATION\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE)\b',
-            r'(?i)\bLABEL\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\b',
-            r'(?i)\b(SUCCESS|PARTIAL SUCCESS|FAILURE)\b\s*$',
+            r'(?im)^\s*(?:EVALUATION|LABEL)\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\b',
+            r'(?i)\b(?:EVALUATION|LABEL)\b\s*[:\-]\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\b',
+            r'(?im)^\s*(SUCCESS|PARTIAL SUCCESS|FAILURE|IN PROGRESS)\s*$',
         ]
         matches = []
         for pattern in eval_patterns:
-            matches.extend(re.finditer(pattern, response))
+            matches.extend(re.finditer(pattern, normalized))
 
         if matches:
             eval_match = max(matches, key=lambda m: m.start())
@@ -366,13 +370,13 @@ class BaseVerifier:
         # Extract reasoning
         reasoning_match = re.search(
             r'REASONING:\s*(.+?)(?=\n\nEVALUATION:|\n\nFEEDBACK:|\n\nLabel:|$)',
-            response, re.DOTALL | re.IGNORECASE
+            normalized, re.DOTALL | re.IGNORECASE
         )
         reasoning = reasoning_match.group(1).strip() if reasoning_match else None
 
         # Extract feedback
         feedback_match = re.search(
-            r'FEEDBACK:\s*(.+?)$', response, re.DOTALL | re.IGNORECASE
+            r'FEEDBACK:\s*(.+?)$', normalized, re.DOTALL | re.IGNORECASE
         )
         feedback = feedback_match.group(1).strip() if feedback_match else None
 

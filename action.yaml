@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run a time-bounded faithful SGV core-claim validation on 30 balanced synthetic trajectories after reducing prior/evaluation decoding budgets. Goal: finish within the 1-hour test window and verify that corrected SGV still improves TNR over the no-SGV baseline."
+notes: "Rerun the fast 36-trajectory SGV core-claim validation after fixing markdown-formatted label parsing. Goal: regenerate scores from the corrected parser path and determine whether SGV restores the expected failure-detection advantage over the no-SGV baseline."

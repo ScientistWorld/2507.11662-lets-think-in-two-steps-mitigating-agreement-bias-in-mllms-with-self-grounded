@@ -5,7 +5,8 @@
 # set so the corrected two-step SGV implementation can finish within test-node
 # limits and produce a clean core-claim validation result.
 #
-# Dataset: 30 trajectories (balanced success/failure, mixed domains).
+# Dataset target: ~30 trajectories, yielding 36 balanced success/failure
+# examples with the current synthetic generator.
 # Estimated time after prompt-budget reduction: ~25-40 min total.
 
 set -e
@@ -17,7 +18,7 @@ echo "GPU: $CUDA_VISIBLE_DEVICES"
 date
 
 # Generate a smaller balanced dataset for faithful validation
-echo "[1/5] Generating synthetic trajectories (30 samples: mixed domains)..."
+echo "[1/5] Generating synthetic trajectories (~30 target samples; current generator yields 36 mixed-domain trajectories)..."
 python3 data/generate_trajectories.py \
     --n_samples 30 \
     --output data/synthetic_trajectories.json \
