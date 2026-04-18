@@ -1,47 +1,43 @@
 #!/bin/bash
-# Download all data and models needed for SGV reproduction.
+# Download all data and models needed for the official SGV offline subset run.
 #
-# Estimated total download size: ~7 GB (Qwen-2.5-1.5B-Instruct)
-# Note: LLaVA-1.5-7b (~7B params) may already be in shared cache.
-#
-# This script checks for pre-existing models and only downloads if needed.
-# Models should be accessible from: /home/user/shared/models/
+# Estimated total download size: ~9 GB.
+# Estimated disk usage after download: ~10 GB.
+#   - Qwen/Qwen2.5-VL-3B-Instruct: ~8-9 GB in /home/user/data/downloads/models/
+#   - AGRB/VWA 12-task subset JSONs + screenshots: << 1 GB in /home/user/data/downloads/agrb/
 
-set -e
+set -euo pipefail
 
-echo "=== SGV Reproduction - Download Script ==="
+MODEL_DIR="/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct"
+MODEL_ID="Qwen/Qwen2.5-VL-3B-Instruct"
 
-# Check for Qwen model (needed for text-only verification)
-if [ -d "/home/user/shared/models/Qwen2.5-1.5B-Instruct" ]; then
-    echo "Qwen2.5-1.5B-Instruct: FOUND at /home/user/shared/models/Qwen2.5-1.5B-Instruct"
+mkdir -p /home/user/data/downloads/models
+
+echo "=== SGV official-subset download ==="
+
+if [ -d "$MODEL_DIR" ] && [ -f "$MODEL_DIR/config.json" ]; then
+    echo "Model already cached at $MODEL_DIR"
 else
-    echo "Qwen2.5-1.5B-Instruct: NOT FOUND - downloading..."
-    huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-        --local-dir /home/user/shared/models/Qwen2.5-1.5B-Instruct
+    echo "Downloading $MODEL_ID to $MODEL_DIR"
+    python3 - "$MODEL_ID" "$MODEL_DIR" <<'PY'
+import sys
+from huggingface_hub import snapshot_download
+
+model_id, model_dir = sys.argv[1], sys.argv[2]
+snapshot_download(
+    repo_id=model_id,
+    local_dir=model_dir,
+    local_dir_use_symlinks=False,
+)
+PY
 fi
 
-# Check for LLaVA model (for multimodal verification)
-if [ -d "/home/user/shared/models/llava-v1.5-7b" ]; then
-    echo "LLaVA-1.5-7b: FOUND at /home/user/shared/models/llava-v1.5-7b"
-else
-    echo "LLaVA-1.5-7b: NOT FOUND - downloading..."
-    huggingface-cli download liuhaotian/llava-v1.5-7b \
-        --local-dir /home/user/shared/models/llava-v1.5-7b
-fi
+echo "Preparing AGRB/VWA subset manifests and downloading trajectory assets..."
+python3 /home/user/data/prepare_agrb_subset.py --download
 
-# Generate the repaired web-only substitute benchmark used for minimum validation.
-echo "Generating repaired synthetic trajectory dataset..."
-python3 /home/user/data/generate_trajectories.py \
-    --n_samples 30 \
-    --task_family web \
-    --output /home/user/data/synthetic_trajectories.json \
-    --seed 42
-
-echo "=== Download complete ==="
-echo ""
-echo "Models available:"
-ls -la /home/user/shared/models/Qwen2.5-1.5B-Instruct/ 2>/dev/null || echo "  Qwen: not found"
-ls -la /home/user/shared/models/llava-v1.5-7b/ 2>/dev/null || echo "  LLaVA: not found"
-echo ""
-echo "Dataset generated:"
-ls -la /home/user/data/synthetic_trajectories.json 2>/dev/null || echo "  Synthetic data: not found"
+echo "Download complete."
+echo "Model cache:"
+ls -la "$MODEL_DIR" | sed -n '1,10p'
+echo
+echo "Subset manifest:"
+cat /home/user/data/agrb_vwa_subset/manifest.json

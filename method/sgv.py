@@ -26,7 +26,7 @@ from datetime import datetime
 import time
 
 # Model paths
-LLAVA_MODEL_PATH = "/home/user/shared/models/llava-v1.5-7b"
+LLAVA_MODEL_PATH = "/home/user/data/downloads/models/llava-v1.5-7b"
 LLAVA_CODE_PATH = "/home/user/llava_code"
 
 # Add llava code to path

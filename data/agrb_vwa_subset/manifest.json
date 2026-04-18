@@ -1,0 +1,32 @@
+{
+  "source_csv": "/home/user/method/official/offline_experiments/gold_scores/agrb_vwa/agrb_qwen2.5-vl.csv",
+  "subset_size": 12,
+  "task_ids": [
+    "visualwebarena.resized.120",
+    "visualwebarena.resized.125",
+    "visualwebarena.resized.149",
+    "visualwebarena.resized.102",
+    "visualwebarena.resized.525",
+    "visualwebarena.resized.739",
+    "visualwebarena.resized.512",
+    "visualwebarena.resized.598",
+    "visualwebarena.resized.332",
+    "visualwebarena.resized.389",
+    "visualwebarena.resized.420",
+    "visualwebarena.resized.414"
+  ],
+  "domains": [
+    "classifieds",
+    "classifieds",
+    "classifieds",
+    "classifieds",
+    "shopping",
+    "shopping",
+    "shopping",
+    "shopping",
+    "reddit",
+    "reddit",
+    "reddit",
+    "reddit"
+  ]
+}

@@ -20,8 +20,8 @@ try:
 except ImportError:
     HAS_TORCH = False
 
-LLAVA_MODEL_PATH = "/home/user/shared/models/llava-v1.5-7b"
-QWIN_MODEL_PATH = "/home/user/shared/models/Qwen2.5-1.5B-Instruct"
+LLAVA_MODEL_PATH = "/home/user/data/downloads/models/llava-v1.5-7b"
+QWIN_MODEL_PATH = "/home/user/data/downloads/models/Qwen2.5-1.5B-Instruct"
 
 
 @dataclass

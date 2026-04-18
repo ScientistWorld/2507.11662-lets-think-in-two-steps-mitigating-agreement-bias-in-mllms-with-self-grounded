@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Final verification complete: the workspace is internally consistent and reusable, but the substitute benchmark only supports an honest method_runs milestone because SGV still underperforms the baseline."
+notes: "Repointed fresh-clone downloads and runtime paths from shared/ to data/downloads/ and fixed public fetch commands."
