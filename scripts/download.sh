@@ -10,8 +10,10 @@ set -euo pipefail
 
 MODEL_DIR="/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct"
 MODEL_ID="Qwen/Qwen2.5-VL-3B-Instruct"
+AGRB_DIR="/home/user/data/downloads/agrb"
+MANIFEST_PATH="/home/user/data/agrb_vwa_subset/manifest.json"
 
-mkdir -p /home/user/data/downloads/models
+mkdir -p /home/user/data/downloads/models "$AGRB_DIR"
 
 echo "=== SGV official-subset download ==="
 
@@ -35,9 +37,19 @@ fi
 echo "Preparing AGRB/VWA subset manifests and downloading trajectory assets..."
 python3 /home/user/data/prepare_agrb_subset.py --download
 
+if [ ! -d "$AGRB_DIR/trajectories" ]; then
+    echo "Expected AGRB trajectory assets under $AGRB_DIR/trajectories, but none were found."
+    exit 1
+fi
+
+if [ ! -f "$MANIFEST_PATH" ]; then
+    echo "Expected subset manifest at $MANIFEST_PATH, but it was not created."
+    exit 1
+fi
+
 echo "Download complete."
 echo "Model cache:"
 ls -la "$MODEL_DIR" | sed -n '1,10p'
 echo
 echo "Subset manifest:"
-cat /home/user/data/agrb_vwa_subset/manifest.json
+cat "$MANIFEST_PATH"
