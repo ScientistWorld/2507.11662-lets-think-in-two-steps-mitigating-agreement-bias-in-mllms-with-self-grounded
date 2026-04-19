@@ -42,6 +42,9 @@ def ensure_parent(path: Path) -> None:
 
 def local_rel_from_row(row: dict[str, str]) -> Path:
     rel = row["traj_source_path"].strip()
+    data_root_prefix = str(DATA_ROOT) + "/"
+    if rel.startswith(data_root_prefix):
+        rel = rel[len(data_root_prefix) :]
     if rel.startswith("agrb/agrb/"):
         rel = rel[len("agrb/agrb/") :]
     elif rel.startswith("agrb/"):
