@@ -6,25 +6,15 @@
 
 set -euo pipefail
 
-# Ensure Python 3.11 is used (required by the official code)
-if [ -x /usr/local/bin/python3.11 ]; then
-    PYTHON=/usr/local/bin/python3.11
-elif [ -x /usr/bin/python3.11 ]; then
-    PYTHON=/usr/bin/python3.11
-else
-    echo "ERROR: Python 3.11 not found"
-    exit 1
-fi
-
 STATS_CSV="${STATS_CSV:-/home/user/method/official/offline_experiments/results/agrb_vwa/consolidated_stats.csv}"
 OUTPUT_PATH="${OUTPUT_PATH:-/home/user/scoring/scores.json}"
 
 cd /home/user/method/official
 export PYTHONPATH="/home/user/method/official${PYTHONPATH:+:$PYTHONPATH}"
 
-OFFLINE_STATS_ENVS=agrb_vwa $PYTHON -m offline_experiments.analysis.compute_stats
+OFFLINE_STATS_ENVS=agrb_vwa python3 -m offline_experiments.analysis.compute_stats
 
-$PYTHON /home/user/eval/evaluate.py \
+python3 /home/user/eval/evaluate.py \
     --stats-csv "$STATS_CSV" \
     --output "$OUTPUT_PATH"
 

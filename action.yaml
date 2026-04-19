@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fix: use uv python install 3.11 in setup.sh, fallback to existing python3.11 in PATH. Clearer error messages."
+notes: "Switched to Python 3.10 compatibility approach. Patched vwa/browser_env/env_config.py and osw/verifier/second_pass.py to add StrEnum backport for Python < 3.11."

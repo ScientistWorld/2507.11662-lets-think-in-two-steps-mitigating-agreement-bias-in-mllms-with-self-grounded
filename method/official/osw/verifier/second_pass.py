@@ -1,5 +1,13 @@
 import re
-from enum import StrEnum
+from enum import StrEnum as _StrEnum
+
+# Python < 3.11 backport for StrEnum
+try:
+    from enum import StrEnum
+except ImportError:
+    class StrEnum(str, _StrEnum):
+        pass
+
 from io import BytesIO
 from pathlib import Path
 
