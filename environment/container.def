@@ -16,8 +16,8 @@ From: docker.io/library/ubuntu:22.04
             python3.11 python3.11-venv python3.11-dev python3.11-distutils \
         && apt-get clean \
         && rm -rf /var/lib/apt/lists/* \
-        && ln -sf /usr/bin/python3.11 /usr/bin/python3 \
-        && ln -sf /usr/bin/python3 /usr/bin/python
+        && update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 \
+        && update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
 
     echo "Container OS layer complete."
 

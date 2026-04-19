@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed missing anthropic/google-genai/openai packages in setup.sh. Job failed with ModuleNotFoundError: No module named 'anthropic'."
+notes: "Fixed Python version: switched from symlinks to update-alternatives. Job failed with Python 3.10 using StrEnum (Python 3.11+ only). Container now uses Python 3.11."
