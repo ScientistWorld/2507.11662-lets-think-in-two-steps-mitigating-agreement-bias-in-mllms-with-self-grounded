@@ -1,6 +1,17 @@
 # NOTE[mandrade]: substantially refactored to support dynamic URLs, website display names, env parallelization
 
-from enum import StrEnum
+import sys as _sys
+
+# Python < 3.11 backport for StrEnum
+from enum import Enum as _Enum
+
+try:
+    from enum import StrEnum
+except ImportError:
+    class StrEnum(str, _Enum):
+        pass
+    # Also inject into enum module so later 'from enum import StrEnum' works
+    _sys.modules['enum'].StrEnum = StrEnum
 
 from benchmark_config import URLS
 

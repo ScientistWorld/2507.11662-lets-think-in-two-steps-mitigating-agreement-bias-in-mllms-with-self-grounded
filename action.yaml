@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Switched to sitecustomize.py approach to inject StrEnum into sys.modules. Works even with cached overlay. Reverted source file patches."
+notes: "Patched vwa/browser_env/env_config.py and osw/verifier/second_pass.py to inline-define StrEnum with sys.modules injection. sitecustomize.py may not have run before the import chain."

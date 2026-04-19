@@ -1,5 +1,14 @@
 import re
-from enum import StrEnum
+import sys as _sys
+from enum import Enum as _Enum
+
+try:
+    from enum import StrEnum
+except ImportError:
+    class StrEnum(str, _Enum):
+        pass
+    _sys.modules['enum'].StrEnum = StrEnum
+
 from io import BytesIO
 from pathlib import Path
 
