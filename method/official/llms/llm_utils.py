@@ -733,7 +733,7 @@ def _batch_generate_from_provider(
                 all_api_responses.extend(batch_api_responses)
                 all_model_generations.extend(batch_model_generations)
 
-    if not add_dumping_funs:
+    if not add_dumping_funs and gen_config.provider not in ("huggingface",):
         _dump_batch_outputs(
             prompts=batch_data["prompts"],
             all_api_responses=batch_api_responses,

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Patched vwa/browser_env/env_config.py and osw/verifier/second_pass.py to inline-define StrEnum with sys.modules injection. sitecustomize.py may not have run before the import chain."
+notes: "Fixed UnboundLocalError in llm_utils.py:736 - huggingface provider branch never set batch_data/batch_api_responses/batch_model_generations, so _dump_batch_outputs failed. Added gen_config.provider not in ('huggingface',) guard. Cancelled failing job c315a513-63a, resubmitting."

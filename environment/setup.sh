@@ -43,7 +43,7 @@ uv pip install --system transformers qwen_vl_utils accelerate
 echo "Installing official SGV dependencies..."
 uv pip install --system \
     numpy pandas pyyaml pillow pathvalidate pydantic requests filelock \
-    aiolimiter \
+    aiolimiter tiktoken \
     scikit-learn scipy \
     gymnasium playwright matplotlib evaluate beartype nltk scikit-image \
     python-multipart uvicorn docker flask bs4 \
