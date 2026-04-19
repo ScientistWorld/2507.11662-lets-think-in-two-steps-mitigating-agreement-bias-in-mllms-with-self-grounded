@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Switched to Python 3.10 compatibility approach. Patched vwa/browser_env/env_config.py and osw/verifier/second_pass.py to add StrEnum backport for Python < 3.11."
+notes: "Switched to sitecustomize.py approach to inject StrEnum into sys.modules. Works even with cached overlay. Reverted source file patches."
