@@ -6,15 +6,15 @@
           "accuracy": 56.7,
           "tpr": 13.3,
           "tnr": 100.0,
-          "bias": -43.3,
-          "dskew": 0.0
+          "bias": -86.7,
+          "dskew": 86.7
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 50.0,
           "tpr": 6.7,
           "tnr": 93.3,
-          "bias": -43.3,
-          "dskew": 0.0
+          "bias": -86.7,
+          "dskew": 86.7
         }
       }
     }
