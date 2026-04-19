@@ -7,7 +7,14 @@
 set -euo pipefail
 
 # Ensure Python 3.11 is used (required by the official code)
-PYTHON=/usr/bin/python3.11
+if [ -x /usr/local/bin/python3.11 ]; then
+    PYTHON=/usr/local/bin/python3.11
+elif [ -x /usr/bin/python3.11 ]; then
+    PYTHON=/usr/bin/python3.11
+else
+    echo "ERROR: Python 3.11 not found"
+    exit 1
+fi
 
 STATS_CSV="${STATS_CSV:-/home/user/method/official/offline_experiments/results/agrb_vwa/consolidated_stats.csv}"
 OUTPUT_PATH="${OUTPUT_PATH:-/home/user/scoring/scores.json}"

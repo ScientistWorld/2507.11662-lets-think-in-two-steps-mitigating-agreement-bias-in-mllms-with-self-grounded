@@ -7,8 +7,14 @@
 set -euo pipefail
 
 # Ensure Python 3.11 is used (required by the official code)
-PYTHON=/usr/bin/python3.11
-export PATH="/usr/bin:$PATH"
+if [ -x /usr/local/bin/python3.11 ]; then
+    PYTHON=/usr/local/bin/python3.11
+elif [ -x /usr/bin/python3.11 ]; then
+    PYTHON=/usr/bin/python3.11
+else
+    echo "ERROR: Python 3.11 not found"
+    exit 1
+fi
 
 cd /home/user/method/official
 
