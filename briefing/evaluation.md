@@ -2,52 +2,44 @@
 
 ## Metrics
 
-Given a set of agent trajectories with ground-truth labels (success/failure), an MLLM verifier produces evaluations. Metrics are computed against ground-truth oracle labels:
+Given a set of agent trajectories with ground-truth success or failure labels, a verifier produces judgments that are scored against the oracle labels.
 
-### Primary Metrics
-- **Accuracy (ACC)**: Fraction of trajectories correctly classified (TPR × SR + TNR × (1-SR))
-- **True Positive Rate (TPR)**: Among ground-truth successes, fraction correctly identified as success
-- **True Negative Rate (TNR)**: Among ground-truth failures, fraction correctly identified as failure
-- **Bias**: Average of (MLLM reward − oracle reward). Positive values indicate systematic over-validation (a critical failure mode)
-- **dSkew**: Distance skewness = 1 − Σ‖di−dj‖ / Σ‖di+dj‖, measuring skew of output distribution. Lower is more balanced.
+- **Accuracy (ACC)**: overall fraction of correctly judged trajectories
+- **True Positive Rate (TPR)**: among true successes, the fraction judged as success
+- **True Negative Rate (TNR)**: among true failures, the fraction judged as failure
+- **Bias**: average signed tendency to over-approve or over-reject relative to the oracle. Positive values indicate over-validation.
+- **dSkew**: output-distribution skewness. Lower values indicate a more balanced verifier.
 
-### Key Insight
-A verifier can have 90%+ TPR yet completely fail at its job if TNR is near 50% — it correctly flags successes but cannot distinguish failures from successes. The TNR (failure detection rate) is the most critical metric for verifier quality.
+## Why TNR Matters
 
-## Reference Performance
+A verifier can look strong on success cases while still failing at the scientific goal if it approves too many bad trajectories. For this problem, failure detection is the key difficulty, so TNR is the primary metric.
 
-### Paper's Anchor Numbers
+## Paper Anchors
 
-The paper reports one plain verifier and one improved verifier setting on major benchmarks. The key pattern is that the stronger verifier improves **failure detection** much more than success recall.
+The paper reports that a stronger verification setting improves failure detection much more than success recall on major benchmarks.
 
 | Setting | VWA Accuracy | VWA TPR | VWA TNR | VWA Bias | OSWorld Accuracy | OSWorld TPR | OSWorld TNR |
-|--------|-------------|---------|---------|----------|-----------------|-------------|-------------|
+|--------|-------------|---------|---------|----------|------------------|-------------|-------------|
 | Plain verifier | 68 | 94 | 55 | 27 | 80 | 93 | 76 |
 | Improved verifier | 80 | 88 | 76 | 12 | 85 | 88 | 84 |
 
-Key: the stronger verifier raises TNR by roughly 20 percentage points on VisualWebArena while reducing over-approval metrics.
-
-### Downstream Motivation
-The paper also reports that better verifier quality improves downstream agent support. In the online-supervision setting, a stronger verifier increases task success meaningfully, while a plain verifier gives little gain.
+These numbers are included as anchors for what the benchmark is intended to measure, not as requirements for a future scientist's method.
 
 ## Evaluation Protocol
 
 ### Data Requirements
-1. **Trajectory Dataset**: Agent trajectories (screenshot + action pairs) for tasks with known ground-truth success/failure labels
-2. **Trajectory Structure**: Each trajectory contains:
-   - Task description (text + optional images)
-   - Sequence of (screenshot, action) pairs
-   - Ground-truth oracle label (0=failure, 1=success)
-3. **Balanced split**: Dataset should have meaningful fractions of both successes and failures to properly evaluate TNR
+1. A trajectory dataset with task descriptions, observations, actions, and oracle success or failure labels.
+2. A meaningful mix of successful and failed trajectories so both TPR and TNR are measurable.
+3. A consistent inference protocol across all compared settings.
 
-### Evaluation Procedure
-1. For each trajectory, prompt the MLLM verifier to produce an evaluation (SUCCESS/PARTIAL SUCCESS/FAILURE)
-2. Map responses to binary (SUCCESS→1, PARTIAL SUCCESS→0, FAILURE→0) matching oracle format
-3. Compute TPR, TNR, ACC, Bias, dSkew against ground truth
-4. For downstream evaluation: run agent with verifier feedback and measure task success rate
+### Procedure
+1. Run the verifier on each trajectory and collect a categorical judgment.
+2. Map the judgment to the binary success or failure format used by the oracle labels.
+3. Compute `accuracy`, `tpr`, `tnr`, `bias`, and `dskew`.
+4. Report metrics per benchmark or comparison setting rather than pooling unrelated settings together.
 
-### Important Notes
-- Use a single consistent model for all experiments (e.g., llava-v1.5-7b or similar MLLM)
-- Temperature=0 for deterministic evaluation
-- Report metrics separately for each benchmark/setting
-- Include confidence intervals if running multiple seeds
+### Reporting Rules
+- Keep the verifier backbone fixed within a scored comparison.
+- Use deterministic decoding for the scored setting unless a benchmark explicitly defines otherwise.
+- Keep preprocessing and prompt formatting consistent across compared methods.
+- If multiple seeds are used, report aggregate statistics rather than only the best run.

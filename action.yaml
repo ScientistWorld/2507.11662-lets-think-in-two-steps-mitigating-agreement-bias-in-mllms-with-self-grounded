@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: method_runs
-notes: "Submitting the official offline SGV run on a deterministic 46-task balanced AGRB/VWA subset with local Qwen2.5-VL-3B; target is the first plausible no-SGV vs SGV score file for the packaged environment."
+notes: "Final verification complete: method/eval separation is sound, docs were tightened, but the packaged workspace still lacks an official scored run so it remains at method_runs."

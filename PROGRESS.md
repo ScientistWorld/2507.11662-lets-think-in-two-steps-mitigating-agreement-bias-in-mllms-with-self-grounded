@@ -36,7 +36,7 @@
 ## Issues Encountered
 
 1. The paper's released code assumes named remote models and dataset layouts, so local reproducibility required patching model-path detection and AGRB path rewriting.
-2. The full paper evaluation is too large for the current budget, so I narrowed the first faithful run to a balanced 12-task subset while preserving the paper's actual SGV computation.
+2. The full paper evaluation is too large for the current budget, so I narrowed the first faithful run to a balanced 46-task AGRB/VWA subset while preserving the paper's actual SGV computation.
 3. The old workspace still advertised results from a synthetic benchmark. Those artifacts have been retired so the next score file will correspond only to the official subset pipeline.
 
 ## Deviations from Paper

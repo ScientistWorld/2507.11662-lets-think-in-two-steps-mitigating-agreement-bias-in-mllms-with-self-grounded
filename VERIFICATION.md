@@ -1,31 +1,27 @@
 # Verification Report
 
 ## Initial Assessment
-
-The workspace was not in a clean final-verification state when I started. The documented milestone had already been rolled back to `method_runs`, `action.yaml` was still set to `submit`, `scores.json` was empty, and the current synthetic dataset no longer matched the stale checkpoint result files. I also found method leakage in several files that should stay safe for from-scratch scientist agents, especially [`briefing/evaluation.md`](/home/user/briefing/evaluation.md) and [`scoring/DIRECTION.md`](/home/user/scoring/DIRECTION.md).
+The workspace was already at an honest `method_runs` state when I started. The official paper code had been cloned into [`method/official`](/home/user/method/official), the AGRB/VWA subset packaging under [`data/agrb_vwa_subset`](/home/user/data/agrb_vwa_subset) and [`data/downloads/agrb`](/home/user/data/downloads/agrb) was in place, and the method/eval separation was mostly correct. The main gap was packaging completeness: `scoring/scores.json` was still empty because no official subset `consolidated_stats.csv` was present in the workspace.
 
 ## Issues Found
 
-- Critical: the packaged result artifacts were inconsistent. The current `data/synthetic_trajectories.json`, `checkpoints/results_*.json`, and `scoring/scores.json` did not describe the same run, so the workspace did not currently justify `core_claim`.
-- Critical: method-side details leaked into problem-side guidance. `briefing/evaluation.md` and `scoring/DIRECTION.md` explicitly named and described the paper's method in a way that compromises from-scratch mode.
-- Minor: `data/` metadata still referred to the paper method directly, which is avoidable leakage for scientists who should only see the problem setup.
-- Minor: the existing checkpoint JSONs were stale and would have made `scripts/evaluate.sh --compare` evaluate the wrong thing against the current dataset.
+- Critical: `scoring/scores.json` is empty, so `python validate.py` fails and the workspace is not fully packaged as a scored gym yet.
+- Critical: there is no packaged official `offline_experiments/results/agrb_vwa/consolidated_stats.csv`, so the current repo cannot regenerate a non-empty score file without a new official run.
+- Minor: [`briefing/evaluation.md`](/home/user/briefing/evaluation.md) still contained method-leaning guidance and an overly specific model example in what should be a method-agnostic evaluation document.
+- Minor: `method/sgv.py` and `method/verifier.py` were dead legacy files from the earlier synthetic benchmark path and pointed to a non-portable root-level `llava_code` checkout.
+- Minor: the repository root still contains historical clutter and system artifacts, including tracked job logs and special-file placeholders (`README.md`, `manifest.json`, `protocol.md`). I did not do broad surgery on those because they are outside the active reproduction path, but they keep the root from being fully clean.
 
 ## Fixes Applied
 
-- Rewrote [`briefing/evaluation.md`](/home/user/briefing/evaluation.md) to describe the evaluation protocol and anchor numbers without naming or explaining the paper's specific method.
-- Rewrote [`scoring/DIRECTION.md`](/home/user/scoring/DIRECTION.md), and tightened [`scoring/TARGETS.md`](/home/user/scoring/TARGETS.md) and [`scoring/CONSTRAINTS.md`](/home/user/scoring/CONSTRAINTS.md), so they constrain scientists to the correct problem family without leaking the exact paper algorithm.
-- Made [`eval/evaluate.py`](/home/user/eval/evaluate.py), [`scripts/evaluate.sh`](/home/user/scripts/evaluate.sh), and [`data/generate_trajectories.py`](/home/user/data/generate_trajectories.py) more method-agnostic in their public-facing descriptions.
-- Regenerated [`data/synthetic_trajectories.json`](/home/user/data/synthetic_trajectories.json) after cleaning its metadata.
-- Deleted stale checkpoint outputs that no longer matched the current dataset, so the workspace now fails honestly instead of presenting inconsistent packaged evidence.
-- After the latest completed rerun still underperformed, patched [`method/verifier.py`](/home/user/method/verifier.py) to state explicit completion-evidence rules for common web-task end actions and patched [`scripts/run.sh`](/home/user/scripts/run.sh) to invalidate checkpoints when either the dataset or verifier code changes.
-- Ran one final forced recomputation under the new verifier signature and confirmed that the patched SGV verifier still underperforms the no-SGV baseline on the repaired substitute benchmark.
+- Rewrote [`briefing/evaluation.md`](/home/user/briefing/evaluation.md) so it now describes metrics, anchors, and protocol in method-agnostic terms.
+- Removed the dead standalone SGV implementation files from [`method`](/home/user/method), leaving the official codepath under [`method/official`](/home/user/method/official) as the only shipped method implementation surface.
+- Updated [`PROGRESS.md`](/home/user/PROGRESS.md) and [`MILESTONES.md`](/home/user/MILESTONES.md) so they accurately reflect the current 46-task official-subset packaging state and the fact that no official scored run is presently packaged.
+- Verified the download sources in [`scripts/download.sh`](/home/user/scripts/download.sh) and [`data/prepare_agrb_subset.py`](/home/user/data/prepare_agrb_subset.py): the Hugging Face model and dataset URLs resolve successfully.
 
 ## Final Judgment
-
-This workspace is not a `core_claim` reproduction, but it is now internally consistent and honestly packaged as `method_runs`. The repaired benchmark has been re-evaluated end-to-end multiple times on the faithful two-step SGV code path, including one final forced rerun after the completion-evidence patch, and SGV still underperforms the baseline on both overall accuracy and failure detection. The environment is therefore usable as a partial gym with honest negative evidence, clean problem/method separation, and reusable evaluation, but not as a successful confirmation of the paper's central result.
+This workspace is not fully ready to serve as a scored research gym yet. The paper's actual SGV algorithm is present through the official codebase and the environment is close to usable, but the packaged state still stops at `method_runs` because there is no completed official subset result artifact and therefore no valid `scoring/scores.json`. A future agent can use the environment to run the official subset experiment, but from-scratch and improve-mode scientists do not yet have a packaged baseline score to beat.
 
 - Milestone: method_runs
 - Ready for gym use: partial
 - Confidence: high
-- Key limitation: the available substitute model-plus-benchmark setting does not reproduce the paper's core SGV advantage
+- Key limitation: no official subset score artifact is packaged yet, so the workspace is runnable but not fully scored
