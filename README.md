@@ -3,19 +3,23 @@
 - **Paper ID:** 2507.11662
 - **Title:** Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification
 - **Domain:** AI Agents / MLLM Verification / Computer Use
-- **TL;DR:** MLLMs systematically over-validate agent behavior (agreeing with trajectories regardless of correctness). SGV adds a prior-generation step before evaluation, enabling MLLMs to catch more failures without sacrificing success detection.
+- **TL;DR:** MLLMs systematically over-validate agent behavior. SGV adds a prior-generation step before evaluation so the verifier judges a trajectory against its own task-grounded expectations instead of simply agreeing with the agent trace.
 
 ## Short Summary
 
-This paper identifies a critical failure mode in how Multimodal Large Language Models (MLLMs) serve as verifiers for AI agents: **agreement bias**, where MLLMs judge flawed agent trajectories as successful at rates far exceeding chance. This undermines any application relying on MLLM-based feedback — self-improvement, online supervision, trajectory filtering, or benchmarking.
+This paper identifies a failure mode in MLLM-based verifiers for agent trajectories: **agreement bias**. A plain verifier sees a trajectory and tends to approve it even when the agent actually failed, which especially hurts failure detection.
 
-The paper introduces **Self-Grounded Verification (SGV)**, a zero-shot prompting technique that works in two steps. First, the MLLM generates broad priors about what correct behavior looks like, conditioned only on the task description (not the trajectory). Second, the MLLM evaluates the full trajectory while conditioned on its own self-generated priors. This decoupling allows the MLLM to use its knowledge as an impartial reference rather than rubber-stamping the agent's actions.
+The proposed fix is **Self-Grounded Verification (SGV)**. SGV first asks the verifier to generate task-grounded expectations without seeing the full trajectory, then asks it to judge the trajectory while conditioning on those self-generated expectations. The claim is that this two-step computation improves failure detection and reduces approval skew.
 
 ## Key Results
 
-- **Offline Verification**: SGV improves failure detection (TNR) by ~20 percentage points over baseline MLLM verifiers, from ~55% to ~76% on VisualWebArena, while reducing systematic over-validation bias by ~15pp.
-- **Downstream Impact**: When used for online supervision of a ReAct agent on VisualWebArena, SGV verifiers boost task success rate from 45% to 54% (+9pp, 20% relative improvement). Baseline verifiers provide negligible improvement.
-- **Robustness**: SGV works across model families (Gemini, GPT, Qwen, Llama), with and without reasoning/thinking modes, and generalizes to OSWorld and robotic manipulation tasks.
+- **Offline Verification**: On VisualWebArena, the paper reports SGV improving TNR from `55` to `76` and accuracy from `68` to `80`, while reducing bias from `27` to `12`.
+- **Downstream Impact**: In online supervision, the paper reports VisualWebArena task success improving from `45` to `54` when SGV-based feedback is used.
+- **Robustness**: The paper evaluates SGV across multiple model families and also reports gains on OSWorld and robotic manipulation.
+
+## Reproduction Status
+
+This workspace now packages the paper's official offline pipeline and a balanced 46-task AGRB/VisualWebArena subset for the first faithful local run. The current open-weight substitute model is `Qwen/Qwen2.5-VL-3B-Instruct`, and the current milestone remains `method_runs` until that official-subset run completes.
 
 ---
 
@@ -117,55 +121,47 @@ By decoupling prior generation from trajectory evaluation, SGV enables the MLLM 
 
 ## Metrics
 
-Given a set of agent trajectories with ground-truth labels (success/failure), an MLLM verifier produces evaluations. Metrics are computed against ground-truth oracle labels:
+Given a set of agent trajectories with ground-truth success or failure labels, a verifier produces judgments that are scored against the oracle labels.
 
-### Primary Metrics
-- **Accuracy (ACC)**: Fraction of trajectories correctly classified (TPR × SR + TNR × (1-SR))
-- **True Positive Rate (TPR)**: Among ground-truth successes, fraction correctly identified as success
-- **True Negative Rate (TNR)**: Among ground-truth failures, fraction correctly identified as failure
-- **Bias**: Average of (MLLM reward − oracle reward). Positive values indicate systematic over-validation (a critical failure mode)
-- **dSkew**: Distance skewness = 1 − Σ‖di−dj‖ / Σ‖di+dj‖, measuring skew of output distribution. Lower is more balanced.
+- **Accuracy (ACC)**: overall fraction of correctly judged trajectories
+- **True Positive Rate (TPR)**: among true successes, the fraction judged as success
+- **True Negative Rate (TNR)**: among true failures, the fraction judged as failure
+- **Bias**: average signed tendency to over-approve or over-reject relative to the oracle. Positive values indicate over-validation.
+- **dSkew**: output-distribution skewness. Lower values indicate a more balanced verifier.
 
-### Key Insight
-A verifier can have 90%+ TPR yet completely fail at its job if TNR is near 50% — it correctly flags successes but cannot distinguish failures from successes. The TNR (failure detection rate) is the most critical metric for verifier quality.
+## Why TNR Matters
 
-## Reference Performance
+A verifier can look strong on success cases while still failing at the scientific goal if it approves too many bad trajectories. For this problem, failure detection is the key difficulty, so TNR is the primary metric.
 
-### Paper's Anchor Numbers
+## Paper Anchors
 
-The paper reports one plain verifier and one improved verifier setting on major benchmarks. The key pattern is that the stronger verifier improves **failure detection** much more than success recall.
+The paper reports that a stronger verification setting improves failure detection much more than success recall on major benchmarks.
 
 | Setting | VWA Accuracy | VWA TPR | VWA TNR | VWA Bias | OSWorld Accuracy | OSWorld TPR | OSWorld TNR |
-|--------|-------------|---------|---------|----------|-----------------|-------------|-------------|
+|--------|-------------|---------|---------|----------|------------------|-------------|-------------|
 | Plain verifier | 68 | 94 | 55 | 27 | 80 | 93 | 76 |
 | Improved verifier | 80 | 88 | 76 | 12 | 85 | 88 | 84 |
 
-Key: the stronger verifier raises TNR by roughly 20 percentage points on VisualWebArena while reducing over-approval metrics.
-
-### Downstream Motivation
-The paper also reports that better verifier quality improves downstream agent support. In the online-supervision setting, a stronger verifier increases task success meaningfully, while a plain verifier gives little gain.
+These numbers are included as anchors for what the benchmark is intended to measure, not as requirements for a future scientist's method.
 
 ## Evaluation Protocol
 
 ### Data Requirements
-1. **Trajectory Dataset**: Agent trajectories (screenshot + action pairs) for tasks with known ground-truth success/failure labels
-2. **Trajectory Structure**: Each trajectory contains:
-   - Task description (text + optional images)
-   - Sequence of (screenshot, action) pairs
-   - Ground-truth oracle label (0=failure, 1=success)
-3. **Balanced split**: Dataset should have meaningful fractions of both successes and failures to properly evaluate TNR
+1. A trajectory dataset with task descriptions, observations, actions, and oracle success or failure labels.
+2. A meaningful mix of successful and failed trajectories so both TPR and TNR are measurable.
+3. A consistent inference protocol across all compared settings.
 
-### Evaluation Procedure
-1. For each trajectory, prompt the MLLM verifier to produce an evaluation (SUCCESS/PARTIAL SUCCESS/FAILURE)
-2. Map responses to binary (SUCCESS→1, PARTIAL SUCCESS→0, FAILURE→0) matching oracle format
-3. Compute TPR, TNR, ACC, Bias, dSkew against ground truth
-4. For downstream evaluation: run agent with verifier feedback and measure task success rate
+### Procedure
+1. Run the verifier on each trajectory and collect a categorical judgment.
+2. Map the judgment to the binary success or failure format used by the oracle labels.
+3. Compute `accuracy`, `tpr`, `tnr`, `bias`, and `dskew`.
+4. Report metrics per benchmark or comparison setting rather than pooling unrelated settings together.
 
-### Important Notes
-- Use a single consistent model for all experiments (e.g., llava-v1.5-7b or similar MLLM)
-- Temperature=0 for deterministic evaluation
-- Report metrics separately for each benchmark/setting
-- Include confidence intervals if running multiple seeds
+### Reporting Rules
+- Keep the verifier backbone fixed within a scored comparison.
+- Use deterministic decoding for the scored setting unless a benchmark explicitly defines otherwise.
+- Keep preprocessing and prompt formatting consistent across compared methods.
+- If multiple seeds are used, report aggregate statistics rather than only the best run.
 
 ---
 
@@ -522,9 +518,92 @@ The paper also reports that better verifier quality improves downstream agent su
 
 </details>
 
+### Iteration 5: gpt-5.4 (packager)
+- **Milestone**: `method_runs` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 17 total (11 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 00:31] - method_runs
+- Migrated the workspace away from the retired synthetic benchmark and onto the paper's official offline SGV codepath
+- Added a local-model patch for `Qwen/Qwen2.5-VL-3B-Instruct`, a balanced 12-task AGRB/VWA subset config, and a method-agnostic evaluator that reads `consolidated_stats.csv`
+- Prepared the first official-subset smoke-test submission; no official-subset result has completed yet, so `core_claim` is still pending
+
+### [2026-04-13 23:55] - method_runs
+- Confirmed that earlier work supported `method_runs`: the SGV two-step algorithm itself ran end-to-end
+- Retired the synthetic substitute scores because they no longer matched the environment I want to package as the final gym
+- Kept the milestone at `method_runs` rather than claiming `core_claim` on mismatched evidence
+
+### [2026-04-13 19:25] - method_runs
+- Read the paper and identified the core offline verification setting, metrics, and SGV two-step computation
+- Filled the initial briefing documents and the paper-number anchors in `scoring/reference.json`
+- Started from a working SGV implementation but not yet a faithful official offline reproduction environment
+
+</details>
+
+### Iteration 5: gpt-5.4 (packager)
+- **Milestone**: `method_runs` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 17 total (11 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 00:31] - method_runs
+- Migrated the workspace away from the retired synthetic benchmark and onto the paper's official offline SGV codepath
+- Added a local-model patch for `Qwen/Qwen2.5-VL-3B-Instruct`, a balanced 12-task AGRB/VWA subset config, and a method-agnostic evaluator that reads `consolidated_stats.csv`
+- Prepared the first official-subset smoke-test submission; no official-subset result has completed yet, so `core_claim` is still pending
+
+### [2026-04-13 23:55] - method_runs
+- Confirmed that earlier work supported `method_runs`: the SGV two-step algorithm itself ran end-to-end
+- Retired the synthetic substitute scores because they no longer matched the environment I want to package as the final gym
+- Kept the milestone at `method_runs` rather than claiming `core_claim` on mismatched evidence
+
+### [2026-04-13 19:25] - method_runs
+- Read the paper and identified the core offline verification setting, metrics, and SGV two-step computation
+- Filled the initial briefing documents and the paper-number anchors in `scoring/reference.json`
+- Started from a working SGV implementation but not yet a faithful official offline reproduction environment
+
+</details>
+
+### Iteration 6: gpt-5.4 (verifier)
+- **Milestone**: `method_runs` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 17 total (11 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-19 18:10] - method_runs
+- Final verification confirmed that the official AGRB/VWA subset packaging is structurally sound but still lacks a packaged official `scores.json`
+- Kept the milestone at `method_runs` because the paper's algorithm is implemented and runnable, but the current workspace does not contain a completed official scored run
+- Removed dead standalone SGV code so the shipped method surface now points future agents to the official pipeline under `method/official`
+
+### [2026-04-14 00:31] - method_runs
+- Migrated the workspace away from the retired synthetic benchmark and onto the paper's official offline SGV codepath
+- Added a local-model patch for `Qwen/Qwen2.5-VL-3B-Instruct`, an initial balanced AGRB/VWA subset config, and a method-agnostic evaluator that reads `consolidated_stats.csv`
+- Prepared the first official-subset smoke-test submission; no official-subset result has completed yet, so `core_claim` is still pending
+
+### [2026-04-13 23:55] - method_runs
+- Confirmed that earlier work supported `method_runs`: the SGV two-step algorithm itself ran end-to-end
+- Retired the synthetic substitute scores because they no longer matched the environment I want to package as the final gym
+- Kept the milestone at `method_runs` rather than claiming `core_claim` on mismatched evidence
+
+### [2026-04-13 19:25] - method_runs
+- Read the paper and identified the core offline verification setting, metrics, and SGV two-step computation
+- Filled the initial briefing documents and the paper-number anchors in `scoring/reference.json`
+- Started from a working SGV implementation but not yet a faithful official offline reproduction environment
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: none**
+
+## Stop Justification
+- Completed at milestone `none`.

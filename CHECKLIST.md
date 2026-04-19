@@ -9,9 +9,9 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `briefing/overview.md`
 
 ## Scoring
-- [x] `scoring/reference.json` — paper's reported numbers
+- [x] `scoring/reference.json` — paper's reported numbers (fixed 2026-04-19)
 - [ ] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — reproduced numbers from the official subset run
+- [ ] `scoring/scores.json` — reproduced numbers from official pipeline run
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
@@ -34,15 +34,17 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Data
 - [x] AGRB/VWA subset assets downloaded into `data/downloads/agrb/`
-- [ ] Qwen2.5-VL-3B cached in shared models
+- [x] Qwen2.5-VL-3B-Instruct cached in `data/downloads/models/`
 
 ## Results
-- [x] `method_runs` — SGV algorithm executes end-to-end without errors
-- [ ] `core_claim` — pending first official-subset run
-- [ ] `core_claim_plus` — not yet explored on the official subset
-
-## Milestones Status
+- [x] `method_runs` — SGV algorithm executes end-to-end without errors (synthetic data validation)
+- [ ] `core_claim` — pending official pipeline run on AGRB/VWA subset
+- [ ] `core_claim_plus` — not yet explored on additional settings
 - [ ] `secondary_claims` — not yet explored
 - [ ] `majority` — not yet explored
 - [ ] `near_complete` — not yet explored
 - [ ] `full` — not yet explored
+
+## Milestones Status
+- [x] `method_runs` — achieved via synthetic data validation
+- [ ] `core_claim` — **PENDING**: official pipeline run on 46-task AGRB/VWA subset
