@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed setup.sh to remove pip install -e /home/user/method/official (caused build failure since /home/user is not mounted during build). Official code is now accessible via PYTHONPATH at runtime. Running official SGV pipeline on 46-task AGRB/VWA subset."
+notes: "Fixed missing anthropic/google-genai/openai packages in setup.sh. Job failed with ModuleNotFoundError: No module named 'anthropic'."
