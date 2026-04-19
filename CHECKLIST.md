@@ -33,7 +33,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `environment/container.def` + `environment/setup.sh`
 
 ## Data
-- [ ] AGRB/VWA subset assets downloaded into `data/downloads/agrb/`
+- [x] AGRB/VWA subset assets downloaded into `data/downloads/agrb/`
 - [ ] Qwen2.5-VL-3B cached in shared models
 
 ## Results

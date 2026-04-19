@@ -8,6 +8,7 @@
   [`reproduce_qwen_vl_subset.py`](/home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset.py)
   and [`baseline_qwen_vl_subset.py`](/home/user/method/official/offline_experiments/config/experiment_config/baseline_qwen_vl_subset.py).
 - Added [`data/prepare_agrb_subset.py`](/home/user/data/prepare_agrb_subset.py) to rewrite the official AGRB CSV paths for local use and download the exact trajectory JSONs plus screenshots needed for the subset run.
+- Downloaded the full scored 46-task AGRB/VWA subset assets into [`data/downloads/agrb`](/home/user/data/downloads/agrb).
 - Replaced the gym scripts and evaluator so the environment now scores from the official
   `offline_experiments/results/agrb_vwa/consolidated_stats.csv` output rather than from the retired synthetic benchmark.
 
@@ -29,7 +30,6 @@
 ## What Remains
 
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
-- Download the 46 selected AGRB/VWA trajectory JSONs and screenshots into `/home/user/data/downloads/agrb/`.
 - Run the official subset smoke test and generate `scoring/scores.json`.
 - If the smoke test succeeds and the scores are plausible, use that result to decide whether the minimum `core_claim` is supported on the subset setting.
 
