@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "Repointed fresh-clone downloads and runtime paths from shared/ to data/downloads/ and fixed public fetch commands."
+notes: "Submitting the official offline SGV run on a deterministic 46-task balanced AGRB/VWA subset with local Qwen2.5-VL-3B; target is the first plausible no-SGV vs SGV score file for the packaged environment."

@@ -1,31 +1,33 @@
 # Scientist Constraints
 
 ## Model
-The scientist must use an MLLM verifier based on:
-- **LLaVA-1.5-7B** (multimodal, vision+text) OR **Qwen-2.5-1.5B-Instruct** (text-only)
-- These are the smallest capable models available in our environment
-- The scientist may NOT use larger models (GPT-4 class, Gemini-2.5, etc.) as they require API access or proprietary weights not available in this environment
-- 4-bit quantization is acceptable and recommended for memory efficiency
+The scientist must keep the verifier backbone fixed to local `Qwen/Qwen2.5-VL-3B-Instruct`.
 
-**Why**: The paper studies verifier behavior under the same base model with different inference-time verification strategies. Swapping in a much larger model would confound method improvement with raw model scale.
+- 4-bit loading is allowed.
+- No proprietary API models.
+- No switching to a substantially larger local model for the scored setting.
+
+Why: the paper compares verification strategies under a fixed base verifier. Model scaling would confound algorithmic improvement with backbone strength.
 
 ## Data
-The scientist must use the provided **synthetic trajectory dataset** (`data/synthetic_trajectories.json`) for offline verification experiments.
-- The current minimum setting is a repaired 30-trajectory, web-only benchmark with matched success and failure variants
-- The scientist may NOT use the original VisualWebArena or OSWorld datasets (they require complex environment setup with Docker/browser agents)
-- For downstream experiments, the scientist should use synthetic task setups, not full benchmark environments
+The scientist must use the prepared AGRB/VWA subset under [`data/agrb_vwa_subset`](/home/user/data/agrb_vwa_subset) and the downloaded trajectory assets under [`data/downloads/agrb`](/home/user/data/downloads/agrb).
 
-**Why**: The original benchmarks require running full web/computer environments with browser agents. The synthetic dataset preserves the key evaluation structure (trajectory + ground-truth) without the infrastructure overhead.
+- Do not replace the scored subset with a different dataset.
+- Do not relabel tasks or change the success/failure annotations.
+- Additional exploratory data is fine, but the scored comparison must still run on this subset.
+
+Why: the gym is meant to compare verifier strategies on a fixed offline verification problem, not on a changing dataset.
 
 ## Evaluation Protocol
-- Use **temperature=0** for deterministic evaluation
-- Use **ternary scale** (SUCCESS/PARTIAL SUCCESS/FAILURE), mapped to binary (SUCCESS→1, others→0)
-- Report **TNR** as the primary metric — this is the metric most sensitive to agreement bias
-- Report **accuracy, TPR, bias, dSkew** as secondary metrics
+- Use the official offline pipeline and official stats aggregation.
+- Score the same two configs:
+  `1p_no_k` as the no-SGV baseline and `2p` as SGV.
+- Keep deterministic decoding for the scored run.
+- Report `tnr` as the primary metric and `accuracy`, `tpr`, `bias`, `dskew` as companion metrics.
 
 ## Compliance Checklist
-- [ ] Using LLaVA-1.5-7B or Qwen-2.5-1.5B-Instruct (not larger proprietary models)
-- [ ] Using provided synthetic trajectory dataset (not re-creating original benchmarks)
-- [ ] Temperature=0 for evaluation
-- [ ] Ternary scale with binary mapping
-- [ ] Reporting TNR as primary metric
+- [ ] Using local `Qwen/Qwen2.5-VL-3B-Instruct`
+- [ ] Using the prepared AGRB/VWA subset
+- [ ] Running through the official offline SGV codepath
+- [ ] Comparing `1p_no_k` against `2p`
+- [ ] Reporting `tnr` as the primary metric

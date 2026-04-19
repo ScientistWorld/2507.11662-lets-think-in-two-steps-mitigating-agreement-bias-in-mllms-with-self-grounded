@@ -1,8 +1,8 @@
 #!/bin/bash
-# GPU job entrypoint for the official AGRB/VWA subset smoke test.
+# GPU job entrypoint for the official AGRB/VWA subset reproduction run.
 #
-# This job validates that the official offline pipeline can run locally with an
-# open-weight substitute model and produce `scoring/scores.json`.
+# This job runs the official offline pipeline on the scored 46-task AGRB/VWA
+# subset with an open-weight substitute model and produces `scoring/scores.json`.
 
 set -euo pipefail
 

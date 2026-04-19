@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 
-ROOT = Path("/home/user")
+ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL_ROOT = ROOT / "method" / "official"
 SOURCE_CSV = OFFICIAL_ROOT / "offline_experiments" / "gold_scores" / "agrb_vwa" / "agrb_qwen2.5-vl.csv"
 SUBSET_CSV = ROOT / "data" / "agrb_vwa_subset" / "agrb_qwen2.5-vl_subset.csv"
@@ -20,19 +20,59 @@ GOLD_SUBSET_CSV = OFFICIAL_ROOT / "offline_experiments" / "gold_scores" / "agrb_
 DATA_ROOT = ROOT / "data" / "downloads" / "agrb"
 HF_DATASET_BASE = "https://huggingface.co/datasets/McGill-NLP/agent-reward-bench/resolve/main"
 
+# Deterministic, non-trivial balanced subset from the 100-task AGRB/VWA release.
+# We keep every available positive shopping example and match it with negatives,
+# then do the same for classifieds and reddit. This yields 46 tasks:
+#   shopping: 5 success + 5 failure
+#   classifieds: 11 success + 11 failure
+#   reddit: 7 success + 7 failure
 SUBSET_TASK_IDS = [
-    "visualwebarena.resized.120",
-    "visualwebarena.resized.125",
-    "visualwebarena.resized.149",
-    "visualwebarena.resized.102",
+    "visualwebarena.resized.600",
+    "visualwebarena.resized.597",
     "visualwebarena.resized.525",
     "visualwebarena.resized.739",
-    "visualwebarena.resized.512",
-    "visualwebarena.resized.598",
+    "visualwebarena.resized.608",
+    "visualwebarena.resized.620",
+    "visualwebarena.resized.601",
+    "visualwebarena.resized.455",
+    "visualwebarena.resized.843",
+    "visualwebarena.resized.569",
+    "visualwebarena.resized.120",
+    "visualwebarena.resized.223",
+    "visualwebarena.resized.141",
+    "visualwebarena.resized.118",
+    "visualwebarena.resized.160",
+    "visualwebarena.resized.93",
+    "visualwebarena.resized.172",
+    "visualwebarena.resized.213",
+    "visualwebarena.resized.125",
+    "visualwebarena.resized.52",
+    "visualwebarena.resized.91",
+    "visualwebarena.resized.26",
+    "visualwebarena.resized.4",
+    "visualwebarena.resized.7",
+    "visualwebarena.resized.28",
+    "visualwebarena.resized.76",
+    "visualwebarena.resized.159",
+    "visualwebarena.resized.8",
+    "visualwebarena.resized.133",
+    "visualwebarena.resized.27",
+    "visualwebarena.resized.88",
+    "visualwebarena.resized.385",
+    "visualwebarena.resized.303",
     "visualwebarena.resized.332",
+    "visualwebarena.resized.322",
+    "visualwebarena.resized.423",
     "visualwebarena.resized.389",
-    "visualwebarena.resized.420",
-    "visualwebarena.resized.414",
+    "visualwebarena.resized.426",
+    "visualwebarena.resized.372",
+    "visualwebarena.resized.279",
+    "visualwebarena.resized.367",
+    "visualwebarena.resized.299",
+    "visualwebarena.resized.244",
+    "visualwebarena.resized.387",
+    "visualwebarena.resized.293",
+    "visualwebarena.resized.311",
 ]
 
 
@@ -125,10 +165,11 @@ def write_task_list(rows: list[dict[str, str]]) -> None:
 
 def write_manifest(rows: list[dict[str, str]]) -> None:
     manifest = {
-        "source_csv": str(SOURCE_CSV),
+        "source_csv": str(SOURCE_CSV.relative_to(ROOT)),
         "subset_size": len(rows),
         "task_ids": [row["task_id"] for row in rows],
         "domains": [row["domain"] for row in rows],
+        "data_root": str(DATA_ROOT.relative_to(ROOT)),
     }
     ensure_parent(MANIFEST)
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

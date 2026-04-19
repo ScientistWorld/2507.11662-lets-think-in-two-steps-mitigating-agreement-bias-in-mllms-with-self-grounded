@@ -1,10 +1,10 @@
 #!/bin/bash
 # Download all data and models needed for the official SGV offline subset run.
 #
-# Estimated total download size: ~9 GB.
-# Estimated disk usage after download: ~10 GB.
+# Estimated total download size: ~9-10 GB.
+# Estimated disk usage after download: ~10-11 GB.
 #   - Qwen/Qwen2.5-VL-3B-Instruct: ~8-9 GB in /home/user/data/downloads/models/
-#   - AGRB/VWA 12-task subset JSONs + screenshots: << 1 GB in /home/user/data/downloads/agrb/
+#   - AGRB/VWA 46-task subset JSONs + screenshots: ~1 GB in /home/user/data/downloads/agrb/
 
 set -euo pipefail
 
