@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed Python version: switched from symlinks to update-alternatives. Job failed with Python 3.10 using StrEnum (Python 3.11+ only). Container now uses Python 3.11."
+notes: "Fixed Python path in run.sh, method.sh, and evaluate.sh to use /usr/bin/python3.11 explicitly. update-alternatives wasn't being respected."

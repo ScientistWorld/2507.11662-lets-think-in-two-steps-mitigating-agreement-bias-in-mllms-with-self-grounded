@@ -11,12 +11,16 @@ cd /home/user
 echo "=== SGV official-subset smoke test ==="
 date -u
 
+# Ensure Python 3.11 is used (required by the official code)
+export PATH="/usr/bin:$PATH"
+python3 --version || /usr/bin/python3.11 --version || true
+
 if [ ! -d /home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct ]; then
     echo "Missing model cache: /home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct"
     exit 1
 fi
 
-python3 /home/user/data/prepare_agrb_subset.py
+/usr/bin/python3.11 /home/user/data/prepare_agrb_subset.py
 
 if [ ! -d /home/user/data/downloads/agrb/trajectories ]; then
     echo "Missing AGRB trajectory assets under /home/user/data/downloads/agrb/trajectories"

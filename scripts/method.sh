@@ -6,6 +6,10 @@
 
 set -euo pipefail
 
+# Ensure Python 3.11 is used (required by the official code)
+PYTHON=/usr/bin/python3.11
+export PATH="/usr/bin:$PATH"
+
 cd /home/user/method/official
 
 export PYTHONPATH="/home/user/method/official${PYTHONPATH:+:$PYTHONPATH}"
@@ -16,9 +20,9 @@ export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
 export TOKENIZERS_PARALLELISM=false
 
-python3 /home/user/data/prepare_agrb_subset.py
+$PYTHON /home/user/data/prepare_agrb_subset.py
 
-python3 -m offline_experiments.config_run \
+$PYTHON -m offline_experiments.config_run \
     --c /home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset.py \
     --fp \
     --v
