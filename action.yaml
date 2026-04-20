@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim restored with an independent raw-trace scorer on the real 46-task subset. Submit one clean rerun after raising qwen2.5-vl-3b-local-zero-random max_tokens from 256 to 512 to reduce SGV truncation and try to recover tpr/accuracy without losing the current tnr/bias gains."
