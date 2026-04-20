@@ -8,6 +8,7 @@
 - Added official offline experiment configs for a balanced AGRB/VWA subset:
   [`reproduce_qwen_vl_subset.py`](/home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset.py)
   and [`baseline_qwen_vl_subset.py`](/home/user/method/official/offline_experiments/config/experiment_config/baseline_qwen_vl_subset.py).
+- Added [`reproduce_qwen_vl_subset_multiprior.py`](/home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset_multiprior.py), which keeps the official SGV second-pass verifier fixed while injecting three sampled same-family first-pass priors for the paper's prior-diversity ablation.
 - Added [`data/prepare_agrb_subset.py`](/home/user/data/prepare_agrb_subset.py) to rewrite the official AGRB CSV paths for local use and download the exact trajectory JSONs plus screenshots needed for the subset run.
 - Downloaded the full scored 46-task AGRB/VWA subset assets into [`data/downloads/agrb`](/home/user/data/downloads/agrb).
 - Replaced the gym evaluator with [`eval/evaluate.py`](/home/user/eval/evaluate.py), which now scores the packaged subset directly from the raw conversation traces without importing from `method/`.
@@ -29,6 +30,7 @@
   for `accuracy/tpr/tnr/bias/dskew`.
 - These numbers still fall short of the paper's absolute metrics, but they now show the intended SGV direction much more clearly on the open-weight substitute setting: SGV improves both aggregate `accuracy` and failure recall (`tnr`) while strongly reducing `bias` and `dskew`.
 - The evaluator now also writes [`scoring/domain_scores.json`](/home/user/scoring/domain_scores.json), which breaks the same completed traces into `classifieds`, `reddit`, and `shopping` diagnostics without changing the validated `scores.json` contract.
+- `scoring/reference.json` and the evaluator now also define a `prior_diversity_vwa` experiment keyed to the paper's Table 19 same-family three-prior ablation, but that experiment remains unscored until the new multiprior traces are generated.
 - Domain results are mixed but informative:
   `classifieds` shows a strong SGV gain (`accuracy 52.4 -> 76.2`, `tnr 10.0 -> 60.0`, `bias 38.1 -> 14.3`);
   `reddit` improves failure recall and skew (`tnr 37.5 -> 75.0`, `dskew 33.3 -> 1.6`) while losing some `tpr`;
@@ -36,8 +38,9 @@
 
 ## What Remains
 
+- The next concrete step is the submitted same-family three-prior rerun, which should populate the new `prior_diversity_vwa` experiment in `scoring/scores.json`.
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
-- If more budget were available, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an ablation or alternate verifier setting.
+- If more budget were available after that ablation, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an alternate verifier setting.
 - The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
 
 ## Issues Encountered
@@ -47,11 +50,13 @@
 3. The last official subset attempt crashed inside the released batching code because `_batch_generate_from_provider` referenced branch-local variables after the Hugging Face path returned.
 4. The first completed subset run used `max_tokens=256` for the local Qwen verifier, which truncated many SGV prior generations and clipped two final SGV verdicts mid-output.
 5. One `max_tokens=512` rerun was interrupted by cluster orchestration after the first pass and part of verification completed; this was not a method failure, so the job entrypoint now preserves partial outputs and resumes instead of deleting them.
+6. The paper's appendix prior-diversity ablation uses multiple verifier priors; with only one local open-weight model available in-budget, the packaged extension approximates the same-family condition by sampling three seeded first-pass priors from the same Qwen2.5-VL backbone while keeping the SGV second pass unchanged.
 
 ## Deviations from Paper
 
 - Base verifier model: local `Qwen/Qwen2.5-VL-3B-Instruct` instead of proprietary Gemini-family verifiers.
 - Data scale: a 46-task balanced subset of AGRB/VisualWebArena instead of the full released offline benchmark.
+- Prior-diversity ablation: same-family multiprior mode is implemented with three stochastic first-pass samples from the local Qwen2.5-VL backbone rather than three separately trained family members, because no additional open-weight family variants were used in this budgeted reproduction.
 - Preserved method: the actual SGV two-step computation is unchanged. The run still performs prior generation first and then trajectory verification conditioned on those priors.
 - Scoring schema: `scores.json` uses the paper's reference method keys so `validate.py --compare` can align reproduced metrics against Table 1, even though the actual verifier backbone is the local Qwen2.5-VL substitute documented above.
 - Evaluation packaging: the gym scorer now reimplements the needed offline metrics inside `eval/` instead of importing them from `method/`, while also writing a supplementary domain breakdown file from the same raw outputs so future methods can inspect a richer surface without breaking the validated scoring contract.

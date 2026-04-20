@@ -22,3 +22,10 @@ python3 -m offline_experiments.config_run \
     --c /home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset.py \
     --fp \
     --v
+
+if [ "${RUN_MULTIPRIOR:-0}" = "1" ]; then
+    python3 -m offline_experiments.config_run \
+        --c /home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset_multiprior.py \
+        --fp \
+        --v
+fi

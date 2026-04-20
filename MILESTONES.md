@@ -31,3 +31,8 @@
 - Finished the resumed `max_tokens=512` official subset rerun successfully and refreshed `scoring/scores.json` from the completed traces.
 - The aggregate subset result now supports the paper's claim more clearly: SGV improves `accuracy` from `63.0` to `71.7`, improves `tnr` from `30.4` to `60.9`, and reduces `bias` from `32.6` to `10.9`.
 - Extended the evaluator to emit three additional scored settings from the same completed run (`classifieds`, `reddit`, `shopping`), which shows the SGV effect reproduces on two domain slices and fails on one, giving future agents a richer optimization target.
+
+### [2026-04-20 03:53] - core_claim_plus
+- Added a same-family three-prior SGV subset config that reuses the local Qwen2.5-VL verifier for the first pass with stochastic sampling, matching the paper's "multiple priors from one family" ablation pattern.
+- Extended the packaged scorer and reference targets with the paper's Table 19 prior-diversity experiment so the next run can score this ablation into `scoring/scores.json` without changing the evaluation contract.
+- Prepared the next GPU submission to execute that multiprior subset run and test whether sampled same-family priors provide the modest extra gain reported in the paper appendix.

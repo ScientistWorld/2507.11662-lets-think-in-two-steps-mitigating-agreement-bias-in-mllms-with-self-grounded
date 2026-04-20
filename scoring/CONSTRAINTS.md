@@ -22,6 +22,7 @@ Why: the gym is meant to compare verifier strategies on a fixed offline verifica
 - Use the official offline pipeline and the packaged independent scorer in [`eval/evaluate.py`](/home/user/eval/evaluate.py), which reads the raw verifier traces directly.
 - Score the same two configs:
   `1p_no_k` as the no-SGV baseline and `2p` as SGV.
+- For the prior-diversity ablation, keep the second-pass verifier fixed and vary only the first-step prior sources.
 - Keep deterministic decoding for the scored run.
 - Report `tnr` as the primary metric and `accuracy`, `tpr`, `bias`, `dskew` as companion metrics.
 
@@ -30,4 +31,5 @@ Why: the gym is meant to compare verifier strategies on a fixed offline verifica
 - [ ] Using the prepared AGRB/VWA subset
 - [ ] Running through the official offline SGV codepath
 - [ ] Comparing `1p_no_k` against `2p`
+- [ ] If running the ablation, varying only the first-step priors while keeping the second pass fixed
 - [ ] Reporting `tnr` as the primary metric

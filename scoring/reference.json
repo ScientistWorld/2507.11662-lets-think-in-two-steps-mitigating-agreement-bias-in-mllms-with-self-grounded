@@ -2,7 +2,7 @@
   "experiments": {
     "offline_verification_vwa": {
       "description": "Offline verification of agent trajectories on VisualWebArena (VWA). Paper reports Gemini-2.5-Flash verifier results with and without Self-Grounded Verification (SGV), showing improved failure detection.",
-      "weight": 1.0,
+      "weight": 0.7,
       "primary_metric": "tnr",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0, "unit": "%"},
@@ -39,6 +39,44 @@
           "tnr": 76.0,
           "bias": 12.0,
           "dskew": 8.0
+        }
+      }
+    },
+    "prior_diversity_vwa": {
+      "description": "Ablation on SGV prior diversity for VisualWebArena offline verification (Table 19). This captures the secondary paper claim that three same-family priors offer only limited gains over the SGV baseline.",
+      "weight": 0.3,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "unit": "%"},
+        "tpr": {"higher_is_better": true, "coefficient": 0.4, "unit": "%"},
+        "tnr": {"higher_is_better": true, "coefficient": 0.8, "unit": "%"},
+        "bias": {"higher_is_better": false, "coefficient": -0.5, "unit": "%"},
+        "dskew": {"higher_is_better": false, "coefficient": -0.3, "unit": "%"}
+      },
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "type": "baseline",
+          "accuracy": 65.0,
+          "tpr": 90.0,
+          "tnr": 47.0,
+          "bias": 26.0,
+          "dskew": 21.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "type": "proposed",
+          "accuracy": 76.0,
+          "tpr": 84.0,
+          "tnr": 71.0,
+          "bias": 11.0,
+          "dskew": 5.0
+        },
+        "gemini_2.5_flash_sgv_same_family_3priors": {
+          "type": "proposed",
+          "accuracy": 78.0,
+          "tpr": 87.0,
+          "tnr": 70.0,
+          "bias": 12.0,
+          "dskew": 7.0
         }
       }
     }

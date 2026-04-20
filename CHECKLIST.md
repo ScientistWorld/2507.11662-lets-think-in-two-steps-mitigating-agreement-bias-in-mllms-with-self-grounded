@@ -40,7 +40,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `method_runs` — SGV algorithm executes end-to-end without errors (synthetic data validation)
 - [x] `core_claim` — SGV improves `tnr` and reduces bias on the official AGRB/VWA subset packaging
 - [x] `core_claim_plus` — aggregate plus per-domain scored settings from the completed official subset run
-- [ ] `secondary_claims` — not yet explored
+- [ ] `secondary_claims` — same-family three-prior ablation is queued but not yet scored
 - [ ] `majority` — not yet explored
 - [ ] `near_complete` — not yet explored
 - [ ] `full` — not yet explored

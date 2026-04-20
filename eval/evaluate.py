@@ -25,9 +25,21 @@ DEFAULT_RESULTS_ROOT = (
 DEFAULT_OUTPUT = WORKSPACE / "scoring/scores.json"
 DEFAULT_DOMAIN_OUTPUT = WORKSPACE / "scoring/domain_scores.json"
 
-METHOD_DIRS = {
-    "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
-    "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
+EXPERIMENT_METHOD_DIRS = {
+    "offline_verification_vwa": {
+        "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
+        "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
+    },
+    "prior_diversity_vwa": {
+        "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
+        "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
+        "gemini_2.5_flash_sgv_same_family_3priors": (
+            "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som"
+            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-a"
+            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-b"
+            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-c"
+        ),
+    },
 }
 
 KNOWN_LABELS = (
@@ -222,30 +234,31 @@ def main() -> None:
     args = parse_args()
     gold_rows = load_gold_rows(args.gold_csv)
 
-    parsed_by_method: dict[str, list[dict[str, object]]] = {}
-    for method_name, method_dirname in METHOD_DIRS.items():
-        parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
-
-    aggregate_output = {
-        "experiments": {
-            "offline_verification_vwa": {
-                "results": {
-                    method_name: compute_metrics(parsed_rows)
-                    for method_name, parsed_rows in parsed_by_method.items()
-                }
-            }
-        }
-    }
-
-    domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
     domain_output = {"experiments": {}}
-    for domain in domains:
-        domain_output["experiments"][f"offline_verification_vwa_{domain}"] = {
+    aggregate_output = {"experiments": {}}
+    for experiment_name, method_dirs in EXPERIMENT_METHOD_DIRS.items():
+        if not all((args.results_root / dirname).exists() for dirname in method_dirs.values()):
+            continue
+
+        parsed_by_method: dict[str, list[dict[str, object]]] = {}
+        for method_name, method_dirname in method_dirs.items():
+            parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
+
+        aggregate_output["experiments"][experiment_name] = {
             "results": {
-                method_name: compute_metrics(_group_rows_by_domain(parsed_rows)[domain])
+                method_name: compute_metrics(parsed_rows)
                 for method_name, parsed_rows in parsed_by_method.items()
             }
         }
+
+        domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
+        for domain in domains:
+            domain_output["experiments"][f"{experiment_name}_{domain}"] = {
+                "results": {
+                    method_name: compute_metrics(_group_rows_by_domain(parsed_rows)[domain])
+                    for method_name, parsed_rows in parsed_by_method.items()
+                }
+            }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(aggregate_output, indent=2) + "\n", encoding="utf-8")

@@ -1,14 +1,14 @@
 #!/bin/bash
 # GPU job entrypoint for the official AGRB/VWA subset reproduction run.
 #
-# This job runs the official offline pipeline on the scored 46-task AGRB/VWA
-# subset with an open-weight substitute model and produces `scoring/scores.json`.
+# This submission extends the packaged core-claim run with the paper's
+# prior-diversity ablation using three same-family first-pass priors.
 
 set -euo pipefail
 
 cd /home/user
 
-echo "=== SGV official-subset smoke test ==="
+echo "=== SGV prior-diversity subset run ==="
 date -u
 
 if [ ! -d /home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct ]; then
@@ -34,10 +34,10 @@ else
     echo "No prior subset results found. Starting from an empty result directory."
 fi
 
-echo "Running official SGV offline config..."
-bash /home/user/scripts/method.sh
+echo "Running official SGV offline config plus same-family multiprior ablation..."
+RUN_MULTIPRIOR=1 bash /home/user/scripts/method.sh
 
 echo "[2/2] Aggregating stats into scoring/scores.json..."
 bash /home/user/scripts/evaluate.sh
 
-echo "Smoke test completed."
+echo "Prior-diversity run completed."
