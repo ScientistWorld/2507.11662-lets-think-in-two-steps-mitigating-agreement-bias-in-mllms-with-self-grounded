@@ -18,21 +18,18 @@ mkdir -p /home/user/data/downloads/models "$AGRB_DIR"
 
 echo "=== SGV official-subset download ==="
 
-if [ -d "$MODEL_DIR" ] && [ -f "$MODEL_DIR/config.json" ]; then
-    echo "Model already cached at $MODEL_DIR"
-else
-    echo "Downloading $MODEL_ID to $MODEL_DIR"
-    mkdir -p "$MODEL_DIR"
-    while IFS= read -r filename; do
-        if [ -f "$MODEL_DIR/$filename" ]; then
-            echo "  present: $filename"
-            continue
-        fi
-        echo "  fetching: $filename"
-        curl -L --fail --retry 5 --retry-delay 5 -C - \
-            "$MODEL_BASE_URL/$filename" \
-            -o "$MODEL_DIR/$filename"
-    done <<'EOF'
+echo "Ensuring $MODEL_ID is present at $MODEL_DIR"
+mkdir -p "$MODEL_DIR"
+while IFS= read -r filename; do
+    if [ -f "$MODEL_DIR/$filename" ]; then
+        echo "  present: $filename"
+        continue
+    fi
+    echo "  fetching: $filename"
+    curl -L --fail --retry 5 --retry-delay 5 -C - \
+        "$MODEL_BASE_URL/$filename" \
+        -o "$MODEL_DIR/$filename"
+done <<'EOF'
 chat_template.json
 config.json
 generation_config.json
@@ -45,7 +42,6 @@ tokenizer.json
 tokenizer_config.json
 vocab.json
 EOF
-fi
 
 echo "Preparing AGRB/VWA subset manifests and downloading trajectory assets..."
 python3 /home/user/data/prepare_agrb_subset.py --download

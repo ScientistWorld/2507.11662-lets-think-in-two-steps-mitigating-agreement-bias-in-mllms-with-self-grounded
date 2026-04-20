@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 gpus: 0
-notes: "Fixed 22/24 train-test split stratified by domain and gold label; 7 metrics per slice (existing 5 plus macro_domain_accuracy and macro_domain_tnr); SGV stays close across slices with accuracy 72.7->70.8, tnr 63.6->58.3, and macro_domain_tnr 61.7->56.1."
+notes: "Audited fresh-clone packaging, verified public model/AGRB asset URLs, and made scripts/download.sh re-fetch missing model files instead of trusting a partial cache."
