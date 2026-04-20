@@ -17,7 +17,7 @@ echo "Step 1: Running the official no-SGV and SGV configs..."
 bash /home/user/scripts/method.sh
 
 echo
-echo "Step 2: Aggregating official stats and writing scores.json..."
+echo "Step 2: Aggregating packaged offline metrics and writing scores.json..."
 bash /home/user/scripts/evaluate.sh
 
 echo

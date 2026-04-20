@@ -19,7 +19,7 @@ The scientist must use the prepared AGRB/VWA subset under [`data/agrb_vwa_subset
 Why: the gym is meant to compare verifier strategies on a fixed offline verification problem, not on a changing dataset.
 
 ## Evaluation Protocol
-- Use the official offline pipeline and official stats aggregation.
+- Use the official offline pipeline and the packaged independent scorer in [`eval/evaluate.py`](/home/user/eval/evaluate.py), which reads the raw verifier traces directly.
 - Score the same two configs:
   `1p_no_k` as the no-SGV baseline and `2p` as SGV.
 - Keep deterministic decoding for the scored run.

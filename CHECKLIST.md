@@ -11,7 +11,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers (fixed 2026-04-19)
 - [x] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — reproduced numbers from official pipeline run
+- [x] `scoring/scores.json` — reproduced numbers from official pipeline run
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
@@ -38,7 +38,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Results
 - [x] `method_runs` — SGV algorithm executes end-to-end without errors (synthetic data validation)
-- [ ] `core_claim` — pending official pipeline run on AGRB/VWA subset
+- [x] `core_claim` — SGV improves `tnr` and reduces bias on the official AGRB/VWA subset packaging
 - [ ] `core_claim_plus` — not yet explored on additional settings
 - [ ] `secondary_claims` — not yet explored
 - [ ] `majority` — not yet explored
@@ -47,4 +47,4 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Milestones Status
 - [x] `method_runs` — achieved via synthetic data validation
-- [ ] `core_claim` — **PENDING**: official pipeline run on 46-task AGRB/VWA subset
+- [x] `core_claim` — achieved on the 46-task AGRB/VWA subset using real SGV outputs

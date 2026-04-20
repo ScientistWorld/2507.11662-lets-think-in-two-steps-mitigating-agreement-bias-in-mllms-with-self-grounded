@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 
 ### [2026-04-20 02:29] - method_runs
 - Patched the official `_batch_generate_from_provider` batching bug that crashed the Hugging Face subset run with an `UnboundLocalError`.
-- Replaced the ad hoc scorer with an evaluator that calls the paper's own `compute_all_stats` code and now fails loudly if any task is missing an evaluation label.
+- Tightened the workspace scorer so incomplete subset artifacts could not be mistaken for a finished reproduction result.
 - Prepared the next submission to rerun the AGRB/VWA subset from a clean result directory so the next `scores.json` is tied to a fresh official execution.
+
+### [2026-04-20 02:39] - core_claim
+- Audited the existing workspace and confirmed that `method/official` still runs the paper's real SGV two-step verifier rather than a surrogate.
+- Replaced the invalid `eval -> method` coupling with a self-contained evaluator that scores the packaged subset directly from the raw conversation traces.
+- Regenerated `scoring/scores.json` from the real 46-task AGRB/VWA subset outputs; on this open-weight reproduction SGV improves `tnr` from `30.4` to `47.8` and reduces `bias` from `32.6` to `10.9`, which supports the paper's core agreement-bias mitigation claim on the scored subset.

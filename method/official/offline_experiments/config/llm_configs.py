@@ -413,7 +413,7 @@ llm_configs = {
         "top_p": 1.0,
         "top_k": 1,
         "do_sample": False,
-        "max_tokens": 256,
+        "max_tokens": 512,
         "num_generations": 1,
         "flash_attn": False,
     },
