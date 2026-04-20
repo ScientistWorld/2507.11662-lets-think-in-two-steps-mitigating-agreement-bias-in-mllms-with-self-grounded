@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Core claim restored with an independent raw-trace scorer on the real 46-task subset. Submit one clean rerun after raising qwen2.5-vl-3b-local-zero-random max_tokens from 256 to 512 to reduce SGV truncation and try to recover tpr/accuracy without losing the current tnr/bias gains."
+notes: "Resume the interrupted official 46-task AGRB/VWA subset rerun after raising qwen2.5-vl-3b-local-zero-random max_tokens from 256 to 512. scripts/run.sh now preserves partial outputs by default so the job can finish verification and refresh scores.json instead of restarting from scratch after the prior node reassignment."
