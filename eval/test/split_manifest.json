@@ -1,0 +1,30 @@
+{
+  "split": "test",
+  "style": "fixed 50/50 split stratified by domain and gold_score with seed 192",
+  "domain_task_ids": [
+    "classifieds_visualwebarena.resized.141",
+    "classifieds_visualwebarena.resized.159",
+    "classifieds_visualwebarena.resized.172",
+    "classifieds_visualwebarena.resized.223",
+    "classifieds_visualwebarena.resized.27",
+    "classifieds_visualwebarena.resized.28",
+    "classifieds_visualwebarena.resized.52",
+    "classifieds_visualwebarena.resized.76",
+    "classifieds_visualwebarena.resized.88",
+    "classifieds_visualwebarena.resized.91",
+    "classifieds_visualwebarena.resized.93",
+    "reddit_visualwebarena.resized.293",
+    "reddit_visualwebarena.resized.299",
+    "reddit_visualwebarena.resized.303",
+    "reddit_visualwebarena.resized.311",
+    "reddit_visualwebarena.resized.332",
+    "reddit_visualwebarena.resized.367",
+    "reddit_visualwebarena.resized.389",
+    "reddit_visualwebarena.resized.423",
+    "shopping_visualwebarena.resized.455",
+    "shopping_visualwebarena.resized.525",
+    "shopping_visualwebarena.resized.601",
+    "shopping_visualwebarena.resized.608",
+    "shopping_visualwebarena.resized.843"
+  ]
+}

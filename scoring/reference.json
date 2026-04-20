@@ -9,7 +9,19 @@
         "tpr": {"higher_is_better": true, "coefficient": 0.5, "unit": "%"},
         "tnr": {"higher_is_better": true, "coefficient": 1.5, "unit": "%"},
         "bias": {"higher_is_better": false, "coefficient": -1.0, "unit": "%"},
-        "dskew": {"higher_is_better": false, "coefficient": -0.5, "unit": "%"}
+        "dskew": {"higher_is_better": false, "coefficient": -0.5, "unit": "%"},
+        "macro_domain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean accuracy across classifieds, reddit, and shopping so improvements cannot come only from the largest domain.",
+          "unit": "%"
+        },
+        "macro_domain_tnr": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Mean true-negative rate across the three VisualWebArena domains, emphasizing failure detection that generalizes across domains.",
+          "unit": "%"
+        }
       },
       "results": {
         "gemini_2.5_flash_no_sgv": {

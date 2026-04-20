@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 63.6,
+          "tpr": 100.0,
+          "tnr": 27.3,
+          "bias": 36.4,
+          "dskew": 36.4,
+          "macro_domain_accuracy": 67.1,
+          "macro_domain_tnr": 33.3
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 72.7,
+          "tpr": 81.8,
+          "tnr": 63.6,
+          "bias": 9.1,
+          "dskew": 3.4,
+          "macro_domain_accuracy": 72.4,
+          "macro_domain_tnr": 61.7
+        }
+      }
+    }
+  }
+}

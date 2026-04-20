@@ -2,5 +2,5 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
-milestone: core_claim_plus
-notes: "Finished the clean 46-task official subset rerun. scores.json now contains the validated aggregate SGV result (accuracy 71.7, tnr 60.9, bias 10.9, dskew 4.8 versus baseline 63.0/30.4/32.6/30.0), and scoring/domain_scores.json preserves the additional classifieds/reddit/shopping diagnostics from the same completed traces."
+gpus: 0
+notes: "Fixed 22/24 train-test split stratified by domain and gold label; 7 metrics per slice (existing 5 plus macro_domain_accuracy and macro_domain_tnr); SGV stays close across slices with accuracy 72.7->70.8, tnr 63.6->58.3, and macro_domain_tnr 61.7->56.1."
