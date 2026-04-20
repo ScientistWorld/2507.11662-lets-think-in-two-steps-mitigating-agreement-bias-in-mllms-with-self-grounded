@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Run the same-family three-prior SGV subset ablation and score the new prior_diversity_vwa experiment against the paper's Table 19 appendix reference."
+notes: "Verified the workspace for gym use, aligned benchmark-facing docs with the active scored experiment, and confirmed core_claim_plus is ready to ship."

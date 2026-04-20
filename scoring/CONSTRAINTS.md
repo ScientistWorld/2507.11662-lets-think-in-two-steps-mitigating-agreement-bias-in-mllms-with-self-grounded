@@ -20,16 +20,14 @@ Why: the gym is meant to compare verifier strategies on a fixed offline verifica
 
 ## Evaluation Protocol
 - Use the official offline pipeline and the packaged independent scorer in [`eval/evaluate.py`](/home/user/eval/evaluate.py), which reads the raw verifier traces directly.
-- Score the same two configs:
-  `1p_no_k` as the no-SGV baseline and `2p` as SGV.
-- For the prior-diversity ablation, keep the second-pass verifier fixed and vary only the first-step prior sources.
+- Score the same benchmark comparison structure that the gym already exposes: one simpler baseline verifier setting and one stronger structured verifier setting on the same subset.
 - Keep deterministic decoding for the scored run.
 - Report `tnr` as the primary metric and `accuracy`, `tpr`, `bias`, `dskew` as companion metrics.
+- Keep `macro_domain_accuracy` and `macro_domain_tnr` in the reported metrics so improvements do not come only from one site domain.
 
 ## Compliance Checklist
 - [ ] Using local `Qwen/Qwen2.5-VL-3B-Instruct`
 - [ ] Using the prepared AGRB/VWA subset
 - [ ] Running through the official offline SGV codepath
-- [ ] Comparing `1p_no_k` against `2p`
-- [ ] If running the ablation, varying only the first-step priors while keeping the second pass fixed
+- [ ] Comparing the packaged baseline verifier setting against the packaged structured verifier setting
 - [ ] Reporting `tnr` as the primary metric

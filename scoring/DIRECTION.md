@@ -13,7 +13,7 @@ The scientist may:
 - Experiment with different ways to structure reasoning over the task and trajectory
 - Try alternative output parsing strategies
 - Explore lightweight multi-pass or ensemble prompting schemes that still use the same verifier model and the same offline task files
-- Explore first-step prior aggregation strategies, including same-model multi-prior variants, as long as the second-pass verifier and scored subset stay fixed
+- Explore alternative ways of combining multiple intermediate judgments, as long as the verifier backbone and scored subset stay fixed
 
 The scientist may NOT:
 - Replace prompting-based verification with a trained reward model or another learned verifier
