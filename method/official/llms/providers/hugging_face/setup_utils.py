@@ -1,5 +1,6 @@
 """Helpers for setting up Hugging Face models."""
 
+import os
 import re
 from typing import Any, Dict, Union
 
