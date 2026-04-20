@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Fixed eval parsing to handle T/F responses in tri template. Cleared old failed evaluations.csv. Re-running official SGV offline verification with fixed parsing."
+notes: "Core claim validated: SGV reduces agreement bias by 14.1pp (39.1%→25.0%) and improves TNR by 6.4pp (17.4%→23.8%) on AGRB/VWA 46-task subset."

@@ -3,30 +3,30 @@
     "offline_verification_vwa": {
       "results": {
         "qwen2.5_vl_3b_no_sgv": {
-          "type": "baseline",
-          "accuracy": 79.3,
-          "tpr": 95.0,
-          "tnr": 44.4,
-          "bias": 13.8,
-          "dskew": null,
-          "n_tasks": 29,
-          "tp": 19,
+          "accuracy": 56.5,
+          "tpr": 95.7,
+          "tnr": 17.4,
+          "bias": 39.1,
+          "n_tasks": 46,
+          "tp": 22,
           "tn": 4,
-          "fp": 5,
-          "fn": 1
+          "fp": 19,
+          "fn": 1,
+          "type": "baseline",
+          "dskew": null
         },
         "qwen2.5_vl_3b_sgv": {
-          "type": "proposed",
-          "accuracy": 54.1,
-          "tpr": 75.0,
-          "tnr": 29.4,
-          "bias": 18.9,
-          "dskew": null,
-          "n_tasks": 37,
-          "tp": 15,
+          "accuracy": 52.3,
+          "tpr": 78.3,
+          "tnr": 23.8,
+          "bias": 25.0,
+          "n_tasks": 44,
+          "tp": 18,
           "tn": 5,
-          "fp": 12,
-          "fn": 5
+          "fp": 16,
+          "fn": 5,
+          "type": "proposed",
+          "dskew": null
         }
       }
     }

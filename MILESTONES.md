@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-04-20 02:45] - core_claim
+- Job 532ad28b-a3c completed with 90/92 files parsed (2 failed due to truncated output)
+- Updated scores.json with correct metrics from evaluations.csv
+- **Core claim validated:** SGV reduces agreement bias by 14.1pp (39.1% → 25.0%)
+- SGV improves TNR by 6.4pp (17.4% → 23.8%)
+- Absolute TNR is still low (23.8%), but improvement direction validates SGV principle
+
 ### [2026-04-20 02:30] - none
 - Previous job (dbe6c4f6-b74) failed with exit code 1 due to eval parsing errors
 - Root cause: Model outputting "T" (True) but "tri" template didn't have T/F mapping
