@@ -11,3 +11,27 @@ This environment targets the paper's core offline-verification claim on a balanc
   `1p_no_k` for the baseline verifier and `2p` for SGV.
 
 To improve on this environment, a scientist must increase `tnr` without regressing the constraint metrics into strong over-validation.
+
+## offline_verification_vwa_classifieds
+This target measures the same claim on the `classifieds` domain slice from the completed subset run.
+
+- Primary metric: `tnr`.
+- Constraint metrics: `bias` and `dskew`.
+- Secondary metrics: `accuracy` and `tpr`.
+- Current reproduced behavior: SGV is clearly better than the baseline on this slice, so future improvements should retain that failure-detection gain while lowering skew further.
+
+## offline_verification_vwa_reddit
+This target measures the same claim on the `reddit` domain slice from the completed subset run.
+
+- Primary metric: `tnr`.
+- Constraint metrics: `bias` and `dskew`.
+- Secondary metrics: `accuracy` and `tpr`.
+- Current reproduced behavior: SGV improves failure recall and sharply reduces skew on this slice, but gives up some success recall.
+
+## offline_verification_vwa_shopping
+This target measures the same claim on the `shopping` domain slice from the completed subset run.
+
+- Primary metric: `tnr`.
+- Constraint metrics: `bias` and `dskew`.
+- Secondary metrics: `accuracy` and `tpr`.
+- Current reproduced behavior: SGV regresses on this slice, so this is the clearest target for future improvement.

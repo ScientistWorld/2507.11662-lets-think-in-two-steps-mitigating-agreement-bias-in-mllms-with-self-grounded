@@ -138,6 +138,7 @@ def read_method_predictions(
         label = _extract_eval_label(trace_path.read_text(encoding="utf-8", errors="ignore"))
         parsed_rows.append(
             {
+                "domain": domain,
                 "domain_task_id": f"{domain}_{task_id}",
                 "gold_score": int(row["gold_score"]),
                 "eval_label": label,
@@ -190,21 +191,41 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
     }
 
 
+def group_rows_by_domain(parsed_rows: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
+    grouped: dict[str, list[dict[str, object]]] = {}
+    for row in parsed_rows:
+        grouped.setdefault(str(row["domain"]), []).append(row)
+    return grouped
+
+
 def main() -> None:
     args = parse_args()
     gold_rows = load_gold_rows(args.gold_csv)
 
-    results: dict[str, dict[str, float]] = {}
+    parsed_by_method: dict[str, list[dict[str, object]]] = {}
     for method_name, method_dirname in METHOD_DIRS.items():
-        parsed_rows = read_method_predictions(gold_rows, args.results_root, method_dirname)
-        results[method_name] = compute_metrics(parsed_rows)
+        parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
 
-    output = {
-        "experiments": {
-            "offline_verification_vwa": {
-                "results": results,
+    experiments: dict[str, dict[str, dict[str, float]]] = {
+        "offline_verification_vwa": {
+            "results": {
+                method_name: compute_metrics(parsed_rows)
+                for method_name, parsed_rows in parsed_by_method.items()
             }
         }
+    }
+
+    domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
+    for domain in domains:
+        experiments[f"offline_verification_vwa_{domain}"] = {
+            "results": {
+                method_name: compute_metrics(group_rows_by_domain(parsed_rows)[domain])
+                for method_name, parsed_rows in parsed_by_method.items()
+            }
+        }
+
+    output = {
+        "experiments": experiments
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

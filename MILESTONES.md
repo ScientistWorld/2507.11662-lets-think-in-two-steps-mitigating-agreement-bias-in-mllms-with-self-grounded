@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -26,3 +26,8 @@
 - Reviewed the follow-up `max_tokens=512` rerun logs and confirmed the job was orphaned by cluster reassignment after completing the full SGV first pass and starting verification, with no new model-side failure.
 - Patched `scripts/run.sh` so retries resume from partial official outputs by default instead of deleting the entire result directory, preserving progress after infrastructure interruptions.
 - Prepared the next submission to finish the interrupted rerun and refresh the scored subset metrics from a cleaner non-truncated execution.
+
+### [2026-04-20 03:16] - core_claim_plus
+- Finished the resumed `max_tokens=512` official subset rerun successfully and refreshed `scoring/scores.json` from the completed traces.
+- The aggregate subset result now supports the paper's claim more clearly: SGV improves `accuracy` from `63.0` to `71.7`, improves `tnr` from `30.4` to `60.9`, and reduces `bias` from `32.6` to `10.9`.
+- Extended the evaluator to emit three additional scored settings from the same completed run (`classifieds`, `reddit`, `shopping`), which shows the SGV effect reproduces on two domain slices and fails on one, giving future agents a richer optimization target.

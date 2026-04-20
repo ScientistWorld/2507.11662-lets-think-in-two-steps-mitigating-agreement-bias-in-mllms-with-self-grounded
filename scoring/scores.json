@@ -17,6 +17,60 @@
           "dskew": 4.8
         }
       }
+    },
+    "offline_verification_vwa_classifieds": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 52.4,
+          "tpr": 90.9,
+          "tnr": 10.0,
+          "bias": 38.1,
+          "dskew": 33.3
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 76.2,
+          "tpr": 90.9,
+          "tnr": 60.0,
+          "bias": 14.3,
+          "dskew": 9.3
+        }
+      }
+    },
+    "offline_verification_vwa_reddit": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 66.7,
+          "tpr": 100.0,
+          "tnr": 37.5,
+          "bias": 33.3,
+          "dskew": 33.3
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 66.7,
+          "tpr": 57.1,
+          "tnr": 75.0,
+          "bias": -6.7,
+          "dskew": 1.6
+        }
+      }
+    },
+    "offline_verification_vwa_shopping": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 80.0,
+          "tpr": 100.0,
+          "tnr": 60.0,
+          "bias": 20.0,
+          "dskew": 20.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 70.0,
+          "tpr": 100.0,
+          "tnr": 40.0,
+          "bias": 30.0,
+          "dskew": 30.0
+        }
+      }
     }
   }
 }

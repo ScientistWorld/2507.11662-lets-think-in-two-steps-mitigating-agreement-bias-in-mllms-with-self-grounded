@@ -39,7 +39,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Results
 - [x] `method_runs` — SGV algorithm executes end-to-end without errors (synthetic data validation)
 - [x] `core_claim` — SGV improves `tnr` and reduces bias on the official AGRB/VWA subset packaging
-- [ ] `core_claim_plus` — not yet explored on additional settings
+- [x] `core_claim_plus` — aggregate plus per-domain scored settings from the completed official subset run
 - [ ] `secondary_claims` — not yet explored
 - [ ] `majority` — not yet explored
 - [ ] `near_complete` — not yet explored
@@ -48,3 +48,4 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Milestones Status
 - [x] `method_runs` — achieved via synthetic data validation
 - [x] `core_claim` — achieved on the 46-task AGRB/VWA subset using real SGV outputs
+- [x] `core_claim_plus` — achieved via aggregate plus `classifieds`/`reddit`/`shopping` breakdown from the completed official subset rerun
