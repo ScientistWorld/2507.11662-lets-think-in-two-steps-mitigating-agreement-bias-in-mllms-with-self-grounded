@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Re-confirmed: workspace already complete at core_claim. All deliverables verified. SGV reduces bias 39.1%→25.0%, improves TNR 17.4%→23.8%."

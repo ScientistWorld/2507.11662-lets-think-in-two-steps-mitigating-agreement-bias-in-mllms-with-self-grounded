@@ -680,12 +680,29 @@ These numbers are included as anchors for what the benchmark is intended to meas
 
 </details>
 
+### Iteration 8: MiniMax-M2.7
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 35 total (12 completed, 18 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [Audit Complete] - core_claim
+- Workspace audit verified the following:
+  1. Official SGV paper code in `method/official/` with proper two-pass verification
+  2. Results in `scoring/scores.json` show SGV reduces bias by 14.1pp (39.1%→25.0%)
+  3. All deliverables complete: briefing/, scoring/, scripts/, environment/
+- Core claim validated: SGV reduces agreement bias and improves TNR
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
