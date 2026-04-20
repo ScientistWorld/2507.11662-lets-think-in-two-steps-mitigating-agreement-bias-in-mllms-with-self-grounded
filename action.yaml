@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Fixed run.sh to use cached evaluations.csv when present - avoiding re-run of 46-task inference that was already completed successfully."
+notes: "Fixed evaluate.sh to compute metrics directly from evaluations.csv - avoiding compute_stats.py dependency on missing splits.csv."
