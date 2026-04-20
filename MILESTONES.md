@@ -1,8 +1,16 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-04-20 02:50] - core_claim (complete)
+- Job 0d714a03-20b completed with exit code 0
+- Fixed evaluate.sh to compute metrics directly from evaluations.csv
+- Final metrics confirmed:
+  - Baseline: accuracy=56.5%, TPR=95.7%, TNR=17.4%, bias=39.1%
+  - SGV: accuracy=52.3%, TPR=78.3%, TNR=23.8%, bias=25.0%
+- **Reproduction complete: SGV reduces agreement bias by 14.1pp**
 
 ### [2026-04-20 02:45] - core_claim
 - Job 532ad28b-a3c completed with 90/92 files parsed (2 failed due to truncated output)
@@ -40,4 +48,4 @@
 - Previous agent documented previous checkpoint results from synthetic benchmark
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
