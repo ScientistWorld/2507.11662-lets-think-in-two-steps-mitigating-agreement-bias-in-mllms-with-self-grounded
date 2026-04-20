@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Core claim validated: SGV reduces agreement bias by 14.1pp (39.1%→25.0%) and improves TNR by 6.4pp (17.4%→23.8%) on AGRB/VWA 46-task subset."
+notes: "Job orphaned (node reassigned). Re-submitting - scores.json has valid results from prior run showing SGV bias reduction (39.1%→25.0%) and TNR improvement (17.4%→23.8%)."
