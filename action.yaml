@@ -4,4 +4,4 @@
 action: done
 gpus: 0
 milestone: core_claim_plus
-notes: "Audited SGV wiring in method/official for prior generation and verification behavior."
+notes: "Verified the gym package, aligned scores.json with reference metrics, and confirmed core_claim_plus is ready for reuse."
