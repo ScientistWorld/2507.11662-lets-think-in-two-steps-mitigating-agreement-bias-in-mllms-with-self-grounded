@@ -4,7 +4,12 @@
 
 ## Progress Log
 
-### [2026-04-20 02:00] - none
+### [2026-04-20 02:15] - none
+- Previous job failed with NameError: name 'os' is not defined
+- Fix: Added missing `import os` to setup_utils.py
+- Re-submitting GPU job with fix applied
+
+### [2026-04-20 02:00] - none (incomplete)
 - Previous job failed with model loading error
 - Root cause: setup_utils.py tried to fetch from HuggingFace for local paths
 - Fix: Updated get_attr_from_hf() to check for local paths first
