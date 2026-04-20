@@ -10,11 +10,11 @@
           "dskew": 30.0
         },
         "gemini_2.5_flash_sgv": {
-          "accuracy": 58.7,
-          "tpr": 69.6,
-          "tnr": 47.8,
+          "accuracy": 71.7,
+          "tpr": 82.6,
+          "tnr": 60.9,
           "bias": 10.9,
-          "dskew": 3.5
+          "dskew": 4.8
         }
       }
     }
