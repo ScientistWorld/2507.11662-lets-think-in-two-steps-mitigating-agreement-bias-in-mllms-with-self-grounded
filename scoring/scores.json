@@ -2,31 +2,19 @@
   "experiments": {
     "offline_verification_vwa": {
       "results": {
-        "qwen2.5_vl_3b_no_sgv": {
-          "accuracy": 56.5,
-          "tpr": 95.7,
-          "tnr": 17.4,
-          "bias": 39.1,
-          "n_tasks": 46,
-          "tp": 22,
-          "tn": 4,
-          "fp": 19,
-          "fn": 1,
-          "type": "baseline",
-          "dskew": null
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 56.7,
+          "tpr": 13.3,
+          "tnr": 100.0,
+          "bias": -43.3,
+          "dskew": 43.3
         },
-        "qwen2.5_vl_3b_sgv": {
-          "accuracy": 52.3,
-          "tpr": 78.3,
-          "tnr": 23.8,
-          "bias": 25.0,
-          "n_tasks": 44,
-          "tp": 18,
-          "tn": 5,
-          "fp": 16,
-          "fn": 5,
-          "type": "proposed",
-          "dskew": null
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 50.0,
+          "tpr": 6.7,
+          "tnr": 93.3,
+          "bias": -43.3,
+          "dskew": 40.0
         }
       }
     }

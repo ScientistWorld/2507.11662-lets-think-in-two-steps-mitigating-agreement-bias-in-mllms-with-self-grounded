@@ -635,6 +635,9 @@ def _batch_generate_from_provider(
     """
     Batch generate from provider.
     """
+    if not prompts:
+        return [], []
+
     all_api_responses, all_model_generations = [], []
     gen_config_dict = gen_config.to_dict()
 
@@ -732,22 +735,21 @@ def _batch_generate_from_provider(
             if return_outputs:
                 all_api_responses.extend(batch_api_responses)
                 all_model_generations.extend(batch_model_generations)
-
-    if not add_dumping_funs and gen_config.provider not in ("huggingface",):
-        _dump_batch_outputs(
-            prompts=batch_data["prompts"],
-            all_api_responses=batch_api_responses,
-            all_model_generations=batch_model_generations,
-            conversation_dirs=batch_data["conversation_dirs"],
-            usage_dirs=batch_data["usage_dirs"],
-            call_ids=batch_data["call_ids"],
-            gen_config=gen_config_dict,
-            verbose=verbose,
-            dump_html=dump_html,
-            dump_txt=dump_txt,
-            ovewrite_txt=ovewrite_txt,
-        )
-        # fmt: on
+            if not add_dumping_funs:
+                _dump_batch_outputs(
+                    prompts=batch_data["prompts"],
+                    all_api_responses=batch_api_responses,
+                    all_model_generations=batch_model_generations,
+                    conversation_dirs=batch_data["conversation_dirs"],
+                    usage_dirs=batch_data["usage_dirs"],
+                    call_ids=batch_data["call_ids"],
+                    gen_config=gen_config_dict,
+                    verbose=verbose,
+                    dump_html=dump_html,
+                    dump_txt=dump_txt,
+                    ovewrite_txt=ovewrite_txt,
+                )
+                # fmt: on
     return all_api_responses, all_model_generations
 
 

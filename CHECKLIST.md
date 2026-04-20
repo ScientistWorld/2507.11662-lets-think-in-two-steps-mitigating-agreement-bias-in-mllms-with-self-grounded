@@ -10,7 +10,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers (fixed 2026-04-19)
-- [ ] Workspace validated via `python validate.py`
+- [x] Workspace validated via `python validate.py`
 - [ ] `scoring/scores.json` — reproduced numbers from official pipeline run
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
