@@ -486,12 +486,17 @@ def batch_generate_from_huggingface(
             _all_api_responses = [_response_dict] * len(_all_model_messages)
 
         all_api_responses, all_model_messages = [], []
-        for msgs, responses in zip(_all_model_messages, _all_api_responses):
-            model_messages = convert_generations(msgs, gen_config.engine)
+        for i, (raw_output, responses) in enumerate(zip(_all_model_messages, _all_api_responses)):
+            model_messages = convert_generations(raw_output, gen_config.engine)
 
             if model_messages:
                 all_model_messages.append(model_messages)
                 all_api_responses.append(responses)
+                # Dump conversation and usage for automodel path
+                if dump_conversation_funs and i < len(dump_conversation_funs) and dump_conversation_funs[i]:
+                    dump_conversation_funs[i](messages_list[i], model_messages, provider_gen_config)
+                if dump_usage_funs and i < len(dump_usage_funs) and dump_usage_funs[i]:
+                    dump_usage_funs[i]([_response_dict], provider_gen_config)
             else:
                 logger.warning("No generations returned from API call; breaking out of loop.")
                 break

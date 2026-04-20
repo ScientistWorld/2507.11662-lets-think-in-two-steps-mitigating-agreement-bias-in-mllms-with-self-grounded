@@ -638,7 +638,7 @@ def _batch_generate_from_provider(
     all_api_responses, all_model_generations = [], []
     gen_config_dict = gen_config.to_dict()
 
-    if gen_config.provider == "openai" or (gen_config.engine == "openai") or gen_config.provider == "google":
+    if gen_config.provider == "openai" or (gen_config.engine == "openai") or gen_config.provider == "google" or gen_config.provider == "huggingface":
         add_dumping_funs = True
     else:
         add_dumping_funs = False

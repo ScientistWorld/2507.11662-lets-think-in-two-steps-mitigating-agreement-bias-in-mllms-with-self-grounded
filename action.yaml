@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed UnboundLocalError in llm_utils.py:736. Previous job c315a513-63a ran old code, got -9 after all 100 batches failed. Fix in place. Resubmitting."
+notes: "Pushing forward. Fixed conversation dumping bug in hf_utils.py:489-502 - was passing wrong arg (raw_output instead of messages_list[i]), and wrong response format for usage. Also: add_dumping_funs=True for huggingface, huggingface guard in _dump_batch_outputs. These 3 fixes should enable first-pass conversations to be written to disk, allowing verify step to find cached k-prompt responses, and compute_stats to produce consolidated_stats.csv."
