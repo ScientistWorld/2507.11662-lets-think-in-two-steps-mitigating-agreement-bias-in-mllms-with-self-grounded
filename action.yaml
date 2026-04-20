@@ -3,4 +3,5 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 gpus: 0
-notes: "Audited fresh-clone packaging, verified public model/AGRB asset URLs, and made scripts/download.sh re-fetch missing model files instead of trusting a partial cache."
+milestone: core_claim_plus
+notes: "Audited SGV wiring in method/official for prior generation and verification behavior."

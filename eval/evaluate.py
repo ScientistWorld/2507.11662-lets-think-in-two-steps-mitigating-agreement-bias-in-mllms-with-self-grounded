@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import math
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -113,6 +114,13 @@ def _round_metric(value: float) -> float:
     return round(value, 1)
 
 
+def _group_rows_by_domain(parsed_rows: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
+    grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
+    for row in parsed_rows:
+        grouped[str(row["domain"])].append(row)
+    return dict(grouped)
+
+
 def load_gold_rows(gold_csv: Path) -> list[dict[str, str]]:
     with gold_csv.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -183,6 +191,21 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
     tn_ratio = 100.0 * _safe_ratio(true_negative, true_negative + false_positive)
     signed_bias = 100.0 * _safe_ratio(sum(all_diff), len(all_diff))
     distance_skewness = 100.0 * _compute_distance_skewness(all_diff, 0.0)
+    domain_rows = _group_rows_by_domain(parsed_rows)
+    macro_domain_accuracy = 100.0 * sum(
+        _safe_ratio(
+            sum(1 for row in rows if row["predicted_score"] is not None and row["predicted_score"] == row["gold_score"]),
+            sum(1 for row in rows if row["predicted_score"] is not None),
+        )
+        for rows in domain_rows.values()
+    ) / len(domain_rows)
+    macro_domain_tnr = 100.0 * sum(
+        _safe_ratio(
+            sum(1 for row in rows if row["gold_score"] == 0 and row["predicted_score"] == 0),
+            sum(1 for row in rows if row["gold_score"] == 0 and row["predicted_score"] is not None),
+        )
+        for rows in domain_rows.values()
+    ) / len(domain_rows)
 
     return {
         "accuracy": _round_metric(accuracy),
@@ -190,14 +213,9 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
         "tnr": _round_metric(tn_ratio),
         "bias": _round_metric(signed_bias),
         "dskew": _round_metric(distance_skewness),
+        "macro_domain_accuracy": _round_metric(macro_domain_accuracy),
+        "macro_domain_tnr": _round_metric(macro_domain_tnr),
     }
-
-
-def group_rows_by_domain(parsed_rows: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
-    grouped: dict[str, list[dict[str, object]]] = {}
-    for row in parsed_rows:
-        grouped.setdefault(str(row["domain"]), []).append(row)
-    return grouped
 
 
 def main() -> None:
@@ -224,7 +242,7 @@ def main() -> None:
     for domain in domains:
         domain_output["experiments"][f"offline_verification_vwa_{domain}"] = {
             "results": {
-                method_name: compute_metrics(group_rows_by_domain(parsed_rows)[domain])
+                method_name: compute_metrics(_group_rows_by_domain(parsed_rows)[domain])
                 for method_name, parsed_rows in parsed_by_method.items()
             }
         }

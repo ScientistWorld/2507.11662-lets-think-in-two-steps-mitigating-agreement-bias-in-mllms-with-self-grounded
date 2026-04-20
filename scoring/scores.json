@@ -7,14 +7,18 @@
           "tpr": 95.7,
           "tnr": 30.4,
           "bias": 32.6,
-          "dskew": 30.0
+          "dskew": 30.0,
+          "macro_domain_accuracy": 66.3,
+          "macro_domain_tnr": 35.8
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 71.7,
           "tpr": 82.6,
           "tnr": 60.9,
           "bias": 10.9,
-          "dskew": 4.8
+          "dskew": 4.8,
+          "macro_domain_accuracy": 71.0,
+          "macro_domain_tnr": 58.3
         }
       }
     }
