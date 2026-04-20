@@ -11,7 +11,7 @@
 - Added [`data/prepare_agrb_subset.py`](/home/user/data/prepare_agrb_subset.py) to rewrite the official AGRB CSV paths for local use and download the exact trajectory JSONs plus screenshots needed for the subset run.
 - Downloaded the full scored 46-task AGRB/VWA subset assets into [`data/downloads/agrb`](/home/user/data/downloads/agrb).
 - Replaced the gym evaluator with [`eval/evaluate.py`](/home/user/eval/evaluate.py), which now scores the packaged subset directly from the raw conversation traces without importing from `method/`.
-- Updated [`scripts/run.sh`](/home/user/scripts/run.sh) so the next submitted job always removes stale subset artifacts and reruns the official SGV config from a clean result directory.
+- Updated [`scripts/run.sh`](/home/user/scripts/run.sh) so the default submitted job resumes partial subset artifacts after interruptions, with an explicit `CLEAN_RUN=1` escape hatch for intentional fresh reruns.
 - Raised the local `qwen2.5-vl-3b-local-zero-random` generation cap from `256` to `512` tokens after auditing the subset traces and confirming that the old cap truncated many SGV prior generations and two final SGV verdicts.
 - `python validate.py` now passes on the packaged workspace.
 
@@ -28,11 +28,12 @@
   and SGV `58.7/69.6/47.8/10.9/3.5`
   for `accuracy/tpr/tnr/bias/dskew`.
 - These numbers do not match the paper's accuracy gains, but they do reproduce the main bias-mitigation direction on this open-weight substitute setting: SGV raises failure recall (`tnr`) and strongly reduces both `bias` and `dskew`.
+- A follow-up clean rerun with the verifier cap raised from `256` to `512` finished the full first pass and started verification before the cluster orphaned the job; the rerun therefore produced additional valid partial artifacts but not yet a refreshed full `scores.json`.
 
 ## What Remains
 
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
-- Rerun the clean official subset job with the raised `max_tokens=512` cap and refresh `scoring/scores.json` from that cleaner execution.
+- Resume the interrupted official subset job with the raised `max_tokens=512` cap and refresh `scoring/scores.json` from the completed rerun.
 - If the rerun improves `tpr` and `accuracy` while preserving the current `tnr`/bias gains, extend the milestone beyond `core_claim`.
 
 ## Issues Encountered
@@ -41,6 +42,7 @@
 2. The full paper evaluation is too large for the current budget, so I narrowed the first faithful run to a balanced 46-task AGRB/VWA subset while preserving the paper's actual SGV computation.
 3. The last official subset attempt crashed inside the released batching code because `_batch_generate_from_provider` referenced branch-local variables after the Hugging Face path returned.
 4. The first completed subset run used `max_tokens=256` for the local Qwen verifier, which truncated many SGV prior generations and clipped two final SGV verdicts mid-output.
+5. The latest `max_tokens=512` rerun was interrupted by cluster orchestration after the first pass and part of verification completed; this was not a method failure, so the job entrypoint now preserves partial outputs and resumes instead of deleting them.
 
 ## Deviations from Paper
 

@@ -25,12 +25,16 @@ fi
 
 echo "[1/2] Checking/Generating evaluation results..."
 RESULT_DIR="/home/user/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random"
-if [ -d "$RESULT_DIR" ]; then
-    echo "Removing stale subset results from $RESULT_DIR"
+if [ "${CLEAN_RUN:-0}" = "1" ] && [ -d "$RESULT_DIR" ]; then
+    echo "CLEAN_RUN=1, removing existing subset results from $RESULT_DIR"
     rm -rf "$RESULT_DIR"
+elif [ -d "$RESULT_DIR" ]; then
+    echo "Resuming from any existing partial subset results in $RESULT_DIR"
+else
+    echo "No prior subset results found. Starting from an empty result directory."
 fi
 
-echo "Running official SGV offline config from a clean result directory..."
+echo "Running official SGV offline config..."
 bash /home/user/scripts/method.sh
 
 echo "[2/2] Aggregating stats into scoring/scores.json..."

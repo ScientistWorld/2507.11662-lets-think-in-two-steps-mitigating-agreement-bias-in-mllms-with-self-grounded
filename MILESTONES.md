@@ -21,3 +21,8 @@
 - Audited the existing workspace and confirmed that `method/official` still runs the paper's real SGV two-step verifier rather than a surrogate.
 - Replaced the invalid `eval -> method` coupling with a self-contained evaluator that scores the packaged subset directly from the raw conversation traces.
 - Regenerated `scoring/scores.json` from the real 46-task AGRB/VWA subset outputs; on this open-weight reproduction SGV improves `tnr` from `30.4` to `47.8` and reduces `bias` from `32.6` to `10.9`, which supports the paper's core agreement-bias mitigation claim on the scored subset.
+
+### [2026-04-20 03:02] - core_claim
+- Reviewed the follow-up `max_tokens=512` rerun logs and confirmed the job was orphaned by cluster reassignment after completing the full SGV first pass and starting verification, with no new model-side failure.
+- Patched `scripts/run.sh` so retries resume from partial official outputs by default instead of deleting the entire result directory, preserving progress after infrastructure interruptions.
+- Prepared the next submission to finish the interrupted rerun and refresh the scored subset metrics from a cleaner non-truncated execution.
