@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Resume the interrupted official 46-task AGRB/VWA subset rerun after raising qwen2.5-vl-3b-local-zero-random max_tokens from 256 to 512. scripts/run.sh now preserves partial outputs by default so the job can finish verification and refresh scores.json instead of restarting from scratch after the prior node reassignment."
+action: done
+milestone: core_claim_plus
+notes: "Finished the clean 46-task official subset rerun. scores.json now contains the validated aggregate SGV result (accuracy 71.7, tnr 60.9, bias 10.9, dskew 4.8 versus baseline 63.0/30.4/32.6/30.0), and scoring/domain_scores.json preserves the additional classifieds/reddit/shopping diagnostics from the same completed traces."
