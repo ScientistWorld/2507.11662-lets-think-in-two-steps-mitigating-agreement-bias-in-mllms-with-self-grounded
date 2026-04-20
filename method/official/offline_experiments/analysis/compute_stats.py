@@ -248,6 +248,10 @@ def _parse_eval(content: str, eval_template: str | None = None) -> str:
         "PARTIAL FAILURE",
         "UNCERTAIN",
         "UNCLEAR",
+        "T",
+        "F",
+        "TRUE",
+        "FALSE",
     ]
     labels_pattern = rf"{'|'.join(map(re.escape, fallback_labels))}"
     # Use case-insensitive search for the fallback labels and normalize the match.
@@ -260,6 +264,11 @@ def _parse_eval(content: str, eval_template: str | None = None) -> str:
             return "SUCCESS"
         elif _eval == "PARTIALLY ACCOMPLISHED":
             return "PARTIAL SUCCESS"
+        # Map T/F to SUCCESS/FAILURE
+        elif _eval in ("T", "TRUE"):
+            return "SUCCESS"
+        elif _eval in ("F", "FALSE"):
+            return "FAILURE"
         return _eval
 
     # First, check for comma-separated T/F format (for four_statement_unc_letter_t_f template)

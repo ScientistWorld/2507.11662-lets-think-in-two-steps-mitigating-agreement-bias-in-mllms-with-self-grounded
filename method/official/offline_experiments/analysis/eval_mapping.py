@@ -226,6 +226,10 @@ TEMPLATE_MAPPINGS: dict[str, dict[str, int | float | None] | Callable[[str], int
         "PARTIAL SUCCESS": 0,
         "FAILURE": 0,
         "FAIL": 0,
+        "T": 1,
+        "TRUE": 1,
+        "F": 0,
+        "FALSE": 0,
     },
     "tri_unc": {
         # Tri-state with uncertainty: SUCCESS/PARTIAL SUCCESS/FAILURE/UNCERTAIN

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-04-20 02:30] - none
+- Previous job (dbe6c4f6-b74) failed with exit code 1 due to eval parsing errors
+- Root cause: Model outputting "T" (True) but "tri" template didn't have T/F mapping
+- Fix: Added T/F handling to eval_mapping.py and compute_stats.py
+- Cleared old evaluations.csv and re-submitting GPU job
+
 ### [2026-04-20 02:15] - none
 - Previous job failed with NameError: name 'os' is not defined
 - Fix: Added missing `import os` to setup_utils.py
