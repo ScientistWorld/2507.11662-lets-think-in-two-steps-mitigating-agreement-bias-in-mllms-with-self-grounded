@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Running official SGV offline verification on 46-task AGRB/VWA subset with Qwen2.5-VL-3B. This will produce scores.json from official consolidated_stats.csv."
+milestone: none
+notes: "Fixed setup_utils.py to handle local model paths. Re-running official SGV offline verification on 46-task AGRB/VWA subset with Qwen2.5-VL-3B."

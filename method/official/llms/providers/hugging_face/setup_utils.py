@@ -29,14 +29,35 @@ def is_bitsandbytes_available() -> bool:
 
 
 def get_attr_from_hf(model_id: str, attr: str) -> Any:
+    # Check if this is a local path first
+    local_config_path = os.path.join(model_id, "config.json") if not model_id.startswith("/") else os.path.join(model_id, "config.json")
+    if os.path.exists(local_config_path) or os.path.exists(model_id):
+        # This is a local path - try to load config directly
+        try:
+            autoconfig = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
+            attr_val = getattr(autoconfig, "quantization_config", None)
+            if attr_val is not None:
+                return attr_val
+            attr_val = getattr(autoconfig, attr, None)
+            if attr_val is not None:
+                return attr_val
+        except Exception:
+            pass
+        return ""
+
     # Try to fetch from auto config
-    autoconfig = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
-    attr_val = getattr(autoconfig, "quantization_config", None)
-    if attr_val is not None:
-        return attr_val
+    try:
+        autoconfig = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
+        attr_val = getattr(autoconfig, "quantization_config", None)
+        if attr_val is not None:
+            return attr_val
+    except Exception:
+        pass
 
     # Try to fetch from config.json hosted on huggingface
-    url = f"https://huggingface.co/{model_id}/resolve/main/config.json"
+    # Normalize model_id for URL (remove leading slash if present)
+    url_model_id = model_id.lstrip("/")
+    url = f"https://huggingface.co/{url_model_id}/resolve/main/config.json"
     try:
         response = requests.get(url)  # type: ignore
         config = response.json()
