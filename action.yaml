@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: pending
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Pushing forward. Fixed conversation dumping bug in hf_utils.py:489-502 - was passing wrong arg (raw_output instead of messages_list[i]), and wrong response format for usage. Also: add_dumping_funs=True for huggingface, huggingface guard in _dump_batch_outputs. These 3 fixes should enable first-pass conversations to be written to disk, allowing verify step to find cached k-prompt responses, and compute_stats to produce consolidated_stats.csv."
+milestone: none
+notes: ""
