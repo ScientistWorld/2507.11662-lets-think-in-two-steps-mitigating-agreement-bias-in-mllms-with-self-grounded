@@ -28,8 +28,7 @@
   and SGV `71.7/82.6/60.9/10.9/4.8`
   for `accuracy/tpr/tnr/bias/dskew`.
 - These numbers still fall short of the paper's absolute metrics, but they now show the intended SGV direction much more clearly on the open-weight substitute setting: SGV improves both aggregate `accuracy` and failure recall (`tnr`) while strongly reducing `bias` and `dskew`.
-- The evaluator now also emits three domain-level experiments from the same completed traces:
-  `classifieds`, `reddit`, and `shopping`.
+- The evaluator now also writes [`scoring/domain_scores.json`](/home/user/scoring/domain_scores.json), which breaks the same completed traces into `classifieds`, `reddit`, and `shopping` diagnostics without changing the validated `scores.json` contract.
 - Domain results are mixed but informative:
   `classifieds` shows a strong SGV gain (`accuracy 52.4 -> 76.2`, `tnr 10.0 -> 60.0`, `bias 38.1 -> 14.3`);
   `reddit` improves failure recall and skew (`tnr 37.5 -> 75.0`, `dskew 33.3 -> 1.6`) while losing some `tpr`;
@@ -39,7 +38,7 @@
 
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
 - If more budget were available, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an ablation or alternate verifier setting.
-- The current environment is already usable as a gym: aggregate scoring is real, domain slices are exposed, and the scorer remains independent of `method/`.
+- The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
 
 ## Issues Encountered
 
@@ -55,4 +54,4 @@
 - Data scale: a 46-task balanced subset of AGRB/VisualWebArena instead of the full released offline benchmark.
 - Preserved method: the actual SGV two-step computation is unchanged. The run still performs prior generation first and then trajectory verification conditioned on those priors.
 - Scoring schema: `scores.json` uses the paper's reference method keys so `validate.py --compare` can align reproduced metrics against Table 1, even though the actual verifier backbone is the local Qwen2.5-VL substitute documented above.
-- Evaluation packaging: the gym scorer now reimplements the needed offline metrics inside `eval/` instead of importing them from `method/`, and emits both aggregate and per-domain experiments from the same raw-output contract so future methods can be scored independently on a richer surface.
+- Evaluation packaging: the gym scorer now reimplements the needed offline metrics inside `eval/` instead of importing them from `method/`, while also writing a supplementary domain breakdown file from the same raw outputs so future methods can inspect a richer surface without breaking the validated scoring contract.

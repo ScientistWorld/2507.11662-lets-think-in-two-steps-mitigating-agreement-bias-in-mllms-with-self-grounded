@@ -22,6 +22,7 @@ DEFAULT_RESULTS_ROOT = (
     / "method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random"
 )
 DEFAULT_OUTPUT = WORKSPACE / "scoring/scores.json"
+DEFAULT_DOMAIN_OUTPUT = WORKSPACE / "scoring/domain_scores.json"
 
 METHOD_DIRS = {
     "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
@@ -47,6 +48,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gold-csv", type=Path, default=DEFAULT_GOLD_CSV)
     parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--domain-output", type=Path, default=DEFAULT_DOMAIN_OUTPUT)
     return parser.parse_args()
 
 
@@ -206,31 +208,32 @@ def main() -> None:
     for method_name, method_dirname in METHOD_DIRS.items():
         parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
 
-    experiments: dict[str, dict[str, dict[str, float]]] = {
-        "offline_verification_vwa": {
-            "results": {
-                method_name: compute_metrics(parsed_rows)
-                for method_name, parsed_rows in parsed_by_method.items()
+    aggregate_output = {
+        "experiments": {
+            "offline_verification_vwa": {
+                "results": {
+                    method_name: compute_metrics(parsed_rows)
+                    for method_name, parsed_rows in parsed_by_method.items()
+                }
             }
         }
     }
 
     domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
+    domain_output = {"experiments": {}}
     for domain in domains:
-        experiments[f"offline_verification_vwa_{domain}"] = {
+        domain_output["experiments"][f"offline_verification_vwa_{domain}"] = {
             "results": {
                 method_name: compute_metrics(group_rows_by_domain(parsed_rows)[domain])
                 for method_name, parsed_rows in parsed_by_method.items()
             }
         }
 
-    output = {
-        "experiments": experiments
-    }
-
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(output, indent=2))
+    args.output.write_text(json.dumps(aggregate_output, indent=2) + "\n", encoding="utf-8")
+    args.domain_output.parent.mkdir(parents=True, exist_ok=True)
+    args.domain_output.write_text(json.dumps(domain_output, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(aggregate_output, indent=2))
 
 
 if __name__ == "__main__":
