@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Job orphaned (node reassigned). Re-submitting - scores.json has valid results from prior run showing SGV bias reduction (39.1%→25.0%) and TNR improvement (17.4%→23.8%)."
+notes: "Fixed run.sh to use cached evaluations.csv when present - avoiding re-run of 46-task inference that was already completed successfully."

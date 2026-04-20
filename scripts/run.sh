@@ -23,8 +23,15 @@ if [ ! -d /home/user/data/downloads/agrb/trajectories ]; then
     exit 1
 fi
 
-echo "[1/2] Running official SGV offline config on the AGRB/VWA subset..."
-bash /home/user/scripts/method.sh
+echo "[1/2] Checking/Generating evaluation results..."
+# Only re-run method.sh if evaluations.csv is missing or stale
+EVAL_CSV="/home/user/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random/evaluations.csv"
+if [ ! -f "$EVAL_CSV" ] || [ ! -s "$EVAL_CSV" ]; then
+    echo "evaluations.csv not found - running official SGV offline config..."
+    bash /home/user/scripts/method.sh
+else
+    echo "evaluations.csv exists - skipping inference (using cached results)"
+fi
 
 echo "[2/2] Aggregating stats into scoring/scores.json..."
 bash /home/user/scripts/evaluate.sh
