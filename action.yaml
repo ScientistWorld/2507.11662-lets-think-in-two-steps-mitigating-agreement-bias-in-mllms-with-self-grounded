@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim_plus
-notes: "Verified the workspace for gym use, aligned benchmark-facing docs with the active scored experiment, and confirmed core_claim_plus is ready to ship."
+notes: "Replaced hardcoded METHOD_DIRS with dynamic discover_methods(). Future agent variants auto-scored. Deleted stale score stubs. Added DESIGN_NOTES.md."
