@@ -43,3 +43,14 @@
 
 ## Status
 Design complete. Ready for runner iteration.
+
+## Runtime Findings After First Real Run
+
+- The submitted CPU scoring job completed successfully and produced `scoring/scores_train.json` plus `scoring/scores_test.json` from the packaged trace outputs with no evaluator crash.
+- The previous split numbers were not trustworthy: malformed `EVALUATION` blocks in the raw traces were being misread because the old parser accepted any line starting with `T` or `F` as a verdict.
+- After fixing that parser bug and excluding the auxiliary `k_2p_expert` prior-only directory from method enumeration, the train/test split now measures the intended two packaged verifier settings consistently on real compute.
+- Aggregate train vs test remains informative rather than byte-identical:
+  baseline `accuracy/tnr = 86.4/90.9` on train and `75.0/66.7` on test;
+  SGV `68.2/63.6` on train and `70.8/58.3` on test.
+- The held-out split is therefore usable as an anti-shortcut check, but the existing final checkpoint does not contain the `gemini_2.5_flash_sgv_same_family_3priors` result directory, so `prior_diversity_vwa` is only partially populated and is annotated in both score files.
+- Supplementary domain diagnostics remain useful, though `shopping` is saturated for the baseline on train; this saturation does not affect the main aggregate contract because the domain files are diagnostic-only.
