@@ -3,13 +3,13 @@
     "offline_verification_vwa_classifieds": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 54.5,
-          "tpr": 83.3,
-          "tnr": 20.0,
-          "bias": 27.3,
-          "dskew": 19.1,
-          "macro_domain_accuracy": 54.5,
-          "macro_domain_tnr": 20.0
+          "accuracy": 72.7,
+          "tpr": 66.7,
+          "tnr": 80.0,
+          "bias": -9.1,
+          "dskew": 3.4,
+          "macro_domain_accuracy": 72.7,
+          "macro_domain_tnr": 80.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 72.7,
@@ -25,13 +25,13 @@
     "offline_verification_vwa_reddit": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 62.5,
+          "accuracy": 75.0,
           "tpr": 100.0,
-          "tnr": 25.0,
-          "bias": 37.5,
-          "dskew": 37.5,
-          "macro_domain_accuracy": 62.5,
-          "macro_domain_tnr": 25.0
+          "tnr": 50.0,
+          "bias": 25.0,
+          "dskew": 25.0,
+          "macro_domain_accuracy": 75.0,
+          "macro_domain_tnr": 50.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 75.0,
@@ -63,6 +63,60 @@
           "dskew": 40.0,
           "macro_domain_accuracy": 60.0,
           "macro_domain_tnr": 33.3
+        }
+      }
+    },
+    "prior_diversity_vwa_classifieds": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 72.7,
+          "tpr": 66.7,
+          "tnr": 80.0,
+          "bias": -9.1,
+          "dskew": 3.4
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 72.7,
+          "tpr": 83.3,
+          "tnr": 60.0,
+          "bias": 9.1,
+          "dskew": 3.4
+        }
+      }
+    },
+    "prior_diversity_vwa_reddit": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 75.0,
+          "tpr": 100.0,
+          "tnr": 50.0,
+          "bias": 25.0,
+          "dskew": 25.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 75.0,
+          "tpr": 75.0,
+          "tnr": 75.0,
+          "bias": 0.0,
+          "dskew": 0.0
+        }
+      }
+    },
+    "prior_diversity_vwa_shopping": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 80.0,
+          "tpr": 100.0,
+          "tnr": 66.7,
+          "bias": 20.0,
+          "dskew": 20.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 60.0,
+          "tpr": 100.0,
+          "tnr": 33.3,
+          "bias": 40.0,
+          "dskew": 40.0
         }
       }
     }

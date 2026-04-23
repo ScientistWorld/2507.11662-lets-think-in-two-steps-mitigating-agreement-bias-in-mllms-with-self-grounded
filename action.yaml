@@ -1,6 +1,7 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim_plus
-notes: "Replaced hardcoded METHOD_DIRS with dynamic discover_methods(). Future agent variants auto-scored. Deleted stale score stubs. Added DESIGN_NOTES.md."
+action: submit
+gpus: 0
+test: false
+notes: "Run scripts/evaluate_{train,test}.sh on existing AGRB/VWA trace outputs after fixing verdict parsing and method enumeration; populate scores_{train,test}.json."

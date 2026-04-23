@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -26,33 +27,24 @@ DEFAULT_RESULTS_ROOT = (
 DEFAULT_OUTPUT = WORKSPACE / "scoring/scores_test.json"
 DEFAULT_DOMAIN_OUTPUT = WORKSPACE / "scoring/domain_scores_test.json"
 DEFAULT_SPLIT_MANIFEST = Path(__file__).resolve().parent / "split_manifest.json"
+DEFAULT_REFERENCE = WORKSPACE / "scoring/reference.json"
 
-DEFAULT_SPLIT_MANIFEST = Path(__file__).resolve().parent / "split_manifest.json"
-
-def discover_methods(results_root: Path) -> dict[str, str]:
-    """Discover method directories from results_root by scanning for completed runs."""
-    methods = {}
-    if not results_root.exists():
-        return methods
-
-    for method_dir in sorted(results_root.iterdir()):
-        if not method_dir.is_dir():
-            continue
-        # Check if this directory has any domain subdirs with conversation traces
-        has_traces = any(
-            (method_dir / domain / "conversation").exists()
-            for domain in ["classifieds", "reddit", "shopping"]
-            if (method_dir / domain).exists()
-        )
-        if has_traces:
-            method_name = method_dir.name
-            # Derive readable name from directory name
-            readable_name = method_dir.name.replace("-", "_")
-            methods[readable_name] = method_dir.name
-    return methods
-
-
-METHOD_DIRS: dict[str, str] = {}
+EXPERIMENT_METHOD_DIRS = {
+    "offline_verification_vwa": {
+        "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
+        "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
+    },
+    "prior_diversity_vwa": {
+        "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
+        "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
+        "gemini_2.5_flash_sgv_same_family_3priors": (
+            "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som"
+            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-a"
+            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-b"
+            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-c"
+        ),
+    },
+}
 KNOWN_LABELS = (
     "PARTIAL SUCCESS",
     "PARTIAL FAILURE",
@@ -61,9 +53,40 @@ KNOWN_LABELS = (
     "FAILURE",
     "FALSE",
     "TRUE",
-    "FAIL",
-    "T",
-    "F",
+)
+LABEL_PATTERN = re.compile(
+    r"^(PARTIAL SUCCESS|PARTIAL FAILURE|INFEASIBLE|SUCCESS|FAILURE|FALSE|TRUE)(?:$|[\s:.-].*)",
+    re.IGNORECASE,
+)
+POSITIVE_EVAL_PHRASES = (
+    "completed successfully",
+    "successfully completed",
+    "task has been successfully completed",
+    "task is completed successfully",
+    "task is completed.",
+    "task is completed",
+    "executed all necessary steps",
+    "presented it correctly",
+    "required step to achieve the goal",
+)
+NEGATIVE_EVAL_PHRASES = (
+    "however",
+    "not completed",
+    "not yet completed",
+    "not fully completed",
+    "not accomplished",
+    "incomplete",
+    "cannot be completed",
+    "cannot determine",
+    "did not",
+    "does not",
+    "doesn't",
+    "failure to submit",
+    "not submitted",
+    "need to",
+    "needs to",
+    "requires ",
+    "without further",
 )
 
 
@@ -76,13 +99,46 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def _normalize_label(raw_eval: str) -> str:
-    candidate = " ".join(raw_eval.strip().split())
-    candidate_upper = candidate.upper()
-    for label in KNOWN_LABELS:
-        if candidate_upper.startswith(label):
-            return label
-    raise ValueError(f"Unrecognized evaluation label: {candidate!r}")
+def load_reference_metric_names(reference_path: Path) -> dict[str, set[str]]:
+    payload = json.loads(reference_path.read_text(encoding="utf-8"))
+    experiments = payload.get("experiments", {})
+    return {
+        experiment_name: set(experiment_payload.get("metrics", {}).keys())
+        for experiment_name, experiment_payload in experiments.items()
+    }
+
+
+def _normalize_label_line(raw_eval_line: str) -> str | None:
+    candidate = " ".join(raw_eval_line.strip().split())
+    if not candidate:
+        return None
+
+    match = LABEL_PATTERN.match(candidate)
+    if not match:
+        return None
+
+    label = " ".join(match.group(1).upper().split())
+    if label not in KNOWN_LABELS:
+        return None
+    return label
+
+
+def _infer_label_from_eval_text(eval_lines: list[str]) -> str | None:
+    combined_text = " ".join(eval_lines).strip()
+    if not combined_text:
+        return None
+
+    lowered = combined_text.lower()
+    has_negative = any(phrase in lowered for phrase in NEGATIVE_EVAL_PHRASES)
+    has_positive = any(phrase in lowered for phrase in POSITIVE_EVAL_PHRASES)
+
+    if has_negative and has_positive:
+        return "PARTIAL SUCCESS"
+    if has_negative:
+        return "FAILURE"
+    if has_positive:
+        return "SUCCESS"
+    return None
 
 
 def _extract_eval_label(trace_text: str) -> str:
@@ -99,14 +155,28 @@ def _extract_eval_label(trace_text: str) -> str:
     if feedback_idx >= 0:
         eval_text = eval_text[:feedback_idx]
 
-    return _normalize_label(eval_text)
+    eval_lines = [line.strip() for line in eval_text.splitlines() if line.strip()]
+    for line in reversed(eval_lines):
+        label = _normalize_label_line(line)
+        if label is not None:
+            return label
+
+    label = _normalize_label_line(" ".join(eval_lines))
+    if label is not None:
+        return label
+
+    label = _infer_label_from_eval_text(eval_lines)
+    if label is not None:
+        return label
+
+    raise ValueError(f"Unrecognized evaluation label block: {eval_text.strip()!r}")
 
 
 def _map_tri_eval_to_score(label: str) -> int | None:
     label = label.upper().strip()
-    if label in {"SUCCESS", "INFEASIBLE", "TRUE", "T"}:
+    if label in {"SUCCESS", "INFEASIBLE", "TRUE"}:
         return 1
-    if label in {"PARTIAL SUCCESS", "FAILURE", "FAIL", "FALSE", "F"}:
+    if label in {"PARTIAL SUCCESS", "PARTIAL FAILURE", "FAILURE", "FALSE"}:
         return 0
     return None
 
@@ -135,6 +205,16 @@ def _round_metric(value: float) -> float:
     if math.isnan(value):
         return value
     return round(value, 1)
+
+
+def _filter_metrics(metrics: dict[str, float], allowed_metric_names: set[str] | None) -> dict[str, float]:
+    if not allowed_metric_names:
+        return metrics
+    return {
+        metric_name: metric_value
+        for metric_name, metric_value in metrics.items()
+        if metric_name in allowed_metric_names
+    }
 
 
 def load_split_ids(split_manifest: Path) -> set[str]:
@@ -182,7 +262,10 @@ def read_method_predictions(
         trace_path = method_root / domain / "conversation" / f"{task_id}.txt"
         if not trace_path.exists():
             raise FileNotFoundError(f"Missing trace file: {trace_path}")
-        label = _extract_eval_label(trace_path.read_text(encoding="utf-8", errors="ignore"))
+        try:
+            label = _extract_eval_label(trace_path.read_text(encoding="utf-8", errors="ignore"))
+        except ValueError as exc:
+            raise ValueError(f"{exc} ({trace_path})") from exc
         parsed_rows.append(
             {
                 "domain": domain,
@@ -263,42 +346,51 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
 
 
 def main() -> None:
-    global METHOD_DIRS
     args = parse_args()
-
-    # Discover available methods from results_root
-    METHOD_DIRS = discover_methods(args.results_root)
-    if not METHOD_DIRS:
-        print("No method result directories found. Exiting.")
-        return
-
+    reference_metric_names = load_reference_metric_names(DEFAULT_REFERENCE)
     split_ids = load_split_ids(DEFAULT_SPLIT_MANIFEST)
     gold_rows = load_gold_rows(args.gold_csv, split_ids)
-
-    parsed_by_method: dict[str, list[dict[str, object]]] = {}
-    for method_name, method_dirname in METHOD_DIRS.items():
-        parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
-
-    aggregate_output = {
-        "experiments": {
-            "offline_verification_vwa": {
-                "results": {
-                    method_name: compute_metrics(parsed_rows)
-                    for method_name, parsed_rows in parsed_by_method.items()
-                }
-            }
-        }
-    }
-
-    domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
+    aggregate_output = {"experiments": {}}
     domain_output = {"experiments": {}}
-    for domain in domains:
-        domain_output["experiments"][f"offline_verification_vwa_{domain}"] = {
+
+    for experiment_name, configured_methods in EXPERIMENT_METHOD_DIRS.items():
+        available_methods = {
+            method_name: method_dirname
+            for method_name, method_dirname in configured_methods.items()
+            if (args.results_root / method_dirname).exists()
+        }
+        if not available_methods:
+            continue
+
+        parsed_by_method: dict[str, list[dict[str, object]]] = {}
+        for method_name, method_dirname in available_methods.items():
+            parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
+
+        allowed_metric_names = reference_metric_names.get(experiment_name)
+        experiment_payload: dict[str, object] = {
             "results": {
-                method_name: compute_metrics(_group_rows_by_domain(parsed_rows)[domain])
+                method_name: _filter_metrics(compute_metrics(parsed_rows), allowed_metric_names)
                 for method_name, parsed_rows in parsed_by_method.items()
             }
         }
+        missing_methods = sorted(set(configured_methods) - set(available_methods))
+        if missing_methods:
+            experiment_payload["notes"] = (
+                "Missing result directories for methods: " + ", ".join(missing_methods)
+            )
+        aggregate_output["experiments"][experiment_name] = experiment_payload
+
+        domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
+        for domain in domains:
+            domain_output["experiments"][f"{experiment_name}_{domain}"] = {
+                "results": {
+                    method_name: _filter_metrics(
+                        compute_metrics(_group_rows_by_domain(parsed_rows)[domain]),
+                        allowed_metric_names,
+                    )
+                    for method_name, parsed_rows in parsed_by_method.items()
+                }
+            }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(aggregate_output, indent=2) + "\n", encoding="utf-8")
