@@ -27,11 +27,32 @@ DEFAULT_OUTPUT = WORKSPACE / "scoring/scores_test.json"
 DEFAULT_DOMAIN_OUTPUT = WORKSPACE / "scoring/domain_scores_test.json"
 DEFAULT_SPLIT_MANIFEST = Path(__file__).resolve().parent / "split_manifest.json"
 
-METHOD_DIRS = {
-    "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
-    "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
-}
+DEFAULT_SPLIT_MANIFEST = Path(__file__).resolve().parent / "split_manifest.json"
 
+def discover_methods(results_root: Path) -> dict[str, str]:
+    """Discover method directories from results_root by scanning for completed runs."""
+    methods = {}
+    if not results_root.exists():
+        return methods
+
+    for method_dir in sorted(results_root.iterdir()):
+        if not method_dir.is_dir():
+            continue
+        # Check if this directory has any domain subdirs with conversation traces
+        has_traces = any(
+            (method_dir / domain / "conversation").exists()
+            for domain in ["classifieds", "reddit", "shopping"]
+            if (method_dir / domain).exists()
+        )
+        if has_traces:
+            method_name = method_dir.name
+            # Derive readable name from directory name
+            readable_name = method_dir.name.replace("-", "_")
+            methods[readable_name] = method_dir.name
+    return methods
+
+
+METHOD_DIRS: dict[str, str] = {}
 KNOWN_LABELS = (
     "PARTIAL SUCCESS",
     "PARTIAL FAILURE",
@@ -242,7 +263,15 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
 
 
 def main() -> None:
+    global METHOD_DIRS
     args = parse_args()
+
+    # Discover available methods from results_root
+    METHOD_DIRS = discover_methods(args.results_root)
+    if not METHOD_DIRS:
+        print("No method result directories found. Exiting.")
+        return
+
     split_ids = load_split_ids(DEFAULT_SPLIT_MANIFEST)
     gold_rows = load_gold_rows(args.gold_csv, split_ids)
 
