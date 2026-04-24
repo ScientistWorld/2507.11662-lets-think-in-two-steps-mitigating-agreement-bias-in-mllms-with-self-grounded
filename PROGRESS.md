@@ -1,5 +1,11 @@
 # Progress
 
+## Continuation Update (2026-04-24 16:50 UTC)
+
+- Re-audited the checked-in workspace against the paper and confirmed the packaged method still executes the official SGV computation rather than a surrogate path: first-pass prior generation is written under the `k_2p_expert` run directory and then consumed by the second-pass verifier.
+- Spot-checked saved `1p_no_k` and `2p` conversation traces under [`method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random`](/home/user/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random) and confirmed the SGV traces include the injected `General web knowledge` block from the separate first pass.
+- Re-ran `python3 validate.py --compare`; the independent evaluator still matches the packaged `scores.json` contract and the current `core_claim_plus` judgment remains the highest defensible milestone without another job.
+
 ## Continuation Update (2026-04-24 16:27 UTC)
 
 - Restored [`environment/setup.sh`](/home/user/environment/setup.sh) so the packaged environment again installs the Python runtime needed for the official local-Qwen SGV path instead of only supporting the temporary split-evaluation workaround.

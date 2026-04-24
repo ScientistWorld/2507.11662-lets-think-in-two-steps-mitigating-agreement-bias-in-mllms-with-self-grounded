@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verified the packaged SGV gym, fixed split-evaluator portability and scoring-doc drift, removed unused root artifacts, and revalidated with python3 validate.py --compare."
+notes: "Audited the final packaged SGV gym, confirmed the official two-pass prior-plus-verification path and independent evaluator, and revalidated with python3 validate.py --compare."

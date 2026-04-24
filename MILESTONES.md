@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-04-24 16:50] - core_claim_plus
+- Re-audited the packaged workspace against the paper and confirmed the checked-in method still follows the official two-step SGV path: a first-pass prior generation under `k_2p_expert`, followed by second-pass trajectory verification conditioned on that prior.
+- Spot-checked real conversation artifacts from both `1p_no_k` and `2p` result directories and confirmed the SGV traces contain injected general web knowledge from the separate first pass rather than a surrogate scorer path.
+- Re-ran `python3 validate.py --compare`; the independent evaluator, scoring contract, and current `core_claim_plus` judgment remain valid without requiring another submission.
+
 ### [2026-04-24 16:45] - core_claim_plus
 - Verified that the packaged `core_claim_plus` result remains valid after the final gym audit: `python3 validate.py --compare` passes and the train/test scoring split is still consistent.
 - Fixed a portability bug in the split evaluators by removing hardcoded `/home/user` roots, tightened method-safe scoring guidance, and removed unused root-level scratch artifacts.
