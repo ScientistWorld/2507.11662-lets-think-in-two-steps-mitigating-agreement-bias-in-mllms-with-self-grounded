@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU official AGRB/VWA subset reproduction after simplifying setup.sh. The environment now uses a plain package-install-only script without the redundant sitecustomize StrEnum hook, while still resubmitting the missing RUN_MULTIPRIOR=1 ablation and failing fast if prior_diversity_vwa is absent."
+notes: "Force a clean environment rebuild after clearing stale setup/container artifacts and simplifying setup.sh. This retries the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction and still fails fast if prior_diversity_vwa is absent."
