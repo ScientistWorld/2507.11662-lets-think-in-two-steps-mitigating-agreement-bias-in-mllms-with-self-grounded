@@ -64,5 +64,10 @@
 - Added `scripts/ensure_setup_alias.sh` as a tracked operational workaround for this scheduler-specific alias requirement.
 - Recreated the alias immediately before resubmission so the generated wrapper can source `environment/setup.sh` if the scheduler retries setup again.
 
+### [2026-04-24 03:15] - core_claim_plus
+- Reproduced the decisive setup-stage failure mode directly from the generated `environment/.setup_wrapper.sh`: under `set -u` it dereferenced `UV_CACHE_DIR` before our script ran, and it hardcoded a scratch-path `setup.sh` source that is not stable on this machine.
+- Patched the generated wrapper in place so `_SWARM_UV_CACHE` defaults to `/tmp/uv-cache` and `source` falls back to `/home/user/environment/setup.sh` when the `/scratch/projects/researchgym/workspaces/workspaces/2507.11662` alias is absent.
+- Recreated the scratch alias again with `scripts/ensure_setup_alias.sh` so the next submission is protected by both the alias workaround and the direct wrapper fallback.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
