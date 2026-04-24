@@ -100,4 +100,6 @@
 - Re-normalized the live post-build artifacts before resubmission so `environment/container.sif` is back to `755`, the generated wrapper is patched to the fallback/probe form again, and the scheduler's scratch-path alias exists.
 
 ## Stop Justification
-- Not stopped. The next productive step is a resumable multiprior ablation run.
+- Forced stop by the system after 10 consecutive environment setup failures.
+- The validated reproduction status remains `core_claim_plus` from the packaged official-subset SGV run.
+- The unfinished work is the multiprior extension; repeated environment/setup failures prevented further submitted runs even after container, wrapper, and setup-script hardening.

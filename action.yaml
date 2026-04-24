@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after bypassing the generated wrapper's uv shell function inside environment/setup.sh. setup.sh now resolves the real uv binary directly, logs the uv and timeout paths, and appends each install block's stdout/stderr into logs/setup_probe.log; the local cp310 CUDA 12.1 torch and torchvision wheelhouse is still preferred for the heavy torch step. The live environment artifacts were normalized again so container.sif is 755, the wrapper is back on the fallback/probe form, and the scheduler's scratch alias exists."
+notes: "Stopped by the system after 10 consecutive environment setup failures. The current workspace still has a validated core_claim_plus reproduction from the packaged official-subset SGV run; the unresolved gap is the next multiprior extension, which remained blocked by repeated environment/setup failures rather than a method regression."
