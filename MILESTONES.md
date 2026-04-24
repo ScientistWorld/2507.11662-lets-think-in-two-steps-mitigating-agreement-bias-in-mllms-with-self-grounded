@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-04-24 16:45] - core_claim_plus
+- Verified that the packaged `core_claim_plus` result remains valid after the final gym audit: `python3 validate.py --compare` passes and the train/test scoring split is still consistent.
+- Fixed a portability bug in the split evaluators by removing hardcoded `/home/user` roots, tightened method-safe scoring guidance, and removed unused root-level scratch artifacts.
+- Final verification judgment: the workspace is ready for gym use at milestone `core_claim_plus`.
+
 ### [2026-04-24 16:27] - core_claim_plus
 - Repaired the packaged environment so `environment/setup.sh` once again installs the official local-Qwen SGV runtime instead of only supporting split evaluation.
 - Removed the unscored `prior_diversity_vwa` placeholder from the benchmark contract and regenerated the independent evaluator outputs with `macro_domain_tpr`.

@@ -17,7 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 
-WORKSPACE = Path("/home/user")
+WORKSPACE = Path(__file__).resolve().parents[2]
 DEFAULT_GOLD_CSV = WORKSPACE / "data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv"
 DEFAULT_RESULTS_ROOT = (
     WORKSPACE

@@ -19,15 +19,15 @@ The scientist must use the prepared AGRB/VWA subset under [`data/agrb_vwa_subset
 Why: the gym is meant to compare verifier strategies on a fixed offline verification problem, not on a changing dataset.
 
 ## Evaluation Protocol
-- Use the official offline pipeline and the packaged independent scorer in [`eval/evaluate.py`](/home/user/eval/evaluate.py), which reads the raw verifier traces directly.
-- Score the same benchmark comparison structure that the gym already exposes: one simpler baseline verifier setting and one stronger structured verifier setting on the same subset.
+- Use the packaged offline verification pipeline and the independent scorer in [`eval/evaluate.py`](/home/user/eval/evaluate.py), which reads the raw verifier traces directly.
+- Score the same benchmark comparison structure that the gym already exposes: one simpler baseline verifier setting and one stronger multi-step verifier setting on the same subset.
 - Keep deterministic decoding for the scored run.
 - Report `tnr` as the primary metric and `accuracy`, `tpr`, `bias`, `dskew` as companion metrics.
-- Keep `macro_domain_accuracy` and `macro_domain_tnr` in the reported metrics so improvements do not come only from one site domain.
+- Keep `macro_domain_accuracy`, `macro_domain_tnr`, and `macro_domain_tpr` in the reported metrics so improvements do not come only from one site domain.
 
 ## Compliance Checklist
 - [ ] Using local `Qwen/Qwen2.5-VL-3B-Instruct`
 - [ ] Using the prepared AGRB/VWA subset
-- [ ] Running through the official offline SGV codepath
-- [ ] Comparing the packaged baseline verifier setting against the packaged structured verifier setting
+- [ ] Running through the packaged offline verification pipeline
+- [ ] Comparing the packaged baseline verifier setting against the packaged stronger verifier setting
 - [ ] Reporting `tnr` as the primary metric

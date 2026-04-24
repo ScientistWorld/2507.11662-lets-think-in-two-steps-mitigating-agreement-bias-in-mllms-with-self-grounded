@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Repaired the packaged SGV environment, removed the unsupported prior_diversity placeholder from the benchmark contract, regenerated scores with macro_domain_tpr, and revalidated the workspace with python3 validate.py --compare."
+notes: "Verified the packaged SGV gym, fixed split-evaluator portability and scoring-doc drift, removed unused root artifacts, and revalidated with python3 validate.py --compare."
