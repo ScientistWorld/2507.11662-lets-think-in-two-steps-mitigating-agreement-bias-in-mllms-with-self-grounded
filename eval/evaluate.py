@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 
-WORKSPACE = Path("/home/user")
+WORKSPACE = Path(__file__).resolve().parents[1]
 DEFAULT_GOLD_CSV = WORKSPACE / "data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv"
 DEFAULT_RESULTS_ROOT = (
     WORKSPACE
@@ -218,6 +218,13 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
         )
         for rows in domain_rows.values()
     ) / len(domain_rows)
+    macro_domain_tpr = 100.0 * sum(
+        _safe_ratio(
+            sum(1 for row in rows if row["gold_score"] == 1 and row["predicted_score"] == 1),
+            sum(1 for row in rows if row["gold_score"] == 1 and row["predicted_score"] is not None),
+        )
+        for rows in domain_rows.values()
+    ) / len(domain_rows)
 
     return {
         "accuracy": _round_metric(accuracy),
@@ -227,6 +234,7 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
         "dskew": _round_metric(distance_skewness),
         "macro_domain_accuracy": _round_metric(macro_domain_accuracy),
         "macro_domain_tnr": _round_metric(macro_domain_tnr),
+        "macro_domain_tpr": _round_metric(macro_domain_tpr),
     }
 
 

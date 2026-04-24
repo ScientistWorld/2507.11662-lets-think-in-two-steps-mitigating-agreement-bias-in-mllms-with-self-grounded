@@ -7,7 +7,7 @@ name = "abias-sgv"
 version = "0.1.0"
 description = "Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 
 dependencies = [

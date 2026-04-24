@@ -9,6 +9,16 @@ set -euo pipefail
 WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${WORKSPACE_ROOT}"
 
+if [ ! -x "${WORKSPACE_ROOT}/scripts/method.sh" ]; then
+    echo "Missing executable method entrypoint at scripts/method.sh" >&2
+    exit 1
+fi
+
+if [ ! -x "${WORKSPACE_ROOT}/scripts/evaluate.sh" ]; then
+    echo "Missing executable evaluation entrypoint at scripts/evaluate.sh" >&2
+    exit 1
+fi
+
 echo "=========================================="
 echo "SGV Reproduction - Official Offline Subset"
 echo "=========================================="

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-04-24 16:27] - core_claim_plus
+- Repaired the packaged environment so `environment/setup.sh` once again installs the official local-Qwen SGV runtime instead of only supporting split evaluation.
+- Removed the unscored `prior_diversity_vwa` placeholder from the benchmark contract and regenerated the independent evaluator outputs with `macro_domain_tpr`.
+- Revalidated the workspace with `python3 validate.py --compare`; the packaged `core_claim_plus` result remains the highest supported milestone.
+
 ### [2026-04-24 01:13] - core_claim_plus
 - Confirmed the packaged official-subset SGV run remains the current highest validated result.
 - Rewired `scripts/run.sh` to execute the official reproduction pipeline, split evaluators, and validation instead of a stale scoring-only path.

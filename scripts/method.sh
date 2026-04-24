@@ -9,6 +9,18 @@ set -euo pipefail
 WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OFFICIAL_ROOT="${WORKSPACE_ROOT}/method/official"
 HF_CACHE_DIR="${WORKSPACE_ROOT}/data/downloads/hf_cache"
+MODEL_DIR="${WORKSPACE_ROOT}/data/downloads/models/Qwen2.5-VL-3B-Instruct"
+SUBSET_CSV="${WORKSPACE_ROOT}/data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv"
+
+if [ ! -d "${MODEL_DIR}" ]; then
+    echo "Missing local Qwen model at ${MODEL_DIR}. Run scripts/download.sh first." >&2
+    exit 1
+fi
+
+if [ ! -f "${SUBSET_CSV}" ] && [ ! -d "${WORKSPACE_ROOT}/data/downloads/agrb/trajectories" ]; then
+    echo "Missing AGRB/VWA subset assets. Run scripts/download.sh first." >&2
+    exit 1
+fi
 
 cd "${OFFICIAL_ROOT}"
 

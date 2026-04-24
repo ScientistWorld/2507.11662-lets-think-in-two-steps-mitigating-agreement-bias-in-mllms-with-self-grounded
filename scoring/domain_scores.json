@@ -9,7 +9,8 @@
           "bias": 38.1,
           "dskew": 33.3,
           "macro_domain_accuracy": 52.4,
-          "macro_domain_tnr": 10.0
+          "macro_domain_tnr": 10.0,
+          "macro_domain_tpr": 90.9
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 76.2,
@@ -18,7 +19,8 @@
           "bias": 14.3,
           "dskew": 9.3,
           "macro_domain_accuracy": 76.2,
-          "macro_domain_tnr": 60.0
+          "macro_domain_tnr": 60.0,
+          "macro_domain_tpr": 90.9
         }
       }
     },
@@ -31,7 +33,8 @@
           "bias": 33.3,
           "dskew": 33.3,
           "macro_domain_accuracy": 66.7,
-          "macro_domain_tnr": 37.5
+          "macro_domain_tnr": 37.5,
+          "macro_domain_tpr": 100.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 66.7,
@@ -40,7 +43,8 @@
           "bias": -6.7,
           "dskew": 1.6,
           "macro_domain_accuracy": 66.7,
-          "macro_domain_tnr": 75.0
+          "macro_domain_tnr": 75.0,
+          "macro_domain_tpr": 57.1
         }
       }
     },
@@ -53,7 +57,8 @@
           "bias": 20.0,
           "dskew": 20.0,
           "macro_domain_accuracy": 80.0,
-          "macro_domain_tnr": 60.0
+          "macro_domain_tnr": 60.0,
+          "macro_domain_tpr": 100.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 70.0,
@@ -62,7 +67,8 @@
           "bias": 30.0,
           "dskew": 30.0,
           "macro_domain_accuracy": 70.0,
-          "macro_domain_tnr": 40.0
+          "macro_domain_tnr": 40.0,
+          "macro_domain_tpr": 100.0
         }
       }
     }

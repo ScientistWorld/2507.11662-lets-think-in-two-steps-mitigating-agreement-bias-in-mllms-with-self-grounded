@@ -2,14 +2,11 @@
 #
 # GPU support comes from the host via --nv at runtime.
 # Keep this OS layer minimal so setup.sh remains the only Python-package step.
-# Python 3.10 is used; StrEnum compatibility is handled in the checked-in code.
+# Python 3.10 is used; the checked-in SGV reproduction code has already been
+# patched for that runtime.
 # Keep `environment/` source-only; generated SIFs and wrapper artifacts should
 # not remain here between submissions because the scheduler stages this folder.
-# Build token: 2026-04-24e. This no-op change forces a clean rebuild after
-# the scoring-only submit launched without a staged environment/container.sif.
-# Rebuilding the image is sufficient here because the split evaluator itself
-# already validated locally and the last cluster failure happened before bash
-# entered scripts/run.sh.
+# Build token: 2026-04-24f.
 
 Bootstrap: docker
 From: ubuntu:22.04
@@ -27,7 +24,7 @@ From: ubuntu:22.04
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
     export PYTHONDONTWRITEBYTECODE=1
-    export SGV_ENV_BUILD_TOKEN=2026-04-24e
+    export SGV_ENV_BUILD_TOKEN=2026-04-24f
     # The scheduler-generated setup wrapper dereferences UV_CACHE_DIR before
     # sourcing setup.sh; define it here so setup cannot fail on an unset var.
     export UV_CACHE_DIR=/tmp/uv-cache

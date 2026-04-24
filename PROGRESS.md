@@ -1,5 +1,14 @@
 # Progress
 
+## Continuation Update (2026-04-24 16:27 UTC)
+
+- Restored [`environment/setup.sh`](/home/user/environment/setup.sh) so the packaged environment again installs the Python runtime needed for the official local-Qwen SGV path instead of only supporting the temporary split-evaluation workaround.
+- Aligned the packaged Python metadata with the actual container runtime by lowering [`method/official/pyproject.toml`](/home/user/method/official/pyproject.toml) to `requires-python >=3.10`.
+- Added lightweight preflight checks in [`scripts/method.sh`](/home/user/scripts/method.sh), [`scripts/baseline.sh`](/home/user/scripts/baseline.sh), and [`scripts/reproduce.sh`](/home/user/scripts/reproduce.sh) so missing downloaded assets fail immediately with a clear message.
+- Trimmed the benchmark contract back to the single supported packaged experiment by removing the unscored `prior_diversity_vwa` placeholder from [`scoring/reference.json`](/home/user/scoring/reference.json) and [`scoring/EXPERIMENTS.md`](/home/user/scoring/EXPERIMENTS.md).
+- Regenerated [`scoring/scores.json`](/home/user/scoring/scores.json) and [`scoring/domain_scores.json`](/home/user/scoring/domain_scores.json) with the independent evaluator after adding `macro_domain_tpr` support to [`eval/evaluate.py`](/home/user/eval/evaluate.py).
+- `python3 validate.py --compare` now passes cleanly again on the packaged workspace.
+
 ## What Works
 
 - Read the paper and cloned the official repository into [`method/official`](/home/user/method/official).
