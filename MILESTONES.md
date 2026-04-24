@@ -44,5 +44,10 @@
 - Auditing the active `environment/` directory showed that generated `container.sif` and `.setup_wrapper.sh` had been written back into the source tree again despite the source-only cleanup policy.
 - Removed those generated artifacts so the next submission stages only `container.def`, `setup.sh`, and `.gitignore`, and updated the retry notes to reflect that the likely blocker is stale build/wrapper state rather than the SGV codepath itself.
 
+### [2026-04-24 02:45] - core_claim_plus
+- The next job submission finally reached Hive launch, which confirmed that the scheduler-side setup/build path is working again.
+- That job then failed immediately because `environment/container.sif` was missing at runtime; I had removed the generated image while cleaning the source tree, but the submission did not trigger a rebuild because `container.def` and `setup.sh` were unchanged.
+- Added a harmless rebuild token to `environment/container.def` so the next submission regenerates the container image before rerunning the 1-GPU multiprior SGV ablation.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
