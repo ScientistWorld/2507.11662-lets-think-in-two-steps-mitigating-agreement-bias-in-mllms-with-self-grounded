@@ -19,4 +19,4 @@ The proposed fix is **Self-Grounded Verification (SGV)**. SGV first asks the ver
 
 ## Reproduction Status
 
-This workspace now packages the paper's official offline pipeline and a balanced 46-task AGRB/VisualWebArena subset for a faithful local run. The current open-weight substitute model is `Qwen/Qwen2.5-VL-3B-Instruct`. On the current real subset outputs, SGV improves failure recall and reduces approval skew enough to justify `core_claim`, with a clean rerun at a higher token cap queued as the next refinement step.
+This workspace packages the paper's official offline SGV pipeline and a balanced 46-task AGRB/VisualWebArena subset for a faithful local run. The scored verifier backbone is the open-weight substitute `Qwen/Qwen2.5-VL-3B-Instruct`. On the completed packaged subset outputs, SGV improves failure recall and reduces approval skew enough to justify `core_claim_plus`. The final scored aggregates are `accuracy/tpr/tnr/bias/dskew = 71.7/82.6/60.9/10.9/4.8` for SGV versus `63.0/95.7/30.4/32.6/30.0` for the no-SGV baseline.

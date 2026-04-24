@@ -37,7 +37,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] Qwen2.5-VL-3B-Instruct cached in `data/downloads/models/`
 
 ## Results
-- [x] `method_runs` — SGV algorithm executes end-to-end without errors (synthetic data validation)
+- [x] `method_runs` — SGV algorithm executes end-to-end without errors on the packaged official AGRB/VWA subset path
 - [x] `core_claim` — SGV improves `tnr` and reduces bias on the official AGRB/VWA subset packaging
 - [x] `core_claim_plus` — aggregate plus per-domain scored settings from the completed official subset run
 - [ ] `secondary_claims` — same-family three-prior ablation is queued but not yet scored
@@ -46,6 +46,6 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [ ] `full` — not yet explored
 
 ## Milestones Status
-- [x] `method_runs` — achieved via synthetic data validation
+- [x] `method_runs` — achieved via the packaged official subset pipeline
 - [x] `core_claim` — achieved on the 46-task AGRB/VWA subset using real SGV outputs
 - [x] `core_claim_plus` — achieved via aggregate plus `classifieds`/`reddit`/`shopping` breakdown from the completed official subset rerun
