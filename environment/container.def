@@ -5,8 +5,9 @@
 # Python 3.10 is used; StrEnum compatibility is handled in the checked-in code.
 # Keep `environment/` source-only; generated SIFs and wrapper artifacts should
 # not remain here between submissions because the scheduler stages this folder.
-# Build token: 2026-04-24c. This no-op change forces a clean rebuild after
-# removing generated runtime artifacts from the staged source tree again.
+# Build token: 2026-04-24d. This no-op change forces a clean rebuild after
+# switching setup diagnostics to workspace-relative paths and clearing
+# setgid inheritance on the staged environment directory.
 
 Bootstrap: docker
 From: ubuntu:22.04
@@ -24,7 +25,7 @@ From: ubuntu:22.04
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
     export PYTHONDONTWRITEBYTECODE=1
-    export SGV_ENV_BUILD_TOKEN=2026-04-24c
+    export SGV_ENV_BUILD_TOKEN=2026-04-24d
     # The scheduler-generated setup wrapper dereferences UV_CACHE_DIR before
     # sourcing setup.sh; define it here so setup cannot fail on an unset var.
     export UV_CACHE_DIR=/tmp/uv-cache

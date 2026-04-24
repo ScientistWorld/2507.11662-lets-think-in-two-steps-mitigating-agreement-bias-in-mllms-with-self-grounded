@@ -84,5 +84,10 @@
 - Auditing the regenerated post-build artifacts exposed the next handoff problem directly: `environment/container.sif` came back with mode `750`, and the scheduler-generated `environment/.setup_wrapper.sh` reverted to the scratch-only form again.
 - Added `scripts/normalize_environment_artifacts.sh`, ran it immediately, and normalized the live built artifacts in place so `container.sif` is now `755` and the wrapper again defaults `UV_CACHE_DIR`, logs to `logs/setup_wrapper_probe.log`, and falls back to `/home/user/environment/setup.sh`.
 
+### [2026-04-24 04:00] - core_claim_plus
+- The previous probe paths were still anchored to `/home/user`, which is not necessarily the scheduler's active workspace root during setup; both wrapper and setup diagnostics now resolve their log paths relative to the current workspace instead.
+- Updated `environment/setup.sh` to write `setup_probe.log` via `WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"`, and updated `scripts/normalize_environment_artifacts.sh` to patch the generated wrapper to use the same relative workspace-root logging and fallback path.
+- Cleared the lingering setgid bit from the staged `environment/` directory itself (`chmod g-s /home/user/environment`), reran both normalization helpers, and prepared a fresh environment submission with a new build token.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

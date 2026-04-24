@@ -2,11 +2,13 @@
 # Install Python packages into the container overlay.
 set -euo pipefail
 
-LOG_FILE=/home/user/logs/setup_probe.log
+WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOG_FILE="${WORKSPACE_ROOT}/logs/setup_probe.log"
 mkdir -p "$(dirname "${LOG_FILE}")"
 {
     echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_start pwd=$(pwd)"
     echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_python=$(command -v python3)"
+    echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_workspace_root=${WORKSPACE_ROOT}"
 } >> "${LOG_FILE}"
 
 echo "Python version: $(python3 --version)"
