@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after replacing environment/ with a source-only directory. The previous setup failures happened before any scratch environment or setup log was created, and the old environment directory contained a stale root-owned container.final.def device plus generated artifacts."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after fixing the source-only environment staging permissions. The prior retry likely failed before setup because /home/user/environment had mode 2770, which could block scheduler traversal and explains why no scratch environment directory or setup.log was created."

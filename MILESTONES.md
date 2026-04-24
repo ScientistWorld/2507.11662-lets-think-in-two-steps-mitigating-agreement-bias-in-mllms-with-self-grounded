@@ -34,5 +34,10 @@
 - Auditing the workspace showed that `environment/` had accumulated generated artifacts, including a root-owned character device named `container.final.def`; that kind of special file can break environment mirroring before any logs are emitted.
 - Replaced `environment/` with a fresh source-only directory, moved the stale device-bearing directory to `tmp/`, and added `environment/.gitignore` for generated build artifacts before preparing another submission.
 
+### [2026-04-24 02:20] - core_claim_plus
+- The fresh source-only `environment/` directory was accidentally created with mode `2770`, which blocked traversal outside the owning group and is a credible explanation for setup failures that produced no scratch-side environment directory or `setup.log`.
+- Relaxed the staged permissions to match the rest of the workspace (`environment/` at `2755`, tracked files world-readable) so the scheduler can mirror and inspect the environment sources during setup.
+- Prepared another rebuild-plus-run submission for the multiprior SGV ablation with the permission regression called out explicitly in the job notes.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
