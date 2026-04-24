@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after narrowing setup failure to the first PyTorch install. environment/setup.sh now preinstalls only the small torch prerequisites, prefers cached local cp310 CUDA 12.1 torch and torchvision wheels from data/downloads/wheels, and falls back to the pinned PyTorch index versions only if that wheelhouse is missing. scripts/download.sh now fetches the same verified wheel URLs for reproducibility."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after bypassing the generated wrapper's uv shell function inside environment/setup.sh. setup.sh now resolves the real uv binary directly, logs the uv and timeout paths, and appends each install block's stdout/stderr into logs/setup_probe.log; the local cp310 CUDA 12.1 torch and torchvision wheelhouse is still preferred for the heavy torch step. The live environment artifacts were normalized again so container.sif is 755, the wrapper is back on the fallback/probe form, and the scheduler's scratch alias exists."

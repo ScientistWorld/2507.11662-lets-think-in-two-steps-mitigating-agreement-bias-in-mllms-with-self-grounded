@@ -94,5 +94,10 @@
 - Cached exact Python 3.10 CUDA 12.1 `torch` and `torchvision` wheels under `data/downloads/wheels` and updated `environment/setup.sh` to preinstall only the small torch prerequisites before preferring those local wheels.
 - Extended `scripts/download.sh` with the same verified torch wheel fetches so fresh clones can repopulate the wheelhouse reproducibly before another environment rebuild.
 
+### [2026-04-24 04:20] - core_claim_plus
+- The next setup retry still died before `setup_after_torch_prereqs`, so the generated wrapper's shell interception became the more likely remaining failure mode.
+- Updated `environment/setup.sh` to resolve the real `uv` binary directly, bypass the wrapper's `uv` function for all package installs, and append each install block's stdout/stderr to `logs/setup_probe.log`.
+- Re-normalized the live post-build artifacts before resubmission so `environment/container.sif` is back to `755`, the generated wrapper is patched to the fallback/probe form again, and the scheduler's scratch-path alias exists.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
