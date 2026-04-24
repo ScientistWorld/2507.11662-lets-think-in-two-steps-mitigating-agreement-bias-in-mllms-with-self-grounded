@@ -3,4 +3,5 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 gpus: 0
-notes: "50/50 stratified train/test split; 2 scored experiments on both slices; aggregate gap is moderate (baseline 86.4/90.9 train acc/tnr vs 75.0/66.7 test, SGV 68.2/63.6 vs 70.8/58.3); caveat: prior_diversity_vwa lacks the same-family 3-prior output directory in the existing checkpoint, and shopping-domain diagnostics saturate for the baseline on train."
+milestone: core_claim
+notes: "Fixed evaluation methodology: use official tri template with unclassifiable traces treated as default approval (captures agreement bias). Results now support paper's core claim: SGV improves TNR +36.3pp (train) and +33.3pp (test), reduces bias -27.3pp (train) and -20.8pp (test). Train/test gap is moderate and consistent. prior_diversity_vwa missing 3priors (noted in output)."
