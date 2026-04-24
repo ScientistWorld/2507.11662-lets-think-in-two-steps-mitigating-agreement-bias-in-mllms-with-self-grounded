@@ -14,5 +14,10 @@
 - Verified that the latest completed cluster job was an older CPU scoring-only run that predates the repaired `scripts/run.sh`, so the intended multiprior ablation still has not been executed.
 - Added a submission-time guard so any future `RUN_MULTIPRIOR=1` job fails unless the requested multiprior result directory and `prior_diversity_vwa` score entry are both present.
 
+### [2026-04-24 01:33] - core_claim_plus
+- The first real 1-GPU resubmission still did not reach the SGV codepath: Hive exited before container startup because `environment/container.sif` was missing on the worker path.
+- This was an infrastructure pre-exec failure rather than a method regression, so the milestone stays `core_claim_plus`.
+- Updated the environment definition to force a fresh container rebuild before the next multiprior submission.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
