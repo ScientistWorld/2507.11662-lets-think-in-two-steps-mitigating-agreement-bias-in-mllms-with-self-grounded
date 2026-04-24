@@ -51,6 +51,7 @@
 - If the scheduler still refuses to emit a setup log after the dependency-trimmed rebuild, the remaining issue is likely infrastructure-side rather than a missing Python requirement in the packaged local-Qwen path.
 - The next submission should answer whether the real blocker was environment staging itself: the active [`environment/`](/home/user/environment) directory now contains only `container.def`, `setup.sh`, and `.gitignore`.
 - The clean `environment/` replacement introduced a new staging regression: the directory came back as mode `2770`, while the scheduler-side scratch checks showed no staged environment directory or setup log at all. The active directory permissions are now relaxed to `2755`, and `environment/.gitignore` is back to `644` so setup can at least traverse the source tree.
+- The next failed retry finally left a fresh [`logs/container_build.log`](/home/user/logs/container_build.log), and it shows the Ubuntu image build completing successfully. There is still no readable `setup.log`, which places the current failure after container build but before setup output is captured. The active [`environment/`](/home/user/environment) had regenerated `container.sif` and `.setup_wrapper.sh`, so both have been removed again to keep the staged source tree clean.
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
 - If more budget were available after that ablation, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an alternate verifier setting.
 - The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
@@ -69,6 +70,7 @@
 10. A subsequent retry still failed without a readable `setup.log`, so the workspace now removes several eager imports from the released codepath and trims `setup.sh` to the dependencies actually used by the local Hugging Face SGV reproduction, reducing the amount of setup work the scheduler must complete before submission.
 11. The strongest remaining local failure mode was a stale generated special file inside `environment/`: `container.final.def` was a busy root-owned character device. Because the scheduler failed before creating scratch-side environment files or logs, the workspace now keeps generated artifacts out of `environment/` entirely and stages only the source files there.
 12. That source-only replacement was initially created with directory mode `2770`, which likely prevented the scheduler from traversing `environment/` at all; the workspace now restores `environment/` to a world-readable/traversable mode consistent with `/home/user`.
+13. Even after the permission fix, the scheduler regenerated `environment/container.sif` and `environment/.setup_wrapper.sh` in the workspace while still failing before any `setup.log` appeared. Those generated artifacts are now removed again so the next submission starts from a clean source-only environment tree.
 
 ## Deviations from Paper
 

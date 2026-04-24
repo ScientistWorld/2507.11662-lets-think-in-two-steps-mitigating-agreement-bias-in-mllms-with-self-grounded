@@ -39,5 +39,10 @@
 - Relaxed the staged permissions to match the rest of the workspace (`environment/` at `2755`, tracked files world-readable) so the scheduler can mirror and inspect the environment sources during setup.
 - Prepared another rebuild-plus-run submission for the multiprior SGV ablation with the permission regression called out explicitly in the job notes.
 
+### [2026-04-24 02:35] - core_claim_plus
+- The latest retry showed a fresh `container_build.log` in the workspace but still no readable `setup.log`, which narrows the failure window to the handoff between container build completion and setup-wrapper execution.
+- Auditing the active `environment/` directory showed that generated `container.sif` and `.setup_wrapper.sh` had been written back into the source tree again despite the source-only cleanup policy.
+- Removed those generated artifacts so the next submission stages only `container.def`, `setup.sh`, and `.gitignore`, and updated the retry notes to reflect that the likely blocker is stale build/wrapper state rather than the SGV codepath itself.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
