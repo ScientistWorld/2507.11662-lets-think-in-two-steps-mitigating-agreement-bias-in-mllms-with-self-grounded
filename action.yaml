@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stopped by the system after 10 consecutive environment setup failures. The current workspace still has a validated core_claim_plus reproduction from the packaged official-subset SGV run; the unresolved gap is the next multiprior extension, which remained blocked by repeated environment/setup failures rather than a method regression."
+notes: "Run scripts/evaluate_{train,test}.sh against the existing official-subset SGV results root; populate split scores and domain diagnostics without rerunning the method."

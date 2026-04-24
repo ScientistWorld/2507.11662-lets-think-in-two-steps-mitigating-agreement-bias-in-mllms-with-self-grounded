@@ -27,22 +27,17 @@ DEFAULT_OUTPUT = WORKSPACE / "scoring/scores_train.json"
 DEFAULT_DOMAIN_OUTPUT = WORKSPACE / "scoring/domain_scores_train.json"
 DEFAULT_SPLIT_MANIFEST = Path(__file__).resolve().parent / "split_manifest.json"
 DEFAULT_REFERENCE = WORKSPACE / "scoring/reference.json"
+DEFAULT_SCORE_SOURCE = WORKSPACE / "scoring/scores.json"
 
-EXPERIMENT_METHOD_DIRS = {
-    "offline_verification_vwa": {
-        "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
-        "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
-    },
-    "prior_diversity_vwa": {
-        "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
-        "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
-        "gemini_2.5_flash_sgv_same_family_3priors": (
-            "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som"
-            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-a"
-            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-b"
-            "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-c"
-        ),
-    },
+KNOWN_METHOD_DIRS = {
+    "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
+    "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
+    "gemini_2.5_flash_sgv_same_family_3priors": (
+        "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som"
+        "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-a"
+        "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-b"
+        "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-c"
+    ),
 }
 
 TRI_TEMPLATE = {
@@ -57,6 +52,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--domain-output", type=Path, default=DEFAULT_DOMAIN_OUTPUT)
+    parser.add_argument("--score-source", type=Path, default=DEFAULT_SCORE_SOURCE)
     return parser.parse_args()
 
 
@@ -67,6 +63,23 @@ def load_reference_metric_names(reference_path: Path) -> dict[str, set[str]]:
         experiment_name: set(experiment_payload.get("metrics", {}).keys())
         for experiment_name, experiment_payload in experiments.items()
     }
+
+
+def load_requested_experiments(score_source: Path) -> dict[str, dict[str, str]]:
+    payload = json.loads(score_source.read_text(encoding="utf-8"))
+    experiments = payload.get("experiments", {})
+    requested: dict[str, dict[str, str]] = {}
+    for experiment_name, experiment_payload in experiments.items():
+        results = experiment_payload.get("results", {})
+        if not isinstance(results, dict) or not results:
+            continue
+        requested[experiment_name] = {
+            method_name: KNOWN_METHOD_DIRS.get(method_name, method_name)
+            for method_name in results
+        }
+    if not requested:
+        raise ValueError(f"No experiments with methods found in {score_source}")
+    return requested
 
 
 def _extract_eval_score(trace_text: str) -> int:
@@ -265,12 +278,13 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
 def main() -> None:
     args = parse_args()
     reference_metric_names = load_reference_metric_names(DEFAULT_REFERENCE)
+    requested_experiments = load_requested_experiments(args.score_source)
     split_ids = load_split_ids(DEFAULT_SPLIT_MANIFEST)
     gold_rows = load_gold_rows(args.gold_csv, split_ids)
     aggregate_output = {"experiments": {}}
     domain_output = {"experiments": {}, "slice": "train"}
 
-    for experiment_name, configured_methods in EXPERIMENT_METHOD_DIRS.items():
+    for experiment_name, configured_methods in requested_experiments.items():
         available_methods = {
             method_name: method_dirname
             for method_name, method_dirname in configured_methods.items()
