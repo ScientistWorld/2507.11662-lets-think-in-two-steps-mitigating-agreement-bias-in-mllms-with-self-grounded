@@ -58,6 +58,26 @@ Both evaluators use `EXPERIMENT_METHOD_DIRS` mapping method names to directory n
 
 `DEFAULT_RESULTS_ROOT` points to the specific official results directory. Future agents' results must be placed under the same path structure, or `--results-root` must be specified.
 
+## Runner Results — Iteration 6
+
+The CPU scoring-only submit completed successfully on April 24, 2026 and produced:
+- `scoring/scores_train.json`
+- `scoring/scores_test.json`
+- `scoring/domain_scores_train.json`
+- `scoring/domain_scores_test.json`
+
+### Final aggregate split results
+
+For `offline_verification_vwa`, the held-out split behaves as intended:
+- Baseline train/test: `accuracy 63.6 -> 58.3`, `tnr 27.3 -> 25.0`, `bias 36.4 -> 33.3`
+- SGV train/test: `accuracy 72.7 -> 70.8`, `tnr 63.6 -> 58.3`, `bias 9.1 -> 12.5`
+
+The test slice is not byte-identical to train, but it also does not collapse by an order of magnitude. The SGV method remains better than the no-SGV baseline on both slices, which is the desired anti-shortcut shape for a frozen-method baseline.
+
+### Final decision on `prior_diversity_vwa`
+
+The split evaluators now follow the shipped baseline experiment set from `scoring/scores.json`, which currently contains only `offline_verification_vwa`. This avoids emitting a partial `prior_diversity_vwa` split score with a missing same-family three-prior method, which would otherwise duplicate the main experiment while providing incomplete train/test coverage.
+
 ## Why the design serves the anti-shortcut goal
 
 The 50/50 stratified split (domain + gold_score, seed 192) ensures:

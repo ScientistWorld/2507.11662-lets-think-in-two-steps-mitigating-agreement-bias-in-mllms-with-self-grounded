@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run scripts/evaluate_{train,test}.sh against the existing official-subset SGV results root; populate split scores and domain diagnostics without rerunning the method."
+notes: "Data split; 8 train metrics, 8 test metrics; SGV beats the no-SGV baseline on both slices with modest held-out drops (train/test TNR 63.6/58.3 vs baseline 27.3/25.0); caveat: prior_diversity_vwa remains excluded from the split because the frozen same-family three-prior outputs are absent."
