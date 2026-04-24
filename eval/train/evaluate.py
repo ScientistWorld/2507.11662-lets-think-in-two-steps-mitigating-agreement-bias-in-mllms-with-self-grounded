@@ -13,7 +13,6 @@ import argparse
 import csv
 import json
 import math
-import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -243,6 +242,13 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
         )
         for rows in domain_rows.values()
     ) / len(domain_rows)
+    macro_domain_tpr = 100.0 * sum(
+        _safe_ratio(
+            sum(1 for row in rows if row["gold_score"] == 1 and row["predicted_score"] == 1),
+            sum(1 for row in rows if row["gold_score"] == 1),
+        )
+        for rows in domain_rows.values()
+    ) / len(domain_rows)
 
     return {
         "accuracy": _round_metric(accuracy),
@@ -252,6 +258,7 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
         "dskew": _round_metric(distance_skewness),
         "macro_domain_accuracy": _round_metric(macro_domain_accuracy),
         "macro_domain_tnr": _round_metric(macro_domain_tnr),
+        "macro_domain_tpr": _round_metric(macro_domain_tpr),
     }
 
 
@@ -261,7 +268,7 @@ def main() -> None:
     split_ids = load_split_ids(DEFAULT_SPLIT_MANIFEST)
     gold_rows = load_gold_rows(args.gold_csv, split_ids)
     aggregate_output = {"experiments": {}}
-    domain_output = {"experiments": {}}
+    domain_output = {"experiments": {}, "slice": "train"}
 
     for experiment_name, configured_methods in EXPERIMENT_METHOD_DIRS.items():
         available_methods = {
