@@ -20,6 +20,7 @@
 - Revised [`environment/container.def`](/home/user/environment/container.def) to the plain `ubuntu:22.04` base and added `ca-certificates` after a failed submission showed the scheduler tried to launch the job without a regenerated `container.sif`.
 - Hardened the setup phase so the scheduler-generated wrapper cannot abort on an unset `UV_CACHE_DIR`: [`environment/container.def`](/home/user/environment/container.def) now exports it in `%environment`, and [`environment/setup.sh`](/home/user/environment/setup.sh) creates the directory and prints it before any installs.
 - Reduced the packaged runtime to the actual local-Qwen SGV path: [`method/official/llms/llm_utils.py`](/home/user/method/official/llms/llm_utils.py) now lazy-loads non-Hugging-Face provider backends, [`method/official/offline_experiments/utils_offline/utils_offline_exper.py`](/home/user/method/official/offline_experiments/utils_offline/utils_offline_exper.py) no longer imports Flask or OSWorld helpers eagerly, and [`environment/setup.sh`](/home/user/environment/setup.sh) now installs only the dependencies needed by the submitted AGRB/VWA reproduction path.
+- Replaced the polluted [`environment/`](/home/user/environment) directory with a fresh source-only copy after finding a stale root-owned character device (`container.final.def`) and other generated artifacts there; the old device-bearing directory is parked under [`tmp/environment_stale_with_device`](/home/user/tmp/environment_stale_with_device), and [`environment/.gitignore`](/home/user/environment/.gitignore) now ignores generated build outputs.
 
 ## Results Achieved
 
@@ -48,6 +49,7 @@
 - The latest failed GPU attempt was a pre-exec infrastructure miss: Hive tried to launch [`scripts/run.sh`](/home/user/scripts/run.sh) against a missing [`environment/container.sif`](/home/user/environment/container.sif), so the next submission must force a clean environment rebuild before the SGV code can run.
 - After the forced rebuild recreated [`environment/container.sif`](/home/user/environment/container.sif), the next submission still died during the setup phase without writing a new `setup.log`; the current retry hardens the wrapper-facing environment rather than changing the SGV codepath.
 - If the scheduler still refuses to emit a setup log after the dependency-trimmed rebuild, the remaining issue is likely infrastructure-side rather than a missing Python requirement in the packaged local-Qwen path.
+- The next submission should answer whether the real blocker was environment staging itself: the active [`environment/`](/home/user/environment) directory now contains only `container.def`, `setup.sh`, and `.gitignore`.
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
 - If more budget were available after that ablation, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an alternate verifier setting.
 - The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
@@ -64,6 +66,7 @@
 8. After clearing stale environment artifacts, one GPU submission failed before entering the container because the scheduler launched against a missing `environment/container.sif`; this was not a method failure, but it does require a fresh environment rebuild before the next run.
 9. The following rebuild recreated `environment/container.sif` but still failed before job submission with a generic setup error and no fresh `setup.log`; the generated wrapper uses `set -u` and touches `UV_CACHE_DIR` before sourcing our script, so the environment now defines that variable explicitly to remove that failure mode.
 10. A subsequent retry still failed without a readable `setup.log`, so the workspace now removes several eager imports from the released codepath and trims `setup.sh` to the dependencies actually used by the local Hugging Face SGV reproduction, reducing the amount of setup work the scheduler must complete before submission.
+11. The strongest remaining local failure mode was a stale generated special file inside `environment/`: `container.final.def` was a busy root-owned character device. Because the scheduler failed before creating scratch-side environment files or logs, the workspace now keeps generated artifacts out of `environment/` entirely and stages only the source files there.
 
 ## Deviations from Paper
 

@@ -29,5 +29,10 @@
 - Patched the released code to lazy-load Anthropic and Google provider modules and to avoid importing Flask and OSWorld-only helpers on the AGRB/VWA path, which removes several unnecessary setup-time dependencies.
 - Trimmed `environment/setup.sh` to the packages required by the packaged Hugging Face SGV reproduction and prepared another rebuild-plus-run submission.
 
+### [2026-04-24 02:10] - core_claim_plus
+- The scheduler still failed before generating either a scratch `environment/` directory or a `setup.log`, which pointed to a staging problem before build or setup execution.
+- Auditing the workspace showed that `environment/` had accumulated generated artifacts, including a root-owned character device named `container.final.def`; that kind of special file can break environment mirroring before any logs are emitted.
+- Replaced `environment/` with a fresh source-only directory, moved the stale device-bearing directory to `tmp/`, and added `environment/.gitignore` for generated build artifacts before preparing another submission.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

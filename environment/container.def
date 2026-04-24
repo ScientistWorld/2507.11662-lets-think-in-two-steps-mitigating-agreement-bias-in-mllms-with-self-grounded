@@ -3,6 +3,8 @@
 # GPU support comes from the host via --nv at runtime.
 # Keep this OS layer minimal so setup.sh remains the only Python-package step.
 # Python 3.10 is used; StrEnum compatibility is handled in the checked-in code.
+# Keep `environment/` source-only; generated SIFs and wrapper artifacts should
+# not remain here between submissions because the scheduler stages this folder.
 
 Bootstrap: docker
 From: ubuntu:22.04

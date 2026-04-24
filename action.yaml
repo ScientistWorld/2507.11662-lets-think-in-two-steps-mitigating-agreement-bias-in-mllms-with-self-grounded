@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after trimming setup to the actual local-Qwen SGV dependency path and lazy-loading unused provider modules. This rebuild should have a much smaller setup surface and still fail fast if prior_diversity_vwa is absent."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after replacing environment/ with a source-only directory. The previous setup failures happened before any scratch environment or setup log was created, and the old environment directory contained a stale root-owned container.final.def device plus generated artifacts."
