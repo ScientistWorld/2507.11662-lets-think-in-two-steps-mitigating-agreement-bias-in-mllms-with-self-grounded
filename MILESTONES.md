@@ -79,5 +79,10 @@
 - Cleaned `environment/` back to a strict source-only staging directory by deleting the tracked generated wrapper and removing the stale `container.sif`, leaving only `container.def`, `setup.sh`, and `.gitignore`.
 - Bumped the build token in `environment/container.def` and reran `scripts/ensure_setup_alias.sh` so the next submission is a forced clean rebuild from the source-only environment tree rather than another reuse of stale staged artifacts.
 
+### [2026-04-24 03:45] - core_claim_plus
+- The forced clean rebuild did run: `logs/container_build.log` is fresh again and ends with `RETURN CODE: 0`, so image build is no longer the failing stage.
+- Auditing the regenerated post-build artifacts exposed the next handoff problem directly: `environment/container.sif` came back with mode `750`, and the scheduler-generated `environment/.setup_wrapper.sh` reverted to the scratch-only form again.
+- Added `scripts/normalize_environment_artifacts.sh`, ran it immediately, and normalized the live built artifacts in place so `container.sif` is now `755` and the wrapper again defaults `UV_CACHE_DIR`, logs to `logs/setup_wrapper_probe.log`, and falls back to `/home/user/environment/setup.sh`.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
