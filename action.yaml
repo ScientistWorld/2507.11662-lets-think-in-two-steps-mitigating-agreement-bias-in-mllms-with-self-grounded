@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Force a fresh environment rebuild after the last GPU job failed before container startup with a missing environment/container.sif. The rebuilt image should rerun the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction and still fail fast if prior_diversity_vwa is absent."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after hardening setup against the scheduler wrapper's unset UV_CACHE_DIR path. This submission should rebuild the environment, emit setup logs, and still fail fast if prior_diversity_vwa is absent."

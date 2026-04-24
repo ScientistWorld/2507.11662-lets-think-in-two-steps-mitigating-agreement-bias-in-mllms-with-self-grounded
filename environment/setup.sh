@@ -5,6 +5,10 @@ set -euo pipefail
 echo "Python version: $(python3 --version)"
 # Python 3.10 compatibility for StrEnum is handled in the checked-in source tree.
 
+export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/uv-cache}"
+mkdir -p "${UV_CACHE_DIR}"
+echo "Using UV cache dir: ${UV_CACHE_DIR}"
+
 echo "Installing PyTorch (CUDA 12.1 wheels)..."
 uv pip install --system torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 

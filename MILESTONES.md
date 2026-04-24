@@ -19,5 +19,10 @@
 - This was an infrastructure pre-exec failure rather than a method regression, so the milestone stays `core_claim_plus`.
 - Updated the environment definition to force a fresh container rebuild before the next multiprior submission.
 
+### [2026-04-24 01:40] - core_claim_plus
+- The rebuilt container image now exists again, but the scheduler still rejected the submission during the setup phase without producing a fresh `setup.log`.
+- Audited the generated `.setup_wrapper.sh` and found it dereferences `UV_CACHE_DIR` under `set -u` before sourcing `environment/setup.sh`, which can abort setup before any package-install output is emitted.
+- Hardened the environment by exporting `UV_CACHE_DIR` from `container.def` and making `setup.sh` create and print that cache path before installing dependencies, then prepared another rebuild-plus-run submission.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

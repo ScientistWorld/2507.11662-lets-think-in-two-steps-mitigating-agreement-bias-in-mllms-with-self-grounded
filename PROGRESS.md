@@ -18,6 +18,7 @@
 - Raised the local `qwen2.5-vl-3b-local-zero-random` generation cap from `256` to `512` tokens after auditing the subset traces and confirming that the old cap truncated many SGV prior generations and two final SGV verdicts.
 - `python validate.py` now passes on the packaged workspace.
 - Revised [`environment/container.def`](/home/user/environment/container.def) to the plain `ubuntu:22.04` base and added `ca-certificates` after a failed submission showed the scheduler tried to launch the job without a regenerated `container.sif`.
+- Hardened the setup phase so the scheduler-generated wrapper cannot abort on an unset `UV_CACHE_DIR`: [`environment/container.def`](/home/user/environment/container.def) now exports it in `%environment`, and [`environment/setup.sh`](/home/user/environment/setup.sh) creates the directory and prints it before any installs.
 
 ## Results Achieved
 
@@ -44,6 +45,7 @@
 - The next concrete step is the submitted same-family three-prior rerun, which should populate the new `prior_diversity_vwa` experiment in `scoring/scores.json`.
 - The latest completed cluster job was an older CPU scoring-only run that predates the repaired `scripts/run.sh`, so it did not test the intended multiprior reproduction path and does not change the current validated milestone.
 - The latest failed GPU attempt was a pre-exec infrastructure miss: Hive tried to launch [`scripts/run.sh`](/home/user/scripts/run.sh) against a missing [`environment/container.sif`](/home/user/environment/container.sif), so the next submission must force a clean environment rebuild before the SGV code can run.
+- After the forced rebuild recreated [`environment/container.sif`](/home/user/environment/container.sif), the next submission still died during the setup phase without writing a new `setup.log`; the current retry hardens the wrapper-facing environment rather than changing the SGV codepath.
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
 - If more budget were available after that ablation, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an alternate verifier setting.
 - The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
@@ -58,6 +60,7 @@
 6. The paper's appendix prior-diversity ablation uses multiple verifier priors; with only one local open-weight model available in-budget, the packaged extension approximates the same-family condition by sampling three seeded first-pass priors from the same Qwen2.5-VL backbone while keeping the SGV second pass unchanged.
 7. During the continuation audit, the newest finished job turned out to be a stale CPU train/test scoring submission from before `scripts/run.sh` was rewired, so the intended multiprior ablation still needs a real GPU submission.
 8. After clearing stale environment artifacts, one GPU submission failed before entering the container because the scheduler launched against a missing `environment/container.sif`; this was not a method failure, but it does require a fresh environment rebuild before the next run.
+9. The following rebuild recreated `environment/container.sif` but still failed before job submission with a generic setup error and no fresh `setup.log`; the generated wrapper uses `set -u` and touches `UV_CACHE_DIR` before sourcing our script, so the environment now defines that variable explicitly to remove that failure mode.
 
 ## Deviations from Paper
 

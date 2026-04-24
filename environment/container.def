@@ -20,5 +20,8 @@ From: ubuntu:22.04
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
     export PYTHONDONTWRITEBYTECODE=1
+    # The scheduler-generated setup wrapper dereferences UV_CACHE_DIR before
+    # sourcing setup.sh; define it here so setup cannot fail on an unset var.
+    export UV_CACHE_DIR=/tmp/uv-cache
 
 %files
