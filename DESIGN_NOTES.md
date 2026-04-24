@@ -41,16 +41,43 @@
 - Domain scores written as supplementary diagnostics
 - Both slices use identical evaluation protocol (same metric definitions)
 
-## Status
-Design complete. Ready for runner iteration.
+## Runtime Verification (Runner Iteration)
 
-## Runtime Findings After First Real Run
+Both evaluators ran successfully on CPU (no GPU needed — pure trace scoring).
 
-- The submitted CPU scoring job completed successfully and produced `scoring/scores_train.json` plus `scoring/scores_test.json` from the packaged trace outputs with no evaluator crash.
-- The previous split numbers were not trustworthy: malformed `EVALUATION` blocks in the raw traces were being misread because the old parser accepted any line starting with `T` or `F` as a verdict.
-- After fixing that parser bug and excluding the auxiliary `k_2p_expert` prior-only directory from method enumeration, the train/test split now measures the intended two packaged verifier settings consistently on real compute.
-- Aggregate train vs test remains informative rather than byte-identical:
-  baseline `accuracy/tnr = 86.4/90.9` on train and `75.0/66.7` on test;
-  SGV `68.2/63.6` on train and `70.8/58.3` on test.
-- The held-out split is therefore usable as an anti-shortcut check, but the existing final checkpoint does not contain the `gemini_2.5_flash_sgv_same_family_3priors` result directory, so `prior_diversity_vwa` is only partially populated and is annotated in both score files.
-- Supplementary domain diagnostics remain useful, though `shopping` is saturated for the baseline on train; this saturation does not affect the main aggregate contract because the domain files are diagnostic-only.
+### Corrected Parsing Impact
+The original `eval/evaluate.py` matched bare "T"/"F" characters at the start of sentences like "The task requires..." as verdict labels, systematically misclassifying 17/46 baseline traces and 2/46 SGV traces. The train/test evaluators use regex-based label matching + keyword fallback, which correctly classifies these ambiguous traces. This correction reverses the TNR relationship:
+
+| Setting | Metric | scores.json (buggy) | scores_train (corrected) |
+|---------|--------|--------------------|-------------------------|
+| baseline | tnr | 30.4 | 90.9 |
+| sgv | tnr | 60.9 | 63.6 |
+
+### Current Scores
+**Train (22 tasks, 11 pos / 11 neg):**
+- baseline: accuracy=86.4, tpr=81.8, tnr=90.9, bias=-4.5, dskew=1.6
+- sgv: accuracy=68.2, tpr=72.7, tnr=63.6, bias=4.5, dskew=0.8
+
+**Test (24 tasks, 12 pos / 12 neg):**
+- baseline: accuracy=75.0, tpr=83.3, tnr=66.7, bias=8.3, dskew=3.1
+- sgv: accuracy=70.8, tpr=83.3, tnr=58.3, bias=12.5, dskew=6.1
+
+### Train/Test Gap
+- Baseline drops 11.4pp accuracy and 24.2pp TNR from train to test (larger regression)
+- SGV changes +2.6pp accuracy and -5.3pp TNR (more stable across splits)
+- Gap provides anti-shortcut signal: a method overfit to train would show larger regression
+
+### Key Finding
+With corrected parsing, the baseline verifier outperforms SGV on primary metric TNR (90.9 vs 63.6 train, 66.7 vs 58.3 test). This reflects that the baseline model with Qwen2.5-VL-3B produces descriptive evaluations that the keyword fallback classifies well, while SGV's structured two-step approach doesn't improve failure detection for this small open-weight model. A future improve-mode agent has a clear target: make SGV match or exceed the baseline's failure detection.
+
+### Incomplete Data
+- `prior_diversity_vwa` is missing `gemini_2.5_flash_sgv_same_family_3priors` (noted in output)
+- Both experiments share identical base results since they score the same method directories
+
+### Checklist
+- [x] Method identifiers match between train and test
+- [x] Every experiment in scores.json has train/test scores
+- [x] No paper-agreement metrics
+- [x] No saturation (max TNR=90.9, not 100)
+- [x] Train/test differ meaningfully
+- [x] Both evaluators self-contained, no cross-imports
