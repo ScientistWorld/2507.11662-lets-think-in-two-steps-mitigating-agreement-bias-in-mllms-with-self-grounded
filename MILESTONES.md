@@ -74,5 +74,10 @@
 - Reapplied the wrapper fix in place: `_SWARM_UV_CACHE` now defaults safely under `set -u`, the wrapper writes `logs/setup_wrapper_probe.log`, and it falls back to `/home/user/environment/setup.sh` if the scratch alias is absent.
 - Added matching breadcrumbs inside `environment/setup.sh` so the next submission will create `logs/setup_probe.log` as soon as setup starts, then reran `scripts/ensure_setup_alias.sh` before resubmission.
 
+### [2026-04-24 03:35] - core_claim_plus
+- The new probe instrumentation did not produce `logs/setup_wrapper_probe.log`, `logs/setup_probe.log`, or a fresh `logs/setup.log`, and `logs/container_build.log` was still the older successful image-build log. That means the latest failure happened before wrapper execution and before any new build/setup work started.
+- Cleaned `environment/` back to a strict source-only staging directory by deleting the tracked generated wrapper and removing the stale `container.sif`, leaving only `container.def`, `setup.sh`, and `.gitignore`.
+- Bumped the build token in `environment/container.def` and reran `scripts/ensure_setup_alias.sh` so the next submission is a forced clean rebuild from the source-only environment tree rather than another reuse of stale staged artifacts.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

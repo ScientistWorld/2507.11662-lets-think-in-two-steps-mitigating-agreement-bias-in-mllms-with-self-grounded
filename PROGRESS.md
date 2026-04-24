@@ -60,6 +60,8 @@
 - The active generated wrapper is now patched directly as well, so it no longer depends on the alias as a single point of failure: `_SWARM_UV_CACHE` uses `${UV_CACHE_DIR:-/tmp/uv-cache}` under `set -u`, and the wrapper falls back to `/home/user/environment/setup.sh` if the `/scratch/.../2507.11662` path is absent.
 - After the next identical scheduler report, the active `environment/.setup_wrapper.sh` had been regenerated back into its broken form, so the wrapper fix is now re-applied in the file currently present in the workspace and augmented with an independent `logs/setup_wrapper_probe.log` breadcrumb before it sources `setup.sh`.
 - `environment/setup.sh` now also writes `logs/setup_probe.log` at startup and after each install block, which should finally distinguish "wrapper never ran" from "wrapper ran but setup died later" even if the scheduler still does not surface a `logs/setup.log`.
+- The next retry showed neither probe log and no fresh `container_build.log`, so the scheduler did not reach wrapper execution at all. That points back to staging-time contamination inside `environment/`, not a Python dependency or wrapper bug.
+- `environment/` is therefore source-only again: the tracked generated wrapper has been deleted, the stale `container.sif` has been removed, and only `container.def`, `setup.sh`, and `.gitignore` remain before the next forced rebuild.
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
 - If more budget were available after that ablation, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an alternate verifier setting.
 - The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
@@ -85,6 +87,7 @@
 17. That `/scratch/.../workspaces/workspaces/2507.11662` alias is not persistent here, so the workspace now includes `scripts/ensure_setup_alias.sh` as the explicit workaround and the alias has been recreated again immediately before submission.
 18. The same generated wrapper had another pre-log crash path: under `set -u` it exported `_SWARM_UV_CACHE="$UV_CACHE_DIR"` before our checked-in `setup.sh` ran. The active wrapper now defaults that variable and falls back to `/home/user/environment/setup.sh`, so setup can start even if the scratch alias disappears again.
 19. Another retry regenerated `environment/.setup_wrapper.sh` back into the broken scratch-only form, which explains why the same environment failure signature repeated despite the previous patch. The active wrapper has now been re-patched and both the wrapper and `setup.sh` write independent probe logs under `logs/` so the next failure cannot remain silent.
+20. The probe retry left none of `logs/setup_wrapper_probe.log`, `logs/setup_probe.log`, or a fresh `logs/setup.log`, and it also did not refresh `logs/container_build.log`. That means the scheduler failed before wrapper execution, so the workspace has been reset to a source-only `environment/` tree again and the next retry forces a clean rebuild from that minimal state.
 
 ## Deviations from Paper
 

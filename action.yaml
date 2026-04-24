@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after reapplying the generated setup-wrapper fix and adding independent probe logs. environment/.setup_wrapper.sh had reverted to the broken scratch-only form; it now defaults UV_CACHE_DIR, writes logs/setup_wrapper_probe.log, and falls back to /home/user/environment/setup.sh, while environment/setup.sh writes logs/setup_probe.log as soon as setup starts. scripts/ensure_setup_alias.sh has also been rerun so both the scratch alias and home fallback are available."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction from a clean source-only environment tree. The last probe retry produced neither setup_wrapper_probe.log nor setup_probe.log and did not refresh container_build.log, so the scheduler failed before wrapper execution; environment/.setup_wrapper.sh and environment/container.sif have been removed from the staged source tree, container.def now has a new rebuild token, and scripts/ensure_setup_alias.sh has been rerun before this forced clean rebuild."
