@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after fixing the generated setup wrapper's hardcoded source path. environment/.setup_wrapper.sh was sourcing /scratch/projects/researchgym/workspaces/workspaces/2507.11662/environment/setup.sh, and that alias did not exist; it now resolves to /home/user, so setup should be able to start and write a real setup.log."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after recreating the generated setup wrapper's scratch alias again. environment/.setup_wrapper.sh still sources /scratch/projects/researchgym/workspaces/workspaces/2507.11662/environment/setup.sh, that alias had disappeared, and scripts/ensure_setup_alias.sh now restores it to /home/user immediately before submission."

@@ -59,5 +59,10 @@
 - That absolute `/scratch/.../workspaces/workspaces/2507.11662` path did not exist locally, which explains setup failures that produced no `setup.log`: the wrapper would exit before our `setup.sh` started.
 - Created the missing `/scratch/.../workspaces/workspaces/2507.11662 -> /home/user` symlink so the wrapper's hardcoded source path resolves to the checked-in environment files on the next submission.
 
+### [2026-04-24 03:10] - core_claim_plus
+- Rechecked the wrapper target after another failed setup report and found that `/scratch/projects/researchgym/workspaces/workspaces/2507.11662` had disappeared again, while the generated wrapper still sourced that exact path.
+- Added `scripts/ensure_setup_alias.sh` as a tracked operational workaround for this scheduler-specific alias requirement.
+- Recreated the alias immediately before resubmission so the generated wrapper can source `environment/setup.sh` if the scheduler retries setup again.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
