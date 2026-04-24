@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-ENV_DIR=/home/user/environment
+WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_DIR="${WORKSPACE_ROOT}/environment"
 SIF="${ENV_DIR}/container.sif"
 WRAPPER="${ENV_DIR}/.setup_wrapper.sh"
 SCRATCH_SETUP="/scratch/projects/researchgym/workspaces/workspaces/2507.11662/environment/setup.sh"

@@ -6,26 +6,30 @@
 
 set -euo pipefail
 
-cd /home/user/method/official
+WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OFFICIAL_ROOT="${WORKSPACE_ROOT}/method/official"
+HF_CACHE_DIR="${WORKSPACE_ROOT}/data/downloads/hf_cache"
 
-export PYTHONPATH="/home/user/method/official${PYTHONPATH:+:$PYTHONPATH}"
-export HF_HOME="/home/user/data/downloads/hf_cache"
-export HUGGINGFACE_HUB_CACHE="/home/user/data/downloads/hf_cache"
-export TRANSFORMERS_CACHE="/home/user/data/downloads/hf_cache"
+cd "${OFFICIAL_ROOT}"
+
+export PYTHONPATH="${OFFICIAL_ROOT}${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HOME="${HF_CACHE_DIR}"
+export HUGGINGFACE_HUB_CACHE="${HF_CACHE_DIR}"
+export TRANSFORMERS_CACHE="${HF_CACHE_DIR}"
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
 export TOKENIZERS_PARALLELISM=false
 
-python3 /home/user/data/prepare_agrb_subset.py
+python3 "${WORKSPACE_ROOT}/data/prepare_agrb_subset.py"
 
 python3 -m offline_experiments.config_run \
-    --c /home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset.py \
+    --c "${OFFICIAL_ROOT}/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset.py" \
     --fp \
     --v
 
 if [ "${RUN_MULTIPRIOR:-0}" = "1" ]; then
     python3 -m offline_experiments.config_run \
-        --c /home/user/method/official/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset_multiprior.py \
+        --c "${OFFICIAL_ROOT}/offline_experiments/config/experiment_config/reproduce_qwen_vl_subset_multiprior.py" \
         --fp \
         --v
 fi

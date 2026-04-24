@@ -1,8 +1,12 @@
 # fmt:off
+from pathlib import Path
+
+
+WORKSPACE_ROOT = Path(__file__).resolve().parents[5]
 
 task_list_vwa = ""
 task_list_osw = ""
-task_list_agrb_vwa = "/home/user/data/agrb_vwa_subset/task_list.txt"
+task_list_agrb_vwa = str(WORKSPACE_ROOT / "data" / "agrb_vwa_subset" / "task_list.txt")
 
 models_fp = [
     "qwen2.5-vl-3b-local-sgv-prior-a",

@@ -6,4 +6,6 @@
 
 set -euo pipefail
 
-python3 /home/user/eval/evaluate.py "$@"
+WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+python3 "${WORKSPACE_ROOT}/eval/evaluate.py" "$@"

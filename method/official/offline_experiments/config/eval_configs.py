@@ -1,3 +1,8 @@
+from pathlib import Path
+
+
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
+
 results_dir_base = "offline_experiments/results"
 out_dir_template = f"{results_dir_base}/{{env}}/{{agent_id}}/{{model_name}}/{{full_config_name}}/{{domain}}"
 
@@ -38,7 +43,7 @@ all_env_configs = {
             {"agent_id": "agrb_claude-3.7", "source_file_list": "offline_experiments/gold_scores/agrb_vwa/agrb_claude-3.7.csv"},
             {"agent_id": "agrb_gpt4o", "source_file_list": "offline_experiments/gold_scores/agrb_vwa/agrb_gpt4o.csv"},
             {"agent_id": "agrb_qwen2.5-vl", "source_file_list": "offline_experiments/gold_scores/agrb_vwa/agrb_qwen2.5-vl.csv"},
-            {"agent_id": "agrb_qwen2.5-vl-subset", "source_file_list": "/home/user/data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv"},
+            {"agent_id": "agrb_qwen2.5-vl-subset", "source_file_list": str(WORKSPACE_ROOT / "data" / "agrb_vwa_subset" / "agrb_qwen2.5-vl_subset.csv")},
         ],
     },
     "agrb_wa": {

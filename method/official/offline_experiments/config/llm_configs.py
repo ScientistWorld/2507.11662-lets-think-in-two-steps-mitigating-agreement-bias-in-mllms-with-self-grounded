@@ -1,4 +1,9 @@
 # fmt:off
+from pathlib import Path
+
+
+WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
+LOCAL_QWEN_MODEL_PATH = str(WORKSPACE_ROOT / "data" / "downloads" / "models" / "Qwen2.5-VL-3B-Instruct")
 
 llm_configs = {
     "gpt-4.1-apr-zero-random": {
@@ -404,7 +409,7 @@ llm_configs = {
 
     "qwen2.5-vl-3b-local-zero-random": {
         "model": "Qwen/Qwen2.5-VL-3B-Instruct",
-        "model_path": "/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
         "provider": "huggingface",
         "engine": "automodel",
         "device": "cuda",
@@ -420,7 +425,7 @@ llm_configs = {
 
     "qwen2.5-vl-3b-local-sgv-prior-a": {
         "model": "Qwen/Qwen2.5-VL-3B-Instruct",
-        "model_path": "/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
         "provider": "huggingface",
         "engine": "automodel",
         "device": "cuda",
@@ -437,7 +442,7 @@ llm_configs = {
 
     "qwen2.5-vl-3b-local-sgv-prior-b": {
         "model": "Qwen/Qwen2.5-VL-3B-Instruct",
-        "model_path": "/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
         "provider": "huggingface",
         "engine": "automodel",
         "device": "cuda",
@@ -454,7 +459,7 @@ llm_configs = {
 
     "qwen2.5-vl-3b-local-sgv-prior-c": {
         "model": "Qwen/Qwen2.5-VL-3B-Instruct",
-        "model_path": "/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
         "provider": "huggingface",
         "engine": "automodel",
         "device": "cuda",

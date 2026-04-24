@@ -3,24 +3,27 @@
 #
 # Estimated total download size: ~10-11 GB.
 # Estimated disk usage after download: ~11-12 GB.
-#   - Qwen/Qwen2.5-VL-3B-Instruct: ~8-9 GB in /home/user/data/downloads/models/
-#   - AGRB/VWA 46-task subset JSONs + screenshots: ~1 GB in /home/user/data/downloads/agrb/
-#   - PyTorch CUDA 12.1 wheels: ~0.75 GB in /home/user/data/downloads/wheels/
+#   - Qwen/Qwen2.5-VL-3B-Instruct: ~8-9 GB in data/downloads/models/
+#   - AGRB/VWA 46-task subset JSONs + screenshots: ~1 GB in data/downloads/agrb/
+#   - PyTorch CUDA 12.1 wheels: ~0.75 GB in data/downloads/wheels/
 
 set -euo pipefail
 
-MODEL_DIR="/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct"
+WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DOWNLOADS_DIR="${WORKSPACE_ROOT}/data/downloads"
+
+MODEL_DIR="${DOWNLOADS_DIR}/models/Qwen2.5-VL-3B-Instruct"
 MODEL_ID="Qwen/Qwen2.5-VL-3B-Instruct"
 MODEL_BASE_URL="https://huggingface.co/${MODEL_ID}/resolve/main"
-AGRB_DIR="/home/user/data/downloads/agrb"
-MANIFEST_PATH="/home/user/data/agrb_vwa_subset/manifest.json"
-WHEEL_DIR="/home/user/data/downloads/wheels"
+AGRB_DIR="${DOWNLOADS_DIR}/agrb"
+MANIFEST_PATH="${WORKSPACE_ROOT}/data/agrb_vwa_subset/manifest.json"
+WHEEL_DIR="${DOWNLOADS_DIR}/wheels"
 TORCH_WHEEL_URL="https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
 TORCH_WHEEL_PATH="${WHEEL_DIR}/torch-2.5.1+cu121-cp310-cp310-linux_x86_64.whl"
 TORCHVISION_WHEEL_URL="https://download.pytorch.org/whl/cu121/torchvision-0.20.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
 TORCHVISION_WHEEL_PATH="${WHEEL_DIR}/torchvision-0.20.1+cu121-cp310-cp310-linux_x86_64.whl"
 
-mkdir -p /home/user/data/downloads/models "$AGRB_DIR" "$WHEEL_DIR"
+mkdir -p "${DOWNLOADS_DIR}/models" "$AGRB_DIR" "$WHEEL_DIR"
 
 echo "=== SGV official-subset download ==="
 
@@ -50,7 +53,7 @@ vocab.json
 EOF
 
 echo "Preparing AGRB/VWA subset manifests and downloading trajectory assets..."
-python3 /home/user/data/prepare_agrb_subset.py --download
+python3 "${WORKSPACE_ROOT}/data/prepare_agrb_subset.py" --download
 
 echo "Ensuring local PyTorch CUDA 12.1 wheels are present in $WHEEL_DIR"
 if [ -f "${TORCH_WHEEL_PATH}" ]; then
