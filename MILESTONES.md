@@ -54,5 +54,10 @@
 - The scheduler still surfaced this attempt as an environment failure, but there is no failing `setup.sh` output; the practical state is that the runnable container image exists again.
 - Kept the environment unchanged, made the rebuilt image world-readable, and added lightweight runtime diagnostics to `scripts/run.sh` so the next submission can be identified immediately as either a real SGV runtime failure or a scheduler false negative.
 
+### [2026-04-24 03:00] - core_claim_plus
+- Inspected the scheduler-generated `environment/.setup_wrapper.sh` directly and found that it hardcodes `source /scratch/projects/researchgym/workspaces/workspaces/2507.11662/environment/setup.sh`.
+- That absolute `/scratch/.../workspaces/workspaces/2507.11662` path did not exist locally, which explains setup failures that produced no `setup.log`: the wrapper would exit before our `setup.sh` started.
+- Created the missing `/scratch/.../workspaces/workspaces/2507.11662 -> /home/user` symlink so the wrapper's hardcoded source path resolves to the checked-in environment files on the next submission.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
