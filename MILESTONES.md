@@ -49,5 +49,10 @@
 - That job then failed immediately because `environment/container.sif` was missing at runtime; I had removed the generated image while cleaning the source tree, but the submission did not trigger a rebuild because `container.def` and `setup.sh` were unchanged.
 - Added a harmless rebuild token to `environment/container.def` so the next submission regenerates the container image before rerunning the 1-GPU multiprior SGV ablation.
 
+### [2026-04-24 02:55] - core_claim_plus
+- The rebuild-token retry recreated `environment/container.sif` successfully: `logs/container_build.log` now ends with `Build complete` and `RETURN CODE: 0`.
+- The scheduler still surfaced this attempt as an environment failure, but there is no failing `setup.sh` output; the practical state is that the runnable container image exists again.
+- Kept the environment unchanged, made the rebuilt image world-readable, and added lightweight runtime diagnostics to `scripts/run.sh` so the next submission can be identified immediately as either a real SGV runtime failure or a scheduler false negative.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

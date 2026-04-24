@@ -11,8 +11,15 @@ export CLEAN_RUN="${CLEAN_RUN:-0}"
 
 echo "=== SGV official-subset reproduction job ==="
 date -u
+echo "host=$(hostname)"
+echo "pwd=$(pwd)"
+python3 --version
 echo "RUN_MULTIPRIOR=${RUN_MULTIPRIOR}"
 echo "CLEAN_RUN=${CLEAN_RUN}"
+echo "container_image=/home/user/environment/container.sif"
+ls -l /home/user/environment/container.sif /home/user/environment/container.def /home/user/environment/setup.sh
+echo "shared_model_dir=/home/user/shared/models"
+ls -ld /home/user/shared/models /home/user/shared/hf_cache
 
 if [ "${CLEAN_RUN}" = "1" ]; then
     echo "[clean] Removing cached subset outputs for a fresh rerun..."
