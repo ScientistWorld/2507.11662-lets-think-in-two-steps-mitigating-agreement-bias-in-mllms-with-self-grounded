@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run the resumable official AGRB/VWA subset reproduction with RUN_MULTIPRIOR=1 to generate the same-family three-prior SGV ablation, refresh aggregate/train/test scores, and validate the packaged workspace."
+notes: "Run the repaired 1-GPU official AGRB/VWA subset reproduction with RUN_MULTIPRIOR=1. This submission should generate the missing same-family three-prior SGV ablation, refresh aggregate/train/test scores, and now fails fast if prior_diversity_vwa is still absent."
