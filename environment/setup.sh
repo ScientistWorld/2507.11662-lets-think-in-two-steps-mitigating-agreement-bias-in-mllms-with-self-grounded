@@ -1,35 +1,9 @@
 #!/bin/bash
 # Install Python packages into the container overlay.
-set -e
-
-# Redirect fakeroot INFO messages to stdout so they're not captured as STDERR.
-exec 2>&1
+set -euo pipefail
 
 echo "Python version: $(python3 --version)"
-
-# Create a sitecustomize.py that injects StrEnum into sys.modules before any imports.
-# This fixes the StrEnum ImportError on Python < 3.11 without patching source files.
-SITECUSTOMIZE=$(python3 -c "import site; print(site.getsitepackages()[0])")
-cat > "$SITECUSTOMIZE/sitecustomize.py" << 'PYEOF'
-"""
-sitecustomize.py - Injects StrEnum into sys.modules for Python < 3.11 compatibility.
-This runs automatically on Python startup.
-"""
-import sys
-from enum import Enum
-
-# Only inject if StrEnum is not available (Python < 3.11)
-if not hasattr(__builtins__, 'StrEnum') and 'StrEnum' not in dir(__builtins__):
-    class StrEnum(str, Enum):
-        """
-        Backport of PEP 672 / Python 3.11's StrEnum for older Python versions.
-        StrEnum is a string that is also an Enum.
-        """
-        pass
-    # Inject into sys.modules so 'from enum import StrEnum' works
-    sys.modules['enum'].StrEnum = StrEnum
-PYEOF
-echo "Created sitecustomize.py at $SITECUSTOMIZE"
+# Python 3.10 compatibility for StrEnum is handled in the checked-in source tree.
 
 echo "Installing PyTorch (CUDA 12.1 wheels)..."
 uv pip install --system torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
