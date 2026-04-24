@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Data split; 8 train metrics, 8 test metrics; SGV beats the no-SGV baseline on both slices with modest held-out drops (train/test TNR 63.6/58.3 vs baseline 27.3/25.0); caveat: prior_diversity_vwa remains excluded from the split because the frozen same-family three-prior outputs are absent."
+notes: "Made download/method packaging checkout-relative and verified the public Qwen, AGRB, and PyTorch fetch endpoints used by scripts/download.sh."
