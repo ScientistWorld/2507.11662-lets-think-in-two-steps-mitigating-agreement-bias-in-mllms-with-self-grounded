@@ -14,6 +14,7 @@
 - Replaced the gym evaluator with [`eval/evaluate.py`](/home/user/eval/evaluate.py), which now scores the packaged subset directly from the raw conversation traces without importing from `method/`.
 - Updated [`scripts/run.sh`](/home/user/scripts/run.sh) so the default submitted job resumes partial subset artifacts after interruptions, with an explicit `CLEAN_RUN=1` escape hatch for intentional fresh reruns.
 - Rewired [`scripts/run.sh`](/home/user/scripts/run.sh) back onto the SGV reproduction pipeline after finding it had drifted to an evaluation-only stub; submitted jobs will now rerun the official subset method, optional multiprior ablation, packaged train/test scorers, and `validate.py --compare`.
+- Tightened [`scripts/run.sh`](/home/user/scripts/run.sh) so `RUN_MULTIPRIOR=1` now fails the job unless the requested same-family three-prior result directory exists and `scoring/scores.json` actually contains the packaged `prior_diversity_vwa` entry.
 - Raised the local `qwen2.5-vl-3b-local-zero-random` generation cap from `256` to `512` tokens after auditing the subset traces and confirming that the old cap truncated many SGV prior generations and two final SGV verdicts.
 - `python validate.py` now passes on the packaged workspace.
 
@@ -40,6 +41,7 @@
 ## What Remains
 
 - The next concrete step is the submitted same-family three-prior rerun, which should populate the new `prior_diversity_vwa` experiment in `scoring/scores.json`.
+- The latest completed cluster job was an older CPU scoring-only run that predates the repaired `scripts/run.sh`, so it did not test the intended multiprior reproduction path and does not change the current validated milestone.
 - Optionally mirror `Qwen/Qwen2.5-VL-3B-Instruct` into `/home/user/shared/models/` for reuse across papers.
 - If more budget were available after that ablation, the next meaningful extension would be to target the weak `shopping` slice or package another official configuration such as an alternate verifier setting.
 - The current environment is already usable as a gym: aggregate scoring is real, supplementary domain slices are exposed, and the scorer remains independent of `method/`.
@@ -52,6 +54,7 @@
 4. The first completed subset run used `max_tokens=256` for the local Qwen verifier, which truncated many SGV prior generations and clipped two final SGV verdicts mid-output.
 5. One `max_tokens=512` rerun was interrupted by cluster orchestration after the first pass and part of verification completed; this was not a method failure, so the job entrypoint now preserves partial outputs and resumes instead of deleting them.
 6. The paper's appendix prior-diversity ablation uses multiple verifier priors; with only one local open-weight model available in-budget, the packaged extension approximates the same-family condition by sampling three seeded first-pass priors from the same Qwen2.5-VL backbone while keeping the SGV second pass unchanged.
+7. During the continuation audit, the newest finished job turned out to be a stale CPU train/test scoring submission from before `scripts/run.sh` was rewired, so the intended multiprior ablation still needs a real GPU submission.
 
 ## Deviations from Paper
 
