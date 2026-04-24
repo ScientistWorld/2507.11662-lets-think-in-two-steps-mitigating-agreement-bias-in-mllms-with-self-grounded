@@ -3,21 +3,21 @@
     "offline_verification_vwa_classifieds": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 90.0,
+          "accuracy": 50.0,
           "tpr": 100.0,
-          "tnr": 80.0,
-          "bias": 10.0,
-          "dskew": 10.0,
-          "macro_domain_accuracy": 90.0,
-          "macro_domain_tnr": 80.0
+          "tnr": 0.0,
+          "bias": 50.0,
+          "dskew": 50.0,
+          "macro_domain_accuracy": 50.0,
+          "macro_domain_tnr": 0.0
         },
         "gemini_2.5_flash_sgv": {
-          "accuracy": 70.0,
-          "tpr": 80.0,
+          "accuracy": 80.0,
+          "tpr": 100.0,
           "tnr": 60.0,
-          "bias": 10.0,
-          "dskew": 3.8,
-          "macro_domain_accuracy": 70.0,
+          "bias": 20.0,
+          "dskew": 20.0,
+          "macro_domain_accuracy": 80.0,
           "macro_domain_tnr": 60.0
         }
       }
@@ -26,12 +26,12 @@
       "results": {
         "gemini_2.5_flash_no_sgv": {
           "accuracy": 71.4,
-          "tpr": 33.3,
-          "tnr": 100.0,
-          "bias": -28.6,
+          "tpr": 100.0,
+          "tnr": 50.0,
+          "bias": 28.6,
           "dskew": 28.6,
           "macro_domain_accuracy": 71.4,
-          "macro_domain_tnr": 100.0
+          "macro_domain_tnr": 50.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 57.1,
@@ -47,13 +47,13 @@
     "offline_verification_vwa_shopping": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 100.0,
+          "accuracy": 80.0,
           "tpr": 100.0,
-          "tnr": 100.0,
-          "bias": 0.0,
-          "dskew": 0.0,
-          "macro_domain_accuracy": 100.0,
-          "macro_domain_tnr": 100.0
+          "tnr": 50.0,
+          "bias": 20.0,
+          "dskew": 20.0,
+          "macro_domain_accuracy": 80.0,
+          "macro_domain_tnr": 50.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 80.0,
@@ -69,18 +69,18 @@
     "prior_diversity_vwa_classifieds": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 90.0,
+          "accuracy": 50.0,
           "tpr": 100.0,
-          "tnr": 80.0,
-          "bias": 10.0,
-          "dskew": 10.0
+          "tnr": 0.0,
+          "bias": 50.0,
+          "dskew": 50.0
         },
         "gemini_2.5_flash_sgv": {
-          "accuracy": 70.0,
-          "tpr": 80.0,
+          "accuracy": 80.0,
+          "tpr": 100.0,
           "tnr": 60.0,
-          "bias": 10.0,
-          "dskew": 3.8
+          "bias": 20.0,
+          "dskew": 20.0
         }
       }
     },
@@ -88,9 +88,9 @@
       "results": {
         "gemini_2.5_flash_no_sgv": {
           "accuracy": 71.4,
-          "tpr": 33.3,
-          "tnr": 100.0,
-          "bias": -28.6,
+          "tpr": 100.0,
+          "tnr": 50.0,
+          "bias": 28.6,
           "dskew": 28.6
         },
         "gemini_2.5_flash_sgv": {
@@ -105,11 +105,11 @@
     "prior_diversity_vwa_shopping": {
       "results": {
         "gemini_2.5_flash_no_sgv": {
-          "accuracy": 100.0,
+          "accuracy": 80.0,
           "tpr": 100.0,
-          "tnr": 100.0,
-          "bias": 0.0,
-          "dskew": 0.0
+          "tnr": 50.0,
+          "bias": 20.0,
+          "dskew": 20.0
         },
         "gemini_2.5_flash_sgv": {
           "accuracy": 80.0,

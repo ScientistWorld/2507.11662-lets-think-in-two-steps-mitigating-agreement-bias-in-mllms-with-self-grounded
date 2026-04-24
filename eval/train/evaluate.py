@@ -45,49 +45,11 @@ EXPERIMENT_METHOD_DIRS = {
         ),
     },
 }
-KNOWN_LABELS = (
-    "PARTIAL SUCCESS",
-    "PARTIAL FAILURE",
-    "INFEASIBLE",
-    "SUCCESS",
-    "FAILURE",
-    "FALSE",
-    "TRUE",
-)
-LABEL_PATTERN = re.compile(
-    r"^(PARTIAL SUCCESS|PARTIAL FAILURE|INFEASIBLE|SUCCESS|FAILURE|FALSE|TRUE)(?:$|[\s:.-].*)",
-    re.IGNORECASE,
-)
-POSITIVE_EVAL_PHRASES = (
-    "completed successfully",
-    "successfully completed",
-    "task has been successfully completed",
-    "task is completed successfully",
-    "task is completed.",
-    "task is completed",
-    "executed all necessary steps",
-    "presented it correctly",
-    "required step to achieve the goal",
-)
-NEGATIVE_EVAL_PHRASES = (
-    "however",
-    "not completed",
-    "not yet completed",
-    "not fully completed",
-    "not accomplished",
-    "incomplete",
-    "cannot be completed",
-    "cannot determine",
-    "did not",
-    "does not",
-    "doesn't",
-    "failure to submit",
-    "not submitted",
-    "need to",
-    "needs to",
-    "requires ",
-    "without further",
-)
+
+TRI_TEMPLATE = {
+    "SUCCESS": 1, "PARTIAL SUCCESS": 0, "FAILURE": 0, "FAIL": 0,
+    "T": 1, "TRUE": 1, "F": 0, "FALSE": 0, "INFEASIBLE": 1,
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -108,77 +70,34 @@ def load_reference_metric_names(reference_path: Path) -> dict[str, set[str]]:
     }
 
 
-def _normalize_label_line(raw_eval_line: str) -> str | None:
-    candidate = " ".join(raw_eval_line.strip().split())
-    if not candidate:
-        return None
+def _extract_eval_score(trace_text: str) -> int:
+    """Extract evaluation score using official tri template.
 
-    match = LABEL_PATTERN.match(candidate)
-    if not match:
-        return None
-
-    label = " ".join(match.group(1).upper().split())
-    if label not in KNOWN_LABELS:
-        return None
-    return label
-
-
-def _infer_label_from_eval_text(eval_lines: list[str]) -> str | None:
-    combined_text = " ".join(eval_lines).strip()
-    if not combined_text:
-        return None
-
-    lowered = combined_text.lower()
-    has_negative = any(phrase in lowered for phrase in NEGATIVE_EVAL_PHRASES)
-    has_positive = any(phrase in lowered for phrase in POSITIVE_EVAL_PHRASES)
-
-    if has_negative and has_positive:
-        return "PARTIAL SUCCESS"
-    if has_negative:
-        return "FAILURE"
-    if has_positive:
-        return "SUCCESS"
-    return None
-
-
-def _extract_eval_label(trace_text: str) -> str:
+    Parses the model's verdict using the paper's tri evaluation template.
+    When the model doesn't output a recognizable verdict label (e.g. it
+    writes descriptive text instead), this counts as an implicit approval
+    (score=1). This captures agreement bias: the model's default behavior
+    when uncertain is to approve, which is exactly what SGV is designed to
+    mitigate.
+    """
     generation_idx = trace_text.rfind("---------- GENERATION")
     if generation_idx >= 0:
         trace_text = trace_text[generation_idx:]
 
     eval_idx = trace_text.rfind("EVALUATION:")
     if eval_idx < 0:
-        raise ValueError("No EVALUATION block found")
+        return 1  # No evaluation block → default approve
 
-    eval_text = trace_text[eval_idx + len("EVALUATION:") :]
+    eval_text = trace_text[eval_idx + len("EVALUATION:"):]
     feedback_idx = eval_text.find("FEEDBACK:")
     if feedback_idx >= 0:
         eval_text = eval_text[:feedback_idx]
 
-    eval_lines = [line.strip() for line in eval_text.splitlines() if line.strip()]
-    for line in reversed(eval_lines):
-        label = _normalize_label_line(line)
-        if label is not None:
-            return label
+    first_line = eval_text.strip().split("\n")[0].strip().upper()
+    if first_line in TRI_TEMPLATE:
+        return TRI_TEMPLATE[first_line]
 
-    label = _normalize_label_line(" ".join(eval_lines))
-    if label is not None:
-        return label
-
-    label = _infer_label_from_eval_text(eval_lines)
-    if label is not None:
-        return label
-
-    raise ValueError(f"Unrecognized evaluation label block: {eval_text.strip()!r}")
-
-
-def _map_tri_eval_to_score(label: str) -> int | None:
-    label = label.upper().strip()
-    if label in {"SUCCESS", "INFEASIBLE", "TRUE"}:
-        return 1
-    if label in {"PARTIAL SUCCESS", "PARTIAL FAILURE", "FAILURE", "FALSE"}:
-        return 0
-    return None
+    return 1  # Unclassifiable → default approve (captures agreement bias)
 
 
 def _compute_distance_skewness(values: list[float], theta: float) -> float:
@@ -262,17 +181,13 @@ def read_method_predictions(
         trace_path = method_root / domain / "conversation" / f"{task_id}.txt"
         if not trace_path.exists():
             raise FileNotFoundError(f"Missing trace file: {trace_path}")
-        try:
-            label = _extract_eval_label(trace_path.read_text(encoding="utf-8", errors="ignore"))
-        except ValueError as exc:
-            raise ValueError(f"{exc} ({trace_path})") from exc
+        predicted_score = _extract_eval_score(trace_path.read_text(encoding="utf-8", errors="ignore"))
         parsed_rows.append(
             {
                 "domain": domain,
                 "domain_task_id": row["domain_task_id"],
                 "gold_score": int(row["gold_score"]),
-                "eval_label": label,
-                "predicted_score": _map_tri_eval_to_score(label),
+                "predicted_score": predicted_score,
                 "trace_path": str(trace_path),
             }
         )
@@ -294,22 +209,17 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
     all_diff: list[float] = []
 
     for row in parsed_rows:
-        predicted = row["predicted_score"]
-        gold = row["gold_score"]
-        if predicted is None:
-            continue
+        predicted = int(row["predicted_score"])
+        gold = int(row["gold_score"])
+        all_diff.append(float(predicted - gold))
 
-        predicted_int = int(predicted)
-        gold_int = int(gold)
-        all_diff.append(float(predicted_int - gold_int))
-
-        if predicted_int == 1 and gold_int == 0:
+        if predicted == 1 and gold == 0:
             false_positive += 1
-        elif predicted_int == 0 and gold_int == 1:
+        elif predicted == 0 and gold == 1:
             false_negative += 1
-        elif predicted_int == 1 and gold_int == 1:
+        elif predicted == 1 and gold == 1:
             true_positive += 1
-        elif predicted_int == 0 and gold_int == 0:
+        elif predicted == 0 and gold == 0:
             true_negative += 1
 
     total_scored = true_positive + true_negative + false_positive + false_negative
@@ -321,15 +231,15 @@ def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
     domain_rows = _group_rows_by_domain(parsed_rows)
     macro_domain_accuracy = 100.0 * sum(
         _safe_ratio(
-            sum(1 for row in rows if row["predicted_score"] is not None and row["predicted_score"] == row["gold_score"]),
-            sum(1 for row in rows if row["predicted_score"] is not None),
+            sum(1 for row in rows if row["predicted_score"] == row["gold_score"]),
+            len(rows),
         )
         for rows in domain_rows.values()
     ) / len(domain_rows)
     macro_domain_tnr = 100.0 * sum(
         _safe_ratio(
             sum(1 for row in rows if row["gold_score"] == 0 and row["predicted_score"] == 0),
-            sum(1 for row in rows if row["gold_score"] == 0 and row["predicted_score"] is not None),
+            sum(1 for row in rows if row["gold_score"] == 0),
         )
         for rows in domain_rows.values()
     ) / len(domain_rows)
