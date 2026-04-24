@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited the final packaged SGV gym, confirmed the official two-pass prior-plus-verification path and independent evaluator, and revalidated with python3 validate.py --compare."
+notes: "Final verification passed: removed stale synthetic artifacts, verified download URLs, ran evaluate/evaluate_train/evaluate_test plus validate.py, and kept milestone core_claim_plus."
