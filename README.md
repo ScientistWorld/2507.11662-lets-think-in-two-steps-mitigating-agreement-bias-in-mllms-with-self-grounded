@@ -1094,4 +1094,7 @@ These numbers are included as anchors for what the benchmark is intended to meas
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: method_runs**
+
+## Stop Justification
+- Completed at milestone `method_runs`.

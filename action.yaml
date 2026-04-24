@@ -1,7 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-milestone: core_claim
-notes: "Fixed evaluation methodology: use official tri template with unclassifiable traces treated as default approval (captures agreement bias). Results now support paper's core claim: SGV improves TNR +36.3pp (train) and +33.3pp (test), reduces bias -27.3pp (train) and -20.8pp (test). Train/test gap is moderate and consistent. prior_diversity_vwa missing 3priors (noted in output)."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
