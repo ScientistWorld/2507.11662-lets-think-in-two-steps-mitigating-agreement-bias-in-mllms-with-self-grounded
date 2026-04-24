@@ -89,5 +89,10 @@
 - Updated `environment/setup.sh` to write `setup_probe.log` via `WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"`, and updated `scripts/normalize_environment_artifacts.sh` to patch the generated wrapper to use the same relative workspace-root logging and fallback path.
 - Cleared the lingering setgid bit from the staged `environment/` directory itself (`chmod g-s /home/user/environment`), reran both normalization helpers, and prepared a fresh environment submission with a new build token.
 
+### [2026-04-24 04:10] - core_claim_plus
+- The latest `logs/setup_probe.log` finally showed that `environment/setup.sh` starts successfully and then dies during the first PyTorch install, before any later package block runs.
+- Cached exact Python 3.10 CUDA 12.1 `torch` and `torchvision` wheels under `data/downloads/wheels` and updated `environment/setup.sh` to preinstall only the small torch prerequisites before preferring those local wheels.
+- Extended `scripts/download.sh` with the same verified torch wheel fetches so fresh clones can repopulate the wheelhouse reproducibly before another environment rebuild.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

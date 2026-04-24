@@ -19,8 +19,26 @@ mkdir -p "${UV_CACHE_DIR}"
 echo "Using UV cache dir: ${UV_CACHE_DIR}"
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_uv_cache=${UV_CACHE_DIR}" >> "${LOG_FILE}"
 
-echo "Installing PyTorch (CUDA 12.1 wheels)..."
-uv pip install --system torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+TORCH_WHEEL_DIR="${WORKSPACE_ROOT}/data/downloads/wheels"
+TORCH_WHEEL="${TORCH_WHEEL_DIR}/torch-2.5.1+cu121-cp310-cp310-linux_x86_64.whl"
+TORCHVISION_WHEEL="${TORCH_WHEEL_DIR}/torchvision-0.20.1+cu121-cp310-cp310-linux_x86_64.whl"
+
+echo "Installing PyTorch prerequisites..."
+uv pip install --system filelock typing_extensions sympy networkx jinja2 fsspec numpy pillow
+echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_after_torch_prereqs" >> "${LOG_FILE}"
+
+if [ -f "${TORCH_WHEEL}" ] && [ -f "${TORCHVISION_WHEEL}" ]; then
+    echo "Installing PyTorch from local wheelhouse..."
+    echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_torch_source=local_wheels dir=${TORCH_WHEEL_DIR}" >> "${LOG_FILE}"
+    uv pip install --system "${TORCH_WHEEL}" "${TORCHVISION_WHEEL}"
+else
+    echo "Installing PyTorch (CUDA 12.1 wheels) from PyTorch index..."
+    echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_torch_source=remote_index" >> "${LOG_FILE}"
+    uv pip install --system \
+        torch==2.5.1+cu121 \
+        torchvision==0.20.1+cu121 \
+        --index-url https://download.pytorch.org/whl/cu121
+fi
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] setup_after_torch" >> "${LOG_FILE}"
 
 echo "Installing HuggingFace runtime..."

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after switching setup diagnostics to workspace-relative paths and clearing setgid inheritance on environment/. environment/setup.sh now writes setup_probe.log relative to its own workspace root, scripts/normalize_environment_artifacts.sh patches the generated wrapper to do the same while defaulting UV_CACHE_DIR and falling back to the local setup.sh, and the staged environment directory is now plain 755 instead of 2755. The scratch alias helper has been rerun and container.def has a new rebuild token."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after narrowing setup failure to the first PyTorch install. environment/setup.sh now preinstalls only the small torch prerequisites, prefers cached local cp310 CUDA 12.1 torch and torchvision wheels from data/downloads/wheels, and falls back to the pinned PyTorch index versions only if that wheelhouse is missing. scripts/download.sh now fetches the same verified wheel URLs for reproducibility."
