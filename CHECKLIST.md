@@ -19,7 +19,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [x] Baseline implementation in `baseline/` (optional script-level baseline provided)
+- [x] Baseline entrypoint in `scripts/baseline.sh` (no separate `baseline/` package was needed for this reproduction)
 
 ## Scripts
 - [x] `scripts/evaluate.sh`

@@ -13,6 +13,7 @@
 - Downloaded the full scored 46-task AGRB/VWA subset assets into [`data/downloads/agrb`](/home/user/data/downloads/agrb).
 - Replaced the gym evaluator with [`eval/evaluate.py`](/home/user/eval/evaluate.py), which now scores the packaged subset directly from the raw conversation traces without importing from `method/`.
 - Updated [`scripts/run.sh`](/home/user/scripts/run.sh) so the default submitted job resumes partial subset artifacts after interruptions, with an explicit `CLEAN_RUN=1` escape hatch for intentional fresh reruns.
+- Rewired [`scripts/run.sh`](/home/user/scripts/run.sh) back onto the SGV reproduction pipeline after finding it had drifted to an evaluation-only stub; submitted jobs will now rerun the official subset method, optional multiprior ablation, packaged train/test scorers, and `validate.py --compare`.
 - Raised the local `qwen2.5-vl-3b-local-zero-random` generation cap from `256` to `512` tokens after auditing the subset traces and confirming that the old cap truncated many SGV prior generations and two final SGV verdicts.
 - `python validate.py` now passes on the packaged workspace.
 
