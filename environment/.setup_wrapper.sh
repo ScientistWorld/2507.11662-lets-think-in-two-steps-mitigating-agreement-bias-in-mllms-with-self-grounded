@@ -58,8 +58,14 @@ python3() {
   fi
 }
 export -f python3
+mkdir -p /home/user/logs
+{
+  echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] wrapper_start pwd=$(pwd)"
+  echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] wrapper_uv_cache=${UV_CACHE_DIR:-UNSET} swarm_uv_cache=${_SWARM_UV_CACHE}"
+} >> /home/user/logs/setup_wrapper_probe.log
 SETUP_SH="/scratch/projects/researchgym/workspaces/workspaces/2507.11662/environment/setup.sh"
 if [ ! -f "${SETUP_SH}" ]; then
   SETUP_SH="/home/user/environment/setup.sh"
 fi
+echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] wrapper_setup_sh=${SETUP_SH}" >> /home/user/logs/setup_wrapper_probe.log
 source "${SETUP_SH}"

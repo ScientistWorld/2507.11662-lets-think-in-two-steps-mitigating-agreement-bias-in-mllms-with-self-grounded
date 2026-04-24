@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after patching the generated setup wrapper itself. environment/.setup_wrapper.sh now defaults UV_CACHE_DIR under set -u and falls back to /home/user/environment/setup.sh when the unstable /scratch/projects/researchgym/workspaces/workspaces/2507.11662 alias is missing; scripts/ensure_setup_alias.sh has also been rerun so both paths are available for this submission."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after reapplying the generated setup-wrapper fix and adding independent probe logs. environment/.setup_wrapper.sh had reverted to the broken scratch-only form; it now defaults UV_CACHE_DIR, writes logs/setup_wrapper_probe.log, and falls back to /home/user/environment/setup.sh, while environment/setup.sh writes logs/setup_probe.log as soon as setup starts. scripts/ensure_setup_alias.sh has also been rerun so both the scratch alias and home fallback are available."

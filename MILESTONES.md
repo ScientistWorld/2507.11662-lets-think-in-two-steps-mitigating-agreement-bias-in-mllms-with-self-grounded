@@ -69,5 +69,10 @@
 - Patched the generated wrapper in place so `_SWARM_UV_CACHE` defaults to `/tmp/uv-cache` and `source` falls back to `/home/user/environment/setup.sh` when the `/scratch/projects/researchgym/workspaces/workspaces/2507.11662` alias is absent.
 - Recreated the scratch alias again with `scripts/ensure_setup_alias.sh` so the next submission is protected by both the alias workaround and the direct wrapper fallback.
 
+### [2026-04-24 03:25] - core_claim_plus
+- Auditing the active workspace after another identical scheduler failure showed that `environment/.setup_wrapper.sh` had been regenerated back into the broken one-line `source /scratch/.../environment/setup.sh` form, so the previous fallback fix was not actually present in the file the scheduler would read next.
+- Reapplied the wrapper fix in place: `_SWARM_UV_CACHE` now defaults safely under `set -u`, the wrapper writes `logs/setup_wrapper_probe.log`, and it falls back to `/home/user/environment/setup.sh` if the scratch alias is absent.
+- Added matching breadcrumbs inside `environment/setup.sh` so the next submission will create `logs/setup_probe.log` as soon as setup starts, then reran `scripts/ensure_setup_alias.sh` before resubmission.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.
