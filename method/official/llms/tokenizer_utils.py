@@ -1,15 +1,18 @@
-import tiktoken
+from typing import Any
+
 from transformers import AutoProcessor, AutoTokenizer
 
 from llms.setup_utils import infer_provider
 
 
 class Tokenizer(object):
-    tokenizer: tiktoken.Encoding | AutoTokenizer | None
+    tokenizer: AutoTokenizer | Any | None
 
     def __init__(self, model_name: str) -> None:
         self.provider: str = infer_provider(model_name)
         if "openai" in self.provider.lower():
+            import tiktoken
+
             self.tokenizer = tiktoken.encoding_for_model(model_name)
         elif "huggingface" in self.provider.lower():
             self.processor = AutoProcessor.from_pretrained(model_name)

@@ -12,22 +12,13 @@ echo "Using UV cache dir: ${UV_CACHE_DIR}"
 echo "Installing PyTorch (CUDA 12.1 wheels)..."
 uv pip install --system torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 
-echo "Installing API clients..."
-uv pip install --system anthropic google-genai openai
+echo "Installing HuggingFace runtime..."
+uv pip install --system transformers qwen_vl_utils accelerate bitsandbytes safetensors
 
-echo "Installing HuggingFace ecosystem..."
-uv pip install --system transformers qwen_vl_utils accelerate
-
-echo "Installing official SGV dependencies..."
+echo "Installing SGV runtime dependencies..."
 uv pip install --system \
-    numpy pandas pyyaml pillow pathvalidate pydantic requests filelock \
-    aiolimiter tiktoken \
-    scikit-learn scipy \
-    gymnasium playwright matplotlib evaluate beartype nltk scikit-image \
-    python-multipart uvicorn docker flask bs4 \
-    ftfy langdetect
-
-echo "Installing additional inference helpers..."
-uv pip install --system bitsandbytes safetensors
+    numpy pandas scipy scikit-learn \
+    pyyaml pillow pathvalidate pydantic requests filelock \
+    beautifulsoup4 openai aiolimiter tiktoken
 
 echo "Package installation complete."

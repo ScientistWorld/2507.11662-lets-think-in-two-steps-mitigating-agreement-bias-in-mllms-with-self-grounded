@@ -24,10 +24,7 @@ from llms.prompt_utils import (
     get_messages,
 )
 from llms.prompt_utils import visualize_prompt as visualize_prompt_utils
-from llms.providers.anthropic.anthropic_utils import generate_from_anthropic
-from llms.providers.google.google_utils import batch_generate_from_google, generate_from_google_chat_completion
 from llms.providers.hugging_face.hf_utils import batch_generate_from_huggingface, generate_from_huggingface
-from llms.providers.openai.openai_utils import batch_generate_from_openai, generate_from_openai
 from llms.setup_utils import infer_provider, safe_count_api_keys
 from llms.types import Message, ValidInputs
 
@@ -257,11 +254,15 @@ def _generate_from_llm(
     meta_data: dict[str, Any] = {},
 ) -> tuple[List[Any], List[Message]]:
     if provider == "openai":
+        from llms.providers.openai.openai_utils import generate_from_openai
+
         api_responses, model_generations = generate_from_openai(
             messages=messages,
             gen_config=gen_config,
         )
     elif provider == "google":
+        from llms.providers.google.google_utils import generate_from_google_chat_completion
+
         api_responses, model_generations = generate_from_google_chat_completion(
             messages=messages,
             gen_config=gen_config,
@@ -273,6 +274,8 @@ def _generate_from_llm(
             gen_config=gen_config,
         )
     elif provider == "anthropic":
+        from llms.providers.anthropic.anthropic_utils import generate_from_anthropic
+
         api_responses, model_generations = generate_from_anthropic(
             messages=messages,
             gen_config=gen_config,
@@ -672,6 +675,8 @@ def _batch_generate_from_provider(
     )
 
     if gen_config.provider == "google":
+        from llms.providers.google.google_utils import batch_generate_from_google
+
         # TODO: move to _route_batch_generation
         max_workers = max(1, max_api_keys)
         # One thread per batch running concurrently
@@ -768,6 +773,8 @@ def _route_batch_generation(
         )
 
     elif provider == "openai":
+        from llms.providers.openai.openai_utils import batch_generate_from_openai
+
         return batch_generate_from_openai(
             batch_data["prompts"],
             gen_config,

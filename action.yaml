@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after hardening setup against the scheduler wrapper's unset UV_CACHE_DIR path. This submission should rebuild the environment, emit setup logs, and still fail fast if prior_diversity_vwa is absent."
+notes: "Retry the 1-GPU RUN_MULTIPRIOR=1 official AGRB/VWA subset reproduction after trimming setup to the actual local-Qwen SGV dependency path and lazy-loading unused provider modules. This rebuild should have a much smaller setup surface and still fail fast if prior_diversity_vwa is absent."

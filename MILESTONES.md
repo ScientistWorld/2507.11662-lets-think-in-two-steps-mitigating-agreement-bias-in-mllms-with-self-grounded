@@ -24,5 +24,10 @@
 - Audited the generated `.setup_wrapper.sh` and found it dereferences `UV_CACHE_DIR` under `set -u` before sourcing `environment/setup.sh`, which can abort setup before any package-install output is emitted.
 - Hardened the environment by exporting `UV_CACHE_DIR` from `container.def` and making `setup.sh` create and print that cache path before installing dependencies, then prepared another rebuild-plus-run submission.
 
+### [2026-04-24 02:00] - core_claim_plus
+- The next retry still failed during setup without a readable `setup.log`, so I reduced the environment to the actual local-Qwen SGV path instead of the full upstream provider stack.
+- Patched the released code to lazy-load Anthropic and Google provider modules and to avoid importing Flask and OSWorld-only helpers on the AGRB/VWA path, which removes several unnecessary setup-time dependencies.
+- Trimmed `environment/setup.sh` to the packages required by the packaged Hugging Face SGV reproduction and prepared another rebuild-plus-run submission.
+
 ## Stop Justification
 - Not stopped. The next productive step is a resumable multiprior ablation run.

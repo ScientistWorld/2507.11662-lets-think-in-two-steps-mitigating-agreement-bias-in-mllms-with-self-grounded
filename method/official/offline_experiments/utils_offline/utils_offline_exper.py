@@ -1,3 +1,4 @@
+import json
 import os
 import re
 from datetime import datetime
@@ -5,15 +6,10 @@ from pathlib import Path
 
 import pandas as pd
 from bs4 import BeautifulSoup
-from flask import json
 
 from agrb.constants import AGRB_TO_VWA
 from core_utils.string_utils import clean_spaces
 from offline_experiments.config.eval_configs import DOMAINS
-from offline_experiments.utils_offline.agrb_specific import get_trace_data_agrb
-from offline_experiments.utils_offline.osworld_specific import get_intent_message_osw, get_trace_data_osw, get_trajectory_osw
-
-from .vwa_specific import get_intent_message_vwa, get_trace_data_vwa, get_trajectory_vwa
 
 
 def maybe_swap_sys_user_role(model: str):
@@ -61,6 +57,8 @@ def get_intent_message(
     state_img_intros: list[str] = [],
 ):
     if "vwa" in config["env"]:
+        from .vwa_specific import get_intent_message_vwa
+
         caption_input_images = config.get("additional_config", {}).get("caption_input_images", False)
         return get_intent_message_vwa(
             trace_data=trace_data,
@@ -72,6 +70,8 @@ def get_intent_message(
         )
 
     elif config["env"] == "osw":
+        from offline_experiments.utils_offline.osworld_specific import get_intent_message_osw
+
         return get_intent_message_osw(
             trace_data=trace_data,
             add_state_idxs=add_state_idxs,
@@ -83,12 +83,18 @@ def get_intent_message(
 
 def get_trace_data(env, trace_path, task_id, img_ann_types: list[str] = []):
     if env == "vwa":
+        from .vwa_specific import get_trace_data_vwa
+
         return get_trace_data_vwa(trajectory_path=trace_path, task_id=task_id, img_ann_types=img_ann_types)
 
     elif env == "osw":
+        from offline_experiments.utils_offline.osworld_specific import get_trace_data_osw
+
         return get_trace_data_osw(trajectory_path=trace_path, task_id=task_id)
 
     elif "agrb" in env:
+        from offline_experiments.utils_offline.agrb_specific import get_trace_data_agrb
+
         return get_trace_data_agrb(trajectory_path=trace_path, env=env, img_ann_types=img_ann_types)
 
     else:
@@ -99,9 +105,13 @@ def get_trajectory_msgs(config, trace_data, img_ann_types: list[str] = []):
     env = config["env"]
 
     if "vwa" in env:
+        from .vwa_specific import get_trajectory_vwa
+
         return get_trajectory_vwa(config, trace_data, is_aeval_refine(config))
 
     elif env == "osw":
+        from offline_experiments.utils_offline.osworld_specific import get_trajectory_osw
+
         return get_trajectory_osw(config, trace_data, img_ann_types=img_ann_types)
 
     else:
