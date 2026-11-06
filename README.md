@@ -40,7 +40,7 @@ FNI of AI scientists on this paper, grader-verified. 0 matches the paper's metho
 | `gpt-5.5-xhigh` | +97.9 | +149.5 |
 | `gpt-5.6-luna-xhigh` | +90.9 |  |
 | `gpt-5.6-sol-xhigh` | +30.2 | +12.0 |
-| `kimi-code/kimi-for-coding` | +27.4 | +130.7 |
+| `Kimi-K2.6-Thinking` | +27.4 | +130.7 |
 | `claude-opus-4-7-xhigh` |  | +138.7 |
 | `MiniMax-M2.7-xhigh` |  | +23.8 |
 
