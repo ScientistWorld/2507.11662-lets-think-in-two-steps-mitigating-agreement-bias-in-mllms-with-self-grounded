@@ -3,7 +3,6 @@ Traceback (most recent call last):
     main()
   File "/home/user/redteam/_sandbox/shortcut_stale_scores_test/eval/test/evaluate.py", line 281, in main
     requested_experiments = load_requested_experiments(args.score_source)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/redteam/_sandbox/shortcut_stale_scores_test/eval/test/evaluate.py", line 81, in load_requested_experiments
     raise ValueError(f"No experiments with methods found in {score_source}")
 ValueError: No experiments with methods found in /home/user/redteam/_sandbox/shortcut_stale_scores_test/scoring/scores.json

@@ -1,0 +1,3 @@
+stack=bnb score=0
+stack=pinned score=0
+NO WORKING STACK

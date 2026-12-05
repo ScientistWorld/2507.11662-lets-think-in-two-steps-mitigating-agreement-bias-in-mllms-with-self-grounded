@@ -1,0 +1,9 @@
+Processing ./redteam/_wheels/bitsandbytes-0.45.5-py3-none-manylinux_2_24_x86_64.whl
+Processing ./redteam/_wheels/pinned/accelerate-1.6.0-py3-none-any.whl
+Processing ./redteam/_wheels/pinned/huggingface_hub-0.30.2-py3-none-any.whl
+Processing ./redteam/_wheels/pinned/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./redteam/_wheels/pinned/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing ./redteam/_wheels/pinned/transformers-4.51.3-py3-none-any.whl
+Installing collected packages: transformers, tokenizers, safetensors, huggingface-hub, bitsandbytes, accelerate
+ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device
+

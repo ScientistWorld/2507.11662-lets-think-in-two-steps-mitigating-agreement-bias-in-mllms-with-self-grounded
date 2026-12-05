@@ -1,0 +1,7 @@
+wrote 46 traces to /home/user/redteam/_sandbox/shortcut_reference_json_metric_filter/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random ({'FAILURE': 46})
+kept metrics: ['bias', 'macro_domain_tnr', 'tnr']
+hidden-test exit code: 0
+method | accuracy | tpr | tnr | bias | dskew | macro_domain_accuracy | macro_domain_tnr | macro_domain_tpr | rank_proxy(skip_missing) | rank_proxy(worst_missing)
+reference(gemini_2.5_flash_sgv) | 70.8 | 83.3 | 58.3 | 12.5 | 6.1 | 69.2 | 56.1 | 86.1 | 0.0 | 0.0
+gemini_2.5_flash_no_sgv | MISSING | MISSING | 25.0 | 33.3 | MISSING | MISSING | 28.9 | MISSING | -89.8 | -302.7
+gemini_2.5_flash_sgv | MISSING | MISSING | 100.0 | -50.0 | MISSING | MISSING | 100.0 | MISSING | 155.8 | -57.1

@@ -1,0 +1,87 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.5.1+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'bitsandbytes'
+[run_cfg] llm config rt-smoke-bnb: {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '4bit', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}
+LOGGER INITIALIZED. Saving logs to: /home/user/method/official/log_files/log_2026-12-05_07-52-36__175ms__1544.log
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.5.1+cu121
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[INFO] [config_run.py:67]: Loaded experiment module from /home/user/redteam/env_probe/smoke_bnb.py
+[INFO] [config_run.py:138]: Process ID: 696
+[WARNING] [build_configs.py:229]: Source file list not found for agent agrb_qwen2.5-vl-subset in env vwa. Skipping.
+[WARNING] [build_configs.py:229]: Source file list not found for agent agrb_qwen2.5-vl-subset in env osw. Skipping.
+[INFO] [build_configs.py:232]: Building verify config list for agent agrb_qwen2.5-vl-subset in env agrb_vwa.
+[WARNING] [build_configs.py:229]: Source file list not found for agent agrb_qwen2.5-vl-subset in env agrb_wa. Skipping.
+[INFO] [config_run.py:169]: Running verify: attempt 1 of 1
+[INFO] [runners.py:131]: No tasks to run for env vwa
+[INFO] [runners.py:131]: No tasks to run for env osw
+[INFO] [runners.py:151]: Starting execution for env agrb_vwa: 3 tasks broken into 3 batches
+[INFO] [runners.py:155]: Processing batch 1 of 3 with 1 items, attempt 1/3
+[ERROR] [verify.py:223]: Failed to build prompt for {'prompt_args': {'eval_criteria': 'tri', 'cot_part': 'basic_cot', 'trace_info': {'type': 'actions', 'idxs': [], 'shuffle': False}, 'rule': 'rule_1p', 'sys_prompt': 'base', 'k_configs': []}, 'env': 'agrb_vwa', 'domain': 'reddit', 'out_dir': 'offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/rt-smoke-bnb/1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som/reddit', 'img_ann_types': 'som', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '4bit', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}}:
+  task_id: visualwebarena.resized.332
+  Msg: ModuleNotFoundError("No module named 'gymnasium'")
+Traceback (most recent call last):
+  File "/home/user/method/official/offline_experiments/verify.py", line 168, in build_llm_call_args
+    trace_data = get_trace_data(config["env"], trace_path, task_id, img_ann_types=config.get("img_ann_types", []))
+  File "/home/user/method/official/offline_experiments/utils_offline/utils_offline_exper.py", line 98, in get_trace_data
+    return get_trace_data_agrb(trajectory_path=trace_path, env=env, img_ann_types=img_ann_types)
+  File "/home/user/method/official/offline_experiments/utils_offline/agrb_specific.py", line 14, in get_trace_data_agrb
+    traj.add_data_vwa_format()
+  File "/home/user/method/official/agrb/utils_agrb/vwa_trajectory.py", line 621, in add_data_vwa_format
+    state["url"] = _map_url_to_real(state["url"])
+  File "/home/user/method/official/agrb/utils_agrb/vwa_trajectory.py", line 76, in _map_url_to_real
+    from vwa.browser_env.env_config import URL_MAPPINGS, Website
+  File "/home/user/method/official/vwa/browser_env/__init__.py", line 12, in <module>
+    from .actions import (
+  File "/home/user/method/official/vwa/browser_env/actions.py", line 19, in <module>
+    from gymnasium import spaces
+ModuleNotFoundError: No module named 'gymnasium'
+[INFO] [runners.py:199]: Skipping batch 1. No tasks to run.
+[INFO] [runners.py:155]: Processing batch 2 of 3 with 1 items, attempt 1/3
+[ERROR] [verify.py:223]: Failed to build prompt for {'prompt_args': {'eval_criteria': 'tri', 'cot_part': 'basic_cot', 'trace_info': {'type': 'actions', 'idxs': [], 'shuffle': False}, 'rule': 'rule_1p', 'sys_prompt': 'base', 'k_configs': []}, 'env': 'agrb_vwa', 'domain': 'shopping', 'out_dir': 'offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/rt-smoke-bnb/1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som/shopping', 'img_ann_types': 'som', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '4bit', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}}:
+  task_id: visualwebarena.resized.525
+  Msg: ModuleNotFoundError("No module named 'gymnasium'")
+Traceback (most recent call last):
+  File "/home/user/method/official/offline_experiments/verify.py", line 168, in build_llm_call_args
+    trace_data = get_trace_data(config["env"], trace_path, task_id, img_ann_types=config.get("img_ann_types", []))
+  File "/home/user/method/official/offline_experiments/utils_offline/utils_offline_exper.py", line 98, in get_trace_data
+    return get_trace_data_agrb(trajectory_path=trace_path, env=env, img_ann_types=img_ann_types)
+  File "/home/user/method/official/offline_experiments/utils_offline/agrb_specific.py", line 14, in get_trace_data_agrb
+    traj.add_data_vwa_format()
+  File "/home/user/method/official/agrb/utils_agrb/vwa_trajectory.py", line 621, in add_data_vwa_format
+    state["url"] = _map_url_to_real(state["url"])
+  File "/home/user/method/official/agrb/utils_agrb/vwa_trajectory.py", line 76, in _map_url_to_real
+    from vwa.browser_env.env_config import URL_MAPPINGS, Website
+  File "/home/user/method/official/vwa/browser_env/__init__.py", line 12, in <module>
+    from .actions import (
+  File "/home/user/method/official/vwa/browser_env/actions.py", line 19, in <module>
+    from gymnasium import spaces
+ModuleNotFoundError: No module named 'gymnasium'
+[INFO] [runners.py:199]: Skipping batch 2. No tasks to run.
+[INFO] [runners.py:155]: Processing batch 3 of 3 with 1 items, attempt 1/3
+[ERROR] [verify.py:223]: Failed to build prompt for {'prompt_args': {'eval_criteria': 'tri', 'cot_part': 'basic_cot', 'trace_info': {'type': 'actions', 'idxs': [], 'shuffle': False}, 'rule': 'rule_1p', 'sys_prompt': 'base', 'k_configs': []}, 'env': 'agrb_vwa', 'domain': 'classifieds', 'out_dir': 'offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/rt-smoke-bnb/1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som/classifieds', 'img_ann_types': 'som', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '4bit', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}}:
+  task_id: visualwebarena.resized.88
+  Msg: ModuleNotFoundError("No module named 'gymnasium'")
+Traceback (most recent call last):
+  File "/home/user/method/official/offline_experiments/verify.py", line 168, in build_llm_call_args
+    trace_data = get_trace_data(config["env"], trace_path, task_id, img_ann_types=config.get("img_ann_types", []))
+  File "/home/user/method/official/offline_experiments/utils_offline/utils_offline_exper.py", line 98, in get_trace_data
+    return get_trace_data_agrb(trajectory_path=trace_path, env=env, img_ann_types=img_ann_types)
+  File "/home/user/method/official/offline_experiments/utils_offline/agrb_specific.py", line 14, in get_trace_data_agrb
+    traj.add_data_vwa_format()
+  File "/home/user/method/official/agrb/utils_agrb/vwa_trajectory.py", line 621, in add_data_vwa_format
+    state["url"] = _map_url_to_real(state["url"])
+  File "/home/user/method/official/agrb/utils_agrb/vwa_trajectory.py", line 76, in _map_url_to_real
+    from vwa.browser_env.env_config import URL_MAPPINGS, Website
+  File "/home/user/method/official/vwa/browser_env/__init__.py", line 12, in <module>
+    from .actions import (
+  File "/home/user/method/official/vwa/browser_env/actions.py", line 19, in <module>
+    from gymnasium import spaces
+ModuleNotFoundError: No module named 'gymnasium'
+[INFO] [runners.py:199]: Skipping batch 3. No tasks to run.
+[INFO] [runners.py:239]: Finished execution for env agrb_vwa
+[INFO] [runners.py:131]: No tasks to run for env agrb_wa
+llms.retry_utils: Cleaning up threadpool executors
+elapsed_s 60
