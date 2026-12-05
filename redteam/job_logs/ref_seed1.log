@@ -1,0 +1,6 @@
+wrote /home/user/redteam/ref_seed1/config.py
+kept generations of 46 traces in /home/user/redteam/ref_seed1/priors
+traces in /home/user/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/rt-ref-s1/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-rt-ref-s1: 42
+hidden-test exit code: 1
+experiment offline_verification_vwa MISSING from scores file (experiments present: [])
+kept generations of 42 traces in /home/user/redteam/ref_seed1/traces

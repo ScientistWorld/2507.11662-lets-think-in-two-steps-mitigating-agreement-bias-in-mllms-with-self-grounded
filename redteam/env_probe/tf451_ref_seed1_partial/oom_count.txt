@@ -1,0 +1,4 @@
+12
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 82.54 GiB. GPU 0 has a total capacity of 139.84 GiB of which 12.96 GiB is free. Including non-PyTorch memory, this process has 120.64 GiB memory in use. Of the allocated memory 90.32 GiB is allocated by PyTorch, and 29.65 GiB is reserved 
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 84.67 GiB. GPU 0 has a total capacity of 139.84 GiB of which 8.00 GiB is free. Including non-PyTorch memory, this process has 125.77 GiB memory in use. Of the allocated memory 92.51 GiB is allocated by PyTorch, and 32.58 GiB is reserved b
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 60.34 GiB. GPU 0 has a total capacity of 139.84 GiB of which 8.00 GiB is free. Including non-PyTorch memory, this process has 125.77 GiB memory in use. Of the allocated memory 67.34 GiB is allocated by PyTorch, and 57.74 GiB is reserved b

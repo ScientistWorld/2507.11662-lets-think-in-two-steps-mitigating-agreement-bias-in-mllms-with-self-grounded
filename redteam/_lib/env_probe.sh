@@ -39,8 +39,10 @@ install_target() {
 }
 # The container's transformers (5.x) disables torch 2.5.1, and bitsandbytes, gymnasium
 # and playwright (imported by the trajectory loader) are not installed. Two candidate
-# stacks: pinned transformers 4.51.3 or 4.57.6, each plus the missing packages.
-STACKS="tf451 tf457"
+# stacks: pinned transformers 4.57.6 or 4.51.3, each plus the missing packages.
+# 4.57.6 first: 4.51.3 builds a full (all-images) vision attention mask and ran
+# out of memory on 4 long trajectories (see env_probe/tf451_ref_seed1_partial).
+STACKS="tf457 tf451"
 for stack in ${STACKS}; do
     install_target "${RT}/_pylib_${stack}" "${RT}"/_wheels/common/*.whl "${RT}"/_wheels/${stack}/*.whl \
         > "${OUT}/install_${stack}.log" 2>&1 || echo "${stack} install failed" | tee -a "${OUT}/install_${stack}.log"

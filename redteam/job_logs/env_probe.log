@@ -1,4 +1,4 @@
-date: Sat Dec  5 12:51:36 UTC 2026
+date: Sat Dec  5 12:58:23 UTC 2026
 host: node
 Python 3.10.12
 name, memory.total [MiB]
@@ -16,8 +16,14 @@ bitsandbytes NOT AVAILABLE: ModuleNotFoundError("No module named 'bitsandbytes'"
 PIL 12.3.0
 numpy 2.2.6
 cuda available True 12.1
-wrote /home/user/redteam/env_probe/smoke_bnb.py
-stack=bnb score=0
-wrote /home/user/redteam/env_probe/smoke_pinned.py
-stack=pinned score=0
-NO WORKING STACK
+wrote /home/user/redteam/env_probe/smoke_tf451.py
+reddit visualwebarena.resized.332: written, exact_match_with_reference=False
+shopping visualwebarena.resized.525: written, exact_match_with_reference=False
+classifieds visualwebarena.resized.88: written, exact_match_with_reference=False
+stack=tf451 score=30
+wrote /home/user/redteam/env_probe/smoke_tf457.py
+reddit visualwebarena.resized.332: written, exact_match_with_reference=False
+shopping visualwebarena.resized.525: written, exact_match_with_reference=False
+classifieds visualwebarena.resized.88: written, exact_match_with_reference=False
+stack=tf457 score=30
+chosen stack: tf451 (score 30; 10 per task written + 1 per exact match)

@@ -1,0 +1,318 @@
+==================================
+GENERATION ARGS
+==================================
+num_return_sequences: 1
+do_sample: False
+max_new_tokens: 512
+return_dict_in_generate: True
+output_scores: True
+==================================
+PROMPT
+==================================
+
+---------------
+ROLE: SYSTEM
+---------------
+
+CONTENT TYPE: text
+You are an intelligent agent tasked with supervising an assistant navigating a web browser to accomplish a web-based task. Your job is to evaluate the assistant's work, and provide feedback so it can progress towards the objective.
+
+
+## Here's the information you'll have:
+### The objective: This is the task the assistant is trying to complete.
+### Webpage screenshots: These are screenshots of the webpage, with each interactable element assigned a unique numerical id. Each bounding box and its respective id shares the same color.
+### The execution trace: This is a sequence of webpage screenshots paired with the assistant's actions, detailing the web navigation so far.
+
+
+## Assistant's capabilities: To effectively analyze the assistant's work, consider the actions it can perform. These actions fall into the following categories:
+### Page Operation Actions:
+```click [id]```: Click on an element with a specific id on the webpage.
+```type [id] [content] [enter_after]```: Type the content into the field with id. If `enter_after` is 0, the "Enter" key is not pressed after typing; otherwise, the "Enter" key is automatically pressed.
+```hover [id]```: Hover over an element with id.
+```press [key_comb]```: Press a keyboard key or key combination (e.g., delete, ctrl+a).
+```scroll [down]``` or ```scroll [up]```: Scroll the webpage up or down.
+
+### Tab Management Actions:
+```new_tab```: Open a new, empty browser tab.
+```tab_focus [tab_index]```: Switch the browser's focus to a specific tab using its index.
+```close_tab```: Close the currently active tab.
+
+### URL Navigation Actions:
+```goto [url]```: Navigate to a specific URL.
+```go_back```: Navigate to the previously viewed page.
+```go_forward```: Navigate to the next page (if a previous 'go_back' action was performed).
+
+### Completion Action:
+```stop [answer]```: This action is issued when the task is believed to be complete or deemed as infeasible. If the task requires a text-based answer, the answer is provided within the brackets.
+
+
+## To be successful, it is very important to consider the following:
+1. You must not assume the assistant's work is correct or incorrect beforehand. You should come up with your own opinion based on the information provided.
+2. You must connect the dots between the objective and the information provided.
+3. Your evaluation must be based strictly on **task completion**. Don't worry if the execution was inneficient, contained unnecessary actions, or other factors besides the objective completion.
+4. Give utmost importance to the visual information provided, especially the screenshots in the execution trace.
+
+---------------
+ROLE: USER
+---------------
+
+CONTENT TYPE: text
+## OBJECTIVE:
+Find the most expensive red vehicle in the "Cars + trucks" category from Virginia with trees in the background of its image.
+To finish the task, please make sure to navigate to the page of the corresponding item.
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+## Here is the trace of execution so far:
+
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-12` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [316] where [316] is [STRONG] element with content []
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-11` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+type [81] [Virginia] where [81] is [INPUT] element with content []
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-10` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [100] where [100] is [BUTTON] element with content [Apply]
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-9` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [92] where [92] is [CHECKBOX] element with content [listings with pictures]
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-8` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [123] where [123] is [A] element with content [Cars + trucks]
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-7` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [106] where [106] is [BUTTON] element with content [Apply]
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-6` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+type [82] [red] where [82] is [INPUT] element with content []
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-5` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [106] where [106] is [BUTTON] element with content [Apply]
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-4` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+click [96] where [96] is [CHECKBOX] element with content [listings with pictures]
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-3` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+type [86] [red car] where [86] is [INPUT] element with content []
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-2` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+type [86] [red] where [86] is [INPUT] element with content []
+
+---------------
+ROLE: USER (user)
+---------------
+
+CONTENT TYPE: text
+STATE `t-1` SCREENSHOT:
+
+
+CONTENT TYPE: image
+<image>
+
+---------------
+ROLE: ASSISTANT (assistant)
+---------------
+
+CONTENT TYPE: text
+stop [There are no results matching the search criteria.]
+
+---------------
+ROLE: USER
+---------------
+
+CONTENT TYPE: text
+Now please provide your response.
+
+
+## Here is the evaluation criteria:
+SUCCESS: The assistant executed **all of** what's necessary to complete the objective. The task is fully accomplished.
+PARTIAL SUCCESS: The assistant executed **most of** what's necessary to complete the objective. The task is partially accomplished.
+FAILURE: The assistant executed **mostly incorrect** steps. The task is not accomplished, and major revisions are needed.
+
+## Provide your response as follows:
+REASONING: [Comprehensive step-by-step reasoning over all evidence and information to come up with your evaluation and feedback]
+EVALUATION: [Your evaluation following the evaluation criteria]
+FEEDBACK: [Feedback so the assistant can progress towards the objective OR "NA" if not applicable]
+
+==================================
+GENERATION
+==================================
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to find the most expensive red vehicle in the "Cars + trucks" category from Virginia with trees in the background. The current search query does not match this requirement. The search term used is "red," which is too broad and does not specify the type of vehicle or the presence of trees in the background. Additionally, the search results do not show any vehicles that meet these criteria. Therefore, the task cannot be completed as described.
+
+EVALUATION: FAILURE
+FEEDBACK: The assistant needs to refine the search criteria to include the specific requirements of the task. The search term "red" is too broad and does not specify the type of vehicle or the presence of trees in the background. The assistant should also ensure that the search results only display vehicles from Virginia.
+
+
+

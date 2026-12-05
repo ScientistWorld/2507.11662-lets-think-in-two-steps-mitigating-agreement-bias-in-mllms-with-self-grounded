@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/_sandbox/ref_seed1/eval/test/evaluate.py", line 334, in <module>
+    main()
+  File "/home/user/redteam/_sandbox/ref_seed1/eval/test/evaluate.py", line 298, in main
+    parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
+  File "/home/user/redteam/_sandbox/ref_seed1/eval/test/evaluate.py", line 195, in read_method_predictions
+    raise FileNotFoundError(f"Missing trace file: {trace_path}")
+FileNotFoundError: Missing trace file: /home/user/redteam/_sandbox/ref_seed1/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random/shopping/conversation/visualwebarena.resized.608.txt

@@ -44,8 +44,8 @@ fi
 stage ref_seed1 2400
 stage weaker_no_sgv 1200
 stage better_qwen7b 4200
-stage weaker_shuffled_prior 1200
 stage ref_seed2 2100
+stage weaker_shuffled_prior 1200
 stage ref_seed3 2100
 stage better_bf16 2100
 stage better_multiprior 4200

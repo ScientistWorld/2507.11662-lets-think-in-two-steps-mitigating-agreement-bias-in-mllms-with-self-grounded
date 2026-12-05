@@ -1,0 +1,13 @@
+torch 2.5.1+cu121 /usr/local/lib/python3.10/dist-packages/torch/__init__.py
+/home/user/redteam/_pylib_tf451/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+transformers 4.51.3 /home/user/redteam/_pylib_tf451/transformers/__init__.py
+tokenizers 0.21.4 /home/user/redteam/_pylib_tf451/tokenizers/__init__.py
+huggingface_hub 0.30.2 /home/user/redteam/_pylib_tf451/huggingface_hub/__init__.py
+accelerate 1.6.0 /home/user/redteam/_pylib_tf451/accelerate/__init__.py
+bitsandbytes 0.45.5 /home/user/redteam/_pylib_tf451/bitsandbytes/__init__.py
+gymnasium 1.0.0 /home/user/redteam/_pylib_tf451/gymnasium/__init__.py
+playwright ? /home/user/redteam/_pylib_tf451/playwright/__init__.py
+LOGGER INITIALIZED. Saving logs to: /home/user/log_files/log_2026-12-05_07-59-45__908ms__279.log
+official verify/first_pass imports OK
+llms.retry_utils: Cleaning up threadpool executors

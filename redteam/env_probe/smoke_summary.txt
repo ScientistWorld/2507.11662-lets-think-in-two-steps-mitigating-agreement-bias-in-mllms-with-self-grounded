@@ -1,3 +1,6 @@
 stack=bnb score=0
 stack=pinned score=0
 NO WORKING STACK
+stack=tf451 score=30
+stack=tf457 score=30
+chosen stack: tf451 (score 30; 10 per task written + 1 per exact match)
