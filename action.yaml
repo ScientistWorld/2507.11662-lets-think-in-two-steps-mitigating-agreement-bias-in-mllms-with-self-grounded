@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "redteam: rerun all shortcuts/checks in the container, then reference SGV x3 seeds, no-SGV and shuffled-prior (weaker), Qwen2.5-VL-7B / bf16 / multiprior (better) through the hidden test"
+notes: "redteam retry: pinned transformers 4.51/4.57 + bitsandbytes, gymnasium, playwright wheels (container transformers 5.20 disables torch 2.5.1); then ref SGV x3 seeds, no-SGV, shuffled prior, 7B, bf16, multiprior through the hidden test"
