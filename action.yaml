@@ -1,8 +1,8 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed: removed stale synthetic artifacts, verified download URLs, ran evaluate/evaluate_train/evaluate_test plus validate.py, and kept milestone core_claim_plus."
+notes: ""
