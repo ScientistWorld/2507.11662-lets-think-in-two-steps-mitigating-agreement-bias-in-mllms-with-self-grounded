@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "redteam retry 3: transformers 4.57.6 stack (4.51.3 OOMed on long trajectories); ref SGV x3 seeds, no-SGV, shuffled prior, 7B, bf16, multiprior through the hidden test"
+notes: "redteam retry 4: robust env probe picks a stack that fits 30-step trajectories; ref SGV x3 seeds, no-SGV, shuffled prior, 7B, bf16, multiprior through the hidden test"
