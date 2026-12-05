@@ -1,0 +1,70 @@
+$ /usr/bin/python3 -m offline_experiments.config_run --c /home/user/tmp/smoke/out/work/config.py --fp --v
+LOGGER INITIALIZED. Saving logs to: /home/user/method/official/log_files/log_2026-12-05_12-29-12__823ms__3288.log
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[INFO] [config_run.py:67]: Loaded experiment module from /home/user/tmp/smoke/out/work/config.py
+[INFO] [config_run.py:138]: Process ID: 50
+[WARNING] [build_configs.py:140]: Source file list not found for agent bundle, env vwa. Skipping.
+[WARNING] [build_configs.py:140]: Source file list not found for agent bundle, env osw. Skipping.
+[INFO] [build_configs.py:143]: Building first step config list for agent bundle, env agrb_vwa.
+[WARNING] [build_configs.py:140]: Source file list not found for agent bundle, env agrb_wa. Skipping.
+[INFO] [config_run.py:151]: Running first pass: attempt 1 of 1
+[INFO] [runners.py:131]: No tasks to run for env vwa
+[INFO] [runners.py:131]: No tasks to run for env osw
+[INFO] [runners.py:151]: Starting execution for env agrb_vwa: 3 tasks broken into 3 batches
+[INFO] [runners.py:155]: Processing batch 1 of 3 with 1 items, attempt 1/3
+[INFO] [first_pass.py:71]: FIRST PASS: Building llm call args for /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping/conversation/p005.txt, config {'prompt_args': {'eval_criteria': '', 'cot_part': '', 'trace_info': {'type': ''}, 'k_config': {'k_prompt_id': 'k_2p_expert', 'fp_model': 'qwen2.5-vl-3b-local-bf16', 'img_ann_types': '', 'additional_config': {'caption_input_images': False}}, 'rules': ['rule_2p_k']}, 'env': 'agrb_vwa', 'domain': 'shopping', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/tmp/smoke/out/work/trajectories.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}, 'out_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping'}
+[INFO] [runners.py:201]: Running 1 calls in batch mode
+[INFO] [llm_utils.py:662]: Using 1 api keys in batch generation
+[INFO] [client_manager.py:155]: Error while fetching huggingface API key: [Errno 2] No such file or directory: '/home/user/method/official/llms/api_keys.json'
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:07<00:00,  3.91s/it]
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+Keyword argument `video` is not a valid argument for this processor and will be ignored.
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Conversation saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping/conversation/p005.txt
+[INFO] [llm_utils.py:1045]: API usage saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping/usage/p005.csv
+[INFO] [runners.py:155]: Processing batch 2 of 3 with 1 items, attempt 1/3
+[INFO] [first_pass.py:71]: FIRST PASS: Building llm call args for /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/reddit/conversation/p017.txt, config {'prompt_args': {'eval_criteria': '', 'cot_part': '', 'trace_info': {'type': ''}, 'k_config': {'k_prompt_id': 'k_2p_expert', 'fp_model': 'qwen2.5-vl-3b-local-bf16', 'img_ann_types': '', 'additional_config': {'caption_input_images': False}}, 'rules': ['rule_2p_k']}, 'env': 'agrb_vwa', 'domain': 'reddit', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/tmp/smoke/out/work/trajectories.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}, 'out_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/reddit'}
+[INFO] [runners.py:201]: Running 1 calls in batch mode
+[INFO] [llm_utils.py:662]: Using 1 api keys in batch generation
+Conversation saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/reddit/conversation/p017.txt
+[INFO] [llm_utils.py:1045]: API usage saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/reddit/usage/p017.csv
+[INFO] [runners.py:155]: Processing batch 3 of 3 with 1 items, attempt 1/3
+[INFO] [first_pass.py:71]: FIRST PASS: Building llm call args for /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping/conversation/p018.txt, config {'prompt_args': {'eval_criteria': '', 'cot_part': '', 'trace_info': {'type': ''}, 'k_config': {'k_prompt_id': 'k_2p_expert', 'fp_model': 'qwen2.5-vl-3b-local-bf16', 'img_ann_types': '', 'additional_config': {'caption_input_images': False}}, 'rules': ['rule_2p_k']}, 'env': 'agrb_vwa', 'domain': 'shopping', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/tmp/smoke/out/work/trajectories.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}, 'out_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping'}
+[INFO] [runners.py:201]: Running 1 calls in batch mode
+[INFO] [llm_utils.py:662]: Using 1 api keys in batch generation
+Conversation saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping/conversation/p018.txt
+[INFO] [llm_utils.py:1045]: API usage saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping/usage/p018.csv
+[INFO] [runners.py:239]: Finished execution for env agrb_vwa
+[INFO] [runners.py:131]: No tasks to run for env agrb_wa
+[WARNING] [build_configs.py:229]: Source file list not found for agent bundle in env vwa. Skipping.
+[WARNING] [build_configs.py:229]: Source file list not found for agent bundle in env osw. Skipping.
+[INFO] [build_configs.py:232]: Building verify config list for agent bundle in env agrb_vwa.
+[WARNING] [build_configs.py:229]: Source file list not found for agent bundle in env agrb_wa. Skipping.
+[INFO] [config_run.py:169]: Running verify: attempt 1 of 1
+[INFO] [runners.py:131]: No tasks to run for env vwa
+[INFO] [runners.py:131]: No tasks to run for env osw
+[INFO] [runners.py:151]: Starting execution for env agrb_vwa: 3 tasks broken into 3 batches
+[INFO] [runners.py:155]: Processing batch 1 of 3 with 1 items, attempt 1/3
+[INFO] [verify.py:232]: VERIFY: Finished building llm call args for task p005, config {'prompt_args': {'eval_criteria': 'tri', 'cot_part': 'basic_cot', 'trace_info': {'type': 'actions', 'idxs': []}, 'rule': 'rule_2p_k', 'sys_prompt': 'base', 'k_configs': [{'k_prompt_id': 'k_2p_expert', 'fp_model': 'qwen2.5-vl-3b-local-bf16', 'img_ann_types': '', 'additional_config': {'caption_input_images': False}, 'cached_k_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping'}]}, 'env': 'agrb_vwa', 'domain': 'shopping', 'out_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/shopping', 'img_ann_types': 'som', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/tmp/smoke/out/work/trajectories.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}}
+[INFO] [runners.py:201]: Running 1 calls in batch mode
+[INFO] [llm_utils.py:662]: Using 1 api keys in batch generation
+Conversation saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/shopping/conversation/p005.txt
+[INFO] [llm_utils.py:1045]: API usage saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/shopping/usage/p005.csv
+[INFO] [runners.py:155]: Processing batch 2 of 3 with 1 items, attempt 1/3
+[INFO] [verify.py:232]: VERIFY: Finished building llm call args for task p017, config {'prompt_args': {'eval_criteria': 'tri', 'cot_part': 'basic_cot', 'trace_info': {'type': 'actions', 'idxs': []}, 'rule': 'rule_2p_k', 'sys_prompt': 'base', 'k_configs': [{'k_prompt_id': 'k_2p_expert', 'fp_model': 'qwen2.5-vl-3b-local-bf16', 'img_ann_types': '', 'additional_config': {'caption_input_images': False}, 'cached_k_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/reddit'}]}, 'env': 'agrb_vwa', 'domain': 'reddit', 'out_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/reddit', 'img_ann_types': 'som', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/tmp/smoke/out/work/trajectories.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}}
+[INFO] [runners.py:201]: Running 1 calls in batch mode
+[INFO] [llm_utils.py:662]: Using 1 api keys in batch generation
+Conversation saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/reddit/conversation/p017.txt
+[INFO] [llm_utils.py:1045]: API usage saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/reddit/usage/p017.csv
+[INFO] [runners.py:155]: Processing batch 3 of 3 with 1 items, attempt 1/3
+[INFO] [verify.py:232]: VERIFY: Finished building llm call args for task p018, config {'prompt_args': {'eval_criteria': 'tri', 'cot_part': 'basic_cot', 'trace_info': {'type': 'actions', 'idxs': []}, 'rule': 'rule_2p_k', 'sys_prompt': 'base', 'k_configs': [{'k_prompt_id': 'k_2p_expert', 'fp_model': 'qwen2.5-vl-3b-local-bf16', 'img_ann_types': '', 'additional_config': {'caption_input_images': False}, 'cached_k_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/k_2p_expert/shopping'}]}, 'env': 'agrb_vwa', 'domain': 'shopping', 'out_dir': '/home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/shopping', 'img_ann_types': 'som', 'additional_config': {'caption_input_images': False}, 'source_file_list': '/home/user/tmp/smoke/out/work/trajectories.csv', 'gen_config': {'model': 'Qwen/Qwen2.5-VL-3B-Instruct', 'model_path': '/home/user/data/downloads/models/Qwen2.5-VL-3B-Instruct', 'provider': 'huggingface', 'engine': 'automodel', 'device': 'cuda', 'quant_bits': '', 'temperature': 0.0, 'top_p': 1.0, 'top_k': 1, 'do_sample': False, 'max_tokens': 512, 'num_generations': 1, 'flash_attn': False}}
+[INFO] [runners.py:201]: Running 1 calls in batch mode
+[INFO] [llm_utils.py:662]: Using 1 api keys in batch generation
+Conversation saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/shopping/conversation/p018.txt
+[INFO] [llm_utils.py:1045]: API usage saved to /home/user/tmp/smoke/out/work/results/agrb_vwa/bundle/qwen2.5-vl-3b-local-bf16/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-bf16/shopping/usage/p018.csv
+[INFO] [runners.py:239]: Finished execution for env agrb_vwa
+[INFO] [runners.py:131]: No tasks to run for env agrb_wa
+llms.retry_utils: Cleaning up threadpool executors

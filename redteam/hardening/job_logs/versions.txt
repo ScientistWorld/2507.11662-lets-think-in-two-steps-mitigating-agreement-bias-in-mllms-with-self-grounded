@@ -1,0 +1,13 @@
+torch 2.5.1+cu121
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+transformers 4.57.6
+tokenizers 0.22.1
+huggingface_hub 0.36.0
+accelerate 1.6.0
+qwen_vl_utils ?
+gymnasium 1.0.0
+playwright ?
+PIL 12.3.0
+numpy 2.2.6
+cuda True

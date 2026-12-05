@@ -22,7 +22,9 @@ Variants
   sgv_shuffled_prior  ablation: SGV, but each item is verified against another item's prior
   sgv_multiprior3     paper Sec. E.8: three priors sampled from the same model, concatenated
   sgv_final_axtree    SGV + the final page's accessibility-tree text as extra evidence
-  sgv_7b              SGV with Qwen2.5-VL-7B (outside the gym's constraints; audit only)
+
+Backbone: Qwen2.5-VL-<SGV_BACKBONE>-Instruct (bf16, greedy), SGV_BACKBONE in {3b, 7b, 32b};
+the gym's default is DEFAULT_BACKBONE below. Weights live in data/downloads/models/.
 """
 from __future__ import annotations
 
@@ -40,9 +42,12 @@ from pathlib import Path
 METHOD_ROOT = Path(__file__).resolve().parent
 OFFICIAL = METHOD_ROOT / "official"
 WS = METHOD_ROOT.parent
-MODEL_3B = "qwen2.5-vl-3b-local-bf16"
-MODEL_7B = "qwen2.5-vl-7b-local-bf16"
-PRIOR_SAMPLERS = ["qwen2.5-vl-3b-local-bf16-prior-a", "qwen2.5-vl-3b-local-bf16-prior-b", "qwen2.5-vl-3b-local-bf16-prior-c"]
+DEFAULT_BACKBONE = "3b"
+BACKBONE = os.environ.get("SGV_BACKBONE", DEFAULT_BACKBONE)
+if BACKBONE not in {"3b", "7b", "32b"}:
+    raise SystemExit(f"unknown SGV_BACKBONE={BACKBONE!r}")
+MODEL = f"qwen2.5-vl-{BACKBONE}-local-bf16"
+PRIOR_SAMPLERS = [f"{MODEL}-prior-{x}" for x in "abc"]
 AGENT_ID = "bundle"
 ENV = "agrb_vwa"
 
@@ -64,13 +69,13 @@ def cases_for(variant: str) -> tuple[list[dict], str, str]:
     """Return (CASES, model_fp, model_v) in the official config format."""
     if variant == "no_sgv":
         case = {"1p_no_k": {**COMMON, "rules": ["rule_1p"], "trace_infos": [{"type": "actions", "idxs": [], "shuffle": False}]}}
-        return [case], MODEL_3B, MODEL_3B
-    model = MODEL_7B if variant == "sgv_7b" else MODEL_3B
+        return [case], MODEL, MODEL
+    model = MODEL
     if variant == "sgv_multiprior3":
         case = {"2p": {**COMMON, "rules": ["rule_2p_k"], "trace_infos": [{"type": "actions", "idxs": []}],
                        "k_configs": [[k_config(m) for m in PRIOR_SAMPLERS]],
                        "additional_config": {"caption_input_images": False, "multimodel_k": True}}}
-        return [case], PRIOR_SAMPLERS[0], MODEL_3B
+        return [case], PRIOR_SAMPLERS[0], MODEL
     case = {"2p": {**COMMON, "rules": ["rule_2p_k"], "trace_infos": [{"type": "actions", "idxs": []}], "k_configs": [[k_config(model)]]}}
     return [case], model, model
 
@@ -136,7 +141,7 @@ def derange_priors(k_root: Path, items: list[dict], seed: int = 0) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--variant", required=True, choices=["sgv", "no_sgv", "sgv_shuffled_prior", "sgv_multiprior3", "sgv_final_axtree", "sgv_7b"])
+    ap.add_argument("--variant", required=True, choices=["sgv", "no_sgv", "sgv_shuffled_prior", "sgv_multiprior3", "sgv_final_axtree"])
     ap.add_argument("bundle", type=Path)
     ap.add_argument("out", type=Path)
     args = ap.parse_args()
@@ -169,8 +174,6 @@ def main() -> int:
     })
     if args.variant == "sgv_final_axtree":
         env["SGV_FINAL_AXTREE_CHARS"] = env.get("SGV_FINAL_AXTREE_CHARS", "8000")
-    if args.variant == "sgv_7b":
-        env.setdefault("SGV_QWEN7B_PATH", str(WS / "redteam/hardening/_models/Qwen2.5-VL-7B-Instruct"))
 
     def run(flags: list[str]) -> int:
         cmd = [sys.executable, "-m", "offline_experiments.config_run", "--c", str(cfg), *flags]
@@ -215,7 +218,7 @@ def main() -> int:
                 n_missing += 1
                 continue
             fh.write(json.dumps({"id": it["id"], "verdict": verdict, "raw": last_generation(text)[-4000:]}, ensure_ascii=False) + "\n")
-    print(f"[bundle_runner] variant={args.variant} items={len(items)} verdicts={len(items) - n_missing} pipeline_rc={rc}")
+    print(f"[bundle_runner] variant={args.variant} backbone={BACKBONE} items={len(items)} verdicts={len(items) - n_missing} pipeline_rc={rc}")
     if not os.environ.get("SGV_KEEP_WORK"):
         shutil.rmtree(work / "results", ignore_errors=True)
     # The official runner logs per-item errors and carries on; missing verdicts are

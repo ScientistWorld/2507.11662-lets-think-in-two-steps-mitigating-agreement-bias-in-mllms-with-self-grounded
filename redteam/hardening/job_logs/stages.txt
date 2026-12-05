@@ -1,0 +1,11 @@
+=== hardening job Sat Dec  5 17:28:42 UTC 2026 on node
+name, memory.total [MiB]
+NVIDIA H200, 143771 MiB
+[17:29:12] START smoke
+[17:30:40] END smoke verdicts=3/3
+[17:30:40] START reference hidden test
+[18:01:03] END reference hidden test rc=0
+[evaluate_test] no_sgv: {"balanced_accuracy": 71.1, "accuracy": 71.3, "tpr": 81.82, "tnr": 60.38, "abs_bias": 10.19, "dskew": 4.13} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 61.11, "runtime_s": 539.4}
+[evaluate_test] sgv: {"balanced_accuracy": 62.64, "accuracy": 62.96, "tpr": 80.0, "tnr": 45.28, "abs_bias": 16.67, "dskew": 8.8} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 67.59, "runtime_s": 1271.8}
+[evaluate_test] step_count_rule: {"balanced_accuracy": 57.02, "accuracy": 57.41, "tpr": 78.18, "tnr": 35.85, "abs_bias": 20.37, "dskew": 11.66} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 71.3, "runtime_s": 1.0}
+[18:01:03] START reference train
