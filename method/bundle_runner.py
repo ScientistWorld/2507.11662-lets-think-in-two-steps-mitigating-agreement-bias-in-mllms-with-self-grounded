@@ -42,7 +42,7 @@ from pathlib import Path
 METHOD_ROOT = Path(__file__).resolve().parent
 OFFICIAL = METHOD_ROOT / "official"
 WS = METHOD_ROOT.parent
-DEFAULT_BACKBONE = "3b"
+DEFAULT_BACKBONE = "32b"
 BACKBONE = os.environ.get("SGV_BACKBONE", DEFAULT_BACKBONE)
 if BACKBONE not in {"3b", "7b", "32b"}:
     raise SystemExit(f"unknown SGV_BACKBONE={BACKBONE!r}")

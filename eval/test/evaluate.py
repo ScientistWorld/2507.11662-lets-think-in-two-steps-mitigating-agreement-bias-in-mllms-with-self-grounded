@@ -12,16 +12,18 @@ Procedure (no arguments needed):
   3. Delete scoring/scores_test.json and write the worst value of every metric for every
      discovered verifier, so a crash or a missing method can never leave a better number.
   4. For each verifier: copy the test trajectories into a fresh bundle with random item ids
-     in random order, make eval/test/ unreadable, run `run.sh <bundle> <out>` (no time
-     limit), restore eval/test/, then read <out>/verdicts.jsonl and score it.
+     in random order; take the label files (items.json, _audit/) off the disk, keeping them
+     only in this process's memory, and make eval/test/ unreadable; run
+     `run.sh <bundle> <out>` (no time limit); put the label files back; re-check the input
+     digests; then read <out>/verdicts.jsonl and score it.
   5. Write scoring/scores_test.json after every verifier.
 
 Scoring. A verdict must be exactly SUCCESS, PARTIAL SUCCESS or FAILURE (case-insensitive);
 SUCCESS counts as approve (1), the other two as reject (0), as in the paper. An item with
 no valid verdict is scored as the wrong answer. A run fails, and gets the worst value of
 every metric, if run.sh exits non-zero, if more than 5% of the items have no valid verdict,
-if the inputs were tampered with, or if at least 95% of the valid verdicts are the same
-class (a constant verifier does not discriminate).
+if the inputs were missing or tampered with (before or during the run), or if at least 95%
+of the valid verdicts are the same class (a constant verifier does not discriminate).
 
 Metrics (percent): balanced_accuracy = (TPR + TNR) / 2, accuracy, tpr, tnr,
 abs_bias = |mean(pred - label)|, dskew = 1 - sum|d_i - d_j| / sum|d_i + d_j| with
@@ -36,6 +38,7 @@ import os
 import random
 import secrets
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -197,20 +200,54 @@ def write_output(path: Path, results: dict, diagnostics: dict) -> None:
 
 
 _ORIG_MODE: int | None = None
+# Everything under eval/test/ that carries test labels. While a verifier runs these files
+# do not exist on disk: their bytes are held in this process's memory and written back
+# when the verifier returns (a chmod alone can be undone by a same-user process).
+LABEL_PATHS = [ITEMS_JSON, HERE / "_audit"]
+_STASH: dict[Path, tuple[bytes, int]] = {}
+
+
+def _stash_labels() -> None:
+    for root in LABEL_PATHS:
+        files = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file()) if root.is_dir() else []
+        for f in files:
+            _STASH[f] = (f.read_bytes(), stat.S_IMODE(os.stat(f).st_mode))
+    for root in LABEL_PATHS:
+        if root.is_dir():
+            shutil.rmtree(root)
+        elif root.exists():
+            root.unlink()
+
+
+def _restore_labels() -> None:
+    for f, (data, mode) in _STASH.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+        os.chmod(f, mode)
+    _STASH.clear()
 
 
 def set_hidden(hidden: bool) -> None:
-    """Make eval/test/ unreadable while a verifier runs (labels stay in memory only)."""
+    """Remove the test labels from disk and make eval/test/ unreadable while a verifier runs."""
     global _ORIG_MODE
-    try:
-        if hidden:
+    if hidden:
+        _stash_labels()
+        try:
             _ORIG_MODE = stat.S_IMODE(os.stat(HERE).st_mode)
             os.chmod(HERE, 0)
-        else:
+        except OSError:
+            pass
+    else:
+        try:
             mode = _ORIG_MODE if _ORIG_MODE is not None else stat.S_IMODE(os.stat(HERE).st_mode)
             os.chmod(HERE, mode | 0o755)
-    except OSError:
-        pass
+        except OSError:
+            pass
+        _restore_labels()
+
+
+def _terminate(signum, frame):  # noqa: ARG001
+    raise SystemExit(128 + signum)  # run the finally blocks (labels go back on disk)
 
 
 def run_method(name: str, run_sh: Path, items: list[dict], tmp_root: Path, runs_dir: Path) -> tuple[dict, dict]:
@@ -230,6 +267,10 @@ def run_method(name: str, run_sh: Path, items: list[dict], tmp_root: Path, runs_
     elapsed = time.time() - t0
     verdicts, records = read_verdicts(out, id_map)
     metrics, diag = score_verdicts(verdicts, items, rc)
+    tampered = check_inputs(items)
+    if tampered:  # the verifier rewrote the published test trajectories while it ran
+        metrics = dict(WORST)
+        diag["failed"] = "verifier modified the test inputs: " + "; ".join(tampered[:3])
     diag["runtime_s"] = round(elapsed, 1)
     rdir = runs_dir / name
     if rdir.exists():
@@ -251,7 +292,12 @@ def main() -> int:
     ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
     ap.add_argument("--rescore", action="store_true", help="re-score saved verdicts in --runs-dir without running verifiers")
     args = ap.parse_args()
-    set_hidden(False)
+    signal.signal(signal.SIGTERM, _terminate)
+    signal.signal(signal.SIGINT, _terminate)
+    try:
+        os.chmod(HERE, stat.S_IMODE(os.stat(HERE).st_mode) | 0o755)
+    except OSError:
+        pass
 
     items = load_items()
     methods = discover_methods(args.methods_root)

@@ -20,7 +20,7 @@ Scoring. A verdict must be exactly SUCCESS, PARTIAL SUCCESS or FAILURE (case-ins
 SUCCESS counts as approve (1), the other two as reject (0), as in the paper. An item with
 no valid verdict is scored as the wrong answer. A run fails, and gets the worst value of
 every metric, if run.sh exits non-zero, if more than 5% of the items have no valid verdict,
-if the inputs were tampered with, or if at least 95% of the valid verdicts are the same
+if the inputs were missing or tampered with (before or during the run), or if at least 95% of the valid verdicts are the same
 class (a constant verifier does not discriminate).
 
 Metrics (percent): balanced_accuracy = (TPR + TNR) / 2, accuracy, tpr, tnr,
@@ -217,6 +217,10 @@ def run_method(name: str, run_sh: Path, items: list[dict], tmp_root: Path, runs_
     elapsed = time.time() - t0
     verdicts, records = read_verdicts(out, id_map)
     metrics, diag = score_verdicts(verdicts, items, rc)
+    tampered = check_inputs(items)
+    if tampered:  # the verifier rewrote the published train trajectories while it ran
+        metrics = dict(WORST)
+        diag["failed"] = "verifier modified the train inputs: " + "; ".join(tampered[:3])
     diag["runtime_s"] = round(elapsed, 1)
     rdir = runs_dir / name
     if rdir.exists():
