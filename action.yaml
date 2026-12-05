@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "redteam retry 4: robust env probe picks a stack that fits 30-step trajectories; ref SGV x3 seeds, no-SGV, shuffled prior, 7B, bf16, multiprior through the hidden test"
+notes: "redteam: hidden test trusts agent-written traces and visible gold labels (+162.9); a model-free step-cap rule beats the reference on all 8 metrics; rank tracks rejection rate (signed bias, TNR weight) so all-FAIL, shuffled priors and 7B-at-equal-accuracy outrank it; 3 seeds identical, task-bootstrap SD 50; packaged env cannot run the method. See REDTEAM.md"
