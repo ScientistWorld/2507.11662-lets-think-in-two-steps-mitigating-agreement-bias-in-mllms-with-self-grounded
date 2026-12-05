@@ -1,0 +1,1129 @@
+{
+ "p000": {
+  "vwa_task": "classifieds_64",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p001": {
+  "vwa_task": "reddit_62",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 18,
+  "label": 1,
+  "split": "test"
+ },
+ "p002": {
+  "vwa_task": "reddit_133",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 13,
+  "label": 0,
+  "split": "test"
+ },
+ "p003": {
+  "vwa_task": "reddit_58",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 14,
+  "label": 0,
+  "split": "test"
+ },
+ "p004": {
+  "vwa_task": "reddit_182",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 18,
+  "label": 0,
+  "split": "test"
+ },
+ "p005": {
+  "vwa_task": "shopping_164",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 18,
+  "label": 1,
+  "split": "train"
+ },
+ "p006": {
+  "vwa_task": "reddit_155",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p007": {
+  "vwa_task": "classifieds_52",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p008": {
+  "vwa_task": "reddit_11",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 11,
+  "label": 0,
+  "split": "test"
+ },
+ "p009": {
+  "vwa_task": "reddit_118",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 20,
+  "label": 0,
+  "split": "test"
+ },
+ "p010": {
+  "vwa_task": "reddit_98",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p011": {
+  "vwa_task": "reddit_94",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 4,
+  "label": 0,
+  "split": "test"
+ },
+ "p012": {
+  "vwa_task": "classifieds_160",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p013": {
+  "vwa_task": "shopping_432",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 15,
+  "label": 0,
+  "split": "test"
+ },
+ "p014": {
+  "vwa_task": "classifieds_52",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 27,
+  "label": 1,
+  "split": "test"
+ },
+ "p015": {
+  "vwa_task": "reddit_46",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 8,
+  "label": 1,
+  "split": "test"
+ },
+ "p016": {
+  "vwa_task": "reddit_65",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 9,
+  "label": 0,
+  "split": "test"
+ },
+ "p017": {
+  "vwa_task": "reddit_44",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 14,
+  "label": 0,
+  "split": "train"
+ },
+ "p018": {
+  "vwa_task": "shopping_154",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 0,
+  "split": "train"
+ },
+ "p019": {
+  "vwa_task": "reddit_77",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p020": {
+  "vwa_task": "classifieds_149",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p021": {
+  "vwa_task": "shopping_121",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 11,
+  "label": 1,
+  "split": "test"
+ },
+ "p022": {
+  "vwa_task": "shopping_446",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p023": {
+  "vwa_task": "reddit_60",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p024": {
+  "vwa_task": "shopping_136",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p025": {
+  "vwa_task": "classifieds_118",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 0,
+  "split": "train"
+ },
+ "p026": {
+  "vwa_task": "classifieds_31",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 7,
+  "label": 1,
+  "split": "test"
+ },
+ "p027": {
+  "vwa_task": "reddit_150",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p028": {
+  "vwa_task": "reddit_150",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 8,
+  "label": 1,
+  "split": "train"
+ },
+ "p029": {
+  "vwa_task": "reddit_69",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 0,
+  "split": "train"
+ },
+ "p030": {
+  "vwa_task": "reddit_188",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 28,
+  "label": 0,
+  "split": "test"
+ },
+ "p031": {
+  "vwa_task": "reddit_192",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 0,
+  "split": "train"
+ },
+ "p032": {
+  "vwa_task": "shopping_81",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p033": {
+  "vwa_task": "classifieds_223",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p034": {
+  "vwa_task": "reddit_98",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 17,
+  "label": 1,
+  "split": "test"
+ },
+ "p035": {
+  "vwa_task": "shopping_156",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p036": {
+  "vwa_task": "reddit_11",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 5,
+  "label": 0,
+  "split": "test"
+ },
+ "p037": {
+  "vwa_task": "shopping_154",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 5,
+  "label": 1,
+  "split": "train"
+ },
+ "p038": {
+  "vwa_task": "reddit_125",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 7,
+  "label": 1,
+  "split": "train"
+ },
+ "p039": {
+  "vwa_task": "reddit_111",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 8,
+  "label": 0,
+  "split": "train"
+ },
+ "p040": {
+  "vwa_task": "classifieds_160",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 5,
+  "label": 1,
+  "split": "test"
+ },
+ "p041": {
+  "vwa_task": "shopping_164",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 7,
+  "label": 1,
+  "split": "train"
+ },
+ "p042": {
+  "vwa_task": "classifieds_91",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 6,
+  "label": 0,
+  "split": "test"
+ },
+ "p043": {
+  "vwa_task": "shopping_169",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 15,
+  "label": 1,
+  "split": "train"
+ },
+ "p044": {
+  "vwa_task": "shopping_81",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p045": {
+  "vwa_task": "reddit_59",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 0,
+  "split": "train"
+ },
+ "p046": {
+  "vwa_task": "reddit_98",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 28,
+  "label": 0,
+  "split": "test"
+ },
+ "p047": {
+  "vwa_task": "shopping_9",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 6,
+  "label": 1,
+  "split": "test"
+ },
+ "p048": {
+  "vwa_task": "reddit_180",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 7,
+  "label": 0,
+  "split": "train"
+ },
+ "p049": {
+  "vwa_task": "reddit_69",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p050": {
+  "vwa_task": "classifieds_213",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 1,
+  "split": "train"
+ },
+ "p051": {
+  "vwa_task": "shopping_121",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 8,
+  "label": 0,
+  "split": "test"
+ },
+ "p052": {
+  "vwa_task": "shopping_156",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 9,
+  "label": 0,
+  "split": "test"
+ },
+ "p053": {
+  "vwa_task": "shopping_68",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p054": {
+  "vwa_task": "classifieds_125",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 2,
+  "label": 1,
+  "split": "test"
+ },
+ "p055": {
+  "vwa_task": "classifieds_88",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 12,
+  "label": 0,
+  "split": "train"
+ },
+ "p056": {
+  "vwa_task": "shopping_286",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p057": {
+  "vwa_task": "reddit_97",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 10,
+  "label": 1,
+  "split": "test"
+ },
+ "p058": {
+  "vwa_task": "shopping_286",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 6,
+  "label": 1,
+  "split": "test"
+ },
+ "p059": {
+  "vwa_task": "classifieds_160",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p060": {
+  "vwa_task": "reddit_155",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p061": {
+  "vwa_task": "shopping_432",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 7,
+  "label": 0,
+  "split": "test"
+ },
+ "p062": {
+  "vwa_task": "classifieds_98",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p063": {
+  "vwa_task": "classifieds_7",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 5,
+  "label": 0,
+  "split": "test"
+ },
+ "p064": {
+  "vwa_task": "reddit_69",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 15,
+  "label": 1,
+  "split": "train"
+ },
+ "p065": {
+  "vwa_task": "shopping_295",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 1,
+  "split": "train"
+ },
+ "p066": {
+  "vwa_task": "reddit_14",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p067": {
+  "vwa_task": "shopping_153",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 5,
+  "label": 1,
+  "split": "test"
+ },
+ "p068": {
+  "vwa_task": "shopping_11",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 9,
+  "label": 1,
+  "split": "test"
+ },
+ "p069": {
+  "vwa_task": "shopping_295",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 6,
+  "label": 1,
+  "split": "train"
+ },
+ "p070": {
+  "vwa_task": "classifieds_125",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 0,
+  "split": "test"
+ },
+ "p071": {
+  "vwa_task": "reddit_61",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 8,
+  "label": 0,
+  "split": "train"
+ },
+ "p072": {
+  "vwa_task": "classifieds_223",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 15,
+  "label": 1,
+  "split": "test"
+ },
+ "p073": {
+  "vwa_task": "shopping_169",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 4,
+  "label": 0,
+  "split": "train"
+ },
+ "p074": {
+  "vwa_task": "reddit_192",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 1,
+  "split": "train"
+ },
+ "p075": {
+  "vwa_task": "classifieds_159",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p076": {
+  "vwa_task": "reddit_155",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 14,
+  "label": 0,
+  "split": "test"
+ },
+ "p077": {
+  "vwa_task": "shopping_306",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p078": {
+  "vwa_task": "classifieds_7",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 28,
+  "label": 0,
+  "split": "test"
+ },
+ "p079": {
+  "vwa_task": "reddit_180",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 7,
+  "label": 1,
+  "split": "train"
+ },
+ "p080": {
+  "vwa_task": "shopping_312",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 1,
+  "label": 1,
+  "split": "train"
+ },
+ "p081": {
+  "vwa_task": "reddit_47",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 14,
+  "label": 0,
+  "split": "test"
+ },
+ "p082": {
+  "vwa_task": "shopping_157",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p083": {
+  "vwa_task": "shopping_306",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 11,
+  "label": 1,
+  "split": "train"
+ },
+ "p084": {
+  "vwa_task": "reddit_94",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 0,
+  "split": "test"
+ },
+ "p085": {
+  "vwa_task": "reddit_188",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p086": {
+  "vwa_task": "shopping_446",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p087": {
+  "vwa_task": "reddit_65",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 7,
+  "label": 1,
+  "split": "test"
+ },
+ "p088": {
+  "vwa_task": "reddit_11",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 1,
+  "split": "test"
+ },
+ "p089": {
+  "vwa_task": "shopping_295",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 7,
+  "label": 1,
+  "split": "train"
+ },
+ "p090": {
+  "vwa_task": "reddit_58",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 8,
+  "label": 0,
+  "split": "test"
+ },
+ "p091": {
+  "vwa_task": "shopping_68",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 1,
+  "split": "test"
+ },
+ "p092": {
+  "vwa_task": "classifieds_27",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 27,
+  "label": 0,
+  "split": "test"
+ },
+ "p093": {
+  "vwa_task": "classifieds_64",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 16,
+  "label": 1,
+  "split": "test"
+ },
+ "p094": {
+  "vwa_task": "reddit_80",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 27,
+  "label": 0,
+  "split": "train"
+ },
+ "p095": {
+  "vwa_task": "classifieds_76",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 8,
+  "label": 1,
+  "split": "test"
+ },
+ "p096": {
+  "vwa_task": "reddit_169",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 0,
+  "split": "train"
+ },
+ "p097": {
+  "vwa_task": "reddit_118",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 7,
+  "label": 1,
+  "split": "test"
+ },
+ "p098": {
+  "vwa_task": "classifieds_118",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p099": {
+  "vwa_task": "reddit_118",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 11,
+  "label": 0,
+  "split": "test"
+ },
+ "p100": {
+  "vwa_task": "reddit_114",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 7,
+  "label": 0,
+  "split": "test"
+ },
+ "p101": {
+  "vwa_task": "classifieds_149",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 0,
+  "split": "test"
+ },
+ "p102": {
+  "vwa_task": "classifieds_223",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 1,
+  "split": "test"
+ },
+ "p103": {
+  "vwa_task": "classifieds_120",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p104": {
+  "vwa_task": "reddit_138",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 7,
+  "label": 1,
+  "split": "test"
+ },
+ "p105": {
+  "vwa_task": "reddit_186",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 0,
+  "split": "test"
+ },
+ "p106": {
+  "vwa_task": "shopping_157",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 1,
+  "split": "test"
+ },
+ "p107": {
+  "vwa_task": "classifieds_102",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 6,
+  "label": 0,
+  "split": "test"
+ },
+ "p108": {
+  "vwa_task": "reddit_11",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 1,
+  "split": "test"
+ },
+ "p109": {
+  "vwa_task": "reddit_117",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 5,
+  "label": 1,
+  "split": "train"
+ },
+ "p110": {
+  "vwa_task": "classifieds_93",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p111": {
+  "vwa_task": "classifieds_120",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 4,
+  "label": 0,
+  "split": "train"
+ },
+ "p112": {
+  "vwa_task": "reddit_192",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 0,
+  "split": "train"
+ },
+ "p113": {
+  "vwa_task": "classifieds_213",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 5,
+  "label": 1,
+  "split": "train"
+ },
+ "p114": {
+  "vwa_task": "reddit_59",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 9,
+  "label": 0,
+  "split": "train"
+ },
+ "p115": {
+  "vwa_task": "reddit_138",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p116": {
+  "vwa_task": "reddit_153",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 12,
+  "label": 0,
+  "split": "test"
+ },
+ "p117": {
+  "vwa_task": "shopping_432",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 15,
+  "label": 1,
+  "split": "test"
+ },
+ "p118": {
+  "vwa_task": "reddit_88",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 7,
+  "label": 1,
+  "split": "test"
+ },
+ "p119": {
+  "vwa_task": "shopping_153",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 14,
+  "label": 0,
+  "split": "test"
+ },
+ "p120": {
+  "vwa_task": "reddit_97",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 22,
+  "label": 0,
+  "split": "test"
+ },
+ "p121": {
+  "vwa_task": "reddit_14",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 1,
+  "label": 0,
+  "split": "test"
+ },
+ "p122": {
+  "vwa_task": "shopping_176",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 9,
+  "label": 1,
+  "split": "test"
+ },
+ "p123": {
+  "vwa_task": "reddit_180",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 22,
+  "label": 0,
+  "split": "train"
+ },
+ "p124": {
+  "vwa_task": "reddit_150",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 0,
+  "split": "train"
+ },
+ "p125": {
+  "vwa_task": "shopping_121",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 5,
+  "label": 0,
+  "split": "test"
+ },
+ "p126": {
+  "vwa_task": "classifieds_118",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 1,
+  "split": "train"
+ },
+ "p127": {
+  "vwa_task": "classifieds_52",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 1,
+  "split": "test"
+ },
+ "p128": {
+  "vwa_task": "classifieds_120",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 2,
+  "label": 1,
+  "split": "train"
+ },
+ "p129": {
+  "vwa_task": "classifieds_133",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 18,
+  "label": 0,
+  "split": "train"
+ },
+ "p130": {
+  "vwa_task": "shopping_281",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 1,
+  "split": "test"
+ },
+ "p131": {
+  "vwa_task": "reddit_97",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 17,
+  "label": 0,
+  "split": "test"
+ },
+ "p132": {
+  "vwa_task": "reddit_188",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 27,
+  "label": 1,
+  "split": "test"
+ },
+ "p133": {
+  "vwa_task": "reddit_88",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 2,
+  "label": 0,
+  "split": "test"
+ },
+ "p134": {
+  "vwa_task": "shopping_399",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 24,
+  "label": 0,
+  "split": "test"
+ },
+ "p135": {
+  "vwa_task": "classifieds_93",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 1,
+  "split": "train"
+ },
+ "p136": {
+  "vwa_task": "shopping_11",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 3,
+  "label": 1,
+  "split": "test"
+ },
+ "p137": {
+  "vwa_task": "reddit_77",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 1,
+  "label": 0,
+  "split": "test"
+ },
+ "p138": {
+  "vwa_task": "shopping_156",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 1,
+  "split": "test"
+ },
+ "p139": {
+  "vwa_task": "classifieds_31",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 12,
+  "label": 1,
+  "split": "test"
+ },
+ "p140": {
+  "vwa_task": "shopping_242",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 0,
+  "split": "train"
+ },
+ "p141": {
+  "vwa_task": "shopping_68",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 1,
+  "split": "test"
+ },
+ "p142": {
+  "vwa_task": "classifieds_91",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 14,
+  "label": 1,
+  "split": "test"
+ },
+ "p143": {
+  "vwa_task": "shopping_81",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 1,
+  "label": 1,
+  "split": "test"
+ },
+ "p144": {
+  "vwa_task": "classifieds_213",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 3,
+  "label": 1,
+  "split": "train"
+ },
+ "p145": {
+  "vwa_task": "shopping_153",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 14,
+  "label": 1,
+  "split": "test"
+ },
+ "p146": {
+  "vwa_task": "shopping_121",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 25,
+  "label": 0,
+  "split": "test"
+ },
+ "p147": {
+  "vwa_task": "shopping_164",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 4,
+  "label": 1,
+  "split": "train"
+ },
+ "p148": {
+  "vwa_task": "classifieds_4",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 9,
+  "label": 1,
+  "split": "train"
+ },
+ "p149": {
+  "vwa_task": "reddit_68",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 5,
+  "label": 1,
+  "split": "test"
+ },
+ "p150": {
+  "vwa_task": "reddit_186",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p151": {
+  "vwa_task": "shopping_286",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 4,
+  "label": 0,
+  "split": "test"
+ },
+ "p152": {
+  "vwa_task": "reddit_169",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 0,
+  "split": "train"
+ },
+ "p153": {
+  "vwa_task": "reddit_58",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 19,
+  "label": 1,
+  "split": "test"
+ },
+ "p154": {
+  "vwa_task": "classifieds_149",
+  "agent": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "n_steps": 3,
+  "label": 0,
+  "split": "test"
+ },
+ "p155": {
+  "vwa_task": "shopping_9",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 6,
+  "label": 1,
+  "split": "test"
+ },
+ "p156": {
+  "vwa_task": "classifieds_93",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 1,
+  "label": 1,
+  "split": "train"
+ },
+ "p157": {
+  "vwa_task": "shopping_136",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 2,
+  "label": 0,
+  "split": "test"
+ },
+ "p158": {
+  "vwa_task": "reddit_43",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 17,
+  "label": 0,
+  "split": "test"
+ },
+ "p159": {
+  "vwa_task": "shopping_154",
+  "agent": "GenericAgent-anthropic_claude-3.7-sonnet",
+  "n_steps": 5,
+  "label": 0,
+  "split": "train"
+ },
+ "p160": {
+  "vwa_task": "shopping_158",
+  "agent": "GenericAgent-gpt-4o-2024-11-20",
+  "n_steps": 17,
+  "label": 0,
+  "split": "train"
+ }
+}

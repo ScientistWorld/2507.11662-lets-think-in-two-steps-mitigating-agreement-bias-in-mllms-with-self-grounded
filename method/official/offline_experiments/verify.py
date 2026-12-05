@@ -174,6 +174,18 @@ def build_llm_call_args(trace_path, task_id, config, run_config) -> tuple[list[d
         msg_intent = get_intent_message(config, trace_data, add_state_idxs=[], state_img_intros=[])
         trajectory_msgs = get_trajectory_msgs(config, trace_data, img_ann_types=config.get("img_ann_types", []))
 
+        # Optional extra evidence (gym variant `sgv_final_axtree`): the final page's
+        # accessibility-tree text, truncated to SGV_FINAL_AXTREE_CHARS characters.
+        extra_msgs = []
+        final_axtree_chars = int(os.environ.get("SGV_FINAL_AXTREE_CHARS", "0") or 0)
+        if final_axtree_chars > 0:
+            try:
+                final_axtree = (trace_data["trajectory"].states[-1].get("axtree") or "")[:final_axtree_chars]
+            except Exception:  # noqa: BLE001
+                final_axtree = ""
+            if final_axtree:
+                extra_msgs.append("## Text representation (accessibility tree) of the final webpage state:\n" + final_axtree)
+
         # Build prompts for Verifier evaluation
         verifier_prompts = get_prompts_eval(config, single_pass=single_pass)
         sys_prompt, eval_prompt = verifier_prompts["sys_prompt"], verifier_prompts["eval_prompt"]
@@ -187,12 +199,13 @@ def build_llm_call_args(trace_path, task_id, config, run_config) -> tuple[list[d
                     {"role": user_or_sys_role, "content": sys_prompt},
                     msg_intent,
                     trajectory_msgs,
+                    *extra_msgs,
                     *combined_k,
                     eval_prompt,
                 ]
                 full_prompts.append(full_prompt)
         else:
-            full_prompts.append([{"role": user_or_sys_role, "content": sys_prompt}, msg_intent, trajectory_msgs, eval_prompt])
+            full_prompts.append([{"role": user_or_sys_role, "content": sys_prompt}, msg_intent, trajectory_msgs, *extra_msgs, eval_prompt])
 
         if run_config.get("skip_payload", 0):
             payload_size = get_conversation_payload_size(get_messages(full_prompts[0]))

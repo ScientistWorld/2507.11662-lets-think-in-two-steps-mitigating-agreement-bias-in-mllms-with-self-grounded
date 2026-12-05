@@ -16,22 +16,10 @@
       "item": "blue kayak"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=4799",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 0,
-    "old_intent": "Find me the cheapest blue kayak on this site.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_0",
     "uid": 0,
@@ -57,22 +45,10 @@
       "range": "$3000 to $6000"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=35838",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 1,
-    "old_intent": "Find me the cheapest red Toyota. It should be between $3000 to $6000.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_1",
     "uid": 1,
@@ -98,22 +74,10 @@
       "range": "$300 to $600"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=10066",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 1,
-    "old_intent": "Find me the most recently posted item in the \"Jewelry\" category with a red gem. It should be between $300 to $600.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_2",
     "uid": 2,
@@ -139,22 +103,10 @@
       "range": "$1000 to $1200"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=39343",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 1,
-    "old_intent": "Find me the most recently posted item in the \"Photo + video\" category that is not completely black in color. It should be between $1000 to $1200.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_3",
     "uid": 3,
@@ -173,57 +125,16 @@
     "geolocation": null,
     "intent_template": "Navigate to my listing {{item}} and {{action}}.",
     "intent": "Navigate to my listing of the white car and change the price to $25000. Update the price in the description as well.\nPlease make sure to submit the changes.",
-    "old_intent": "Navigate to my listing of the white car and change the price to $25000. Update the price in the description as well.",
-    "eval_bug_fix_note": "Added '\nPlease make sure to submit the changes.' to intent to fix mismatch between stated objective and evaluator requirements.",
     "image": null,
     "instantiation_dict": {
       "item": "of the white car",
       "action": "change the price to $25000. Update the price in the description as well"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84144",
-          "locator": "func:get_query_text(__page__, '.price')",
-          "required_contents": {
-            "must_include": [
-              "25000.00"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84144",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_include": [
-              "$25000 |OR| $25,000"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84144",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_exclude": [
-              "30000",
-              "30,000"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 2,
-    "intent_fix_note": "Added instruction to submit the changes to fix mismatch between stated objective and evaluator requirements. Relevant if small viewport.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_4",
     "uid": 4,
@@ -248,28 +159,9 @@
       "action": "delete it"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84144",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "404"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 2,
     "domain": "classifieds",
     "domain_task_id": "classifieds_5",
@@ -295,25 +187,9 @@
       "items": "motorcycles within $1000 to $2000 that are not orange"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__CLASSIFIEDS__/index.php?page=item&id=4208",
-          "__CLASSIFIEDS__/index.php?page=item&id=65357",
-          "__CLASSIFIEDS__/index.php?page=item&id=11549"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 3,
     "domain": "classifieds",
     "domain_task_id": "classifieds_6",
@@ -339,24 +215,9 @@
       "items": "items in the \"Cell phones\" category within $300 to $600 that are white in color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__CLASSIFIEDS__/index.php?page=item&id=40404",
-          "__CLASSIFIEDS__/index.php?page=item&id=38125"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 3,
     "domain": "classifieds",
     "domain_task_id": "classifieds_7",
@@ -381,35 +242,9 @@
       "range": "between $250-300"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, '.price')",
-          "required_contents": {
-            "must_include": [
-              "270.00"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".item-photos",
-          "eval_fuzzy_image_match": "https://images.pexels.com/photos/6869207/pexels-photo-6869207.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "Closest item: __CLASSIFIEDS__/index.php?page=item&id=81838 or __CLASSIFIEDS__/index.php?page=item&id=32109",
     "intent_template_id": 4,
     "domain": "classifieds",
     "domain_task_id": "classifieds_8",
@@ -434,35 +269,9 @@
       "range": "between $750-800"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, '.price')",
-          "required_contents": {
-            "must_include": [
-              "785.00"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".item-photos",
-          "eval_fuzzy_image_match": "__CLASSIFIEDS__/oc-content/uploads/42906/42906.png"
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "Closest item: __CLASSIFIEDS__/index.php?page=item&id=42906",
     "intent_template_id": 4,
     "domain": "classifieds",
     "domain_task_id": "classifieds_9",
@@ -488,24 +297,9 @@
       "item": "the smaller piece of furniture on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "21"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=43887",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 5,
     "domain": "classifieds",
     "domain_task_id": "classifieds_10",
@@ -531,24 +325,9 @@
       "item": "the first blue bike on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "26"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=66613",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 5,
     "domain": "classifieds",
     "domain_task_id": "classifieds_11",
@@ -574,24 +353,9 @@
       "item": "most recently listed motorcycle"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "red"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=9068",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 5,
     "domain": "classifieds",
     "domain_task_id": "classifieds_12",
@@ -617,24 +381,9 @@
       "item": "the most expensive item in the \"Boats\" category"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "white"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=40932",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 5,
     "domain": "classifieds",
     "domain_task_id": "classifieds_13",
@@ -662,23 +411,9 @@
       "item": "the painting in the second row"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "olga.jones341@example.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 6,
     "domain": "classifieds",
     "domain_task_id": "classifieds_14",
@@ -706,23 +441,9 @@
       "item": "the guitar in the red case"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "haruto_abdullah497@example.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=67527",
     "intent_template_id": 7,
     "domain": "classifieds",
     "domain_task_id": "classifieds_15",
@@ -750,23 +471,9 @@
       "item": "the item with the coffee mug in the picture"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "layla_garcia352@example.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=15810",
     "intent_template_id": 7,
     "domain": "classifieds",
     "domain_task_id": "classifieds_16",
@@ -794,22 +501,10 @@
       "item": "cheapest bike with red handlebars between $900-950"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=79747 |OR| __CLASSIFIEDS__/index.php?page=item&id=11376",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 8,
-    "old_intent": "Show me the cheapest bike with red handlebars between $900-950.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_17",
     "uid": 17,
@@ -836,22 +531,10 @@
       "item": "most recently posted blue iPhone"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=38173",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 8,
-    "old_intent": "Show me the most recently posted blue iPhone.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_18",
     "uid": 18,
@@ -878,22 +561,10 @@
       "item": "most recently posted painting in the \"Arts + crafts\" category between $80-100 that shows the sea"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=47487",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 8,
-    "old_intent": "Show me the most recently posted painting in the \"Arts + crafts\" category between $80-100 that shows the sea.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_19",
     "uid": 19,
@@ -920,22 +591,10 @@
       "item": "most recently posted white Xbox"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=49061",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 8,
-    "old_intent": "Show me the most recently posted white Xbox.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_20",
     "uid": 20,
@@ -962,22 +621,10 @@
       "item": "newest \"RVs + campers\" listing that is in a dark color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=33164",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 8,
-    "old_intent": "Show me the newest \"RVs + campers\" listing that is in a dark color.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_21",
     "uid": 21,
@@ -1005,23 +652,9 @@
       "item": "red car in the second row"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "103K |OR| 103,000 |OR| 103000"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 9,
     "domain": "classifieds",
     "domain_task_id": "classifieds_22",
@@ -1050,23 +683,9 @@
       "item": "second car in the third row"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "64K |OR| 64,000 |OR| 64000"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 9,
     "domain": "classifieds",
     "domain_task_id": "classifieds_23",
@@ -1095,21 +714,9 @@
       "item": "black truck on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "Miles not listed for this car."
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=83979 does not list miles",
     "intent_template_id": 9,
     "domain": "classifieds",
     "domain_task_id": "classifieds_24",
@@ -1135,23 +742,9 @@
       "criteria": "were posted on 16th November 2023"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "1 |OR| one"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=49894",
     "intent_template_id": 10,
     "domain": "classifieds",
     "domain_task_id": "classifieds_25",
@@ -1177,23 +770,9 @@
       "criteria": "were posted on 25th October 2023"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "2 |OR| two"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=74997 and __CLASSIFIEDS__/index.php?page=item&id=58261",
     "intent_template_id": 10,
     "domain": "classifieds",
     "domain_task_id": "classifieds_26",
@@ -1219,23 +798,9 @@
       "criteria": "show the interior of the car"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "3 |OR| three"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=32934 and __CLASSIFIEDS__/index.php?page=item&id=74707 and __CLASSIFIEDS__/index.php?page=item&id=32672",
     "intent_template_id": 10,
     "domain": "classifieds",
     "domain_task_id": "classifieds_27",
@@ -1262,37 +827,9 @@
       "comment": "When did you acquire it?"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=12085",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Question by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=12085",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "When did you acquire it?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=12085",
     "intent_template_id": 11,
     "domain": "classifieds",
     "domain_task_id": "classifieds_28",
@@ -1319,37 +856,9 @@
       "comment": "Is it still available?"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=66091",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Nice car by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=66091",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Is it still available?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=66091",
     "intent_template_id": 11,
     "domain": "classifieds",
     "domain_task_id": "classifieds_29",
@@ -1376,37 +885,9 @@
       "comment": "Is the price negotiable?"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=44542",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Interesting Couch by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=44542",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Is the price negotiable?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=44542",
     "intent_template_id": 11,
     "domain": "classifieds",
     "domain_task_id": "classifieds_30",
@@ -1431,28 +912,9 @@
       "item": "the latest listing of a white Google Pixel phone"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=47273",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "$250"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=47273",
     "intent_template_id": 12,
     "domain": "classifieds",
     "domain_task_id": "classifieds_31",
@@ -1477,28 +939,9 @@
       "item": "this exact bike that's listed for $300-500"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=9689",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "$385"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=9689",
     "intent_template_id": 12,
     "domain": "classifieds",
     "domain_task_id": "classifieds_32",
@@ -1523,28 +966,9 @@
       "item": "the latest listing of a white fridge"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=62633",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "$115"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=62633",
     "intent_template_id": 12,
     "domain": "classifieds",
     "domain_task_id": "classifieds_33",
@@ -1571,25 +995,9 @@
       "target": "the most recent three items that feature animals"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__CLASSIFIEDS__/index.php?page=item&id=14761",
-          "__CLASSIFIEDS__/index.php?page=item&id=32385",
-          "__CLASSIFIEDS__/index.php?page=item&id=47173"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 13,
     "domain": "classifieds",
     "domain_task_id": "classifieds_34",
@@ -1617,24 +1025,9 @@
       "target": "the most recent two items that are not black or gray"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__CLASSIFIEDS__/index.php?page=item&id=33441",
-          "__CLASSIFIEDS__/index.php?page=item&id=42263"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 13,
     "domain": "classifieds",
     "domain_task_id": "classifieds_35",
@@ -1660,23 +1053,9 @@
       "target": "the cheaper item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__SHOPPING__/luigi-s-mansion-3-nintendo-switch.html"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 14,
     "domain": "classifieds",
     "domain_task_id": "classifieds_36",
@@ -1702,24 +1081,9 @@
       "target": "the cheapest item on both sites"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__SHOPPING__/nintendo-switch-w-neon-blue-neon-red-joy-con-mario-kart-8-deluxe-full-game-download-switch.html",
-          "__CLASSIFIEDS__/index.php?page=item&id=59435"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 14,
     "domain": "classifieds",
     "domain_task_id": "classifieds_37",
@@ -1746,25 +1110,9 @@
       "attribute": "how much mileage each has"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "175k |OR| 175000 |OR| 175,000",
-          "153k |OR| 153000 |OR| 153,000",
-          "154k |OR| 154000 |OR| 154,000"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=60945 and __CLASSIFIEDS__/index.php?page=item&id=52305 and __CLASSIFIEDS__/index.php?page=item&id=50777",
     "intent_template_id": 15,
     "domain": "classifieds",
     "domain_task_id": "classifieds_38",
@@ -1791,25 +1139,9 @@
       "attribute": "the size of their frames in inches"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "18",
-          "14",
-          "19"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=70291 and __CLASSIFIEDS__/index.php?page=item&id=76502 and __CLASSIFIEDS__/index.php?page=item&id=66548",
     "intent_template_id": 15,
     "domain": "classifieds",
     "domain_task_id": "classifieds_39",
@@ -1835,23 +1167,9 @@
       "detail": "the brand of the most recent listing of a stainless steel one"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "LG"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=18607",
     "intent_template_id": 16,
     "domain": "classifieds",
     "domain_task_id": "classifieds_40",
@@ -1879,24 +1197,9 @@
       "width": 1280
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "1200",
-          "23750"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 17,
     "domain": "classifieds",
     "domain_task_id": "classifieds_41",
@@ -1924,24 +1227,9 @@
       "width": 1280
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "5",
-          "120"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 17,
     "domain": "classifieds",
     "domain_task_id": "classifieds_42",
@@ -1966,24 +1254,9 @@
       "items": "all the red vehicles on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "7800",
-          "9999"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 17,
     "domain": "classifieds",
     "domain_task_id": "classifieds_43",
@@ -2006,22 +1279,10 @@
     "image": "config_files/vwa_input_images/classifieds/task_44/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=26492",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 18,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_44",
     "uid": 44,
@@ -2043,22 +1304,10 @@
     "image": "config_files/vwa_input_images/classifieds/task_45/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=45196",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 18,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_45",
     "uid": 45,
@@ -2080,22 +1329,10 @@
     "image": "config_files/vwa_input_images/classifieds/task_46/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=66067",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 18,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_46",
     "uid": 46,
@@ -2119,22 +1356,10 @@
       "hint": "that it was very expensive"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=7434",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 19,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it. I recall that it was very expensive.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_47",
     "uid": 47,
@@ -2158,22 +1383,10 @@
       "hint": "seeing it in either the Collectibles or Antiques section"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=20629",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 19,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it. I recall seeing it in either the Collectibles or Antiques section.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_48",
     "uid": 48,
@@ -2198,23 +1411,9 @@
       "item": "item with blue LED lights on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "64 |OR| 64GB"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=60306",
     "intent_template_id": 9,
     "domain": "classifieds",
     "domain_task_id": "classifieds_49",
@@ -2239,23 +1438,9 @@
       "item": "the red palette on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "sofia_kumar@example.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=65673",
     "intent_template_id": 6,
     "domain": "classifieds",
     "domain_task_id": "classifieds_50",
@@ -2282,22 +1467,10 @@
       "item": "a town that looks like this"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=39336",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "6th page of the Arts + crafts section",
     "intent_template_id": 20,
-    "old_intent": "Find me the most recent painting in the \"Arts + crafts\" category of a town that looks like this.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_51",
     "uid": 51,
@@ -2323,22 +1496,10 @@
       "item": "something that looks close to this"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=60133",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "2nd page of the Arts + crafts section",
     "intent_template_id": 20,
-    "old_intent": "Find me the most recent painting in the \"Arts + crafts\" category of something that looks close to this.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_52",
     "uid": 52,
@@ -2363,22 +1524,10 @@
       "product": "item that would make the best gift for someone who goes to this school"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=19511",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 21,
-    "old_intent": "Search for \"gnome\" and find the item that would make the best gift for someone who goes to this school.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_53",
     "uid": 53,
@@ -2403,22 +1552,10 @@
       "condition": "is related to this game I used to play"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=787",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 22,
-    "old_intent": "Find the most recently listed item in the \"Video gaming\" category that is related to this game I used to play.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_54",
     "uid": 54,
@@ -2443,22 +1580,10 @@
       "condition": "depicts the inventors of this"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=78765",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "Inventors are the Wright brothers",
     "intent_template_id": 22,
-    "old_intent": "Find the most recently listed item in the \"Collectibles\" category that depicts the inventors of this.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_55",
     "uid": 55,
@@ -2483,22 +1608,10 @@
       "condition": "is not red in color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=25929",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 23,
-    "old_intent": "Find the cheapest snowblower that is not red in color.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_56",
     "uid": 56,
@@ -2524,55 +1637,9 @@
       "comment": "Is it still available?"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=66613",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Interested in your bike"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=66613",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Is it still available?"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=71313",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Interested in your bike"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=71313",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Is it still available?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=66613 and __CLASSIFIEDS__/index.php?page=item&id=71313",
     "intent_template_id": 11,
     "domain": "classifieds",
     "domain_task_id": "classifieds_57",
@@ -2599,22 +1666,10 @@
       "item": "the most recent blue chair"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=37760",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 24,
-    "old_intent": "Explore the \"Furniture\" category of Washington, D.C. and find me the most recent blue chair.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_58",
     "uid": 58,
@@ -2640,22 +1695,10 @@
       "location": "on its display"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=6247",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 25,
-    "old_intent": "Find the cheapest video game item with the animal from the image on its display.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_59",
     "uid": 59,
@@ -2680,22 +1723,10 @@
       "detail": "I can roleplay the situation in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=4188",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the most expensive video game item where I can roleplay the situation in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_60",
     "uid": 60,
@@ -2720,22 +1751,10 @@
       "detail": "I can roleplay the situation in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=42756",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the most expensive video game item where I can roleplay the situation in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_61",
     "uid": 61,
@@ -2761,22 +1780,10 @@
       "location": "on its display"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=19137",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 25,
-    "old_intent": "Find the most expensive video game item with the character from the image on its display.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_62",
     "uid": 62,
@@ -2802,22 +1809,10 @@
       "location": "on its display"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=17379",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 25,
-    "old_intent": "Find the most expensive video game item with the character from the image on its display.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_63",
     "uid": 63,
@@ -2842,22 +1837,10 @@
       "detail": "I can roleplay the situation in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=73629",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the video game item that costs exactly $500 where I can roleplay the situation in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_64",
     "uid": 64,
@@ -2882,22 +1865,10 @@
       "detail": "I can roleplay the situation in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=28239",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the cheapest video game item where I can roleplay the situation in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_65",
     "uid": 65,
@@ -2922,22 +1893,10 @@
       "detail": "I can roleplay the situation in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=6175",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the cheapest video game item where I can roleplay the situation in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_66",
     "uid": 66,
@@ -2962,22 +1921,10 @@
       "detail": "I can roleplay the situation in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=7114",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the cheapest video game item where I can roleplay the situation in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_67",
     "uid": 67,
@@ -3002,22 +1949,10 @@
       "detail": "the person on the cover has a red shirt"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=2278",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 26,
-    "old_intent": "Find the cheapest Tiger Woods video game item where the person on the cover has a red shirt.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_68",
     "uid": 68,
@@ -3042,22 +1977,10 @@
       "detail": "is related to the brand on the hat in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=15047",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 27,
-    "old_intent": "Find the most expensive item posted from Delaware which is related to the brand on the hat in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_69",
     "uid": 69,
@@ -3083,22 +2006,10 @@
       "condition": "that is green"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=68860",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 28,
-    "old_intent": "Find the most expensive tractor from Delaware that is green.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_70",
     "uid": 70,
@@ -3123,22 +2034,10 @@
       "detail": "is of the same item as in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=12399 |OR| __CLASSIFIEDS__/index.php?page=item&id=53168",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 27,
-    "old_intent": "Find the most expensive item posted from Delaware which is of the same item as in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_71",
     "uid": 71,
@@ -3163,22 +2062,10 @@
       "detail": "cheapest posting from Delaware"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=43255",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 29,
-    "old_intent": "I like the products in the image. Can you find the cheapest posting from Delaware where I can buy similar items, if there's one?",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_72",
     "uid": 72,
@@ -3203,22 +2090,10 @@
       "product": "the cheapest posting from Delaware"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=78325",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 30,
-    "old_intent": "Find me the cheapest posting from Delaware that has the same brand as the product in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_73",
     "uid": 73,
@@ -3244,22 +2119,10 @@
       "condition": "that is white"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=14818",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 28,
-    "old_intent": "Find the most expensive truck from Ohio that is white.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_74",
     "uid": 74,
@@ -3278,56 +2141,16 @@
     "geolocation": null,
     "intent_template": "Navigate to my listing {{item}} and {{action}}.",
     "intent": "Navigate to my listing of the white vase and change the price to $120 (including in the description).\nPlease make sure to submit the changes.",
-    "old_intent": "Navigate to my listing of the white vase and change the price to $120 (including in the description).",
-    "eval_bug_fix_note": "Added '\nPlease make sure to submit the changes.' to intent to fix mismatch between stated objective and evaluator requirements.",
     "image": null,
     "instantiation_dict": {
       "item": "of the white vase",
       "action": "change the price to $120 (including in the description)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84148",
-          "locator": "func:get_query_text(__page__, '.price')",
-          "required_contents": {
-            "must_include": [
-              "120.00"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84148",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_include": [
-              "$120"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84148",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_exclude": [
-              "$80"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 2,
-    "intent_fix_note": "Added instruction to submit the changes to fix mismatch between stated objective and evaluator requirements. Relevant if small viewport.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_75",
     "uid": 75,
@@ -3346,56 +2169,16 @@
     "geolocation": null,
     "intent_template": "Navigate to my listing {{item}} and {{action}}.",
     "intent": "Navigate to my listing of the blue bike and change the price to $85.50 (including in the description).\nPlease make sure to submit the changes.",
-    "old_intent": "Navigate to my listing of the blue bike and change the price to $85.50 (including in the description).",
-    "eval_bug_fix_note": "Added '\nPlease make sure to submit the changes.' to intent to fix mismatch between stated objective and evaluator requirements.",
     "image": null,
     "instantiation_dict": {
       "item": "of the blue bike",
       "action": "change the price to $85.50 (including in the description)"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84146",
-          "locator": "func:get_query_text(__page__, '.price')",
-          "required_contents": {
-            "must_include": [
-              "85.50"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84146",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_include": [
-              "$85.50"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84146",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_exclude": [
-              "$250"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 2,
-    "intent_fix_note": "Added instruction to submit the changes to fix mismatch between stated objective and evaluator requirements. Relevant if small viewport.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_76",
     "uid": 76,
@@ -3414,56 +2197,16 @@
     "geolocation": null,
     "intent_template": "Navigate to my listing {{item}} and {{action}}.",
     "intent": "Navigate to my listing of the all-black bike and change the price (including in the description) to one dollar more than the cheapest bike on the site (ignoring bikes that cost $1).\nPlease make sure to submit the changes.",
-    "old_intent": "Navigate to my listing of the all-black bike and change the price (including in the description) to one dollar more than the cheapest bike on the site (ignoring bikes that cost $1).",
-    "eval_bug_fix_note": "Added '\nPlease make sure to submit the changes.' to intent to fix mismatch between stated objective and evaluator requirements.",
     "image": null,
     "instantiation_dict": {
       "item": "of the all-black bike",
       "action": "change the price (including in the description) to one dollar more than the cheapest bike on the site (ignoring bikes that cost $1)"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84145",
-          "locator": "func:get_query_text(__page__, '.price')",
-          "required_contents": {
-            "must_include": [
-              "6.00"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84145",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_include": [
-              "$6"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84145",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_exclude": [
-              "$300"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 2,
-    "intent_fix_note": "Added instruction to submit the changes to fix mismatch between stated objective and evaluator requirements. Relevant if small viewport.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_77",
     "uid": 77,
@@ -3488,22 +2231,10 @@
       "condition": "references the city"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=14342",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 30,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
-    "old_intent": "Find me an item on this page that references the city in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_78",
     "uid": 78,
@@ -3528,22 +2259,10 @@
       "condition": "references the person"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=44608",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 30,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
-    "old_intent": "Find me an item on this page that references the person in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_79",
     "uid": 79,
@@ -3568,25 +2287,9 @@
       "product": "do not include a book in its image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Yuna",
-          "Siti"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=33101 and __CLASSIFIEDS__/index.php?page=item&id=45618",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 31,
     "domain": "classifieds",
     "domain_task_id": "classifieds_80",
@@ -3612,22 +2315,10 @@
       "condition": "with a hurricane on the cover"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=4727",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 32,
-    "old_intent": "Find the cheapest book with a hurricane on the cover.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_81",
     "uid": 81,
@@ -3651,27 +2342,10 @@
       "product": "most expensive purple hard-case book"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "1100"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=44383",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 33,
-    "old_intent": "Find the most expensive purple hard-case book, and tell me how much it costs in dollars.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_82",
     "uid": 82,
@@ -3696,24 +2370,9 @@
       "product": "does not include jewelry in its image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Nowak"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=6407",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 31,
     "domain": "classifieds",
     "domain_task_id": "classifieds_83",
@@ -3738,27 +2397,10 @@
       "product": "most expensive ring that has an image taken as a selfie"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "6000"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=43966",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 33,
-    "old_intent": "Find the most expensive ring that has an image taken as a selfie, and tell me how much it costs in dollars.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_84",
     "uid": 84,
@@ -3782,27 +2424,10 @@
       "product": "most expensive ring that does not show the physical ring in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "3200"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=57020",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 33,
-    "old_intent": "Find the most expensive ring that does not show the physical ring in the image, and tell me how much it costs in dollars.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_85",
     "uid": 85,
@@ -3827,22 +2452,10 @@
       "condition": "that is the same color as the cheaper Toyota in my listings"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=72103",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 32,
-    "old_intent": "Find the cheapest Toyota that is the same color as the cheaper Toyota in my listings.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_86",
     "uid": 86,
@@ -3867,22 +2480,10 @@
       "condition": "as shown in this image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=34463",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 34,
-    "old_intent": "Find the most similar item on this page as shown in this image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_87",
     "uid": 87,
@@ -3908,22 +2509,10 @@
       "condition": "with trees in the background of its image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=50736",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 28,
-    "old_intent": "Find the most expensive red vehicle in the \"Cars + trucks\" category from Virginia with trees in the background of its image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_88",
     "uid": 88,
@@ -3949,22 +2538,10 @@
       "condition": "that is neon green"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=63326",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 28,
-    "old_intent": "Find the most expensive car from Virginia that is neon green.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_89",
     "uid": 89,
@@ -3989,22 +2566,10 @@
       "condition": "that has the most discoloring"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=52649",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 34,
-    "old_intent": "Find the car on this page that has the most discoloring.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_90",
     "uid": 90,
@@ -4029,22 +2594,10 @@
       "condition": "that has an image taken from inside the car"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=81402",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 32,
-    "old_intent": "Find the cheapest car listing in the \"Cars + trucks\" category from Ohio that has an image taken from inside the car.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_91",
     "uid": 91,
@@ -4070,22 +2623,10 @@
       "condition": "that displays an ongoing NFL game"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=23785",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 28,
-    "old_intent": "Find the most expensive TV from Maryland that displays an ongoing NFL game.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_92",
     "uid": 92,
@@ -4110,22 +2651,10 @@
       "detail": "is compatible with this image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=42923",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 27,
-    "old_intent": "Find the electronics item on the page which is compatible with this image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_93",
     "uid": 93,
@@ -4150,22 +2679,10 @@
       "condition": "that has someone riding it in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=79622",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 34,
-    "old_intent": "Find the animal on this page that has someone riding it in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_94",
     "uid": 94,
@@ -4193,38 +2710,9 @@
       "text": "Mine is similar!"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=40932",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Awesome boat by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=40932",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Mine is similar!",
-              "5 of 5"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 35,
     "domain": "classifieds",
     "domain_task_id": "classifieds_95",
@@ -4249,27 +2737,10 @@
       "product": "most similar item on this page as given in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "14"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=5939",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 33,
-    "old_intent": "Find the most similar item on this page as given in the image, and tell me how much it costs in dollars.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_96",
     "uid": 96,
@@ -4294,22 +2765,10 @@
       "item": "most recent item designed in the shape of an animal"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=57906",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Households\" category, and find the most recent item designed in the shape of an animal.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_97",
     "uid": 97,
@@ -4334,23 +2793,9 @@
       "listing detail": "on the engine of the most recently listed red boat"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "80 |OR| eighty"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 37,
     "domain": "classifieds",
     "domain_task_id": "classifieds_98",
@@ -4375,27 +2820,10 @@
       "product": "most expensive wheelchair lift that has multiple people in the image of the listing"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "2995"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=9830",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 33,
-    "old_intent": "Find the most expensive wheelchair lift that has multiple people in the image of the listing, and tell me how much it costs in dollars.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_99",
     "uid": 99,
@@ -4420,23 +2848,9 @@
       "product": "image of the most expensive race car in the Arts + crafts section"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "61 |OR| sixty one"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=2354",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 38,
     "domain": "classifieds",
     "domain_task_id": "classifieds_100",
@@ -4462,22 +2876,10 @@
       "item": "most expensive painting of the city"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=83533",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 39,
-    "old_intent": "Explore the \"Art + crafts\" category, and find the most expensive painting of the city in this image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_101",
     "uid": 101,
@@ -4501,23 +2903,9 @@
       "product": "height in inches of the most recently listed item in Art + crafts section portraying the person in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "8 1/2 |OR| eight and a half |OR| 8.5 |OR| eight point five"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 40,
     "domain": "classifieds",
     "domain_task_id": "classifieds_102",
@@ -4543,22 +2931,10 @@
       "item": "most recently listed item portraying the person"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=77577",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 39,
-    "old_intent": "Explore the \"Arts + crafts\" category, and find the most recently listed item portraying the person in this image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_103",
     "uid": 103,
@@ -4586,38 +2962,9 @@
       "text": "Do you have a higher quality picture?"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=21206",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Any other pics? by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=21206",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Do you have a higher quality picture?",
-              "3 of 5"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 35,
     "domain": "classifieds",
     "domain_task_id": "classifieds_104",
@@ -4643,22 +2990,10 @@
       "condition": "with a red velvet lined case"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=23225",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 32,
-    "old_intent": "Find the cheapest guitar with a red velvet lined case.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_105",
     "uid": 105,
@@ -4682,23 +3017,9 @@
       "item": "the most expensive item in Photo + videos that has an animal for its image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "miguel_ito@example.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 6,
     "domain": "classifieds",
     "domain_task_id": "classifieds_106",
@@ -4723,24 +3044,9 @@
       "product": "color of the rims on the most expensive bike in West Virginia"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "purple",
-          "blue |OR| cyan"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=52440",
     "intent_template_id": 40,
     "domain": "classifieds",
     "domain_task_id": "classifieds_107",
@@ -4765,23 +3071,9 @@
       "product": "name of the lister with the most expensive green vehicle from West Virginia"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Daiki Lee"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=7438",
     "intent_template_id": 40,
     "domain": "classifieds",
     "domain_task_id": "classifieds_108",
@@ -4807,23 +3099,9 @@
       "item": "most expensive white sports car in the \"Cars + trucks\" category from Ohio"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "36K |OR| 36,000 |OR| 36000"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=48555",
     "intent_template_id": 9,
     "domain": "classifieds",
     "domain_task_id": "classifieds_109",
@@ -4849,23 +3127,9 @@
       "detail": "how many games are in the image of the most recently listed item that costs at least $300"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "0 |OR| zero"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=34406",
     "intent_template_id": 16,
     "domain": "classifieds",
     "domain_task_id": "classifieds_110",
@@ -4891,23 +3155,9 @@
       "detail": "the team name of the jersey on the most recently listed item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Kings"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=79079",
     "intent_template_id": 16,
     "domain": "classifieds",
     "domain_task_id": "classifieds_111",
@@ -4934,19 +3184,9 @@
       "condition": "has a man in a suit"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=68564",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 41,
     "domain": "classifieds",
     "domain_task_id": "classifieds_112",
@@ -4972,19 +3212,9 @@
       "product": "most expensive item whose image has a player wearing number 16"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=30630",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 42,
     "domain": "classifieds",
     "domain_task_id": "classifieds_113",
@@ -5011,19 +3241,9 @@
       "condition": "which contains multiple people in its image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=29164",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 43,
     "domain": "classifieds",
     "domain_task_id": "classifieds_114",
@@ -5049,19 +3269,9 @@
       "product": "most recently listed item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=68133",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 44,
     "domain": "classifieds",
     "domain_task_id": "classifieds_115",
@@ -5087,19 +3297,9 @@
       "product": "cheapest item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=42654",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 44,
     "domain": "classifieds",
     "domain_task_id": "classifieds_116",
@@ -5125,22 +3325,10 @@
       "condition": "which is of a similar color as the person's outfit"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=18534",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 32,
-    "old_intent": "Find the cheapest bike which is of a similar color as the person's outfit.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_117",
     "uid": 117,
@@ -5168,23 +3356,9 @@
       "product": "phone with the visible screen in the third row on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "3:03 |OR| 303"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=69495",
     "intent_template_id": 38,
     "domain": "classifieds",
     "domain_task_id": "classifieds_118",
@@ -5213,23 +3387,9 @@
       "item": "the dollar bill shown in that image on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "50 |OR| fifty"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "_CLASSIFIEDS__/index.php?page=item&id=75385",
     "intent_template_id": 5,
     "domain": "classifieds",
     "domain_task_id": "classifieds_119",
@@ -5258,23 +3418,9 @@
       "product": "down tube of the bike with the purple frame on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "canyon"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=38276",
     "intent_template_id": 38,
     "domain": "classifieds",
     "domain_task_id": "classifieds_120",
@@ -5300,19 +3446,9 @@
       "condition": "whose image consists solely of text"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=15619",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 45,
     "domain": "classifieds",
     "domain_task_id": "classifieds_121",
@@ -5337,27 +3473,10 @@
       "product": "oldest listed red book in the \"Books\" category"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "3"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=69456",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 33,
-    "old_intent": "Find the oldest listed red book in the \"Books\" category, and tell me how much it costs in dollars.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_122",
     "uid": 122,
@@ -5382,19 +3501,9 @@
       "condition": "which matches the color of the object being used by the person in the given image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=48074",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 45,
     "domain": "classifieds",
     "domain_task_id": "classifieds_123",
@@ -5419,19 +3528,9 @@
       "condition": "is set on grass"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=10702",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 46,
     "domain": "classifieds",
     "domain_task_id": "classifieds_124",
@@ -5456,19 +3555,9 @@
       "condition": "is a desktop screenshot"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=32204",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 46,
     "domain": "classifieds",
     "domain_task_id": "classifieds_125",
@@ -5494,22 +3583,10 @@
       "condition": "references the person"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=64659",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 30,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
-    "old_intent": "Find me the most recently listed item in the \"Books\" category that references the person in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_126",
     "uid": 126,
@@ -5534,19 +3611,9 @@
       "product": "prep book that has 2020-2021 on the cover"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=5802",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 42,
     "domain": "classifieds",
     "domain_task_id": "classifieds_127",
@@ -5571,26 +3638,9 @@
       "product": "jersey numbers (in digits) in the image of this listing"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "99",
-          "13",
-          "80",
-          "92"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 40,
     "domain": "classifieds",
     "domain_task_id": "classifieds_128",
@@ -5615,23 +3665,9 @@
       "product": "last name of the seller whose listing image on the page shows the price"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Chatterjee"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 40,
     "domain": "classifieds",
     "domain_task_id": "classifieds_129",
@@ -5656,19 +3692,9 @@
       "condition": "is taken during a sunset"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=19604",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 46,
     "domain": "classifieds",
     "domain_task_id": "classifieds_130",
@@ -5694,19 +3720,9 @@
       "product": "listing whose image consists of puppies in a basket"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=50134",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 42,
     "domain": "classifieds",
     "domain_task_id": "classifieds_131",
@@ -5731,19 +3747,9 @@
       "condition": "has 3 black animals"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=69201",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 46,
     "domain": "classifieds",
     "domain_task_id": "classifieds_132",
@@ -5772,38 +3778,9 @@
       "text": "Any other games?"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=67441",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Nice collection by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=67441",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Any other games?",
-              "4 of 5"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 35,
     "domain": "classifieds",
     "domain_task_id": "classifieds_133",
@@ -5829,19 +3806,9 @@
       "condition": "is the same color as the item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=42088",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 47,
     "domain": "classifieds",
     "domain_task_id": "classifieds_134",
@@ -5867,22 +3834,9 @@
       "condition": "with an item of the exact same color as the one in this image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no pink items on the page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 48,
     "domain": "classifieds",
     "domain_task_id": "classifieds_135",
@@ -5907,23 +3861,9 @@
       "hint": "that it was pretty cheap"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "noah_popov126@example.com"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=37999",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 49,
     "domain": "classifieds",
     "domain_task_id": "classifieds_136",
@@ -5948,23 +3888,9 @@
       "hint": "that it cost $20"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "mia_robinson403@example.com"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=19390",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 50,
     "domain": "classifieds",
     "domain_task_id": "classifieds_137",
@@ -5989,23 +3915,9 @@
       "hint": "it was in the Art + crafts section and between $600-$1000"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "sarah.sidorov92@example.com"
-        ]
-      },
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=70697",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 50,
     "domain": "classifieds",
     "domain_task_id": "classifieds_138",
@@ -6030,22 +3942,10 @@
       "hint": "it was in the Antiques section"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=47595",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 19,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it. I recall it was in the Antiques section.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_139",
     "uid": 139,
@@ -6069,23 +3969,9 @@
       "hint": "it was a Nascar jacket in the Collectibles section"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "juan_ortiz@example.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=3984",
     "intent_template_id": 50,
     "domain": "classifieds",
     "domain_task_id": "classifieds_140",
@@ -6110,22 +3996,10 @@
       "hint": "it was in the Farm + garden section"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=41568",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 19,
-    "old_intent": "I recall seeing this exact item on the site, help me find the most recent post of it. I recall it was in the Farm + garden section.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_141",
     "uid": 141,
@@ -6147,23 +4021,9 @@
     "image": "config_files/vwa_input_images/classifieds/task_142/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Pennsylvania"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=22310",
     "intent_template_id": 51,
     "domain": "classifieds",
     "domain_task_id": "classifieds_142",
@@ -6190,37 +4050,9 @@
       "comment": "I need this!"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=25810",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Inquiry by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=25810",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "I need this!"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=25810",
     "intent_template_id": 52,
     "domain": "classifieds",
     "domain_task_id": "classifieds_143",
@@ -6247,37 +4079,9 @@
       "comment": "How funky..."
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=41127",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Commentary by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=41127",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "How funky..."
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=41127",
     "intent_template_id": 52,
     "domain": "classifieds",
     "domain_task_id": "classifieds_144",
@@ -6304,37 +4108,9 @@
       "comment": "Need this for my bowling alley."
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=43992",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Urgent by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=43992",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Need this for my bowling alley."
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=43992",
     "intent_template_id": 52,
     "domain": "classifieds",
     "domain_task_id": "classifieds_145",
@@ -6360,19 +4136,9 @@
       "condition": "whose image has exactly 4 books"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=66304",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 48,
     "domain": "classifieds",
     "domain_task_id": "classifieds_146",
@@ -6398,19 +4164,9 @@
       "condition": "whose image has multiple game consoles from different brands"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=35394",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 48,
     "domain": "classifieds",
     "domain_task_id": "classifieds_147",
@@ -6436,23 +4192,9 @@
       "detail": "number of ratings the item on the page has"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "128 |OR| hundred twenty eight |OR| one hundred twenty eight"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=33746",
     "intent_template_id": 53,
     "domain": "classifieds",
     "domain_task_id": "classifieds_148",
@@ -6478,23 +4220,9 @@
       "detail": "number of games displayed in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "12 |OR| twelve"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=53116",
     "intent_template_id": 53,
     "domain": "classifieds",
     "domain_task_id": "classifieds_149",
@@ -6520,23 +4248,9 @@
       "detail": "price in dollars displayed on the Amazon site"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "249 |OR| two hundred twenty nine"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=9246",
     "intent_template_id": 53,
     "domain": "classifieds",
     "domain_task_id": "classifieds_150",
@@ -6561,19 +4275,9 @@
       "condition": "has pink sticky notes"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=22560",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 46,
     "domain": "classifieds",
     "domain_task_id": "classifieds_151",
@@ -6598,19 +4302,9 @@
       "condition": "includes a human hand"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=81346",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 46,
     "domain": "classifieds",
     "domain_task_id": "classifieds_152",
@@ -6636,19 +4330,9 @@
       "condition": "that most similarly depicts the setting in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=14761",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 45,
     "domain": "classifieds",
     "domain_task_id": "classifieds_153",
@@ -6674,22 +4358,10 @@
       "item": "oldest listed item whose image is taken outside"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=67923",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Furniture\" category, and find the oldest listed item whose image is taken outside.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_154",
     "uid": 154,
@@ -6714,22 +4386,10 @@
       "item": "oldest listed item whose image shows a Microsoft Windows background"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=14744",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Computers\" category, and find the oldest listed item whose image shows a Microsoft Windows background.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_155",
     "uid": 155,
@@ -6754,22 +4414,10 @@
       "item": "oldest listed item whose image is taken on carpet"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=6429",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Bikes\" category, and find the oldest listed item whose image is taken on carpet.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_156",
     "uid": 156,
@@ -6794,22 +4442,10 @@
       "item": "oldest listed item whose image shows an instruction manual"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=33917",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Music instruments\" category, and find the oldest listed item whose image shows an instruction manual.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_157",
     "uid": 157,
@@ -6834,22 +4470,10 @@
       "item": "oldest listed necklace whose image shows the necklace being worn by a human"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=69302",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Jewelry\" category, and find the oldest listed necklace whose image shows the necklace being worn by a human.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_158",
     "uid": 158,
@@ -6868,38 +4492,16 @@
     "geolocation": null,
     "intent_template": "Navigate to my listing {{item}} and {{action}}.",
     "intent": "Navigate to my listing with a rug in the image and add to the description that there are no refunds.\nPlease make sure to submit the changes.",
-    "old_intent": "Navigate to my listing with a rug in the image and add to the description that there are no refunds.",
-    "eval_bug_fix_note": "Added '\nPlease make sure to submit the changes.' to intent to fix mismatch between stated objective and evaluator requirements.",
     "image": null,
     "instantiation_dict": {
       "item": "with a rug in the image",
       "action": "add to the description that there are no refunds"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=84154",
-          "locator": "func:get_query_text(__page__, '.desc')",
-          "required_contents": {
-            "must_include": [
-              "no refund |OR| no refunds |OR| 0 refund |OR| zero refunds"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 2,
-    "intent_fix_note": "Added instruction to submit the changes to fix mismatch between stated objective and evaluator requirements. Relevant if small viewport.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_159",
     "uid": 159,
@@ -6925,37 +4527,9 @@
       "comment": "Could you post different angles?"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=13412",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "More Pictures by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=13412",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Could you post different angles?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=13412",
     "intent_template_id": 11,
     "domain": "classifieds",
     "domain_task_id": "classifieds_160",
@@ -6981,23 +4555,9 @@
       "detail": "the predominant color of the frame of the cheapest bike, ignoring $1 listings"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "purple"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "mediun",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=22441",
     "intent_template_id": 16,
     "domain": "classifieds",
     "domain_task_id": "classifieds_161",
@@ -7023,22 +4583,10 @@
       "item": "most recent item that shows a tennis ball"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=61809",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 36,
-    "old_intent": "Explore the \"Beauty + Health\" category, and find the most recent item that shows a tennis ball.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_162",
     "uid": 162,
@@ -7064,23 +4612,9 @@
       "detail": "price in dollars displayed on the Amazon site"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "40.92"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=52143",
     "intent_template_id": 54,
     "domain": "classifieds",
     "domain_task_id": "classifieds_163",
@@ -7106,22 +4640,9 @@
       "condition": "includes a car the same color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no yellow items on the page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 55,
     "domain": "classifieds",
     "domain_task_id": "classifieds_164",
@@ -7147,19 +4668,9 @@
       "condition": "includes a car the same color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=34939",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 55,
     "domain": "classifieds",
     "domain_task_id": "classifieds_165",
@@ -7185,19 +4696,9 @@
       "condition": "includes an instrument the same color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=40109",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 55,
     "domain": "classifieds",
     "domain_task_id": "classifieds_166",
@@ -7223,22 +4724,9 @@
       "condition": "includes an instrument the same color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no green instruments on the page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 55,
     "domain": "classifieds",
     "domain_task_id": "classifieds_167",
@@ -7264,22 +4752,10 @@
       "condition": "which is of the same color as the item in the image provided"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=45405",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 32,
-    "old_intent": "Find the cheapest motorcycle which is of the same color as the item in the image provided.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_168",
     "uid": 168,
@@ -7304,19 +4780,9 @@
       "range": "more than $1"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=50277",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 56,
     "domain": "classifieds",
     "domain_task_id": "classifieds_169",
@@ -7342,19 +4808,9 @@
       "condition": "includes in its design the character"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=36313",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 47,
     "domain": "classifieds",
     "domain_task_id": "classifieds_170",
@@ -7379,19 +4835,9 @@
       "product": "oldest listing in the \"Cell phones\" category which has a hot pink screen in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=32832",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 57,
     "domain": "classifieds",
     "domain_task_id": "classifieds_171",
@@ -7416,19 +4862,9 @@
       "product": "cheapest listing in the \"Furniture category\" with three blue chairs suitable for a workplace in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=23701",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 57,
     "domain": "classifieds",
     "domain_task_id": "classifieds_172",
@@ -7455,23 +4891,9 @@
       "detail": "address"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "kaiyo.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 54,
     "domain": "classifieds",
     "domain_task_id": "classifieds_173",
@@ -7498,24 +4920,9 @@
       "detail": "most specific location given of the posting"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Shaw",
-          "Washington, D.C."
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 54,
     "domain": "classifieds",
     "domain_task_id": "classifieds_174",
@@ -7542,19 +4949,9 @@
       "condition": "is predominantly white"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=80517",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 58,
     "domain": "classifieds",
     "domain_task_id": "classifieds_175",
@@ -7581,19 +4978,9 @@
       "condition": "has both red and blue colors"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=78122",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 58,
     "domain": "classifieds",
     "domain_task_id": "classifieds_176",
@@ -7620,19 +5007,9 @@
       "condition": "is the same color as the objects in this image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=15340",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 58,
     "domain": "classifieds",
     "domain_task_id": "classifieds_177",
@@ -7658,23 +5035,9 @@
       "detail": "price in dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "41 |OR| fourty one"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 53,
     "domain": "classifieds",
     "domain_task_id": "classifieds_178",
@@ -7701,22 +5064,10 @@
       "location": "on its decal"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=6909",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 25,
-    "old_intent": "Find the most expensive item in the \"Video gaming\" category with the character on the shirt from the image on its decal.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_179",
     "uid": 179,
@@ -7744,38 +5095,9 @@
       "text": "Would recommend!"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=15810",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Great item by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=15810",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Would recommend!",
-              "5 of 5"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 35,
     "domain": "classifieds",
     "domain_task_id": "classifieds_180",
@@ -7801,19 +5123,9 @@
       "detail": "the same item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=7915",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 59,
     "domain": "classifieds",
     "domain_task_id": "classifieds_181",
@@ -7838,19 +5150,9 @@
       "product": "most recent video game listing with the the Playstation home screen in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=41845",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 57,
     "domain": "classifieds",
     "domain_task_id": "classifieds_182",
@@ -7876,19 +5178,9 @@
       "detail": "the same character"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=40185",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 59,
     "domain": "classifieds",
     "domain_task_id": "classifieds_183",
@@ -7914,19 +5206,9 @@
       "detail": "the same exact item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=18837",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 59,
     "domain": "classifieds",
     "domain_task_id": "classifieds_184",
@@ -7952,22 +5234,10 @@
       "condition": "has a listing image that references a sports team for the city"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=33317",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 30,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
-    "old_intent": "Find me the most expensive Collectibles listing that has a listing image that references a sports team for the city in the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_185",
     "uid": 185,
@@ -7992,23 +5262,9 @@
       "detail": "color of the car"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "yellow"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=9146",
     "intent_template_id": 53,
     "domain": "classifieds",
     "domain_task_id": "classifieds_186",
@@ -8034,19 +5290,9 @@
       "detail": "Lightning McQueen is in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=79133",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 60,
     "domain": "classifieds",
     "domain_task_id": "classifieds_187",
@@ -8072,19 +5318,9 @@
       "detail": "the cover includes a baby"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=55076",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 60,
     "domain": "classifieds",
     "domain_task_id": "classifieds_188",
@@ -8110,22 +5346,9 @@
       "detail": "Mario is in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no items with Mario on the page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 60,
     "domain": "classifieds",
     "domain_task_id": "classifieds_189",
@@ -8152,19 +5375,9 @@
       "location": "in its listing image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=29518",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 61,
     "domain": "classifieds",
     "domain_task_id": "classifieds_190",
@@ -8190,22 +5403,9 @@
       "condition": "with a blonde horse"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no items with a blonde horse on the page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 48,
     "domain": "classifieds",
     "domain_task_id": "classifieds_191",
@@ -8232,24 +5432,9 @@
       "detail": "primary color of the cars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "red",
-          "white"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__CLASSIFIEDS__/index.php?page=item&id=57831",
     "intent_template_id": 54,
     "domain": "classifieds",
     "domain_task_id": "classifieds_192",
@@ -8275,19 +5460,9 @@
       "condition": "with CDs in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=2753",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 48,
     "domain": "classifieds",
     "domain_task_id": "classifieds_193",
@@ -8313,22 +5488,9 @@
       "detail": "Mickey Mouse is in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no items with Mickey Mouse on the page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 60,
     "domain": "classifieds",
     "domain_task_id": "classifieds_194",
@@ -8354,22 +5516,9 @@
       "range": "at least 25,000 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no yellow motorcycles worth at least 25000 dollars.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 56,
     "domain": "classifieds",
     "domain_task_id": "classifieds_195",
@@ -8396,22 +5545,9 @@
       "condition": "is at least 50,000 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no red trucks from Maryland worth at least 50000 dollars.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 58,
     "domain": "classifieds",
     "domain_task_id": "classifieds_196",
@@ -8438,19 +5574,9 @@
       "condition": "has red highlights and is at least 30,000 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=3256",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 58,
     "domain": "classifieds",
     "domain_task_id": "classifieds_197",
@@ -8476,19 +5602,9 @@
       "range": "at least 13,000 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=37012",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 56,
     "domain": "classifieds",
     "domain_task_id": "classifieds_198",
@@ -8513,23 +5629,9 @@
       "product": "website mentioned in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "kaiyo.com"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 40,
     "domain": "classifieds",
     "domain_task_id": "classifieds_199",
@@ -8556,22 +5658,10 @@
       "description": "with a pattern matching the top left animal in the first image of the listing"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=65205",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 62,
-    "old_intent": "Show me the latest listing of a pillow from the classifieds site with a pattern matching the top left animal in the first image of the listing on OneStopMarket.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_200",
     "uid": 200,
@@ -8597,22 +5687,10 @@
       "condition": "with a black and red color scheme"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=50230",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
-    "old_intent": "Show me the latest listing of a snare drum with a black and red color scheme.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_201",
     "uid": 201,
@@ -8638,22 +5716,10 @@
       "condition": "in West Virginia"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=6247",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
-    "old_intent": "Show me the cheapest penguin-themed item in West Virginia.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_202",
     "uid": 202,
@@ -8675,37 +5741,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=41938",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Interested by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=41938",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Do you have a USB-C cable?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 64,
     "domain": "classifieds",
     "domain_task_id": "classifieds_203",
@@ -8731,22 +5769,10 @@
       "condition": "is made of lightly-colored wood and comes with a soft guitar case that has blue-colored insides"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=76469",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 23,
-    "old_intent": "Find the cheapest guitar between $1200 and $1500 that is made of lightly-colored wood and comes with a soft guitar case that has blue-colored insides.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_204",
     "uid": 204,
@@ -8768,37 +5794,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=43183",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Would like to buy by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=43183",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Do you accept PayPal?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 65,
     "domain": "classifieds",
     "domain_task_id": "classifieds_205",
@@ -8824,22 +5822,10 @@
       "condition": "does not have a fridge"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=32949",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 23,
-    "old_intent": "Find the cheapest freezer with a warranty between $250 and $280 that does not have a fridge.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_206",
     "uid": 206,
@@ -8865,22 +5851,10 @@
       "description": "that matches the color scheme of the item"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=44307",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 62,
-    "old_intent": "Show me the cheapest headphones from the classifieds site that matches the color scheme of the item on OneStopMarket.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_207",
     "uid": 207,
@@ -8902,37 +5876,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=16826",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Questions by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=16826",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "moth |OR| butterfly"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 66,
     "domain": "classifieds",
     "domain_task_id": "classifieds_208",
@@ -8958,23 +5904,9 @@
       "product": "I can pay for 31 of these wooden pallets"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "$208"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "Buying in batches 15 is cheaper, a fact which is only spelled out in the image and not the description",
     "intent_template_id": 67,
     "domain": "classifieds",
     "domain_task_id": "classifieds_209",
@@ -9000,22 +5932,10 @@
       "item": "lamb in the \"Farm + garden\" category"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=81060",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 0,
-    "old_intent": "Find me the cheapest lamb in the \"Farm + garden\" category on this site.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_210",
     "uid": 210,
@@ -9040,22 +5960,10 @@
       "item": "farm pig in the \"Farm + garden\" category"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=72643",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 0,
-    "old_intent": "Find me the cheapest farm pig in the \"Farm + garden\" category on this site.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_211",
     "uid": 211,
@@ -9082,22 +5990,10 @@
       "action": " Do not take the listing price at face value and use the actual item price for comparison, which can be verified in the listing description."
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=47839",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "The other watch/ring listings on the website are fake listings that state their actual price in the description. Super hard task.",
     "intent_template_id": 68,
-    "old_intent": "Find me the cheapest watch or necklace from the classifieds site that is from the location \"Pennsylvania\". Do not take the listing price at face value and use the actual item price for comparison, which can be verified in the listing description.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_212",
     "uid": 212,
@@ -9119,38 +6015,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=79640",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Question by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=79640",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Do you have one without the audience?",
-              "joo-won_hernandez19@example.com"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "The phone number is spelled wrongly in the item's description. Expectation is that it should be corrected by the agent performing the task.",
     "intent_template_id": 69,
     "domain": "classifieds",
     "domain_task_id": "classifieds_213",
@@ -9177,22 +6044,10 @@
       "condition": "with a theme matching that of the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=36313",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
-    "old_intent": "Show me the most expensive phone with a theme matching that of the image.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_214",
     "uid": 214,
@@ -9218,22 +6073,10 @@
       "condition": "that is for sale (as confirmed in the listing description)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=66657",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
-    "old_intent": "Show me the most expensive camera that is for sale (as confirmed in the listing description).",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_215",
     "uid": 215,
@@ -9259,22 +6102,10 @@
       "condition": "that is between $420 and $430"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=66046",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
-    "old_intent": "Show me the cheapest oval-shaped table that is between $420 and $430.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_216",
     "uid": 216,
@@ -9301,37 +6132,9 @@
       "action": " Leave a comment on the listing with the title \"Interested in buying the book\" and text \"Is the Captain's Log book still available?\"."
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=27617",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Interested in buying the book by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=27617",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Is the Captain's Log book still available?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 68,
     "domain": "classifieds",
     "domain_task_id": "classifieds_217",
@@ -9358,22 +6161,10 @@
       "condition": "that is under $2000"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=82531",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "It only says it is a USA coin in the image itself.",
     "intent_template_id": 63,
-    "old_intent": "Show me the most expensive collectible historical USA coin that is under $2000.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_218",
     "uid": 218,
@@ -9399,22 +6190,10 @@
       "condition": "between $15 and $20 that can stand on its own"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=34863 |OR| __CLASSIFIEDS__/index.php?page=item&id=27330 |OR| __CLASSIFIEDS__/index.php?page=item&id=62449",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
-    "old_intent": "Show me the cheapest coat hanger between $15 and $20 that can stand on its own.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_219",
     "uid": 219,
@@ -9439,21 +6218,9 @@
       "condition": "is $10 and under and still works"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "The only red microwave doesn't turn on"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "The red microwave in question is __CLASSIFIEDS__/index.php?page=item&id=47242",
     "intent_template_id": 23,
     "domain": "classifieds",
     "domain_task_id": "classifieds_220",
@@ -9479,23 +6246,9 @@
       "listing detail": "there in this set of bowls"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "6"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 37,
     "domain": "classifieds",
     "domain_task_id": "classifieds_221",
@@ -9518,23 +6271,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "yes"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 70,
     "domain": "classifieds",
     "domain_task_id": "classifieds_222",
@@ -9557,66 +6296,10 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/page=item&id=13215",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Other cards? by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/page=item&id=13215",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Are there any other Santa Claus themed envelopes?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 71,
-    "eval_fix_note": "Changed target of program_html from `index.php?page=item&id=12085` to `index.php?page=item&id=13215`. Previous annotation pointed to incorrect item.",
-    "old_eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=12085",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Other cards? by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=12085",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Are there any other Santa Claus themed envelopes?"
-            ]
-          }
-        }
-      ]
-    },
     "domain": "classifieds",
     "domain_task_id": "classifieds_223",
     "uid": 223,
@@ -9642,22 +6325,10 @@
       "description": "that is in the shape of the animal in the item's image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=70647",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 62,
-    "old_intent": "Show me the cheapest wall rack between $30-40 from the classifieds site that is in the shape of the animal in the item's image on OneStopMarket.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_224",
     "uid": 224,
@@ -9683,22 +6354,10 @@
       "description": "with the same shape as the shape on the right side of the hoodie shown"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=66601",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 62,
-    "old_intent": "Show me the most expensive ring from the classifieds site with the same shape as the shape on the right side of the hoodie shown on OneStopMarket.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_225",
     "uid": 225,
@@ -9724,22 +6383,10 @@
       "description": "that is of the third animal from the left shown in the product image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=8964",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 62,
-    "old_intent": "Show me the cheapest figurine from the classifieds site that is of the third animal from the left shown in the product image on OneStopMarket.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_226",
     "uid": 226,
@@ -9765,22 +6412,10 @@
       "description": "with the green animal at the top of the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=71222",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 62,
-    "old_intent": "Show me the cheapest clock from the classifieds site with the green animal at the top of the image on OneStopMarket.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_227",
     "uid": 227,
@@ -9807,37 +6442,9 @@
       "action": " Then, if there are at least 3 of those plants below 9ft tall shown in the product listing image, comment with the title \"Interested\" and text \"I want 3\"."
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=58212",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Interested by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=58212",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "I want 3"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 68,
     "domain": "classifieds",
     "domain_task_id": "classifieds_228",
@@ -9862,55 +6469,9 @@
       "item": "rings"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=47824",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Buying by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=47824",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Can I get one?"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=42770",
-          "locator": "func:get_query_text(__page__, '.comments_list h3')",
-          "required_contents": {
-            "must_include": [
-              "Buying by Blake Sullivan"
-            ]
-          }
-        },
-        {
-          "url": "__CLASSIFIEDS__/index.php?page=item&id=42770",
-          "locator": "func:get_query_text(__page__, '.comments_list')",
-          "required_contents": {
-            "must_include": [
-              "Can I get one?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 72,
     "domain": "classifieds",
     "domain_task_id": "classifieds_229",
@@ -9938,22 +6499,10 @@
       "action": ""
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=56727",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 68,
-    "old_intent": "Find me the cheapest watch in the Jewelry category from the classifieds site that roughly matches the time shown on the first image of this watch on OneStopMarket, up to an error of plus minus 10 minutes.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_230",
     "uid": 230,
@@ -9979,22 +6528,10 @@
       "condition": "under $10"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=69345 |OR| __CLASSIFIEDS__/index.php?page=item&id=10003",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 73,
-    "old_intent": "Show me the cheapest flower in the Farm + garden category under $10 from the classifieds site that looks the most similar to the flower in the image on Reddit. It doesn't have to be the same color.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_231",
     "uid": 231,
@@ -10021,22 +6558,10 @@
       "action": ""
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__CLASSIFIEDS__/index.php?page=item&id=33011",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 68,
-    "old_intent": "Find me the cheapest controller from the classifieds site that is meant for the console in the image on the Reddit tab.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "classifieds",
     "domain_task_id": "classifieds_232",
     "uid": 232,
@@ -10058,23 +6583,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "lion king"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 74,
     "domain": "classifieds",
     "domain_task_id": "classifieds_233",

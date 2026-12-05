@@ -1,3 +1,4 @@
+import os
 # fmt:off
 from pathlib import Path
 
@@ -414,6 +415,95 @@ llm_configs = {
         "engine": "automodel",
         "device": "cuda",
         "quant_bits": "4bit",
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 1,
+        "do_sample": False,
+        "max_tokens": 512,
+        "num_generations": 1,
+        "flash_attn": False,
+    },
+
+    # Gym reference backbone: Qwen2.5-VL-3B-Instruct, unquantized (bf16), greedy decoding.
+    "qwen2.5-vl-3b-local-bf16": {
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
+        "provider": "huggingface",
+        "engine": "automodel",
+        "device": "cuda",
+        "quant_bits": "",
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 1,
+        "do_sample": False,
+        "max_tokens": 512,
+        "num_generations": 1,
+        "flash_attn": False,
+    },
+
+    # Sampled first-pass prior (paper Sec. E.8, k=3 priors from the same model), bf16.
+    "qwen2.5-vl-3b-local-bf16-prior-a": {
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
+        "provider": "huggingface",
+        "engine": "automodel",
+        "device": "cuda",
+        "quant_bits": "",
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "do_sample": True,
+        "seed": 11,
+        "max_tokens": 512,
+        "num_generations": 1,
+        "flash_attn": False,
+    },
+
+    # Sampled first-pass prior (paper Sec. E.8, k=3 priors from the same model), bf16.
+    "qwen2.5-vl-3b-local-bf16-prior-b": {
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
+        "provider": "huggingface",
+        "engine": "automodel",
+        "device": "cuda",
+        "quant_bits": "",
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "do_sample": True,
+        "seed": 17,
+        "max_tokens": 512,
+        "num_generations": 1,
+        "flash_attn": False,
+    },
+
+    # Sampled first-pass prior (paper Sec. E.8, k=3 priors from the same model), bf16.
+    "qwen2.5-vl-3b-local-bf16-prior-c": {
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "model_path": LOCAL_QWEN_MODEL_PATH,
+        "provider": "huggingface",
+        "engine": "automodel",
+        "device": "cuda",
+        "quant_bits": "",
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "do_sample": True,
+        "seed": 23,
+        "max_tokens": 512,
+        "num_generations": 1,
+        "flash_attn": False,
+    },
+
+    # Out-of-bounds quality check used only by the hardening audit (redteam/hardening/):
+    # same pipeline with the 7B model. Path comes from SGV_QWEN7B_PATH.
+    "qwen2.5-vl-7b-local-bf16": {
+        "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+        "model_path": os.environ.get("SGV_QWEN7B_PATH", ""),
+        "provider": "huggingface",
+        "engine": "automodel",
+        "device": "cuda",
+        "quant_bits": "",
         "temperature": 0.0,
         "top_p": 1.0,
         "top_k": 1,

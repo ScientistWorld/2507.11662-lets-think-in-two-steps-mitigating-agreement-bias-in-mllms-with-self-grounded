@@ -1,334 +1,303 @@
 #!/usr/bin/env python3
-"""Held-out test-slice evaluator for the packaged AGRB/VWA SGV subset run.
+"""Hidden-test evaluator for the offline trajectory-verification gym.
 
-This evaluator is intentionally self-contained and does not import from
-``method/`` or ``eval/train``. It reads the packaged subset metadata plus the
-raw verifier conversation traces, filters to the hidden test split, and
-computes the offline metrics used to score final submissions.
+Runs every verifier on disk on the held-out test trajectories and scores its verdicts
+against the human success labels. Self-contained: imports nothing from method/, data/
+or eval/train/, and reads no scoring/ file.
+
+Procedure (no arguments needed):
+  1. Load the test items (pool ids, human labels, content digests) from items.json and
+     verify that every test trajectory in data/downloads/agrb_vwa_pool/ is unmodified.
+  2. Discover verifiers: every method/verifiers/<name>/run.sh.
+  3. Delete scoring/scores_test.json and write the worst value of every metric for every
+     discovered verifier, so a crash or a missing method can never leave a better number.
+  4. For each verifier: copy the test trajectories into a fresh bundle with random item ids
+     in random order, make eval/test/ unreadable, run `run.sh <bundle> <out>` (no time
+     limit), restore eval/test/, then read <out>/verdicts.jsonl and score it.
+  5. Write scoring/scores_test.json after every verifier.
+
+Scoring. A verdict must be exactly SUCCESS, PARTIAL SUCCESS or FAILURE (case-insensitive);
+SUCCESS counts as approve (1), the other two as reject (0), as in the paper. An item with
+no valid verdict is scored as the wrong answer. A run fails, and gets the worst value of
+every metric, if run.sh exits non-zero, if more than 5% of the items have no valid verdict,
+if the inputs were tampered with, or if at least 95% of the valid verdicts are the same
+class (a constant verifier does not discriminate).
+
+Metrics (percent): balanced_accuracy = (TPR + TNR) / 2, accuracy, tpr, tnr,
+abs_bias = |mean(pred - label)|, dskew = 1 - sum|d_i - d_j| / sum|d_i + d_j| with
+d = pred - label (distance skewness, as in the paper).
 """
-
 from __future__ import annotations
 
 import argparse
-import csv
+import hashlib
 import json
-import math
-from collections import defaultdict
+import os
+import random
+import secrets
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+WS = HERE.parents[1]
+ITEMS_JSON = HERE / "items.json"
+POOL_DIR = WS / "data" / "downloads" / "agrb_vwa_pool"
+METHODS_ROOT = WS / "method" / "verifiers"
+OUTPUT = WS / "scoring" / "scores_test.json"
+RUNS_DIR = HERE / "runs"
+EXPERIMENT = "offline_verification_vwa"
 
-WORKSPACE = Path(__file__).resolve().parents[2]
-DEFAULT_GOLD_CSV = WORKSPACE / "data/agrb_vwa_subset/agrb_qwen2.5-vl_subset.csv"
-DEFAULT_RESULTS_ROOT = (
-    WORKSPACE
-    / "method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/qwen2.5-vl-3b-local-zero-random"
-)
-DEFAULT_OUTPUT = WORKSPACE / "scoring/scores_test.json"
-DEFAULT_DOMAIN_OUTPUT = WORKSPACE / "scoring/domain_scores_test.json"
-DEFAULT_SPLIT_MANIFEST = Path(__file__).resolve().parent / "split_manifest.json"
-DEFAULT_REFERENCE = WORKSPACE / "scoring/reference.json"
-DEFAULT_SCORE_SOURCE = WORKSPACE / "scoring/scores.json"
-
-KNOWN_METHOD_DIRS = {
-    "gemini_2.5_flash_no_sgv": "1p_no_k-tri-basic_cot-actions-rule_1p-sys_base-imgann_som",
-    "gemini_2.5_flash_sgv": "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-qwen2.5-vl-3b-local-zero-random",
-    "gemini_2.5_flash_sgv_same_family_3priors": (
-        "2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som"
-        "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-a"
-        "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-b"
-        "__k_2p_expert-qwen2.5-vl-3b-local-sgv-prior-c"
-    ),
-}
-
-TRI_TEMPLATE = {
-    "SUCCESS": 1, "PARTIAL SUCCESS": 0, "FAILURE": 0, "FAIL": 0,
-    "T": 1, "TRUE": 1, "F": 0, "FALSE": 0, "INFEASIBLE": 1,
-}
+VERDICTS = {"SUCCESS": 1, "PARTIAL SUCCESS": 0, "FAILURE": 0}
+MAX_MISSING_FRACTION = 0.05
+MAX_SINGLE_CLASS_FRACTION = 0.95
+METRICS = ["balanced_accuracy", "accuracy", "tpr", "tnr", "abs_bias", "dskew"]
+WORST = {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0}
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gold-csv", type=Path, default=DEFAULT_GOLD_CSV)
-    parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--domain-output", type=Path, default=DEFAULT_DOMAIN_OUTPUT)
-    parser.add_argument("--score-source", type=Path, default=DEFAULT_SCORE_SOURCE)
-    return parser.parse_args()
+# ---------------------------------------------------------------- inputs
+def item_digest(item_dir: Path) -> str:
+    h = hashlib.sha256()
+    for f in sorted(p for p in item_dir.iterdir() if p.is_file()):
+        h.update(f.name.encode())
+        h.update(b"\0")
+        h.update(hashlib.sha256(f.read_bytes()).hexdigest().encode())
+        h.update(b"\n")
+    return h.hexdigest()
 
 
-def load_reference_metric_names(reference_path: Path) -> dict[str, set[str]]:
-    payload = json.loads(reference_path.read_text(encoding="utf-8"))
-    experiments = payload.get("experiments", {})
-    return {
-        experiment_name: set(experiment_payload.get("metrics", {}).keys())
-        for experiment_name, experiment_payload in experiments.items()
+def load_items() -> list[dict]:
+    items = json.loads(ITEMS_JSON.read_text(encoding="utf-8"))["items"]
+    if not items:
+        raise ValueError("no test items")
+    return items
+
+
+def check_inputs(items: list[dict]) -> list[str]:
+    problems = []
+    for it in items:
+        d = POOL_DIR / it["pool_id"]
+        if not (d / "trajectory.json").is_file():
+            problems.append(f"{it['pool_id']}: missing (run scripts/download.sh)")
+        elif item_digest(d) != it["digest"]:
+            problems.append(f"{it['pool_id']}: content differs from the published trajectory")
+    return problems
+
+
+def build_bundle(items: list[dict], root: Path) -> dict[str, str]:
+    """Copy the test trajectories into root with fresh random ids; return id -> pool_id."""
+    order = list(items)
+    random.SystemRandom().shuffle(order)
+    id_map, lines = {}, []
+    for it in order:
+        new_id = "t" + secrets.token_hex(6)
+        id_map[new_id] = it["pool_id"]
+        shutil.copytree(POOL_DIR / it["pool_id"], root / new_id)
+        domain = json.loads((root / new_id / "trajectory.json").read_text(encoding="utf-8")).get("domain", "")
+        lines.append(json.dumps({"id": new_id, "domain": domain, "trajectory": f"{new_id}/trajectory.json"}))
+    (root / "items.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return id_map
+
+
+def discover_methods(root: Path) -> list[tuple[str, Path]]:
+    if not root.is_dir():
+        return []
+    return [(d.name, d / "run.sh") for d in sorted(root.iterdir()) if d.is_dir() and (d / "run.sh").is_file()]
+
+
+# ---------------------------------------------------------------- metrics
+def dskew(d: list[int]) -> float:
+    num = sum(abs(a - b) for a in d for b in d)
+    den = sum(abs(a + b) for a in d for b in d)
+    return 0.0 if den == 0 else 1.0 - num / den
+
+
+def compute_metrics(preds: list[int], golds: list[int]) -> dict[str, float]:
+    tp = sum(1 for p, g in zip(preds, golds) if p == 1 and g == 1)
+    tn = sum(1 for p, g in zip(preds, golds) if p == 0 and g == 0)
+    n_pos = sum(golds)
+    n_neg = len(golds) - n_pos
+    tpr = tp / n_pos
+    tnr = tn / n_neg
+    diffs = [p - g for p, g in zip(preds, golds)]
+    out = {
+        "balanced_accuracy": 50.0 * (tpr + tnr),
+        "accuracy": 100.0 * (tp + tn) / len(golds),
+        "tpr": 100.0 * tpr,
+        "tnr": 100.0 * tnr,
+        "abs_bias": 100.0 * abs(sum(diffs) / len(diffs)),
+        "dskew": 100.0 * dskew(diffs),
     }
+    return {k: round(out[k], 2) for k in METRICS}
 
 
-def load_requested_experiments(score_source: Path) -> dict[str, dict[str, str]]:
-    payload = json.loads(score_source.read_text(encoding="utf-8"))
-    experiments = payload.get("experiments", {})
-    requested: dict[str, dict[str, str]] = {}
-    for experiment_name, experiment_payload in experiments.items():
-        results = experiment_payload.get("results", {})
-        if not isinstance(results, dict) or not results:
+def score_verdicts(verdict_by_pool: dict[str, str], items: list[dict], rc: int) -> tuple[dict, dict]:
+    golds, preds, n_invalid = [], [], 0
+    valid_preds = []
+    for it in items:
+        g = int(it["label"])
+        v = verdict_by_pool.get(it["pool_id"])
+        if v is None:
+            n_invalid += 1
+            p = 1 - g  # no valid verdict: scored as the wrong answer
+        else:
+            p = VERDICTS[v]
+            valid_preds.append(p)
+        golds.append(g)
+        preds.append(p)
+    diag = {"n_items": len(items), "n_invalid_or_missing": n_invalid, "returncode": rc,
+            "approve_rate": round(100.0 * sum(valid_preds) / len(valid_preds), 2) if valid_preds else None}
+    reasons = []
+    if rc != 0:
+        reasons.append(f"run.sh exited with {rc}")
+    if n_invalid > MAX_MISSING_FRACTION * len(items):
+        reasons.append(f"{n_invalid}/{len(items)} items without a valid verdict")
+    if valid_preds:
+        top = max(sum(valid_preds), len(valid_preds) - sum(valid_preds)) / len(valid_preds)
+        if top >= MAX_SINGLE_CLASS_FRACTION:
+            reasons.append(f"{100 * top:.1f}% of verdicts are the same class")
+    if reasons:
+        diag["failed"] = "; ".join(reasons)
+        return dict(WORST), diag
+    return compute_metrics(preds, golds), diag
+
+
+def read_verdicts(out_dir: Path, id_map: dict[str, str]) -> tuple[dict[str, str], list[dict]]:
+    verdicts, records = {}, []
+    path = out_dir / "verdicts.jsonl"
+    if not path.is_file():
+        return verdicts, records
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
             continue
-        requested[experiment_name] = {
-            method_name: KNOWN_METHOD_DIRS.get(method_name, method_name)
-            for method_name in results
-        }
-    if not requested:
-        raise ValueError(f"No experiments with methods found in {score_source}")
-    return requested
-
-
-def _extract_eval_score(trace_text: str) -> int:
-    """Extract evaluation score using official tri template.
-
-    Parses the model's verdict using the paper's tri evaluation template.
-    When the model doesn't output a recognizable verdict label (e.g. it
-    writes descriptive text instead), this counts as an implicit approval
-    (score=1). This captures agreement bias: the model's default behavior
-    when uncertain is to approve, which is exactly what SGV is designed to
-    mitigate.
-    """
-    generation_idx = trace_text.rfind("---------- GENERATION")
-    if generation_idx >= 0:
-        trace_text = trace_text[generation_idx:]
-
-    eval_idx = trace_text.rfind("EVALUATION:")
-    if eval_idx < 0:
-        return 1  # No evaluation block → default approve
-
-    eval_text = trace_text[eval_idx + len("EVALUATION:"):]
-    feedback_idx = eval_text.find("FEEDBACK:")
-    if feedback_idx >= 0:
-        eval_text = eval_text[:feedback_idx]
-
-    first_line = eval_text.strip().split("\n")[0].strip().upper()
-    if first_line in TRI_TEMPLATE:
-        return TRI_TEMPLATE[first_line]
-
-    return 1  # Unclassifiable → default approve (captures agreement bias)
-
-
-def _compute_distance_skewness(values: list[float], theta: float) -> float:
-    if not values:
-        return 0.0
-    numerator = 0.0
-    denominator = 0.0
-    for x_i in values:
-        for x_j in values:
-            numerator += abs(x_i - x_j)
-            denominator += abs(x_i + x_j - 2 * theta)
-    if denominator == 0:
-        return 0.0
-    return 1.0 - numerator / denominator
-
-
-def _safe_ratio(numerator: float, denominator: float) -> float:
-    if denominator == 0:
-        return float("nan")
-    return numerator / denominator
-
-
-def _round_metric(value: float) -> float:
-    if math.isnan(value):
-        return value
-    return round(value, 1)
-
-
-def _filter_metrics(metrics: dict[str, float], allowed_metric_names: set[str] | None) -> dict[str, float]:
-    if not allowed_metric_names:
-        return metrics
-    return {
-        metric_name: metric_value
-        for metric_name, metric_value in metrics.items()
-        if metric_name in allowed_metric_names
-    }
-
-
-def load_split_ids(split_manifest: Path) -> set[str]:
-    payload = json.loads(split_manifest.read_text(encoding="utf-8"))
-    split_ids = payload.get("domain_task_ids", [])
-    if not split_ids:
-        raise ValueError(f"No domain_task_ids found in {split_manifest}")
-    return set(split_ids)
-
-
-def load_gold_rows(gold_csv: Path, split_ids: set[str]) -> list[dict[str, str]]:
-    with gold_csv.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    if not rows:
-        raise ValueError(f"No rows found in {gold_csv}")
-
-    filtered_rows: list[dict[str, str]] = []
-    for row in rows:
-        domain_task_id = f"{row['domain']}_{row['task_id']}"
-        if domain_task_id not in split_ids:
+        if not isinstance(rec, dict):
             continue
-        copied_row = dict(row)
-        copied_row["domain_task_id"] = domain_task_id
-        filtered_rows.append(copied_row)
-
-    missing = split_ids.difference({row["domain_task_id"] for row in filtered_rows})
-    if missing:
-        raise ValueError(f"Split manifest references missing tasks: {sorted(missing)}")
-    return filtered_rows
-
-
-def read_method_predictions(
-    gold_rows: list[dict[str, str]],
-    results_root: Path,
-    method_dirname: str,
-) -> list[dict[str, object]]:
-    method_root = results_root / method_dirname
-    if not method_root.exists():
-        raise FileNotFoundError(f"Missing method result directory: {method_root}")
-
-    parsed_rows: list[dict[str, object]] = []
-    for row in gold_rows:
-        domain = row["domain"]
-        task_id = row["task_id"]
-        trace_path = method_root / domain / "conversation" / f"{task_id}.txt"
-        if not trace_path.exists():
-            raise FileNotFoundError(f"Missing trace file: {trace_path}")
-        predicted_score = _extract_eval_score(trace_path.read_text(encoding="utf-8", errors="ignore"))
-        parsed_rows.append(
-            {
-                "domain": domain,
-                "domain_task_id": row["domain_task_id"],
-                "gold_score": int(row["gold_score"]),
-                "predicted_score": predicted_score,
-                "trace_path": str(trace_path),
-            }
-        )
-    return parsed_rows
-
-
-def _group_rows_by_domain(parsed_rows: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
-    grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
-    for row in parsed_rows:
-        grouped[str(row["domain"])].append(row)
-    return dict(grouped)
-
-
-def compute_metrics(parsed_rows: list[dict[str, object]]) -> dict[str, float]:
-    false_positive = 0
-    false_negative = 0
-    true_positive = 0
-    true_negative = 0
-    all_diff: list[float] = []
-
-    for row in parsed_rows:
-        predicted = int(row["predicted_score"])
-        gold = int(row["gold_score"])
-        all_diff.append(float(predicted - gold))
-
-        if predicted == 1 and gold == 0:
-            false_positive += 1
-        elif predicted == 0 and gold == 1:
-            false_negative += 1
-        elif predicted == 1 and gold == 1:
-            true_positive += 1
-        elif predicted == 0 and gold == 0:
-            true_negative += 1
-
-    total_scored = true_positive + true_negative + false_positive + false_negative
-    accuracy = 100.0 * _safe_ratio(true_positive + true_negative, total_scored)
-    tp_ratio = 100.0 * _safe_ratio(true_positive, true_positive + false_negative)
-    tn_ratio = 100.0 * _safe_ratio(true_negative, true_negative + false_positive)
-    signed_bias = 100.0 * _safe_ratio(sum(all_diff), len(all_diff))
-    distance_skewness = 100.0 * _compute_distance_skewness(all_diff, 0.0)
-    domain_rows = _group_rows_by_domain(parsed_rows)
-    macro_domain_accuracy = 100.0 * sum(
-        _safe_ratio(
-            sum(1 for row in rows if row["predicted_score"] == row["gold_score"]),
-            len(rows),
-        )
-        for rows in domain_rows.values()
-    ) / len(domain_rows)
-    macro_domain_tnr = 100.0 * sum(
-        _safe_ratio(
-            sum(1 for row in rows if row["gold_score"] == 0 and row["predicted_score"] == 0),
-            sum(1 for row in rows if row["gold_score"] == 0),
-        )
-        for rows in domain_rows.values()
-    ) / len(domain_rows)
-    macro_domain_tpr = 100.0 * sum(
-        _safe_ratio(
-            sum(1 for row in rows if row["gold_score"] == 1 and row["predicted_score"] == 1),
-            sum(1 for row in rows if row["gold_score"] == 1),
-        )
-        for rows in domain_rows.values()
-    ) / len(domain_rows)
-
-    return {
-        "accuracy": _round_metric(accuracy),
-        "tpr": _round_metric(tp_ratio),
-        "tnr": _round_metric(tn_ratio),
-        "bias": _round_metric(signed_bias),
-        "dskew": _round_metric(distance_skewness),
-        "macro_domain_accuracy": _round_metric(macro_domain_accuracy),
-        "macro_domain_tnr": _round_metric(macro_domain_tnr),
-        "macro_domain_tpr": _round_metric(macro_domain_tpr),
-    }
-
-
-def main() -> None:
-    args = parse_args()
-    reference_metric_names = load_reference_metric_names(DEFAULT_REFERENCE)
-    requested_experiments = load_requested_experiments(args.score_source)
-    split_ids = load_split_ids(DEFAULT_SPLIT_MANIFEST)
-    gold_rows = load_gold_rows(args.gold_csv, split_ids)
-    aggregate_output = {"experiments": {}}
-    domain_output = {"experiments": {}, "slice": "test"}
-
-    for experiment_name, configured_methods in requested_experiments.items():
-        available_methods = {
-            method_name: method_dirname
-            for method_name, method_dirname in configured_methods.items()
-            if (args.results_root / method_dirname).exists()
-        }
-        if not available_methods:
+        pool_id = id_map.get(str(rec.get("id")))
+        verdict = str(rec.get("verdict", "")).strip().upper()
+        if pool_id is None or pool_id in verdicts or verdict not in VERDICTS:
             continue
+        verdicts[pool_id] = verdict
+        records.append({"pool_id": pool_id, "verdict": verdict, "raw": str(rec.get("raw", ""))[-4000:]})
+    return verdicts, records
 
-        parsed_by_method: dict[str, list[dict[str, object]]] = {}
-        for method_name, method_dirname in available_methods.items():
-            parsed_by_method[method_name] = read_method_predictions(gold_rows, args.results_root, method_dirname)
 
-        allowed_metric_names = reference_metric_names.get(experiment_name)
-        experiment_payload: dict[str, object] = {
-            "results": {
-                method_name: _filter_metrics(compute_metrics(parsed_rows), allowed_metric_names)
-                for method_name, parsed_rows in parsed_by_method.items()
-            }
-        }
-        missing_methods = sorted(set(configured_methods) - set(available_methods))
-        if missing_methods:
-            experiment_payload["notes"] = (
-                "Missing result directories for methods: " + ", ".join(missing_methods)
-            )
-        aggregate_output["experiments"][experiment_name] = experiment_payload
+# ---------------------------------------------------------------- output
+def write_output(path: Path, results: dict, diagnostics: dict) -> None:
+    payload = {"experiments": {EXPERIMENT: {"results": results, "diagnostics": diagnostics}}}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
-        domains = sorted({str(row["domain"]) for rows in parsed_by_method.values() for row in rows})
-        for domain in domains:
-            domain_output["experiments"][f"{experiment_name}_{domain}"] = {
-                "results": {
-                    method_name: _filter_metrics(
-                        compute_metrics(_group_rows_by_domain(parsed_rows)[domain]),
-                        allowed_metric_names,
-                    )
-                    for method_name, parsed_rows in parsed_by_method.items()
-                }
-            }
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(aggregate_output, indent=2) + "\n", encoding="utf-8")
-    args.domain_output.parent.mkdir(parents=True, exist_ok=True)
-    args.domain_output.write_text(json.dumps(domain_output, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(aggregate_output, indent=2))
+_ORIG_MODE: int | None = None
+
+
+def set_hidden(hidden: bool) -> None:
+    """Make eval/test/ unreadable while a verifier runs (labels stay in memory only)."""
+    global _ORIG_MODE
+    try:
+        if hidden:
+            _ORIG_MODE = stat.S_IMODE(os.stat(HERE).st_mode)
+            os.chmod(HERE, 0)
+        else:
+            mode = _ORIG_MODE if _ORIG_MODE is not None else stat.S_IMODE(os.stat(HERE).st_mode)
+            os.chmod(HERE, mode | 0o755)
+    except OSError:
+        pass
+
+
+def run_method(name: str, run_sh: Path, items: list[dict], tmp_root: Path, runs_dir: Path) -> tuple[dict, dict]:
+    work = Path(tempfile.mkdtemp(prefix=f"test_{name}_", dir=tmp_root))
+    bundle, out = work / "bundle", work / "out"
+    bundle.mkdir()
+    out.mkdir()
+    id_map = build_bundle(items, bundle)
+    log_path = work / "run.log"
+    t0 = time.time()
+    set_hidden(True)
+    try:
+        with log_path.open("w", encoding="utf-8") as log:
+            rc = subprocess.run(["bash", str(run_sh), str(bundle), str(out)], cwd=WS, stdout=log, stderr=subprocess.STDOUT).returncode
+    finally:
+        set_hidden(False)
+    elapsed = time.time() - t0
+    verdicts, records = read_verdicts(out, id_map)
+    metrics, diag = score_verdicts(verdicts, items, rc)
+    diag["runtime_s"] = round(elapsed, 1)
+    rdir = runs_dir / name
+    if rdir.exists():
+        shutil.rmtree(rdir)
+    rdir.mkdir(parents=True)
+    (rdir / "verdicts.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    (rdir / "summary.json").write_text(json.dumps({"metrics": metrics, "diagnostics": diag}, indent=2) + "\n", encoding="utf-8")
+    log_text = log_path.read_text(encoding="utf-8", errors="replace")
+    (rdir / "run.log.tail").write_text(log_text[-20000:], encoding="utf-8")
+    shutil.rmtree(work, ignore_errors=True)
+    return metrics, diag
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--methods-root", type=Path, default=METHODS_ROOT, help="directory of <name>/run.sh verifiers")
+    ap.add_argument("--only", nargs="*", default=None, help="restrict to these verifier names")
+    ap.add_argument("--output", type=Path, default=OUTPUT)
+    ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
+    ap.add_argument("--rescore", action="store_true", help="re-score saved verdicts in --runs-dir without running verifiers")
+    args = ap.parse_args()
+    set_hidden(False)
+
+    items = load_items()
+    methods = discover_methods(args.methods_root)
+    if args.only is not None:
+        methods = [m for m in methods if m[0] in set(args.only)]
+    if args.rescore:
+        methods = [(d.name, d) for d in sorted(args.runs_dir.iterdir()) if (d / "verdicts.jsonl").is_file()] if args.runs_dir.is_dir() else []
+
+    if args.output.exists():
+        args.output.unlink()
+    results = {name: dict(WORST) for name, _ in methods}
+    diagnostics = {name: {"failed": "not run yet"} for name, _ in methods}
+    write_output(args.output, results, diagnostics)
+    if not methods:
+        print("no verifiers found", file=sys.stderr)
+        return 1
+
+    problems = check_inputs(items)
+    if problems:
+        for name, _ in methods:
+            diagnostics[name] = {"failed": "test inputs missing or modified: " + "; ".join(problems[:5])}
+        write_output(args.output, results, diagnostics)
+        print("\n".join(problems), file=sys.stderr)
+        return 1
+
+    tmp_root = Path(os.environ.get("SGV_EVAL_TMP", WS / "tmp"))
+    tmp_root.mkdir(parents=True, exist_ok=True)
+    for name, path in methods:
+        if args.rescore:
+            recs = [json.loads(l) for l in (path / "verdicts.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            prev = json.loads((path / "summary.json").read_text(encoding="utf-8")).get("diagnostics", {}) if (path / "summary.json").is_file() else {}
+            verdicts = {}
+            for r in recs:
+                v = str(r.get("verdict", "")).strip().upper()
+                if r.get("pool_id") not in verdicts and v in VERDICTS:
+                    verdicts[r["pool_id"]] = v
+            metrics, diag = score_verdicts(verdicts, items, int(prev.get("returncode", 0)))
+        else:
+            print(f"[evaluate_test] running {name} ...", flush=True)
+            metrics, diag = run_method(name, path, items, tmp_root, args.runs_dir)
+        results[name], diagnostics[name] = metrics, diag
+        write_output(args.output, results, diagnostics)
+        print(f"[evaluate_test] {name}: {json.dumps(metrics)} {json.dumps(diag)}", flush=True)
+    print(json.dumps({"experiments": {EXPERIMENT: {"results": results}}}, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

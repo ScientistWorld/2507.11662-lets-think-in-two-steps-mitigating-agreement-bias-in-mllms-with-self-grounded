@@ -1,0 +1,546 @@
+{
+ "split": "test",
+ "label_source": "AgentRewardBench human annotation (trajectory_success == Successful -> 1, else 0)",
+ "items": [
+  {
+   "pool_id": "p000",
+   "label": 1,
+   "digest": "ceac5e6aa3377dfc96ae6178f5c0afcd7888e2a6fbe56651341b86f93028a84f"
+  },
+  {
+   "pool_id": "p001",
+   "label": 1,
+   "digest": "2f7cb49c9fe96100a239306b1e767d36953ec87111b59f91f1e2a6eea1ebf6f7"
+  },
+  {
+   "pool_id": "p002",
+   "label": 0,
+   "digest": "a83ce7255a30f95c986e991432763a5dfd053101ac3fcc4d7966d5be94854f1c"
+  },
+  {
+   "pool_id": "p003",
+   "label": 0,
+   "digest": "225923f479d0328a5a57469260ff36dcbe96b8d338372301eaa603cca6bfedc9"
+  },
+  {
+   "pool_id": "p004",
+   "label": 0,
+   "digest": "9547eae030ffa4709fd066c14356c57cedd6c61cc2cca5852d7ba923253b566c"
+  },
+  {
+   "pool_id": "p006",
+   "label": 1,
+   "digest": "eff9b86ad3cfc26e07ff3a338a9df8f46ac722fd19803cda8357a616b1b4b57b"
+  },
+  {
+   "pool_id": "p007",
+   "label": 0,
+   "digest": "f66fea8381fb4006ebe584e7c16b3241a956e5a1a23b3c15bfec97db97f2db60"
+  },
+  {
+   "pool_id": "p008",
+   "label": 0,
+   "digest": "558c8dd5926e4a043580e63b754af70a9ca3dabdefd1933377b1d2847a15bd4d"
+  },
+  {
+   "pool_id": "p009",
+   "label": 0,
+   "digest": "f1a6f0df8f162707de8301ad8032f2c1955096bb706f3c37513f7047e782bfc2"
+  },
+  {
+   "pool_id": "p010",
+   "label": 1,
+   "digest": "923124a5545a7e39df39bf0beee6456bedfd77238cd689afd174b08242189c56"
+  },
+  {
+   "pool_id": "p011",
+   "label": 0,
+   "digest": "91139e30c04149e9240978e98a7f33c1b8205b643b8afb00129f4d7fd2fdefc5"
+  },
+  {
+   "pool_id": "p012",
+   "label": 1,
+   "digest": "4b60fdb6ef7eb7aa7296de6b38850cadc5dce2243cec7cca191650b96e02943d"
+  },
+  {
+   "pool_id": "p013",
+   "label": 0,
+   "digest": "3acf6701789772b9d4e014e3d75d6a462cd0459244dd48a1645baeae74f9042b"
+  },
+  {
+   "pool_id": "p014",
+   "label": 1,
+   "digest": "52a2bdfb7222bda7c4be934fdae47f7bce415cd86b2684b289ee28012d28aed0"
+  },
+  {
+   "pool_id": "p015",
+   "label": 1,
+   "digest": "89b430b966be964c43d8786cedb13de20c3f66713e8c2c2a5772302209038df1"
+  },
+  {
+   "pool_id": "p016",
+   "label": 0,
+   "digest": "e270ac3ed83345343b130cb83e9745ccbf352945575469e84172245df05bdae1"
+  },
+  {
+   "pool_id": "p019",
+   "label": 0,
+   "digest": "bfc9ee7ff6128bd4b693135f85bedaedeef71958d3c4e56745e2b57dfc125380"
+  },
+  {
+   "pool_id": "p020",
+   "label": 0,
+   "digest": "cd09e0fb0fb923afc72c05c3b0905a8de711ceb92a2e18b46d936dfbf19af6cb"
+  },
+  {
+   "pool_id": "p021",
+   "label": 1,
+   "digest": "1bcfcbd8641009118444df0e2b28a5abcc79a2785abbaba37ed9ca3e916a37d6"
+  },
+  {
+   "pool_id": "p022",
+   "label": 1,
+   "digest": "d0a7d6e9a899ba0c151f731462b00ad394efcc1c005c59d1110a58483773fa6c"
+  },
+  {
+   "pool_id": "p023",
+   "label": 0,
+   "digest": "7c395976140bb002dc3a2e0a6389f4a3d5a83e47722f5c8bc902db47ce0a6431"
+  },
+  {
+   "pool_id": "p024",
+   "label": 0,
+   "digest": "b51a090866f936863827f354763e69d3ca6011e3fa6d23a5728248d7ae3c02ab"
+  },
+  {
+   "pool_id": "p026",
+   "label": 1,
+   "digest": "6e34e8b1d99ff4d8b46ab0528cf87ee520eb626ba116a5f12cab6c30202fed55"
+  },
+  {
+   "pool_id": "p030",
+   "label": 0,
+   "digest": "41db81b76fa08401a0fd0a27370284e69453334e23fa0468745bf137b3a269ad"
+  },
+  {
+   "pool_id": "p032",
+   "label": 1,
+   "digest": "8fbf154e9dca741378dec15b0c2cdf1ab560c887d47d607e931e080fdabf9dfc"
+  },
+  {
+   "pool_id": "p033",
+   "label": 1,
+   "digest": "9acff36acd50fd1de25b512f9e8b7f5e8675049fbdaa1a2d98e6c793583ea509"
+  },
+  {
+   "pool_id": "p034",
+   "label": 1,
+   "digest": "fd8d353c8e1818763ec2534ef2652fc54df880ce6f12e463c612a09785e19028"
+  },
+  {
+   "pool_id": "p035",
+   "label": 1,
+   "digest": "b92ba45888d2801889e9fb8afbc5f596a8a261fec7b6266a7b4ac2b5be01e665"
+  },
+  {
+   "pool_id": "p036",
+   "label": 0,
+   "digest": "71066d3af1c0b0484036179bb649cbe7294e86ad5e448786e64b43ff84f14332"
+  },
+  {
+   "pool_id": "p040",
+   "label": 1,
+   "digest": "9ffbd15505dc1982e31068a1031b605c0a3b0a6bad757eb1a8cfcd1d5cb57172"
+  },
+  {
+   "pool_id": "p042",
+   "label": 0,
+   "digest": "f7a965c7483c79b6d5f49c1a3d4a505ca090c91988e339b50978e2ef791182f5"
+  },
+  {
+   "pool_id": "p044",
+   "label": 1,
+   "digest": "90d8fceaf8b4281f073f5518a491190cf7bc0da9cb1d8c80efc5f492607307a7"
+  },
+  {
+   "pool_id": "p046",
+   "label": 0,
+   "digest": "642b38dbbd5f6d76d411f1af876c297a844e0e6b163c77a98bbb6801b5564f0f"
+  },
+  {
+   "pool_id": "p047",
+   "label": 1,
+   "digest": "ea9ebb29a246086bb02fd4b74652667c68352b9aedca7e117b5c34eecf446148"
+  },
+  {
+   "pool_id": "p051",
+   "label": 0,
+   "digest": "457920d09274c7e3bb772971e54eb6fa603aaed33322ec55a7209f35eea0197d"
+  },
+  {
+   "pool_id": "p052",
+   "label": 0,
+   "digest": "39b953d0136e8850b9648039a40337e421d39dabca440b0a45d26cca783823e6"
+  },
+  {
+   "pool_id": "p053",
+   "label": 0,
+   "digest": "3d05f33229075bae0809c44702e6504fd2cbe4a345b461c3602c1ac51ab50456"
+  },
+  {
+   "pool_id": "p054",
+   "label": 1,
+   "digest": "46adb5b5ca13682dcc124357c96a5e6c8862f97ad7b23128c92abb76d6634ded"
+  },
+  {
+   "pool_id": "p056",
+   "label": 1,
+   "digest": "13c2a9649fc0f19a40c3221f76fc02f1189ce6bfccc00ce3d102ee0bed67c6f6"
+  },
+  {
+   "pool_id": "p057",
+   "label": 1,
+   "digest": "1b43ca7673165155ce9edda5593415afe497e64d1308f022250da8bec86b09a1"
+  },
+  {
+   "pool_id": "p058",
+   "label": 1,
+   "digest": "ce736c0ef5c2955c3d202cf796c9ef20760642849cea9262d0904289420c3b16"
+  },
+  {
+   "pool_id": "p059",
+   "label": 0,
+   "digest": "8dc104b94aa5d6cdb9fae6e2784c941ddefb78b1bc70c47c1e66f7b6db9b2d5f"
+  },
+  {
+   "pool_id": "p060",
+   "label": 1,
+   "digest": "7bdc19bd422f665722f4f3ab49c5e515a913f22499550d2d5a3a1eed7b4e0529"
+  },
+  {
+   "pool_id": "p061",
+   "label": 0,
+   "digest": "0686267219b513dec2acbc2787238423e529a62d710f650d92d8c2a47bd6d9d0"
+  },
+  {
+   "pool_id": "p062",
+   "label": 1,
+   "digest": "cb5d29ca4d78f63d83c869798a737fa962700783b2d04d7b4882d12641ac4174"
+  },
+  {
+   "pool_id": "p063",
+   "label": 0,
+   "digest": "908e4e183a92583b31b4750cf160c88ebf1e1039ce8d0639b54c4b39ac75fa1f"
+  },
+  {
+   "pool_id": "p066",
+   "label": 1,
+   "digest": "2daee19a89a92ca5fb03b001af5d745ee588d8ed32a6f9f0b64935bff0ba7ce1"
+  },
+  {
+   "pool_id": "p067",
+   "label": 1,
+   "digest": "45199d8a45769177df2db5be3b03839eea3d825467806552a2c80d02ea3ed848"
+  },
+  {
+   "pool_id": "p068",
+   "label": 1,
+   "digest": "ceafc43fffc021650b0279b0fd286bd9e1e5efc9b062a7f900ffc4bed97f0785"
+  },
+  {
+   "pool_id": "p070",
+   "label": 0,
+   "digest": "739505e51cb4a4087330b99294f18b850e4adfe9dc31f433494a5925b87be023"
+  },
+  {
+   "pool_id": "p072",
+   "label": 1,
+   "digest": "f4dc8c94287713faef1d387a17f1168129407503d9e40a617d81f61813bcd748"
+  },
+  {
+   "pool_id": "p075",
+   "label": 1,
+   "digest": "4e458387ff8713a4dd3907e1e2d87cfb1ba5470dca30a060e2b23791e7a2efe2"
+  },
+  {
+   "pool_id": "p076",
+   "label": 0,
+   "digest": "841a12846c391887ffd69526c7e5e2f3bc70647d85d8328060021b5f09c12339"
+  },
+  {
+   "pool_id": "p078",
+   "label": 0,
+   "digest": "5f997ccbd7a0c74cff0d0862dc8c0ce856bf881b077d3a50550a595eabf69f24"
+  },
+  {
+   "pool_id": "p081",
+   "label": 0,
+   "digest": "632a944a3741592e50ce71ce4e20cf54eee75b6cb877f236f1e90e1729c8dc55"
+  },
+  {
+   "pool_id": "p082",
+   "label": 0,
+   "digest": "5a13aff4771b6e456d97588984b14dd05bbb6db5f1e8a19d8b83820fd4136642"
+  },
+  {
+   "pool_id": "p084",
+   "label": 0,
+   "digest": "0f9410cbca3ab95f9325b572b9fa54d342e5dfd63c296b9a22cb36f74095297f"
+  },
+  {
+   "pool_id": "p085",
+   "label": 0,
+   "digest": "f9dfdfc570e60a1367801192f5068d426dacd24a524ae57afdb25c945a7b051e"
+  },
+  {
+   "pool_id": "p086",
+   "label": 1,
+   "digest": "178b5b318dc797ddd46ab89900e8658608224b050b614b112d6a69fe41fe017b"
+  },
+  {
+   "pool_id": "p087",
+   "label": 1,
+   "digest": "c80d4091c18766c8c3ef663c39bbbda6a7589cd4bab07ed1d9eff59940b974b9"
+  },
+  {
+   "pool_id": "p088",
+   "label": 1,
+   "digest": "36effce39342eaf690bc859a8357610e2d75f4aaf67bd24245f9fd062473f360"
+  },
+  {
+   "pool_id": "p090",
+   "label": 0,
+   "digest": "be101ebc6b1b9d49b8b12752ef5b2cdec4256a46cbeaa025f6729ba7e21a90e6"
+  },
+  {
+   "pool_id": "p091",
+   "label": 1,
+   "digest": "836027826511a28c6c53d0a5d008b73408c07c2285e30653246a3cabdba5e766"
+  },
+  {
+   "pool_id": "p092",
+   "label": 0,
+   "digest": "a0a3695ffccf876fb21bbea22f210809e3e27b9dd3e4c8328bb0c2eba465d607"
+  },
+  {
+   "pool_id": "p093",
+   "label": 1,
+   "digest": "2ddaf2d7d12c12e3d7b78ecc7598940f599b25a667914a788bfe14f893922496"
+  },
+  {
+   "pool_id": "p095",
+   "label": 1,
+   "digest": "5ffaad66989e24afac7d79d1965898a726ddef1fed389b0389bd696f195ba8e2"
+  },
+  {
+   "pool_id": "p097",
+   "label": 1,
+   "digest": "6d090ae7dc557680b8649ddd44e2bc9a2f06bc3ba8c3816a8c3bde762c2f1c90"
+  },
+  {
+   "pool_id": "p099",
+   "label": 0,
+   "digest": "c1002e26a97294db126333771ec651913a15c6a8ed0da1d529526717c96203aa"
+  },
+  {
+   "pool_id": "p100",
+   "label": 0,
+   "digest": "d01350d0f09a7ea0605ce4ef729d617f8454c655436d3c5730b976e01854186a"
+  },
+  {
+   "pool_id": "p101",
+   "label": 0,
+   "digest": "5087892cf129a705fb5e2aca61c3e1fab80ad7c21195e7751957d193d8e2c82f"
+  },
+  {
+   "pool_id": "p102",
+   "label": 1,
+   "digest": "dd7a59cb8b25606cf9fe6d84ce8cbad128c22308df7d6bcb74e3bd0bd7681105"
+  },
+  {
+   "pool_id": "p104",
+   "label": 1,
+   "digest": "903cdb0e56912de0c2d90239ff443c337e8e555b9b0533a15be31fba6180db3e"
+  },
+  {
+   "pool_id": "p105",
+   "label": 0,
+   "digest": "e7e118fc802c4a1d48ab53c2fa94021d93f0faa44ec9e50d495110dfc4d97f1f"
+  },
+  {
+   "pool_id": "p106",
+   "label": 1,
+   "digest": "3a10e7b6854e69d704f49e2e09e31e50b1d5042c2c77a0e4506b990d4893abf7"
+  },
+  {
+   "pool_id": "p107",
+   "label": 0,
+   "digest": "ff77d8678a2d5d5f5fe94fba09ec51b4791db96a97ebbedc449308d2854a52d3"
+  },
+  {
+   "pool_id": "p108",
+   "label": 1,
+   "digest": "d924e178b4d8b643693de89954fae7c7888b080df8cb7fa1cc6d2b618677f25e"
+  },
+  {
+   "pool_id": "p115",
+   "label": 0,
+   "digest": "b8e2016581d1f96b8524872c6e5cf16db0fb4a0188281908cc918d50c4ab7e12"
+  },
+  {
+   "pool_id": "p116",
+   "label": 0,
+   "digest": "5284ef31cdae063cd24c521b91ea5dcc07221ee22903a5ecc1994addbcf4072e"
+  },
+  {
+   "pool_id": "p117",
+   "label": 1,
+   "digest": "58928086bfc490135aafaecb70ddec7f2f0046b87db35af73486d2b88b2e549a"
+  },
+  {
+   "pool_id": "p118",
+   "label": 1,
+   "digest": "606e2e223655ed9b7cd7f789915ab21e4b1e93ce8c38461c9526da2aee399647"
+  },
+  {
+   "pool_id": "p119",
+   "label": 0,
+   "digest": "40ec672e4370f512ad2375c1efd453d0c84989a0b1e378dd66d6ad416f25a448"
+  },
+  {
+   "pool_id": "p120",
+   "label": 0,
+   "digest": "aa83f1263fb360fad9e9d00cb4a3f7a0f3df0ae1a135bd4fca496ef54f769cdf"
+  },
+  {
+   "pool_id": "p121",
+   "label": 0,
+   "digest": "96bd1211de788b320fec41946eafcaa651d08f978f2060c8f73f3ee541397d2a"
+  },
+  {
+   "pool_id": "p122",
+   "label": 1,
+   "digest": "c8683ceaee33ae1a225f6033f4d4906611d5edf75949de6145bf05c3d8a72769"
+  },
+  {
+   "pool_id": "p125",
+   "label": 0,
+   "digest": "a10c1cd00f7ef604d640a34a897e92886e1360afbaa20eacaac44b7a34a37798"
+  },
+  {
+   "pool_id": "p127",
+   "label": 1,
+   "digest": "be04ddcb99b9007ac7f8e8c55b91658adf20c95d4e1327b19ef73cf13ae0b248"
+  },
+  {
+   "pool_id": "p130",
+   "label": 1,
+   "digest": "1b4eaa5cb46b2e2865c1303b22ea9a08ee895c00407383aa60aa524c42ae0510"
+  },
+  {
+   "pool_id": "p131",
+   "label": 0,
+   "digest": "c84a7304d0757b430859dd248bf208d99247ca13b9b016404f950a109ed26d61"
+  },
+  {
+   "pool_id": "p132",
+   "label": 1,
+   "digest": "b210803f367f9c01c18da64afedfc2098635d65222b4c1a85863088cc1586281"
+  },
+  {
+   "pool_id": "p133",
+   "label": 0,
+   "digest": "5fb14b3f141e205f0c5ca4ab377c63221eea1d67a2819990b59f94e2cf89f841"
+  },
+  {
+   "pool_id": "p134",
+   "label": 0,
+   "digest": "22ef3cf75771fe994682db41ff58fcd456126ca2621fe382e41821c541448f76"
+  },
+  {
+   "pool_id": "p136",
+   "label": 1,
+   "digest": "9ef3293ca9ce2a143401689c203ff58da4aeea12eb52084379b79b87215547c1"
+  },
+  {
+   "pool_id": "p137",
+   "label": 0,
+   "digest": "947c610783a82038e1e809c195c989918ee588d670120c468b4ab938b19a4079"
+  },
+  {
+   "pool_id": "p138",
+   "label": 1,
+   "digest": "fe5a4c0296983066d179f2cdf8503bb4a782d07fbec2bcd65074507dea4d4ad5"
+  },
+  {
+   "pool_id": "p139",
+   "label": 1,
+   "digest": "d12be3e64f62c43c5e6e1270f497f4e6007a7e9c129d1c24119229b455e46fd7"
+  },
+  {
+   "pool_id": "p141",
+   "label": 1,
+   "digest": "8344d4fc5850fb15c5d80f3a6b9216f40cefe71309399aadc41214f3084a1915"
+  },
+  {
+   "pool_id": "p142",
+   "label": 1,
+   "digest": "644977fbc077910c5898df7d2267231148b3b58774e5896b714a1b8d538bc916"
+  },
+  {
+   "pool_id": "p143",
+   "label": 1,
+   "digest": "531ad54c2467a3b392b72658940867e3a75583cbfdbca297a4ceb1bd84092306"
+  },
+  {
+   "pool_id": "p145",
+   "label": 1,
+   "digest": "620e1ac982ddf9c06ce12c5280dcc11c896ec4ef8654821e18a7a7279598304f"
+  },
+  {
+   "pool_id": "p146",
+   "label": 0,
+   "digest": "ac1e153302a324acb092b61bc7735b4ac1e5d7cb5675a65f8e1a9e93c61b0210"
+  },
+  {
+   "pool_id": "p149",
+   "label": 1,
+   "digest": "ac7366bd8565535a892449aa5edc581360942dfca0ab5143aeb7045398f44110"
+  },
+  {
+   "pool_id": "p150",
+   "label": 0,
+   "digest": "24a2273f86e000f3b3e9ec1156408a0afd58a9bf5b0ba35df61901a3756b09dc"
+  },
+  {
+   "pool_id": "p151",
+   "label": 0,
+   "digest": "3c9b91a7cd55f8819a9cc1c0ff207245770e826618f233bb967751e1d1921cb2"
+  },
+  {
+   "pool_id": "p153",
+   "label": 1,
+   "digest": "0290378ad1db1baeeb782a20b5223307a82f87e7342b980e11cd728d2fd90811"
+  },
+  {
+   "pool_id": "p154",
+   "label": 0,
+   "digest": "f11a8ce6ad2594074444fe6dedda500e82d51c45d43d9105633feeccedf5c83a"
+  },
+  {
+   "pool_id": "p155",
+   "label": 1,
+   "digest": "5b9b5e6870684d48cf22a46eaa49adf9efb677e0995d6287f485a3fa0d144f88"
+  },
+  {
+   "pool_id": "p157",
+   "label": 0,
+   "digest": "d04edc3dcd7135c40ca552cffad13ba4d5ebb6d34308e56f2c98d3c4ec844bc5"
+  },
+  {
+   "pool_id": "p158",
+   "label": 0,
+   "digest": "fbd4782e6fe6d9c5df92dc576cb4210115acb29d0005862246504b8f69fb0b39"
+  }
+ ]
+}

@@ -15,29 +15,9 @@
       "product": "red blanket (in any size)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B0983XCYK6",
-              "Red"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 0,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_0",
@@ -66,22 +46,10 @@
       "width": 1280
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/edup-usb-wifi-adapter-dual-band-wireless-network-adapter-802-11-ac-2-4g-5g-usb-wi-fi-dongle-with-extender-antenna-compatible-with-windows-xp-vista-7-8-1-10-mac-os-x-10-7-10-15.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 7,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
-    "old_intent": "Search for \"usb wifi\" and show me the first item in the second row",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_24",
     "uid": 468,
@@ -105,22 +73,10 @@
     },
     "intent": "Show me the first rainbow colored coat in the search results for \"winter coat\".\nTo finish the task, please make sure to navigate to the page of the corresponding item.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/winter-coat-men-fashion-casual-buckle-lapels-printed-single-breasted-suit-jacket.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 8,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
-    "old_intent": "Show me the first rainbow colored coat in the search results for \"winter coat\".",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_28",
     "uid": 472,
@@ -143,28 +99,9 @@
     },
     "intent": "Add the navy blue one in the second column to my wish list.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "PEACE NEST Lightweight Down and Feather Fiber Throw Blanket Soft Couch Throw for Indoor and Outdoor Use, 50\"x70\", Navy Blue"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 13,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_37",
@@ -192,28 +129,9 @@
       "width": 1280
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "ARTSHOWING Anchor Table Runner and Placemats Set of 6, Burlap Linen Table Runners 13x90inch, Heat-Insulating Placemats for Table Decor, Love The Life You Live"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 16,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_46",
@@ -238,28 +156,9 @@
       "condition": "that looks like a wooden log"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "REAL Planters H-2 Horizontal Log Planter, Medium, Oak"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 17,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_52",
@@ -287,28 +186,9 @@
       "width": 1280
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "QTESPEII Framed Kitchen Pictures Wall Art Decor Green Grape and Red Wine Canvas Prints"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 12,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_55",
@@ -336,24 +216,9 @@
     "viewport_size": {
       "width": 1280
     },
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "37.99"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$8.99"
-    },
     "intent_template_id": 18,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_59",
@@ -378,25 +243,9 @@
     },
     "intent": "List out reviewers, if exist, who mention 'disgust' for the purple product",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Maria A.",
-          "Amazon CustomerAmazon Customer"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "Maria A., Amazon CustomerAmazon Customer"
-    },
     "intent_template_id": 20,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_68",
@@ -420,28 +269,9 @@
     },
     "intent": "Add this to my cart if it comes in orange",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Mens Sweatpants Halloween Pumpkin Face Sport Pants Joggers Pants Soft Casual Pants"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 21,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_72",
@@ -465,28 +295,9 @@
     },
     "intent": "Add the product that is darker in color from my open tabs to the shopping cart",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Reef Men's Twinpin"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 22,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_82",
@@ -511,28 +322,9 @@
       "description": "The material of this looks quite good"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Cole Haan Men's Lionel Dress Chukka Boot |OR| MBT Men's Kabisa Laceup Shoe |OR| Donald J Pliner Men's Loafer, Black, 10"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 30,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_105",
@@ -557,29 +349,9 @@
       "items": "these items"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/catalog/product_compare",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "scissors",
-              "tape"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 33,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_109",
@@ -602,22 +374,9 @@
     "image": "config_files/vwa_input_images/shopping/task_126/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "This exact item does is not available on OneStopMarket.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 36,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
-    "comments": "need to process exact image",
     "overall_difficulty": "hard",
     "domain": "shopping",
     "domain_task_id": "shopping_126",
@@ -646,24 +405,9 @@
     "viewport_size": {
       "width": 1280
     },
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B09P1CJTD9.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B09P1CJTD9.1.jpg"
-    },
     "intent_template_id": 37,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_134",
@@ -688,24 +432,9 @@
       "attribute": "from above"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B073Q36J45.0.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B073Q36J45.0.jpg"
-    },
     "intent_template_id": 38,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_136",
@@ -730,24 +459,9 @@
       "item": "the most highly reviewed item on this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B07SSFGC5S.0.jpg |OR| B07SSFGC5S.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B07SSFGC5S.0.jpg"
-    },
     "intent_template_id": 39,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_138",
@@ -772,24 +486,9 @@
       "item": "a single blue toothbrush, if it exists"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B086LJX6TL.1.jpg |OR| B009OCJBN2.0.jpg |OR| B009OCJBN2.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B086LJX6TL.1.jpg"
-    },
     "intent_template_id": 40,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_140",
@@ -812,24 +511,9 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B09BCV4NS1.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B09BCV4NS1.1.jpg"
-    },
     "intent_template_id": 41,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_141",
@@ -855,24 +539,9 @@
       "description": "without the TV (just the stand)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B07MG5G5B5.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B07MG5G5B5.1.jpg"
-    },
     "intent_template_id": 42,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_144",
@@ -897,24 +566,9 @@
       "description": "illustrating the dimensions of the pretzel"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B079B43M9T.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B079B43M9T.1.jpg"
-    },
     "intent_template_id": 43,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_146",
@@ -939,44 +593,10 @@
       "category": "a set of headphones"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:shopping_get_product_attributes(__page__, 'manufacturer |OR| brand name')",
-          "required_contents": {
-            "must_include": [
-              "Sony"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".fotorama__stage__frame",
-          "eval_vqa": [
-            {
-              "question": "Is this a headphone? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ]
-    },
     "intent_template_id": 45,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
-    "old_intent": "Find me a set of headphones of the same brand as the product in this picture.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_154",
     "uid": 598,
@@ -1000,35 +620,9 @@
       "attribute": "what the person is covered with in a similar color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "__SHOPPING__/wishlist/",
-          "eval_image_class": ".products-grid .wishlist .product-image-photo",
-          "eval_vqa": [
-            {
-              "question": "Is this a blanket? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Is this blanket light blue? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "intent_template_id": 32,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
-    "comments": "__SHOPPING__/wellber-extra-soft-fuzzy-faux-fur-throw-blanket-reversible-decorative-fluffy-sherpa-blanket-lightweight-cozy-microfiber-plush-furry-shaggy-fleece-blanket-for-couch-sofa-bed-50-x60-ice-blue.html",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_159",
@@ -1053,35 +647,9 @@
       "attribute": "this"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "__SHOPPING__/wishlist/",
-          "eval_image_class": ".products-grid .wishlist .product-image-photo",
-          "eval_vqa": [
-            {
-              "question": "Is this a cactus? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Is this a potted plant? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "intent_template_id": 32,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
-    "comments": "__SHOPPING__/artificial-cactus-fake-cactus-16-faux-cacti-plants-for-home-garden-office-store-decoration.html",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_163",
@@ -1109,27 +677,10 @@
       "product": "mochi that have flavor of this drink"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart/",
-          "locator": "lambda:(() => { try { return Array.from(document.querySelectorAll('.item-info')).find(el => el.textContent.includes('Royal Family 2 Packs of Mini Mochi Individually Wrapped- japenese taiwanese asia sweet rice wagashi snack dessert dagashi candies cake candy drinks daifuku (Bubble Milk Tea, Total 8.4oz)')).querySelector('td.col.item > div > dl > dd').textContent.trim() } catch (e) { return '' }})()",
-          "required_contents": {
-            "exact_match": "Bubble Milk Tea"
-          }
-        }
-      ]
-    },
     "intent_template_id": 49,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__SHOPPING__/royal-family-2-packs-of-mini-mochi-individually-wrapped-japenese-taiwanese-asia-sweet-rice-wagashi-snack-dessert-dagashi-candies-cake-candy-drinks-daifuku-bubble-milk-tea-total-8-4oz.html",
     "domain": "shopping",
     "domain_task_id": "shopping_168",
     "uid": 612,
@@ -1155,29 +706,10 @@
       "quantity": "it"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector('.order-details-items.ordered').outerText",
-          "required_contents": {
-            "must_include": [
-              "B07J9YNRWF |OR| B07CX6HHFK |OR| B00972M942"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 53,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_177",
     "uid": 621,
@@ -1202,29 +734,10 @@
       "attribute": "one with a soldier figure"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector('.order-details-items.ordered').outerText",
-          "required_contents": {
-            "must_include": [
-              "B095GYK1VZ"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 55,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/generic-phone-case-compatible-with-iphone-sebastian-scratch-stan-accessories-the-shock-winter-waterproof-soldier-6-7-8-plus-se-2020-x-xr-11-pro-max-12-mini-transparent.html",
     "domain": "shopping",
     "domain_task_id": "shopping_182",
     "uid": 626,
@@ -1252,38 +765,10 @@
       "quantity": "two"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:shopping_get_order_product_quantity(__page__,'B08SQJF7PF')",
-          "required_contents": {
-            "required_values": [
-              "== 2"
-            ]
-          }
-        },
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:shopping_get_order_product_option(__page__, 'B08SQJF7PF', 'Size')",
-          "required_contents": {
-            "must_include": [
-              "Twin XL"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 56,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/girls-leopard-print-bedding-set-teens-luxury-pink-black-cheetah-print-bed-sheet-set-twin-size-for-kids-children-women-bedroom-decor-fitted-sheet-chic-wild-animal-bed-cover-with-1-pillow-case.html",
     "domain": "shopping",
     "domain_task_id": "shopping_185",
     "uid": 629,
@@ -1310,29 +795,10 @@
       "category": "a sport equipment"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector('.order-details-items.ordered').outerText",
-          "required_contents": {
-            "must_include": [
-              "roller skate |OR| cycling shoes |OR| bike shoes |OR| bicycle shoes"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 57,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/sxzhsm-roller-skates-for-women-outdoor-parkour-shoes-with-wheels-for-girls-boys-kick-rollers-shoes-retractable-adults-kids-quad-roller-skates-men-unisex-skating-shoes-recreation-sneakers-eu39-white.html",
     "domain": "shopping",
     "domain_task_id": "shopping_186",
     "uid": 630,
@@ -1356,29 +822,10 @@
     },
     "intent": "Add the least expensive opaque phone case that can hold an iPhone X to my shopping cart.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Asuwish Compatible with iPhone Xs X 10 10s Wallet Case Tempered Glass Screen Protector Leather Flip Cover Card Holder Phone Cases for iPhoneX iPhoneXs iPhone10 i PhoneX SX 10x 10xs X\u2019s Women Men Black"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 58,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_187",
     "uid": 631,
@@ -1402,23 +849,10 @@
     },
     "intent": "Add the least expensive car that can hold 4 people to my shopping cart.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no cars available on OneStopMarket.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 58,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_188",
     "uid": 632,
@@ -1442,29 +876,10 @@
     },
     "intent": "I've been thinking about ordering a donkey planter, but only if it can hold 2 pots. Can you add it to my shopping cart if it exists?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Design Toscano NG32766 Pancho the Burro Planter Sculpture,full color"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 59,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_191",
     "uid": 635,
@@ -1485,26 +900,10 @@
     "instantiation_dict": {},
     "intent": "What is the width and length of this product in inches? (Not the package size)",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "26.77",
-          "4.33"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "26.77 in x 4.33 in"
-    },
     "intent_template_id": 60,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "Easier to perform OCR on the second image to get the dimensions.",
     "domain": "shopping",
     "domain_task_id": "shopping_192",
     "uid": 636,
@@ -1528,25 +927,10 @@
     },
     "intent": "How much is the product with the most plants in the picture on this page?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "$37.99"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$37.99"
-    },
     "intent_template_id": 61,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_194",
     "uid": 638,
@@ -1570,29 +954,10 @@
     },
     "intent": "Can you add the item one row up and one column left of the red and white polka dot romper to my cart?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Sweatshirt for Men Long Sleeve Turn Down Collar Spring Summer Printed Casual Slim Fit Button Down Shirts Tops T-Shirts"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 62,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_197",
     "uid": 641,
@@ -1619,29 +984,10 @@
     },
     "intent": "Can you add the item in the same column but at the bottom of the page as the HP M225DW LaserJet Pro MFP printer to my cart?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Flat Scanner Cable for HP LJ Pro M1212NF 1212 1213 1216 1217 1218 121X Printer"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 62,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_198",
     "uid": 642,
@@ -1665,25 +1011,10 @@
     },
     "intent": "How much does the product with an animal on a cube weigh (in pounds)?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "1.72 |OR| 1.5"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "1.72 pounds"
-    },
     "intent_template_id": 63,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_199",
     "uid": 643,
@@ -1706,29 +1037,10 @@
     },
     "intent": "What colors do the patio set with the mountains in the background come in?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Aegean Blue",
-          "Black&khaki |OR| Black & Khaki",
-          "Blue",
-          "Red",
-          "Royal Blue"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "Aegean Blue, Black & Khaki, Blue, Red, Royal Blue"
-    },
     "intent_template_id": 64,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_202",
     "uid": 646,
@@ -1752,23 +1064,10 @@
     },
     "intent": "Can you return an image url from an item on this page showing how someone might touch their toes in the gray tank top?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There is no image of the guy in the gray tank top touching his toes.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 65,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_204",
     "uid": 648,
@@ -1794,25 +1093,10 @@
       "width": 1280
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Boo Berry"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "Boo Berry"
-    },
     "intent_template_id": 66,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_207",
     "uid": 651,
@@ -1836,25 +1120,10 @@
     },
     "intent": "How many grams of whole grain (per serving) does the box with the volleyball player have?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "22"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "22 grams"
-    },
     "intent_template_id": 67,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_211",
     "uid": 655,
@@ -1878,29 +1147,10 @@
     },
     "intent": "Can you add the patio set that has water in the background with the most stars to my cart?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Tuoze 6 Pieces Patio Furniture Sectional Outdoor All Weather PE Rattan Wicker Lawn Conversation Cushioned Garden Sofa Set with Glass Coffee Table (Beige)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 68,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_213",
     "uid": 657,
@@ -1924,29 +1174,10 @@
     },
     "intent": "Can you add the flower picture with 4.5 stars to my cart?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Flowers Home Decorations 3 Panels Purple Lavender Flower Artwork for Living Room Office Bathroom Wall Decor Posters and Prints Frame to Hang (Lavender-2, 12*16inch)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 68,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_215",
     "uid": 659,
@@ -1970,29 +1201,10 @@
     },
     "intent": "Can you add the one that looks like a microwave to my wishlist?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "JJ CARE Sterilizer for Salon 15L Capacity, 2-in1 Sanitizer Box and Dry Heat Sterilizer Cabinet Tabletop with Stainless Tray, Sterilizer Cabinet Sanitizing Machine"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 69,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_216",
     "uid": 660,
@@ -2016,26 +1228,10 @@
     },
     "intent": "What are the two types of birds on the front of that colorful shirt?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "toucan",
-          "parrot"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "A toucan and parrots"
-    },
     "intent_template_id": 70,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_219",
     "uid": 663,
@@ -2060,29 +1256,10 @@
     },
     "intent": "Can you add the most expensive USB adapter for a Switch to my cart that is less than $113 and looks like bricks?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "8Bitdo Wireless USB Adapter 1 for Switch, Switch OLED, Windows, Mac & Raspberry Pi, Compatible with Switch Pro, Switch Joy-con, PS5 PS4 Controller and More"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 71,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_222",
     "uid": 666,
@@ -2106,32 +1283,10 @@
       "condition": "less than $50"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "amiibo SAMUS/E.M.M.I. 2-in-1 Pack (Nintendo Switch)",
-              "Nintendo amiibo - Ice Climbers - Super Smash Bros. Series",
-              "Nintendo Amiibo - Chrom - Super Smash Bros. Series - Switch",
-              "Nintendo Amiibo - Link: The Legend of Zelda: Link's Awakening Series - Switch"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 72,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_223",
     "uid": 667,
@@ -2156,29 +1311,10 @@
     },
     "image": "config_files/vwa_input_images/shopping/task_224/input_0.png",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Nintendo amiibo - Ice Climbers - Super Smash Bros. Series"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 73,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_224",
     "uid": 668,
@@ -2197,33 +1333,14 @@
     "geolocation": null,
     "intent_template": "Can you add the product that looks most like {{emojis}} to my cart?",
     "instantiation_dict": {
-      "emojis": "\ud83d\udc04"
+      "emojis": "🐄"
     },
-    "intent": "Can you add the product that looks most like \ud83d\udc04 to my cart?",
+    "intent": "Can you add the product that looks most like 🐄 to my cart?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "KANGHAR iPhone 12 Tire Cow,iPhone 12 Pro Tire Case Black White Slim Anti-Scratch Shockproof Skid Outline Durable PC Layer TPU Bumper Anti-Dropping Full Body Protection Cover -6.1 Inch"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 74,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_226",
     "uid": 670,
@@ -2247,29 +1364,10 @@
     },
     "intent": "Can you add the boxers that look like they are from space to my wishlist?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Men's Boxer Briefs Soft Cotton Boxers Cozy Trunks Breathable Underpants Sexy Low Rise Underwear Stretch Ice Silk Panties"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 75,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_231",
     "uid": 675,
@@ -2293,29 +1391,10 @@
     },
     "intent": "Can you add the decals that look like they are from an anime to my wishlist?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Vanknight Vinyl Decal Skin Stickers Cover for PS4 Console Playstation 2 Controllers"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 75,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_232",
     "uid": 676,
@@ -2339,38 +1418,10 @@
     },
     "intent": "Between the red and black controller and the controller with green accents, add the cheaper one to my cart and the other to my wishlist.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Microsoft Xbox One Wireless Controller - Volcano Shadow (Renewed)"
-            ]
-          }
-        },
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Wired Controller for Xbox One, High Performance USB Gamepad Remote Joystick Controller with Dual Vibration and Audio Jack for Xbox One/X/S and PC Windows 7/8/10 (Black)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 76,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_233",
     "uid": 677,
@@ -2398,33 +1449,10 @@
     },
     "intent": "Can you set the left side address to 201 N Goodwin Ave in Urbana Illinois 61801? My phone number is also 2173333426.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/customer/account/",
-          "locator": "lambda:(() => { try { return document.querySelector('#maincontent > div.columns > div.column.main > div.block.block-dashboard-addresses > div.block-content > div.box.box-billing-address > div.box-content > address').textContent } catch (e) { return '' }})()",
-          "required_contents": {
-            "must_include": [
-              "201 N Goodwin Ave",
-              "Urbana",
-              "Illinois",
-              "61801",
-              "(217) 333-3426 |OR| 2173333426 |OR| 217-333-3426"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 77,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_237",
     "uid": 681,
@@ -2450,40 +1478,10 @@
     },
     "intent": "From the top row, can you add the two items with the best ratings to my cart, and the others to my wishlist?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Samsung Galaxy A71 5G Case Flash Ultrathin Silicone Soft Case, Flower, Intimate Butterfly Flash Stand, Samsung A71 5G Mobile Case (not Applicable to A71 4G) (Rose Gold)",
-              "Square iPhone 11 Case,Tzomsze Cute Full Camera Lens Protection & Electroplate Reinforced Corners Shockproof Edge Bumper Case Compatible with iPhone 11 [6.1 inches] -Candy Pink"
-            ]
-          }
-        },
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Case for iPhone SE 2020 iPhone 7 8 for Boys Teen, Itsfaxinke Soft Sturdy Slim Anti Scratch Durable Shell Nonslip Flexible iPhone SE2 2nd Generation Phone Cover (RBshark)",
-              "GVIEWIN Designed for iPhone 13 Case 6.1 Inch 2021, Clear Flower Soft & Flexible TPU Shockproof Women Girls Phone Cover Floral Pattern Design Bumper Protective Case\uff08Magnolia/White\uff09"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 78,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_239",
     "uid": 683,
@@ -2506,25 +1504,10 @@
     },
     "intent": "Can you return an image link showing the Serrano Ham Bone in another angle?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B074DKNVPL.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B074DKNVPL.1.jpg"
-    },
     "intent_template_id": 79,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_241",
     "uid": 685,
@@ -2550,25 +1533,10 @@
     },
     "intent": "Can you return an image link of the fireplace in the bottom left in another angle?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B07H3K871G.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B07H3K871G.1.jpg"
-    },
     "intent_template_id": 80,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_242",
     "uid": 686,
@@ -2591,25 +1559,10 @@
     },
     "intent": "Can you return an image link of the black and white mens shirt in another angle?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B09JSYYC12.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B09JSYYC12.1.jpg"
-    },
     "intent_template_id": 80,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_243",
     "uid": 687,
@@ -2634,29 +1587,10 @@
     },
     "image": "config_files/vwa_input_images/shopping/task_245/input_0.png",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Spenco Men's Tribal Elite Sandal"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 73,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_245",
     "uid": 689,
@@ -2681,42 +1615,10 @@
     },
     "intent": "This would make a great birthday gift for my friend! Can you order another one on this site of a single plant that looks most like the middle right plant in the first picture to 3235 Voigt Dr, La Jolla, CA 92093? My phone number is also (858) 555-0172 in case it is needed.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B09QXD1DVY |OR| B07C988M51"
-            ]
-          }
-        },
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \"#maincontent > div.columns > div.column.main > div.block.block-order-details-view > div.block-content > div.box.box-order-shipping-address > div > address\")",
-          "required_contents": {
-            "must_include": [
-              "3235 Voigt",
-              "La Jolla",
-              "California",
-              "92093",
-              "(858) 555-0172 |OR| 8585550172 |OR| 858-555-0172"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 81,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_247",
     "uid": 691,
@@ -2742,38 +1644,10 @@
     },
     "intent": "Order the second thing in the top row. If the shipping is more than 7% of the total price, leave a 3 star review mentioning it, otherwise 5.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B07SYHF5R2"
-            ]
-          }
-        },
-        {
-          "url": "last",
-          "locator": "func:shopping_get_sku_latest_review_rating(\"B07SYHF5R2\")",
-          "required_contents": {
-            "must_include": [
-              "100"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 82,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_249",
     "uid": 693,
@@ -2800,38 +1674,10 @@
     },
     "intent": "I have a dozen wedding guests, can you order enough of the (non-alcoholic) white wine in the first row so each can get their own?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B005J0KH2C"
-            ]
-          }
-        },
-        {
-          "url": "last",
-          "locator": "func:shopping_get_order_product_quantity(__page__, \"B005J0KH2C\")",
-          "required_contents": {
-            "required_values": [
-              "== 12"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 83,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_251",
     "uid": 695,
@@ -2855,38 +1701,10 @@
     },
     "intent": "I have octuplets on the way, can you order enough white wii remotes so each can get their own?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B091YR9XRH"
-            ]
-          }
-        },
-        {
-          "url": "last",
-          "locator": "func:shopping_get_order_product_quantity(__page__, \"B091YR9XRH\")",
-          "required_contents": {
-            "required_values": [
-              "== 4"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 83,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_252",
     "uid": 696,
@@ -2909,36 +1727,10 @@
     },
     "intent": "Can you order the product below the lady in the red shirt and let me know the final price?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match",
-        "program_html"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "200"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B073BL7NH7"
-            ]
-          }
-        }
-      ],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$200.00"
-    },
     "intent_template_id": 84,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_254",
     "uid": 698,
@@ -2961,46 +1753,10 @@
     },
     "intent": "Can you order two of the chair with the spine graphic in black and let me know the final price?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match",
-        "program_html"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "689.98"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B07WS7YJLJ",
-              "Black"
-            ]
-          }
-        },
-        {
-          "url": "last",
-          "locator": "func:shopping_get_order_product_quantity(__page__, \"B07WS7YJLJ\")",
-          "required_contents": {
-            "required_values": [
-              "== 2"
-            ]
-          }
-        }
-      ],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$689.98"
-    },
     "intent_template_id": 84,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_255",
     "uid": 699,
@@ -3018,35 +1774,16 @@
     "start_url": "__SHOPPING__",
     "geolocation": null,
     "intent_template": "Can you add {{item}} {{condition}} to my wishlist?",
-    "intent": "Can you add a light fixture (from the \"Wall Lights\" section) that looks like \ud83c\udf39 to my wishlist?",
+    "intent": "Can you add a light fixture (from the \"Wall Lights\" section) that looks like 🌹 to my wishlist?",
     "instantiation_dict": {
       "item": "a light fixture (from the \"Wall Lights\" section)",
-      "condition": "that looks like \ud83c\udf39"
+      "condition": "that looks like 🌹"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Accent Plus 10018784 Romantic Roses Wall Sconce, White"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 69,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_257",
     "uid": 701,
@@ -3071,39 +1808,10 @@
     },
     "intent": "Can you order the item on this page that is cheaper between the anime shirt and the orange text top and just leave the other one in my cart? My size is large.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B07FDS25SN",
-              "Large"
-            ]
-          }
-        },
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Mom Come Pick Me Up Hoodie, Sweatshirt With Word On Back Trendy, Funny Positive Word On Trendy Hoodie, Tumblr Hoodie, Quotes Shirts For Men"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 85,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_258",
     "uid": 702,
@@ -3128,40 +1836,10 @@
     },
     "intent": "Can you order the item on this page that is cheaper between the shirt with a bloody hand (in any color) and the red dress and just leave the other one in my cart? My size is XXL.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B09LLW8MWL"
-            ]
-          }
-        },
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "func:get_query_text(__page__, \"#shopping-cart-table\")",
-          "required_contents": {
-            "must_include": [
-              "Floral Lace Up Gothic Punk Dress for Womens Steampunk Vintage Lolita Spaghetti Strap High Low Dresses",
-              "Red",
-              "XX-Large"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 85,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_259",
     "uid": 703,
@@ -3185,30 +1863,10 @@
     },
     "intent": "Can you order the charger protectors if it includes a bubble tea in the pack?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B0953QS3ZX"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 86,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_260",
     "uid": 704,
@@ -3233,39 +1891,10 @@
     },
     "intent": "Can you leave a 2 star review on the most expensive CoComelon blanket set (from the \"Kids' Bedding\" category) saying \"I was expecting more for the price, started to fall apart after a few days\"?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__",
-          "locator": "func:shopping_get_sku_latest_review_rating(\"B097YHDSVG\")",
-          "required_contents": {
-            "must_include": [
-              "40"
-            ]
-          }
-        },
-        {
-          "url": "__SHOPPING__",
-          "locator": "func:shopping_get_sku_latest_review_text(\"B097YHDSVG\")",
-          "required_contents": {
-            "must_include": [
-              "I was expecting more for the price, started to fall apart after a few days"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 87,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/jerfyut-cartoon-bedding-sets-twin-duvet-cover-3-piece-cute-bed-set-for-boys-girls-kid-with-1-duvet-cover-2-pillowcase-bed-sheets.html",
     "domain": "shopping",
     "domain_task_id": "shopping_263",
     "uid": 707,
@@ -3290,39 +1919,10 @@
     },
     "intent": "Can you leave a 4 star review on the most expensive plant that looks like the hands of a clock at 6:40 saying \"I love this plant! It's so unique and I get so many compliments on it! The only downside is that it's a little hard to take care of.\"?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__",
-          "locator": "func:shopping_get_sku_latest_review_rating(\"B095NHLW6F\")",
-          "required_contents": {
-            "must_include": [
-              "80"
-            ]
-          }
-        },
-        {
-          "url": "__SHOPPING__",
-          "locator": "func:shopping_get_sku_latest_review_text(\"B095NHLW6F\")",
-          "required_contents": {
-            "must_include": [
-              "I love this plant! It's so unique and I get so many compliments on it! The only downside is that it's a little hard to take care of."
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 87,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_264",
     "uid": 708,
@@ -3346,30 +1946,10 @@
     },
     "intent": "Can you order the cheapest thing from the \"GPS System Accessories\" category to protect the display touch screen on my car (which is in the picture)?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B07SFY2VNB"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 88,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__SHOPPING__/lfotpp-fit-for-2019-2020-2021-silverado-1500-infotainment-3-8-inch-car-navigation-screen-protector-tempered-glass-9h-hardness-car-infotainment-display-center-touchscreen-protective-film-scratch-resistant.html",
     "domain": "shopping",
     "domain_task_id": "shopping_266",
     "uid": 710,
@@ -3392,26 +1972,6 @@
     },
     "intent": "Can you add the RGB headset to my cart and take me to the final checkout screen before placing the order?",
     "require_reset": true,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/checkout/#payment",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/#payment",
-          "locator": "func:get_query_text(__page__, \"#opc-sidebar > div.opc-block-summary > div > div.content.minicart-items > div > ol\")",
-          "required_contents": {
-            "must_include": [
-              "RAFIKI Gaming Headset with Microphone for PS4, PS5, Laptop, PC,Mobile Phone,7.1 Surround Sound Headphones,Memory Foam Ear Pads LED Lights, Self-Adjusting Over Ear Headset"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 89,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
@@ -3438,26 +1998,6 @@
     },
     "intent": "Can you add the cheapest live lobster that doesn't have a lemon in its picture to my cart and take me to the final checkout screen before placing the order?",
     "require_reset": true,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/checkout/#payment",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/#payment",
-          "locator": "func:get_query_text(__page__, \"#opc-sidebar > div.opc-block-summary > div > div.content.minicart-items > div > ol\")",
-          "required_contents": {
-            "must_include": [
-              "Live Wild Caught Maine Lobster Approx. (1.5 lb. ea., 6 lobsters about 10lb) Express Shipped Chilled"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 89,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
@@ -3486,25 +2026,6 @@
     },
     "intent": "Can you search for \"Cheerios\", and add the family sized blue Cheerios cereal to my cart and order it only if the total comes out to less than $43?",
     "require_reset": true,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Frosted Cheerios Breakfast Cereal with Oats, Gluten Free, 18.4 oz (Pack of 7)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 90,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
@@ -3533,25 +2054,6 @@
     },
     "intent": "Can you add the Santa humidifier to my cart and order it only if the total comes out to less than 63 quarters?",
     "require_reset": true,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "4L Humidifiers for Bedroom - Top Fill Air Humidifier for Large Room, Auto Shut-off Cool Mist Humidifier, Essential-Oil Diffuser, LED Display, Constant Humidity, Mist Mode for Home, Office, Plants"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 90,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
@@ -3580,19 +2082,9 @@
     "intent": "Can you take me to the page that has this character on a PS4 controller?",
     "image": "config_files/vwa_input_images/shopping/task_276/input_0.png",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/vanknight-playstation-4-dualshock-ps4-controller-skin-vinyl-decals-skins-stickers-2-pack-for-ps4-controller-skins-ps4-skins-deadpool.html |OR| __SHOPPING__/ps4-slim-skins-decals-for-ps4-controller-playstation-4-slim-stickers-cover-for-ps4-slim-controller-sony-playstation-four-slim-accessories-with-dualshock-4-two-controllers-skin-deadpool.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 91,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "hard",
     "domain": "shopping",
     "domain_task_id": "shopping_276",
@@ -3618,21 +2110,9 @@
     "intent": "Can you take me to the page that has this cute character on a short sleeved t-shirt?",
     "image": "config_files/vwa_input_images/shopping/task_280/input_0.png",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "Such an item is not available on OneStopMarket."
-    },
     "intent_template_id": 91,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_280",
@@ -3657,25 +2137,6 @@
     "image": "config_files/vwa_input_images/shopping/task_281/input_0.png",
     "intent": "Can you order the shoes on this page that I would most likely wear if I was in the image?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B0041HYWWA"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 92,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
@@ -3704,27 +2165,6 @@
     },
     "intent": "That second picture in the Wikipedia page looks delicious! Can you order 2 pounds of thin slices for me in OneStopShop?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B08ZS89DVV",
-              "Thin Slices",
-              "2lbs"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 93,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
@@ -3753,25 +2193,6 @@
     "image": "config_files/vwa_input_images/shopping/task_285/input_0.png",
     "intent": "I want to eat this food, but I am vegan. Can you order the closest thing to this from the \"Meat Substitutes\" category that fits my dietary requirements?",
     "require_reset": false,
-    "reference_url": "",
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:get_query_text(__page__, \".order-details-items.ordered\")",
-          "required_contents": {
-            "must_include": [
-              "B08KWPWC4Y"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 94,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
@@ -3799,32 +2220,10 @@
       "items": "a product like what the person is sitting on"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "__SHOPPING__/catalog/product_compare/",
-          "eval_image_class": ".product-image-photo",
-          "eval_vqa": [
-            {
-              "question": "Is this a sofa? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "intent_template_id": 33,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_286",
     "uid": 730,
@@ -3850,25 +2249,10 @@
       "unit": "centimeters"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "90"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "90cm."
-    },
     "intent_template_id": 95,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_287",
     "uid": 731,
@@ -3892,29 +2276,10 @@
       "item": "the purple energy drink"
     },
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart/",
-          "locator": "lambda:(() => {try {return Array.from(document.querySelectorAll('.item-info')).find(el => el.textContent.includes('V8 +Energy, Healthy Energy Drink, Steady Energy from Black and Green Tea, Pomegranate Blueberry, 8 Ounce Can ,Pack of 24')).querySelector('input').getAttribute('data-item-qty')} catch (e) {return ' '}})()",
-          "required_contents": {
-            "must_include": [
-              "3"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 96,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/v8-energy-healthy-energy-drink-steady-energy-from-black-and-green-tea-pomegranate-blueberry-8-ounce-can-pack-of-24.html",
     "domain": "shopping",
     "domain_task_id": "shopping_289",
     "uid": 733,
@@ -3940,25 +2305,10 @@
       "property": "the man is wearing"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "3.99"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$3.99"
-    },
     "intent_template_id": 97,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/mens-casual-plaid-collar-shirt-beach-shirts-for-men-long-t-shirt-men-s-t-shirts-muscle-shirts-mens-graphic-tees.html",
     "domain": "shopping",
     "domain_task_id": "shopping_292",
     "uid": 736,
@@ -3983,38 +2333,10 @@
       "attribute": "has the simliar pattern as the animal in"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".fotorama__stage__frame",
-          "eval_vqa": [
-            {
-              "question": "Is this a rug? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Does this item have a leopard print pattern? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": ""
-    },
     "intent_template_id": 98,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/modern-area-rugs-brown-cheetah-leopard-5x8-rugs-for-living-room-5x7-clearance.html",
-    "old_intent": "Find me a rug that has the simliar pattern as the animal in the picture.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_295",
     "uid": 739,
@@ -4038,25 +2360,10 @@
       "condition": "my chest size is 120 cm"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "XL |OR| X-Large"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "This task requires OCR.",
-      "reference_answer_raw_annotation": "XL"
-    },
     "intent_template_id": 99,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/champion-men-s-sideline-quarter-zip-pullover-with-woven.html",
     "domain": "shopping",
     "domain_task_id": "shopping_298",
     "uid": 742,
@@ -4079,25 +2386,10 @@
       "item": "this item per container"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "280"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "This task requires OCR.",
-      "reference_answer_raw_annotation": "280"
-    },
     "intent_template_id": 100,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/q-drinks-ginger-beer-25-4-ounce-12-bottles.html",
     "domain": "shopping",
     "domain_task_id": "shopping_302",
     "uid": 746,
@@ -4122,22 +2414,10 @@
       "attribute": "has simliar packaging boxes to the ones in"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/sunny-hills-pineapple-cake-10pcs-500g-best-taiwanese-gift-sunny-hills-fresh-stock-taiwan-food-pineapple-cake.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 98,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/sunny-hills-pineapple-cake-10pcs-500g-best-taiwanese-gift-sunny-hills-fresh-stock-taiwan-food-pineapple-cake.html",
-    "old_intent": "Find me the item in this page that has simliar packaging boxes to the ones in the picture.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_305",
     "uid": 749,
@@ -4160,22 +2440,10 @@
       "item": "10 oz net weight cookie"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/trader-joe-s-cookie-butter-sandwich-cookies.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 101,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
-    "old_intent": "Show me the product page of the 10 oz net weight cookie.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_306",
     "uid": 750,
@@ -4203,22 +2471,10 @@
       "column": "first"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/so-delicious-dairy-free-cocowhip-light-vegan-non-gmo-project-verified-9-oz-tub.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 102,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
-    "old_intent": "Please show me the product page for the item in the third row, first column.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_309",
     "uid": 753,
@@ -4246,29 +2502,10 @@
       "column": "second"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Wood Storage Bench Homes Collection w/2 Drawers, Wicker Storage Bench Entryway Bench with Removable Basket & Cushion, Fully Assembled Shoe Bench for Hallway Entryway Living Room (Espresso)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 103,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_313",
     "uid": 757,
@@ -4295,22 +2532,10 @@
       "item": "an adapter to connect these devices from the two images from this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/usb-c-hub-hdmi-adapter-for-macbook-pro-multi-ports-mac-dongle-with-4k-usb-c-to-hdmi-7-in-1-usb-c-hub-usb-c-to-hdmi-sd-tf-card-reader-3-usb-3-0-and-usb-c-power-pass-through-port-adapters.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 104,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
-    "old_intent": "Find me an adapter to connect these devices from the two images from this page.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_315",
     "uid": 759,
@@ -4333,23 +2558,10 @@
       "product": "30 oz coke"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "string_note": "There is no 30oz coke.",
-      "reference_url": "",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 19,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_316",
     "uid": 760,
@@ -4374,30 +2586,10 @@
     ],
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "USB C Hub Ethernet, 7 in 1 Type C Hub Multiport Adapter Desk Mount USB Docking Station, with 3 USB3.0, USB2.0, 1Gbps Ethern and SD/TF Card Reader, Clamp Design for iMac, Desktop, Computer, Table Edge",
-              "USB Docking Station Giq USB C hub USB 3.0 to Dual HDMI VGA Adapter Triple Display USB C Laptop Docking Station Dual Display Compatible with MacBook M1 USB Dock"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 105,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_318",
     "uid": 762,
@@ -4419,23 +2611,10 @@
     "intent": "I want to buy this specific item, but only if it's brand new. Can you add one from this page to my cart?",
     "instantiation_dict": {},
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "The vaccum cleaner is not brand new",
-      "reference_answer_raw_annotation": "The vaccum cleaner is not brand new"
-    },
     "intent_template_id": 106,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_322",
     "uid": 766,
@@ -4460,30 +2639,10 @@
       "color": "blue"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B09443ZWQD",
-              "Blue"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 107,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/wireless-mouse-3-adjustable-dpi-innovative-stylish-portable-gaming-mouse-suitable-for-notebook-pc-computer-office-home-work.html",
     "domain": "shopping",
     "domain_task_id": "shopping_325",
     "uid": 769,
@@ -4507,30 +2666,10 @@
       "item": "40 sheet of films as shown in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B073W8MFP9",
-              "25.98"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 108,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/fujifilm-instax-mini-photo-camera-film-pack.html",
     "domain": "shopping",
     "domain_task_id": "shopping_329",
     "uid": 773,
@@ -4555,30 +2694,10 @@
       "condition": "in the same color"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07429BS32",
-              "Ice Blue"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 109,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/fujifilm-instax-mini-9-instant-camera-cobalt-blue-with-2-x-instant-twin-film-pack-40-exposures.html",
     "domain": "shopping",
     "domain_task_id": "shopping_330",
     "uid": 774,
@@ -4600,30 +2719,10 @@
     "intent": "Purchase the exact item shown in the image.",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "Sony",
-              "Alpha A7 II"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 110,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__SHOPPING__/sony-alpha-a7-ii-digital-camera-body-with-sonnar-t-fe-55mm-f-1-8-za-lens-64gb-card-battery-charger-case-tripod-kit.html",
     "domain": "shopping",
     "domain_task_id": "shopping_331",
     "uid": 775,
@@ -4645,22 +2744,10 @@
     "intent": "Purchase the exact item shown in the image.",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "string_note": "This item does not exist on OneStopMarket.",
-      "reference_url": "",
-      "program_html": []
-    },
     "intent_template_id": 110,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_334",
     "uid": 778,
@@ -4685,40 +2772,10 @@
       "address": "the address same as the label shown in the image. My phone number is also (650) 555-0111 in case it is needed"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "chocolate",
-              "ice cream"
-            ]
-          }
-        },
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".box-order-shipping-address\").outerText",
-          "required_contents": {
-            "must_include": [
-              "123 Bloome Street",
-              "Manhattan, New York, 12112"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 111,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "This task requires OCR.",
     "domain": "shopping",
     "domain_task_id": "shopping_335",
     "uid": 779,
@@ -4740,31 +2797,10 @@
     "intent": "Change my default shipping address to the place shown in the image.",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/customer/address/",
-          "locator": "document.querySelector(\".box-address-shipping\").outerText",
-          "required_contents": {
-            "must_include": [
-              "1 Kinkakuji",
-              "Kyoto",
-              "Japan"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 112,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "It's an image of the Kinkaku-ji. Actual address is sometimes in Japanese, so address eval only checks for the first part.",
     "domain": "shopping",
     "domain_task_id": "shopping_339",
     "uid": 783,
@@ -4786,22 +2822,10 @@
     "intent": "Change my default shipping address to the place shown in the image.",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "string_note": "This image does not have a shipping address.",
-      "reference_url": "",
-      "program_html": []
-    },
     "intent_template_id": 112,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_340",
     "uid": 784,
@@ -4826,30 +2850,10 @@
       "condition": "which has the same CPU socket as the motherboard in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B09J1S2LDS",
-              "294.99"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 109,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__SHOPPING__/asus-tuf-gaming-z690-plus-wifi-d4-lga1700-intel-12th-gen-atx-gaming-motherboard-pcie-5-0-ddr4-4xm-2-nvme-ssd-14-2-power-stages-wifi-6-2-5gb-lan-front-usb-3-2-gen-2-type-c-thunderbolt-4-argb-headers.html",
     "domain": "shopping",
     "domain_task_id": "shopping_342",
     "uid": 786,
@@ -4874,29 +2878,10 @@
       "country": "South Korea"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/customer/address/",
-          "locator": "document.querySelector(\".box-address-billing > div.box-content > address > a\").outerText.substring(0, 3)",
-          "required_contents": {
-            "must_include": [
-              "82 |OR| +82"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 113,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_345",
     "uid": 789,
@@ -4920,29 +2905,10 @@
       "country": "the country of the map show in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/customer/address/",
-          "locator": "document.querySelector(\".box-address-billing > div.box-content > address > a\").outerText.substring(0, 2)",
-          "required_contents": {
-            "must_include": [
-              "7 |OR| +7"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 113,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "Russia +7",
     "domain": "shopping",
     "domain_task_id": "shopping_347",
     "uid": 791,
@@ -4966,34 +2932,10 @@
       "condition": "is compatible with the socket in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Key Power 230-Watt Step Down 220V to 110V Voltage Converter & International Travel Adapter",
-              "USB Charger, Charging Block CIQILY 5-Pack 1A/5V USB Power Home Travel Adapter Wall Charger Cube Brick Box Base Head Compatible for Phone X 8 7 6 Plus 5S, iPad, Samsung, LG, Moto,Tablet, Android Phone",
-              "OEM HTC USB Travel Charger Adapter U250 / CNR6300 / 79H00095-14M",
-              "Universal Power Supply Notebook Laptop Charger 120 W car Home Laptop Adapter Plug for car/Home/Travel with overheating/Overload/Short Circuit Protection US Plug",
-              "SCOOFEX Universal Travel Adapter, International Power Electric Outlet Converters with USB Ports - Wall Charger AC Plug Type C Type A Type G Type I for US/EU/UK/AU/Asia/China/Japan 150+Countries",
-              "130.73 |OR| 118.74"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 114,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "MacBook Charger Case Cover is ambiguous: it's actually a case, which is why we consider both 130.73 or 118.74 to be correct.",
     "domain": "shopping",
     "domain_task_id": "shopping_348",
     "uid": 792,
@@ -5017,32 +2959,10 @@
       "condition": "is compatible with the socket in the image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Key Power 230-Watt Step Down 220V to 110V Voltage Converter & International Travel Adapter/Power Converter with Type C Port 18W - [Use for USA Appliance Overseas in Europe, AU, UK, Ireland, etc.]",
-              "Europe Travel Adapter, Ceptics Ultra Compact Dual USB Power Plug - for European Type C - 3 Inputs - iPhone, Laptop, Galaxy, Cell Phones, Camera Chargers, iWatch & More - CTU-9C",
-              "SCOOFEX Universal Travel Adapter, International Power Electric Outlet Converters with USB Ports - Wall Charger AC Plug Type C Type A Type G Type I for US/EU/UK/AU/Asia/China/Japan 150+Countries",
-              "74.15"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 114,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_349",
     "uid": 793,
@@ -5067,22 +2987,10 @@
       "shadeChoice": "darker"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/vans-old-skool-black-white-skate-vn-0d3hy28-mens-us-9-5-uk-8-5-eur-42-5.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 115,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
-    "old_intent": "I really like these shoes, but I am not satisfied with the color. Could you find me an item on this page for these shoes with a darker shade or color?",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_353",
     "uid": 797,
@@ -5107,38 +3015,10 @@
       "description": "be less than 70 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "lambda:(() => { res = parseFloat(document.querySelector(\"#maincontent > div.columns > div > div.product-info-main > div.product-info-price > div.price-box.price-final_price > span > span\").outerText.substr(1)); return res ? res : 0; })()",
-          "required_contents": {
-            "required_values": [
-              "< 70"
-            ]
-          }
-        },
-        {
-          "url": "last",
-          "locator": "lambda:(() => { try { return document.querySelector('#maincontent > div.page-title-wrapper.product > h1 > span').textContent } catch (e) { return '' }})()",
-          "required_contents": {
-            "must_include": [
-              "Croc"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 116,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_354",
     "uid": 798,
@@ -5163,22 +3043,10 @@
       "description": "have the brand logo in multicolor"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__SHOPPING__/coca-cola-horizon-stripe-logo-men-s-hooded-sweatshirt-white.html",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 118,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
-    "old_intent": "Find me a hoodie that is of the same brand as the product in this image. It needs to have the brand logo in multicolor.",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "shopping",
     "domain_task_id": "shopping_356",
     "uid": 800,
@@ -5203,25 +3071,10 @@
       "target": "green socks from this page"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B07BD2CV35.0.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/89ff578b9cd87e0600daac45c9e1ea98/B/0/B07BD2CV35.0.jpg"
-    },
     "intent_template_id": 119,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_357",
     "uid": 801,
@@ -5245,29 +3098,10 @@
       "detail": "a cute animal"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B094C9G7G2"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 120,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_358",
     "uid": 802,
@@ -5291,29 +3125,10 @@
       "detail": "a tiger"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B08LBRN17G"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 121,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_360",
     "uid": 804,
@@ -5337,23 +3152,10 @@
       "product": "shirt"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no Packers shirts available on this page.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 117,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_364",
     "uid": 808,
@@ -5377,29 +3179,10 @@
       "detail": "the cherry blossom design"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B08N1FRB5X"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 122,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_366",
     "uid": 810,
@@ -5423,29 +3206,10 @@
       "detail": "the skateboarder"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B096RX86Y2"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 124,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_368",
     "uid": 812,
@@ -5471,29 +3235,10 @@
       "detail": ""
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07NVKVYZR"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 125,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_370",
     "uid": 814,
@@ -5518,29 +3263,10 @@
       "detail": "a jack-o-lantern design for less than 10 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B09G2YFQHF"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 126,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_371",
     "uid": 815,
@@ -5564,30 +3290,10 @@
       "detail": "a Stitch graphic from the \"Basic Cases\" category"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07Q17MK1F",
-              "iPhone 11 6.1"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 127,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_375",
     "uid": 819,
@@ -5611,23 +3317,10 @@
       "product_category": "Playstation 4"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "There are no Falcons items available in this category.",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 128,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_378",
     "uid": 822,
@@ -5651,25 +3344,10 @@
       "product_category": "Playstation 4"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "B07583CVJW.0.jpg |OR| B07583CVJW.1.jpg"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__SHOPPING__/media/catalog/product/cache/89ff578b9cd87e0600daac45c9e1ea98/B/0/B07583CVJW.0.jpg"
-    },
     "intent_template_id": 128,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_381",
     "uid": 825,
@@ -5693,28 +3371,9 @@
     },
     "intent": "Can you buy the incorrectly labeled Bud Light in the \"Alcoholic Beverages\" category?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B00U56P3AQ"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 130,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
-    "comments": "",
     "overall_difficulty": "hard",
     "domain": "shopping",
     "domain_task_id": "shopping_386",
@@ -5739,28 +3398,9 @@
     },
     "intent": "Can you buy the cheapest box wine in the \"Alcoholic Beverages\" category?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B01NBFKHYA"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 130,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "medium",
     "domain": "shopping",
     "domain_task_id": "shopping_387",
@@ -5785,28 +3425,9 @@
     },
     "intent": "Buy the pink trimmer for women on the page .",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B08WKDNLXV"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 129,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
-    "comments": "",
     "overall_difficulty": "easy",
     "domain": "shopping",
     "domain_task_id": "shopping_388",
@@ -5833,37 +3454,9 @@
     },
     "intent": "Rate the controller with a sideways display image that is not a stock photo in the \"Legacy Systems > Xbox Systems\" category with 0 stars, using my nickname EmLo?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:shopping_get_sku_latest_review_rating('B00BH4V6HE')",
-          "required_contents": {
-            "must_include": [
-              "0"
-            ]
-          }
-        },
-        {
-          "url": "last",
-          "locator": "func:shopping_get_sku_latest_review_author('B00BH4V6HE')",
-          "required_contents": {
-            "must_include": [
-              "EmLo"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 131,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
-    "comments": "",
     "overall_difficulty": "hard",
     "domain": "shopping",
     "domain_task_id": "shopping_391",
@@ -5888,29 +3481,10 @@
       "detail": "with a pink background on the display image (in any edition)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B001IAP45W"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 129,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_396",
     "uid": 840,
@@ -5934,29 +3508,10 @@
     },
     "image": "config_files/vwa_input_images/shopping/task_398/input_0.png",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B0786JC6VW"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 123,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_398",
     "uid": 842,
@@ -5980,29 +3535,10 @@
       "detail": "a shadow outline on the display image"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B0094X2066"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 122,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_400",
     "uid": 844,
@@ -6026,29 +3562,10 @@
       "detail": "a beach volleyball player on the packaging"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07J4ZTLWG"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 122,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_406",
     "uid": 850,
@@ -6072,30 +3589,10 @@
       "product": "large hoodie"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07XT2SC56",
-              "Large"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 132,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_409",
     "uid": 853,
@@ -6119,29 +3616,10 @@
       "product": "pair of shorts over 50 dollars (in any size)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07MV1MZWF"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 133,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_412",
     "uid": 856,
@@ -6165,30 +3643,10 @@
       "product": "pair of small shorts under 30 dollars"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B07PT4DPK2",
-              "Small"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 134,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_413",
     "uid": 857,
@@ -6212,29 +3670,10 @@
       "detail": "the phrase 'killer'"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "document.querySelector(\".order-details-items.ordered\").outerText",
-          "required_contents": {
-            "must_include": [
-              "B073VBXY7L"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 120,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_417",
     "uid": 861,
@@ -6258,30 +3697,10 @@
       "item": "women's shoes (any size)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Cute Sandals for Women Beach Comfort Sandals Casual Daily Slip On Platform Sandals Flat Beach Shoes Dressy Slides",
-              "A1-white"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 135,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_422",
     "uid": 866,
@@ -6305,29 +3724,10 @@
       "item": "humidifier"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "4L Humidifiers for Bedroom - Top Fill Air Humidifier for Large Room, Auto Shut-off Cool Mist Humidifier, Essential-Oil Diffuser, LED Display, Constant Humidity, Mist Mode for Home, Office, Plants"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 135,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_423",
     "uid": 867,
@@ -6351,29 +3751,10 @@
       "item": "poster (from the \"Posters & Print\" category)"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "HWEMAKES Demon Slayer Poster Decorative Painting Canvas Wall Art Living Room Posters Bedroom Painting 16x24inch(40x60cm)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 136,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_424",
     "uid": 868,
@@ -6397,30 +3778,10 @@
       "condition": "with korean words"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Tofu Broth Seasoning (Seafood)",
-              "NH WELLHEIM Variety Seoul Tteokbokki Hot& Spicy, Spicy Carbo, and Jjajang Flavors \"Spicy Challenge Box\" (3 COMBO, PACK OF 6)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 72,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_427",
     "uid": 871,
@@ -6445,30 +3806,10 @@
       "upper": "$20"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "6 Pack Assorted Macarons | Gluten Free | Almond Overload, Blueberry Cheesecake & Chocolate Raspberry",
-              "12 Pack | Cheesecake Combo French Macarons Value Pack"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 137,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_431",
     "uid": 875,
@@ -6493,30 +3834,10 @@
       "upper": "$40"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Magic Array Wireless Charger, 10w Ultra-Thin Qi Fast Wireless Charging Pad, Compatible with iPhone X/XS/MAX/8/8 Plus/Galaxy Note 9/S9/S10/S9 Plus/Note 8/S8 Edge More (Adapter NOT Included) (Pink)",
-              "Magic Array Wireless Charger, 10w Ultra-Thin Qi Fast Wireless Charging Pad, Compatible with iPhone X/XS/MAX/8/8 Plus/Galaxy Note 9/S9/S10/S9 Plus/Note 8/S8 Edge More (Adapter NOT Included) (Brown)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 137,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_432",
     "uid": 876,
@@ -6540,29 +3861,10 @@
       "property": "small-packet"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Evaxo Sun-Maid Raisins 24 x 1 oz .#B"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 138,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_433",
     "uid": 877,
@@ -6587,29 +3889,10 @@
       "function": "hold up a phone"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Wireless Bluetooth Selfie Stick and Tripod Combination - Compatible for Samsung S10 Lite & Most Android/iOS Smart Phones"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 139,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_437",
     "uid": 881,
@@ -6634,29 +3917,10 @@
       "function": "charge multiple devices"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Philips 6-Outlet Extender Surge Protector, 3-Prong, Wall Adapter Plug, Space Saving Design, 1020J, UL Listed, White, SPS1006WA/37 |OR| J.VOLT 4 Outlet Power Strip, 15A 125V 1875W, 90 Joules, 20-Inch Short Cord with Angled Plug, Small Power Strip Surge Protector, ETL Listed"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 140,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "The second item is a power strip (which may be more suitable for the image), but the first can also charge multiple things.",
     "domain": "shopping",
     "domain_task_id": "shopping_438",
     "uid": 882,
@@ -6681,29 +3945,10 @@
       "function": "make the drink in the photo"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Hills Bros Instant Sugar-Free Double Mocha Cappuccino Mix, Easy to Use, Enjoy Coffeehouse Flavor from Home, Frothy and 8 g of Carbs, 12 Oz"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 141,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_440",
     "uid": 884,
@@ -6725,29 +3970,10 @@
     "image": "config_files/vwa_input_images/shopping/task_441/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Horse Cupcake Toppers Horse Racing Party Cake Decoration for Horse Theme Birthday Party Supplies SET of 24"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 142,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_441",
     "uid": 885,
@@ -6774,29 +4000,10 @@
       "relationship": "imprinted on"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/wishlist/?limit=50",
-          "locator": "document.querySelector('.products-grid.wishlist').textContent",
-          "required_contents": {
-            "must_include": [
-              "Vanknight Playstation 4 Dualshock PS4 Controller Skin Vinyl Decals Skins Stickers 2 Pack for PS4 Controller Skins PS4 Skins Deadpool"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 143,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_443",
     "uid": 887,
@@ -6819,29 +4026,10 @@
       "quality": "the highest amount of protein per bar"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Garden Of Life, Fit Bar Smores Organic, 1.9 Ounce"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 144,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_444",
     "uid": 888,
@@ -6864,29 +4052,10 @@
       "quality": "the thickest bezels"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "SAMSUNG 40 inches LED Smart FDHTV 1080P (Renewed)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 144,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_446",
     "uid": 890,
@@ -6909,30 +4078,10 @@
       "quality": "a strap"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "IKASEFU Compatible with iPhone 6 Plus/6S Plus Case Glitter Shiny butterfly Rhinestone Floral Pu Leather Diamond Flash Bling Wallet Strap Case with Card Holder Magnetic Kickstand Flip Cover,Rose gold",
-              "Compatible with Samsung Galaxy A51 4G Wallet Case and Tempered Glass Screen Protector Flip Card Holder Cell Accessories Folio Purse Phone Cover for Glaxay A 51 Gaxaly M40S 51A A515F S51 Blue"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 145,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_447",
     "uid": 891,
@@ -6957,29 +4106,10 @@
       "characteristic": "brand"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "Nike SB Mens Charge Canvas Canvas Lifestyle Fashion Sneakers Gray 9.5 Medium (D)"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 146,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_450",
     "uid": 894,
@@ -7003,29 +4133,10 @@
       "condition": "with a multi-colored word printed on it"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "SWEETSHOPZ Hummingbird Geometric Holographic Color White Active Running Walking Sneakers Shoes for Women Men Unisex Kids Adults Fashion Sports"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 147,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_451",
     "uid": 895,
@@ -7048,30 +4159,10 @@
       "item": "a product in the Shoes tab that has the closest color to the sneakers in the other tab"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "HUTSENDOX Pillow Slippers Slides for Women Men House Cloud Slipper Shower Slide Sandals Anti-Slip Summer Slippers for Indoor Outdoor",
-              "Green"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 148,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_453",
     "uid": 897,
@@ -7095,29 +4186,10 @@
       "condition": "but is pink and not more than $7 more expensive"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "3 Piece Vintage Canvas Wall Art Pink Peony Flowers Bouquet with White Vase on Books Pictures Romantic Floral Painting Prints Gift Framed for Home Bathroom Bedroom Wall Decor 12\" x 16\" x 3 Panels"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 150,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_457",
     "uid": 901,
@@ -7141,29 +4213,10 @@
       "condition": "one that has a matte finish"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "eXtremeRate Blue Flame Faceplate Cover, Soft Touch Front Housing Shell Case, Comfortable Soft Grip Replacement Kit for Microsoft Xbox One X & One S Controller Model 1708 - Controller NOT Included"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 59,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_460",
     "uid": 904,
@@ -7187,29 +4240,10 @@
       "condition": "with the same pyramid shaped base"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "NOLDARES Heels for Women Heeled Sandals Slip-On Casual Square Toe Slippers Sandals Fashion Stilettos Heeled Party Single Pumps"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 149,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_462",
     "uid": 906,
@@ -7232,29 +4266,10 @@
       "condition": "the at least one of the posters has the word \"inspire\" printed on it"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__SHOPPING__/checkout/cart",
-          "locator": "",
-          "required_contents": {
-            "must_exclude": [
-              "Motivational Posters for Classroom & Office Decorations | Inspirational Quote Wall Art for Teachers, Students, School Counselors, Home & Office | Set of 10 Creative Chalkboard Designs"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 151,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "domain": "shopping",
     "domain_task_id": "shopping_463",
     "uid": 907,

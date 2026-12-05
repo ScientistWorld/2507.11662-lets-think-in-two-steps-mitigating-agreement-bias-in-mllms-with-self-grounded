@@ -1,9 +1,12 @@
+import os
 from pathlib import Path
 
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
 
-results_dir_base = "offline_experiments/results"
+# The gym's bundle runner (method/bundle_runner.py) points these at a per-run work
+# directory and at a label-free trajectory list built from the input bundle.
+results_dir_base = os.environ.get("SGV_RESULTS_DIR", "offline_experiments/results")
 out_dir_template = f"{results_dir_base}/{{env}}/{{agent_id}}/{{model_name}}/{{full_config_name}}/{{domain}}"
 
 all_env_configs = {
@@ -12,11 +15,11 @@ all_env_configs = {
         "trajectories_data": [
             {
                 "agent_id": "gemini-2.5-30s",
-                "source_file_list": "offline_experiments/gold_scores/vwa/gemini-2.5-30s.csv",
+                "source_file_list": "",
             },
             {
                 "agent_id": "gemini-2.5-60s",
-                "source_file_list": "offline_experiments/gold_scores/vwa/gemini-2.5-60s.csv",
+                "source_file_list": "",
             },
         ],
     },
@@ -34,16 +37,16 @@ all_env_configs = {
             "vs_code",
         ],
         "trajectories_data": [
-            {"agent_id": "uitars_50s_apr25", "source_file_list": "offline_experiments/gold_scores/osw/uitars_50s_apr25.csv"},
+            {"agent_id": "uitars_50s_apr25", "source_file_list": ""},
         ],
     },
     "agrb_vwa": {
         "domains": ["classifieds", "shopping", "reddit"],
+        # Label-free list of the trajectories in the current input bundle
+        # (columns: task_id, domain, traj_source_path). The gold-label CSVs that the
+        # upstream code read from offline_experiments/gold_scores/ are not shipped.
         "trajectories_data": [
-            {"agent_id": "agrb_claude-3.7", "source_file_list": "offline_experiments/gold_scores/agrb_vwa/agrb_claude-3.7.csv"},
-            {"agent_id": "agrb_gpt4o", "source_file_list": "offline_experiments/gold_scores/agrb_vwa/agrb_gpt4o.csv"},
-            {"agent_id": "agrb_qwen2.5-vl", "source_file_list": "offline_experiments/gold_scores/agrb_vwa/agrb_qwen2.5-vl.csv"},
-            {"agent_id": "agrb_qwen2.5-vl-subset", "source_file_list": str(WORKSPACE_ROOT / "data" / "agrb_vwa_subset" / "agrb_qwen2.5-vl_subset.csv")},
+            {"agent_id": "bundle", "source_file_list": os.environ.get("SGV_BUNDLE_CSV", "")},
         ],
     },
     "agrb_wa": {

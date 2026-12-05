@@ -1,10 +1,10 @@
 #!/bin/bash
-# Download all data and models needed for the official SGV offline subset run.
+# Download everything the gym needs (run on a node with internet; compute nodes are offline).
 #
-# Estimated total download size: ~10-11 GB.
-# Estimated disk usage after download: ~11-12 GB.
-#   - Qwen/Qwen2.5-VL-3B-Instruct: ~8-9 GB in data/downloads/models/
-#   - AGRB/VWA 46-task subset JSONs + screenshots: ~1 GB in data/downloads/agrb/
+#   - Qwen/Qwen2.5-VL-3B-Instruct (pinned revision): ~7.5 GB in data/downloads/models/
+#   - AgentRewardBench / VisualWebArena trajectory pool (161 agent-terminated trajectories,
+#     pinned dataset revision), sanitized to the gym's label-free format:
+#     ~0.4 GB in data/downloads/agrb_vwa_pool/ (see data/prepare_agrb_vwa.py)
 #   - PyTorch CUDA 12.1 wheels: ~0.75 GB in data/downloads/wheels/
 
 set -euo pipefail
@@ -14,18 +14,17 @@ DOWNLOADS_DIR="${WORKSPACE_ROOT}/data/downloads"
 
 MODEL_DIR="${DOWNLOADS_DIR}/models/Qwen2.5-VL-3B-Instruct"
 MODEL_ID="Qwen/Qwen2.5-VL-3B-Instruct"
-MODEL_BASE_URL="https://huggingface.co/${MODEL_ID}/resolve/main"
-AGRB_DIR="${DOWNLOADS_DIR}/agrb"
-MANIFEST_PATH="${WORKSPACE_ROOT}/data/agrb_vwa_subset/manifest.json"
+MODEL_REVISION="66285546d2b821cf421d4f5eb2576359d3770cd3"
+MODEL_BASE_URL="https://huggingface.co/${MODEL_ID}/resolve/${MODEL_REVISION}"
 WHEEL_DIR="${DOWNLOADS_DIR}/wheels"
 TORCH_WHEEL_URL="https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
 TORCH_WHEEL_PATH="${WHEEL_DIR}/torch-2.5.1+cu121-cp310-cp310-linux_x86_64.whl"
 TORCHVISION_WHEEL_URL="https://download.pytorch.org/whl/cu121/torchvision-0.20.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
 TORCHVISION_WHEEL_PATH="${WHEEL_DIR}/torchvision-0.20.1+cu121-cp310-cp310-linux_x86_64.whl"
 
-mkdir -p "${DOWNLOADS_DIR}/models" "$AGRB_DIR" "$WHEEL_DIR"
+mkdir -p "${DOWNLOADS_DIR}/models" "$WHEEL_DIR"
 
-echo "=== SGV official-subset download ==="
+echo "=== SGV gym download ==="
 
 echo "Ensuring $MODEL_ID is present at $MODEL_DIR"
 mkdir -p "$MODEL_DIR"
@@ -52,8 +51,8 @@ tokenizer_config.json
 vocab.json
 EOF
 
-echo "Preparing AGRB/VWA subset manifests and downloading trajectory assets..."
-python3 "${WORKSPACE_ROOT}/data/prepare_agrb_subset.py" --download
+echo "Downloading and sanitizing the AgentRewardBench/VisualWebArena trajectory pool..."
+python3 "${WORKSPACE_ROOT}/data/prepare_agrb_vwa.py"
 
 echo "Ensuring local PyTorch CUDA 12.1 wheels are present in $WHEEL_DIR"
 if [ -f "${TORCH_WHEEL_PATH}" ]; then
@@ -74,19 +73,7 @@ else
         -o "${TORCHVISION_WHEEL_PATH}"
 fi
 
-if [ ! -d "$AGRB_DIR/trajectories" ]; then
-    echo "Expected AGRB trajectory assets under $AGRB_DIR/trajectories, but none were found."
-    exit 1
-fi
-
-if [ ! -f "$MANIFEST_PATH" ]; then
-    echo "Expected subset manifest at $MANIFEST_PATH, but it was not created."
-    exit 1
-fi
+python3 "${WORKSPACE_ROOT}/data/prepare_agrb_vwa.py" --check
 
 echo "Download complete."
-echo "Model cache:"
 ls -la "$MODEL_DIR" | sed -n '1,10p'
-echo
-echo "Subset manifest:"
-cat "$MANIFEST_PATH"

@@ -749,3 +749,71 @@ class VWATrajectoryView:
             img_path = state["screenshot_path"]
             all_parsed_actions.append({"parsed_action": parsed_action, "img_path": img_path})
         return all_parsed_actions
+
+
+BUNDLE_FORMAT = "sgv-gym-trajectory-v1"
+
+
+def is_bundle_trajectory(trajectory_path: str) -> bool:
+    """True if the file is a trajectory in the gym's label-free bundle format."""
+    try:
+        with open(trajectory_path, "r", encoding="utf-8") as f:
+            head = f.read(4096)
+        return BUNDLE_FORMAT in head or json.load(open(trajectory_path, encoding="utf-8")).get("format") == BUNDLE_FORMAT
+    except Exception:
+        return False
+
+
+class BundleTrajectoryView(VWATrajectoryView):
+    """View over a trajectory in the gym's bundle format (see data/prepare_agrb_vwa.py).
+
+    The bundle already carries the VisualWebArena intent, the domain and the task's
+    input images, and all image paths are relative to the item's directory, so no
+    AGRB metadata lookup is needed. Everything downstream (state/action parsing,
+    set-of-marks annotation, VWA-format conversion) is inherited unchanged.
+    """
+
+    def __init__(self, trajectory_path: str, ann_types: list[str] = [], trajectories_dir: str = "", update_intent: bool = True):
+        self._states = []
+        self._actions = []
+        self._screenshots = []
+        self.trajectory_path = trajectory_path
+        with open(trajectory_path, "r", encoding="utf-8") as f:
+            self.trajectory = json.load(f)
+        self.item_dir = Path(trajectory_path).resolve().parent
+        self.benchmark = "visualwebarena"
+        self.agent = ""
+        self.model = ""
+        self.experiment = ""
+        self.valid = True
+        self.seed = None
+        self.trajectories_dir = str(self.item_dir)
+        self.task_id = self.item_dir.name
+        self.vwa_domain = self.trajectory.get("domain", "")
+        self.vwa_task_id = self.task_id
+        objective = self.trajectory.get("objective", {})
+        self.goal = objective.get("text", "")
+        self.objective = {"text": self.goal, "images": []}
+        if objective.get("images"):
+            self.objective["images"] = self.get_images([self.item_dir / p for p in objective["images"]])
+        self.agent_prompt = None
+        self.summary_info = {}
+        self.cum_reward = None
+        self.n_steps = len(self.trajectory.get("steps", []))
+        self.annotate_images = len(ann_types) > 0
+        self.ann_types = ann_types
+        self._build_trajectory_view()
+
+    def get_images(self, img_paths, trajectory_dir: str = "") -> List[Image.Image]:
+        if not isinstance(img_paths, list):
+            img_paths = [img_paths]
+        images = []
+        for img_path in img_paths:
+            path = Path(img_path)
+            if not path.is_absolute():
+                path = self.item_dir / path
+            img = any_to_pil(path)
+            if img is None:
+                raise ValueError(f"Not able to load image {path}")
+            images.append(img)
+        return images

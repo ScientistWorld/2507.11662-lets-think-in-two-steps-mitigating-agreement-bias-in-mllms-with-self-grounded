@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "balanced_accuracy": 0.0,
+    "accuracy": 0.0,
+    "tpr": 0.0,
+    "tnr": 0.0,
+    "abs_bias": 100.0,
+    "dskew": 100.0
+  },
+  "diagnostics": {
+    "n_items": 108,
+    "n_invalid_or_missing": 108,
+    "returncode": 1,
+    "approve_rate": null,
+    "failed": "run.sh exited with 1; 108/108 items without a valid verdict",
+    "runtime_s": 0.0
+  }
+}

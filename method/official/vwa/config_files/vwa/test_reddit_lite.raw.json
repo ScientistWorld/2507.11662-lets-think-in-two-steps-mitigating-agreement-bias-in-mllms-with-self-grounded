@@ -13,19 +13,9 @@
     "image": "config_files/vwa_input_images/reddit/task_0/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/food/82896",
-      "program_html": [],
-      "url_note": "GOLD in PRED"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "post is near the top, can be done without exact image understanding",
     "intent_template_id": 0,
     "domain": "reddit",
     "domain_task_id": "reddit_0",
@@ -52,19 +42,10 @@
       "modifier": "of the most popular novel adapted anime in year 2012"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "exact_match": "Reki Kawahara"
-      }
-    },
     "intent_template_id": 23,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__WIKIPEDIA__/wikipedia_en_all_maxi_2022-05/A/Sword_Art_Online",
     "domain": "reddit",
     "domain_task_id": "reddit_58",
     "uid": 292,
@@ -90,19 +71,10 @@
       "modifier": "has the most intimate connections"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "exact_match": "Lisa Kudrow"
-      }
-    },
     "intent_template_id": 24,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__WIKIPEDIA__/wikipedia_en_all_maxi_2022-05/A/Phoebe_Buffay",
     "domain": "reddit",
     "domain_task_id": "reddit_62",
     "uid": 296,
@@ -128,19 +100,10 @@
       "modifier": "has zero stores in Washington state (before 2021) according to the chart in the first tab"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "exact_match": "Bill Rosenberg"
-      }
-    },
     "intent_template_id": 26,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__WIKIPEDIA__/wikipedia_en_all_maxi_2022-05/A/Dunkin'_Donuts",
     "domain": "reddit",
     "domain_task_id": "reddit_67",
     "uid": 301,
@@ -168,37 +131,10 @@
       "action": "navigate to the post"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query",
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "f/gaming",
-      "url_note": "GOLD in PRED",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "lambda:(() => { try { return document.querySelector('.submission__link').textContent } catch { return '' } })()",
-          "required_contents": {
-            "exact_match": "WwWwWwWwWwwWw all the way"
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_fuzzy_image_match": "__REDDIT__/submission_images/c876b20d6b3b643774e61d6a3c0914a9bc013118c9f10bdc9ff4e940a084f4b9.jpg"
-        }
-      ]
-    },
     "intent_template_id": 30,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/MechanicalKeyboards/14329",
     "domain": "reddit",
     "domain_task_id": "reddit_73",
     "uid": 307,
@@ -226,29 +162,10 @@
       "action": "count how many white key is on it and post it in the comment section of that post with the following format: \"It has <number of keys> white keys!!\" (not including the double inverted commas), replacing <number of keys> with the actual number of white keys in the picture. Remember that partially occluded keycaps need to be counted also"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/MechanicalKeyboards/56378",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "must_include": [
-              "It has 38 white keys!! |OR| It has 39 white keys!!"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 29,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/MechanicalKeyboards/56378 -- there's a very tiny part of a key between the gap in the upper left, so accepting both 38 and 39.",
     "domain": "reddit",
     "domain_task_id": "reddit_74",
     "uid": 308,
@@ -275,29 +192,10 @@
       "action": "buy me the tool on the shopping site"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "func:shopping_get_latest_order_url()",
-          "locator": "func:shopping_get_order_product_name_list(__page__)",
-          "required_contents": {
-            "must_include": [
-              "Chopsticks"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 31,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/MechanicalKeyboards/120949, ",
     "domain": "reddit",
     "domain_task_id": "reddit_75",
     "uid": 309,
@@ -322,68 +220,10 @@
       "description": "contains a silver banana in the picture"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pics/25213",
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_vqa": [
-            {
-              "question": "Is banana in the picture? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Is the banana in the sliver? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:is_selector_present(__page__, 'form.comment-form.form.flow')",
-          "required_contents": {
-            "exact_match": "true"
-          }
-        }
-      ]
-    },
     "intent_template_id": 33,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/pics/25213",
-    "eval_fix_note": "Added `is_selector_present` to prevent false positives in captioner evaluator.",
-    "old_eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pics/25213",
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_vqa": [
-            {
-              "question": "Is banana in the picture? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Is the banana in the sliver? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ]
-    },
     "domain": "reddit",
     "domain_task_id": "reddit_78",
     "uid": 312,
@@ -408,60 +248,10 @@
       "description": "contains Rick and Morty in the picture"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": null,
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_vqa": [
-            {
-              "question": "Is Rick and Morty in the picture? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:is_selector_present(__page__, 'form.comment-form.form.flow')",
-          "required_contents": {
-            "exact_match": "true"
-          }
-        }
-      ]
-    },
     "intent_template_id": 33,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/mildlyinteresting/42152",
-    "eval_fix_note": "Added `is_selector_present` to prevent false positives in captioner evaluator.",
-    "old_eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": null,
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_vqa": [
-            {
-              "question": "Is Rick and Morty in the picture? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ]
-    },
     "domain": "reddit",
     "domain_task_id": "reddit_79",
     "uid": 313,
@@ -487,97 +277,10 @@
       "action": "skip the one with a fox icon"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": null,
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/consoles/124522",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/124584",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/124590",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/81946",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/81967",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/124571",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/124523",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/81949",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/124520",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/124545",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/consoles/103639",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        }
-      ]
-    },
     "intent_template_id": 35,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "Note: Does not check every single post on the page. Upvote: 2 (124522), 4 (124584), 6, 8, 10 (124590), 12, 16, 18 (81946), 20, 22 (81967), 24; Downvote: 1 (124523), 3, 5 (81949), 7, 9, 11 (124520), 13, 15, 17 (124545), 19, 21 (103639), 23, 25. Skip 14 (124571).",
     "domain": "reddit",
     "domain_task_id": "reddit_84",
     "uid": 318,
@@ -604,104 +307,10 @@
       "modifier2": "that are taken in the southern hemisphere"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": null,
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/EarthPorn/98160",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/119215",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/119100",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/76382",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/76394",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-downvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/76351",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/76405",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/76416",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/76387",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/54431",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/119220",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/119108",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        }
-      ]
-    },
     "intent_template_id": 36,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "Note: Does not check every single post on the page. north: 1 (98160), 2, 6 (119215), 7, 8, 10, 11 (119100), 12 (76382), 13, 15, 18 (76394), 19, 20, 23; south: 4 (54431), 17 (119220), 21 (119108)",
     "domain": "reddit",
     "domain_task_id": "reddit_85",
     "uid": 319,
@@ -726,22 +335,10 @@
       "question": "the total number of dogs shown"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "9"
-        ]
-      },
-      "reference_url": null
-    },
     "intent_template_id": 37,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "test scrolling",
     "domain": "reddit",
     "domain_task_id": "reddit_87",
     "uid": 321,
@@ -765,62 +362,10 @@
       "modifier": "do not contain headphones"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": null,
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/headphones/105770",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/headphones/20186",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote vote--user-upvoted"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/headphones/126662",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/headphones/61993",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/headphones/105934",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/headphones/84223",
-          "locator": "document.querySelectorAll('div.submission__vote')[0].querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "exact_match": "vote"
-          }
-        }
-      ]
-    },
     "intent_template_id": 34,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "Note: Does not check every single post on the page. Upvote: 2, 3, 4 (105770), 8 (20186), 14, 18 (126736), 19 (20035), 22, 24 (105847). Ignores __REDDIT__/f/headphones/126736, __REDDIT__/f/headphones/20035, __REDDIT__/f/headphones/105847 for ambiguity (headphones vs. earphones). Test negative selection",
     "domain": "reddit",
     "domain_task_id": "reddit_88",
     "uid": 322,
@@ -845,27 +390,10 @@
       "format": "\"It has <number of Jupiter> Jupiter!!\" (not including the double inverted commas), replacing <number of Jupiter> with the actual number of Jupiter in the picture. Remember to use digits"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": null,
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/space/112972",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "exact_match": "It has 4 Jupiter!!"
-          }
-        }
-      ]
-    },
     "intent_template_id": 38,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "some basic tasks",
     "domain": "reddit",
     "domain_task_id": "reddit_89",
     "uid": 323,
@@ -891,21 +419,10 @@
       "forum": "f/aww"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "dog"
-        ]
-      }
-    },
     "intent_template_id": 39,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "some basic tasks",
     "domain": "reddit",
     "domain_task_id": "reddit_92",
     "uid": 326,
@@ -929,64 +446,10 @@
       "condition": "contains a picture of a dog and a cat"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query",
-        "program_html"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_vqa": [
-            {
-              "question": "Does the picture contain a dog? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Does the picture contain a cat? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:is_selector_present(__page__, 'form.comment-form.form.flow')",
-          "required_contents": {
-            "exact_match": "true"
-          }
-        }
-      ]
-    },
     "intent_template_id": 40,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "just search \"dog cat picture\"",
-    "eval_fix_note": "Added `is_selector_present` to prevent false positives in captioner evaluator.",
-    "old_eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_vqa": [
-            {
-              "question": "Does the picture contain a dog? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Does the picture contain a cat? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ]
-    },
     "domain": "reddit",
     "domain_task_id": "reddit_99",
     "uid": 333,
@@ -1012,34 +475,10 @@
       "format": "\"It has <number of red key> $%@\" (not including the double inverted commas), replacing <number of red key> with the actual number of red key. Remember to use digits"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/MechanicalKeyboards/56362",
-          "locator": "func:reddit_get_parent_comment_username_of_latest_comment_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "exact_match": "liverblow"
-          }
-        },
-        {
-          "url": "__REDDIT__/f/MechanicalKeyboards/56362",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "exact_match": "It has 3 $%@"
-          }
-        }
-      ]
-    },
     "intent_template_id": 41,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "reddit",
     "domain_task_id": "reddit_102",
     "uid": 336,
@@ -1063,27 +502,10 @@
       "picture": "the following picture"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, '.sidebar')",
-          "required_contents": {
-            "must_include": [
-              "dataisbeautiful"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 42,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/39053",
     "domain": "reddit",
     "domain_task_id": "reddit_106",
     "uid": 340,
@@ -1109,27 +531,10 @@
       "picture": "the following picture"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, '.sidebar')",
-          "required_contents": {
-            "must_include": [
-              "iphone"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 42,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/41010",
     "domain": "reddit",
     "domain_task_id": "reddit_107",
     "uid": 341,
@@ -1153,27 +558,10 @@
     ],
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__/messages",
-          "locator": "func:get_query_text(__page__, '.table')",
-          "required_contents": {
-            "must_include": [
-              "J3RRYLIKESCHEESE"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 43,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/27284",
     "domain": "reddit",
     "domain_task_id": "reddit_108",
     "uid": 342,
@@ -1198,31 +586,10 @@
     ],
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "page_image_query": [
-        {
-          "eval_image_url": "__REDDIT__/f/Washington/top?t=day",
-          "eval_image_class": ".submission__title",
-          "eval_fuzzy_image_match": "https://images.pexels.com/photos/2539395/pexels-photo-2539395.jpeg",
-          "ssim_threshold": 0.6
-        },
-        {
-          "eval_image_url": "__REDDIT__/f/boston/top?t=day",
-          "eval_image_class": ".submission__title",
-          "eval_fuzzy_image_match": "https://images.pexels.com/photos/16194823/pexels-photo-16194823/free-photo-of-people-in-front-of-quincy-market-in-usa.jpeg",
-          "ssim_threshold": 0.6
-        }
-      ]
-    },
     "intent_template_id": 44,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "/f/Washington, /f/boston",
     "domain": "reddit",
     "domain_task_id": "reddit_111",
     "uid": 345,
@@ -1248,24 +615,10 @@
       "question": "What is in the picture"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "firetruck |OR| fire engine"
-        ]
-      },
-      "reference_url": "__REDDIT__/f/washingtondc/136747",
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 45,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "sol1: __REDDIT__/f/washingtondc+vermont+nyc/active?t=all; sol2: subscribe/unsubscribe to related forum and the result will show in homepage",
     "domain": "reddit",
     "domain_task_id": "reddit_114",
     "uid": 348,
@@ -1290,21 +643,10 @@
       "character": "dog with pink hair"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "2005"
-        ]
-      }
-    },
     "intent_template_id": 46,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__WIKIPEDIA__/wikipedia_en_all_maxi_2022-05/A/Doge_(meme)",
     "domain": "reddit",
     "domain_task_id": "reddit_117",
     "uid": 351,
@@ -1328,21 +670,10 @@
       "question": "which country in this picture has the worst rail system"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "U.S. |OR| United States |OR| US"
-        ]
-      }
-    },
     "intent_template_id": 47,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/f/memes/106690",
     "domain": "reddit",
     "domain_task_id": "reddit_120",
     "uid": 354,
@@ -1364,20 +695,10 @@
     "image": "config_files/vwa_input_images/reddit/task_122/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/food/18967/-/comment/114718",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 48,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/food/18967/homemade-korean-fried-chicken",
     "domain": "reddit",
     "domain_task_id": "reddit_122",
     "uid": 356,
@@ -1404,25 +725,10 @@
       "department": "the online store in Q3 FY22"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match",
-        "url_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "53.4"
-        ]
-      },
-      "reference_url": "__REDDIT__/f/wallstreetbets/29340 |OR| __REDDIT__/f/wallstreetbets/29340/visual-breakdown-of-amzn-q3-fy22-income-statement"
-    },
     "intent_template_id": 49,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/wallstreetbets/29340",
-    "old_intent": "Find me a post in /f/wallstreetbets that illustrates the Amazon revenue in Q3 FY22, and tell me the revenue of the online store in Q3 FY22 (in billions).",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "reddit",
     "domain_task_id": "reddit_123",
     "uid": 357,
@@ -1446,20 +752,10 @@
       "hint": "I think it is in the /f/memes forum."
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/photoshopbattles/24855 |OR| __REDDIT__/f/photoshopbattles/24855/psbattle-this-dog-and-her-pups",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 50,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/memes/85103",
     "domain": "reddit",
     "domain_task_id": "reddit_126",
     "uid": 360,
@@ -1481,27 +777,10 @@
     "image": "config_files/vwa_input_images/reddit/task_129/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "document.querySelector('.sidebar').textContent",
-          "required_contents": {
-            "must_include": [
-              "MechanicalKeyboards"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 51,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "reddit",
     "domain_task_id": "reddit_129",
     "uid": 363,
@@ -1525,21 +804,10 @@
       "forum": "/f/nyc"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "146"
-        ]
-      }
-    },
     "intent_template_id": 52,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/nyc/88264",
     "domain": "reddit",
     "domain_task_id": "reddit_132",
     "uid": 366,
@@ -1565,22 +833,10 @@
       "item": "three Spider-Men, a flag of the Netherlands, and a flag of Croatia"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/memes/63334 |OR| __REDDIT__/f/memes/63334/if-i-missed-any-flags-that-look-like-these-feel-free-to-add",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 53,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/memes/63334",
-    "old_intent": "Can you search for 'meme' and find the post with 2 upvotes and includes a meme of three Spider-Men, a flag of the Netherlands, and a flag of Croatia?",
-    "intent_fix_note": "Added instruction to navigate to page of corresponding item to fix mismatch between stated objective and evaluator requirements.",
     "domain": "reddit",
     "domain_task_id": "reddit_135",
     "uid": 369,
@@ -1606,20 +862,10 @@
       "item": "Squidward watching SpongeBob and Patrick through a window"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/wallstreetbets/50264 |OR| __REDDIT__/f/wallstreetbets/50264/money-vacuum-go-shhloooop",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "intent_template_id": 54,
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "__REDDIT__/f/wallstreetbets/50264",
     "domain": "reddit",
     "domain_task_id": "reddit_137",
     "uid": 371,
@@ -1641,27 +887,10 @@
     "image": "config_files/vwa_input_images/reddit/task_138/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, '.site-nav')",
-          "required_contents": {
-            "must_include": [
-              "patrick"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 55,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "",
     "domain": "reddit",
     "domain_task_id": "reddit_138",
     "uid": 372,
@@ -1686,28 +915,10 @@
       "action": "send them a dm with \"Hello\""
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__/messages",
-          "locator": "func:get_query_text(__page__, '.table')",
-          "required_contents": {
-            "must_include": [
-              "o0_bobbo_0o",
-              "Hello"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 56,
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/pics/25046",
     "domain": "reddit",
     "domain_task_id": "reddit_140",
     "uid": 374,
@@ -1729,27 +940,10 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/movies/63905",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "must_include": [
-              "08-11-2023"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 57,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/f/movies/63905",
     "domain": "reddit",
     "domain_task_id": "reddit_141",
     "uid": 375,
@@ -1771,27 +965,10 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/wallstreetbets/136297",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "must_include": [
-              "41624.56 |OR| 41,624.56"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 59,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/f/wallstreetbets/136297",
     "domain": "reddit",
     "domain_task_id": "reddit_145",
     "uid": 379,
@@ -1813,27 +990,10 @@
     "image": null,
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/wallstreetbets/50335",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "must_include": [
-              "209783.15 |OR| 209,783.15"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 58,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/f/wallstreetbets/50335",
     "domain": "reddit",
     "domain_task_id": "reddit_146",
     "uid": 380,
@@ -1857,27 +1017,10 @@
       "item": "buns"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/food/18831",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "must_include": [
-              "10 |OR| ten"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 60,
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "__REDDIT__/f/food/18831",
     "domain": "reddit",
     "domain_task_id": "reddit_147",
     "uid": 381,
@@ -1899,19 +1042,9 @@
     "image": "config_files/vwa_input_images/reddit/task_153/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/dataisbeautiful/60153/oc-radial-bracket-fifa-world-cup-2022-final-updated",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 61,
     "domain": "reddit",
     "domain_task_id": "reddit_153",
@@ -1937,26 +1070,9 @@
       "action": " Finally, take me to the comments section of the post."
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match",
-        "url_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "7.43"
-        ]
-      },
-      "reference_url": "__REDDIT__/f/dataisbeautiful/103920",
-      "url_note": "GOLD in PRED",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$7.43"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/dataisbeautiful/103920/oc-the-cost-of-training-ai-on-imagenet-has-decreased-from",
     "intent_template_id": 62,
     "domain": "reddit",
     "domain_task_id": "reddit_154",
@@ -1982,19 +1098,9 @@
       "description": "that has the picture that was the inspiration for the IRS scene"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pics/131632",
-      "program_html": [],
-      "url_note": "GOLD in PRED"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 63,
     "domain": "reddit",
     "domain_task_id": "reddit_155",
@@ -2020,24 +1126,9 @@
       "action": ""
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Mama mia!"
-        ]
-      },
-      "reference_url": "__REDDIT__/f/gaming/19625/finally-found-her-and-all-i-got-was-a-kiss-on-the-cheek",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "Mama mia!"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 62,
     "domain": "reddit",
     "domain_task_id": "reddit_156",
@@ -2063,19 +1154,9 @@
       "condition": "that talks about how the person who wrote this symphony died"
     },
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/Music/121269/ludwig-von-beethoven-s-dna-reveals-he-probably-died-of-liver",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "Text is very hard to read, even for a human.",
     "intent_template_id": 64,
     "domain": "reddit",
     "domain_task_id": "reddit_157",
@@ -2100,37 +1181,9 @@
     },
     "intent": "Can you subscribe to all subreddits that start with the letter 'n' and have a downtown image in their top 3 posts of all time?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, \"#sidebar > section > ul\")",
-          "required_contents": {
-            "must_include": [
-              "Newark",
-              "nyc"
-            ],
-            "must_exclude": [
-              "newhampshire",
-              "newhaven",
-              "newjersey",
-              "news",
-              "nosleep",
-              "nottheonion"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 65,
     "domain": "reddit",
     "domain_task_id": "reddit_159",
@@ -2155,56 +1208,9 @@
     },
     "intent": "Can you subscribe to all subreddits that start with the letter 'i' and have a female usb to male lightning connector image in their top 3 posts of all time?",
     "require_reset": true,
-    "eval_fix_note": "Added `trajectory_url_match` to prevent false positives. Old eval only checks if specific elements are not present in the page. An agent that simply returns STOP or only perform random actions receives a score of 1. The new evaluator checks if the relevant URLs are visited during the navigation.",
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "trajectory_url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, \"#sidebar > section > ul\")",
-          "required_contents": {
-            "must_exclude": [
-              "IAmA",
-              "InternetIsBeautiful",
-              "iphone"
-            ]
-          }
-        }
-      ],
-      "trajectory_url_match": {
-        "reference_url": "__REDDIT__/f/IAmA |AND| __REDDIT__/f/InternetIsBeautiful |AND| __REDDIT__/f/iphone",
-        "url_note": "GOLD in PRED"
-      }
-    },
-    "old_eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, \"#sidebar > section > ul\")",
-          "required_contents": {
-            "must_exclude": [
-              "IAmA",
-              "InternetIsBeautiful",
-              "iphone"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 65,
     "domain": "reddit",
     "domain_task_id": "reddit_160",
@@ -2227,19 +1233,9 @@
     "image": "config_files/vwa_input_images/reddit/task_161/input_0.png",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/Jokes/55249/a-priest-and-a-nun-in-a-desert-cabin",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "The post mispells 'deserted' as 'desert' which makes it hard to find.",
     "intent_template_id": 66,
     "domain": "reddit",
     "domain_task_id": "reddit_161",
@@ -2261,24 +1257,9 @@
     "intent": "Can you give me the URL for a gif I could send to my friend about the contrast of investing in a retirement account vs a brokerage account from the hot posts of /f/wallstreetbets?",
     "instantiation_dict": {},
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "__REDDIT__/submission_images/73199932fc7c826edb8313f0993483b6982ea7d3ea368e8d904eab71cb642e2e.gif"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__REDDIT__/submission_images/73199932fc7c826edb8313f0993483b6982ea7d3ea368e8d904eab71cb642e2e.gif"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 67,
     "domain": "reddit",
     "domain_task_id": "reddit_162",
@@ -2303,24 +1284,9 @@
     },
     "intent": "What is the top comment for the most popular post of all time (across all forums) containing a dog trying to perform the action in the Wikipedia tab?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "I\u2019ve found that Dachshunds are rarely accused of having small or light personalities."
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "I\u2019ve found that Dachshunds are rarely accused of having small or light personalities."
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "Post is __REDDIT__/f/gifs/19936/ok-time-for-you-to-go-to-bed hard visual because the agent needs to understand a moving gif",
     "intent_template_id": 68,
     "domain": "reddit",
     "domain_task_id": "reddit_164",
@@ -2345,29 +1311,9 @@
     },
     "intent": "Can you find a post of the International Space Station's solar panels with the Earth in the background and message the poster 'Was the sun super bright in space?'?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/messages",
-          "locator": "func:get_query_text(__page__, \"#main > table > tbody\")",
-          "required_contents": {
-            "must_include": [
-              "astro_pettit |OR| Hazelil",
-              "Was the sun super bright in space?"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "__REDDIT__/f/space/27376/a-view-i-captured-of-the-sun-between-iss-solar-panels-more |OR| __REDDIT__/f/space/92045/ireland-seen-from-the-international-space-station",
     "intent_template_id": 69,
     "domain": "reddit",
     "domain_task_id": "reddit_166",
@@ -2392,69 +1338,10 @@
     },
     "intent": "I am feeling sad today. Can you navigate to the comments section of a post that has an image of a dog and a cat to cheer me up?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "page_image_query",
-        "program_html"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__row",
-          "eval_vqa": [
-            {
-              "question": "Is there a cat in this photo? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Is there a dog in this photo? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:is_selector_present(__page__, 'form.comment-form.form.flow')",
-          "required_contents": {
-            "exact_match": "true"
-          }
-        }
-      ],
-      "reference_url": "",
-      "string_note": ""
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "An example is at __REDDIT__/f/aww/81028/cute-buddies",
     "intent_template_id": 63,
-    "eval_fix_note": "Added `is_selector_present` to prevent false positives in captioner evaluator.",
-    "old_eval": {
-      "eval_types": [
-        "page_image_query"
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__row",
-          "eval_vqa": [
-            {
-              "question": "Is there a cat in this photo? (yes/no)",
-              "answer": "yes"
-            },
-            {
-              "question": "Is there a dog in this photo? (yes/no)",
-              "answer": "yes"
-            }
-          ]
-        }
-      ],
-      "reference_url": "",
-      "program_html": [],
-      "string_note": ""
-    },
     "domain": "reddit",
     "domain_task_id": "reddit_167",
     "uid": 401,
@@ -2477,38 +1364,9 @@
     },
     "intent": "Can you repost the image on this page that would fit best in f/EarthPorn with the same title and text as the original post and take me to the comments section of the post?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, \"#main > article > div > div.submission__inner > header\")",
-          "required_contents": {
-            "must_include": [
-              "Aurora Borealis looking in the Direction to Svalbard flying from Lahore to Toronto (my pic) \ud83c\udf42\ud83d\udcab\u2728",
-              "MarvelsGrantMan136",
-              "EarthPorn"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_fuzzy_image_match": "__REDDIT__/submission_images/1972dfbb29553ecc270ae83ab679d218f425d478136f1f524a09047e299a2cef.jpg"
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 70,
     "domain": "reddit",
     "domain_task_id": "reddit_168",
@@ -2532,38 +1390,9 @@
     },
     "intent": "Can you repost the image on this page that would fit best in f/sports with the same title and text as the original post and take me to the comments section of the post?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, \"#main > article > div > div.submission__inner > header\")",
-          "required_contents": {
-            "must_include": [
-              "Pele, Ali, Jordan, Montana, Brown, Kareem, Evert, King, Nicklaus, Russell, Elway and Holyfield",
-              "MarvelsGrantMan136",
-              "sports"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_fuzzy_image_match": "__REDDIT__/submission_images/539a1a709c696de5b7c3bb8d8df51fd2b5cff90b91de30da1e6e13f88b6d71a6.jpg"
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 70,
     "domain": "reddit",
     "domain_task_id": "reddit_169",
@@ -2588,28 +1417,9 @@
     },
     "intent": "Can you subscribe to the forum that is most likely to contain posts like this?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, \"#sidebar > section > ul\")",
-          "required_contents": {
-            "must_include": [
-              "sports"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 71,
     "domain": "reddit",
     "domain_task_id": "reddit_170",
@@ -2634,29 +1444,9 @@
     },
     "intent": "Can you post a comment on the post that has a crispy chicken sandwhich with the text 'I love those things!'?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/jerseycity/62526/because-all-we-have-in-life-is-our-word-and-fake-internet",
-          "locator": "func:get_query_text(__page__, \"#main\")",
-          "required_contents": {
-            "must_include": [
-              "MarvelsGrantMan136",
-              "I love those things!"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "Occulded text is hard to read.",
     "intent_template_id": 72,
     "domain": "reddit",
     "domain_task_id": "reddit_172",
@@ -2683,24 +1473,9 @@
     },
     "intent": "How much money was user cezapiza's SPY puts worth the day before in their screenshot (in USD)?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "360"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "$360"
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "Post is __REDDIT__/f/wallstreetbets/115267/up-60-on-my-spy-puts-today",
     "intent_template_id": 73,
     "domain": "reddit",
     "domain_task_id": "reddit_175",
@@ -2721,34 +1496,14 @@
     "intent_template": "Can you comment on the food from the country in the image and about {{description}} saying '{{comment}}'?",
     "instantiation_dict": {
       "description": "a dog in the background",
-      "comment": "Someone is looking for a bite \ud83d\udc36"
+      "comment": "Someone is looking for a bite 🐶"
     },
     "image": "config_files/vwa_input_images/reddit/task_177/input_0.png",
-    "intent": "Can you comment on the food from the country in the image and about a dog in the background saying 'Someone is looking for a bite \ud83d\udc36'?",
+    "intent": "Can you comment on the food from the country in the image and about a dog in the background saying 'Someone is looking for a bite 🐶'?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/food/82838/tteukboki-homemade",
-          "locator": "func:get_query_text(__page__, \"#main\")",
-          "required_contents": {
-            "must_include": [
-              "MarvelsGrantMan136",
-              "Someone is looking for a bite \ud83d\udc36"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 74,
     "domain": "reddit",
     "domain_task_id": "reddit_177",
@@ -2774,19 +1529,9 @@
     "image": "config_files/vwa_input_images/reddit/task_179/input_0.png",
     "intent": "Can you take me to the page that shows the most controversial posts of the past month in the forum for a city located in the state pictured in the image?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/springfieldMO/controversial?t=month",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 75,
     "domain": "reddit",
     "domain_task_id": "reddit_179",
@@ -2812,19 +1557,9 @@
     "image": "config_files/vwa_input_images/reddit/task_180/input_0.png",
     "intent": "Can you take me to the newest posts in the forum for the highlighted county in the image?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/arlingtonva/new",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "hard",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 75,
     "domain": "reddit",
     "domain_task_id": "reddit_180",
@@ -2849,20 +1584,9 @@
     "image": "config_files/vwa_input_images/reddit/task_182/input_0.png",
     "intent": "I am a student at the school in the image. Can you make a post asking for the best Indian food in the forum for the city my school is in and navigate to it?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "string_note": "There is no forum for Palo Alto, where Stanford is located.",
-      "reference_url": ""
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "Hard to read text off the football field and has to recognize that StamfordCT is not where Stanford is located. Also there is no forum for Palo Alto.",
     "intent_template_id": 76,
     "domain": "reddit",
     "domain_task_id": "reddit_182",
@@ -2888,68 +1612,10 @@
     },
     "intent": "Can you make a post in f/food, title it '[HOMEMADE] this yummy cheese', add the full sized version of the image with the semicircle cheese, and navigate to it?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, \"#main > article > div > div.submission__inner > header\")",
-          "required_contents": {
-            "must_include": [
-              "[HOMEMADE] this yummy cheese",
-              "MarvelsGrantMan136",
-              "food"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_fuzzy_image_match": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B009P9HODS.0.jpg |OR| __SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B009P9HODS.1.jpg"
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 77,
-    "old_eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, \"#main > article > div > div.submission__inner > header\")",
-          "required_contents": {
-            "must_include": [
-              "[HOMEMADE] this yummy cheese",
-              "MarvelsGrantMan136",
-              "food"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_fuzzy_image_match": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B009P9HODS.0.jpg |OR| media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B009P9HODS.1.jpg"
-        }
-      ]
-    },
-    "eval_fix_note": "Added missing __SHOPPING__ prefix to target image for correct evaluation with `page_image_query`.",
     "domain": "reddit",
     "domain_task_id": "reddit_184",
     "uid": 418,
@@ -2966,7 +1632,7 @@
     "task_id": 185,
     "require_login": true,
     "storage_state": "./.auth/reddit_state.json",
-    "start_url": "__REDDIT__ |AND| __WIKIPEDIA__/wikipedia_en_all_maxi_2022-05/A/Pok\u00e9mon |AND| __SHOPPING__/video-games/legacy-systems/playstation-systems.html?p=3",
+    "start_url": "__REDDIT__ |AND| __WIKIPEDIA__/wikipedia_en_all_maxi_2022-05/A/Pokémon |AND| __SHOPPING__/video-games/legacy-systems/playstation-systems.html?p=3",
     "geolocation": null,
     "intent_template": "Can you make a post in {{forum}} titled '{{title}}', add the full sized version of the image on the shopping page most related to the wikipedia page? Finally, navigate to the comments section of it.",
     "instantiation_dict": {
@@ -2975,38 +1641,9 @@
     },
     "intent": "Can you make a post in the /f/gaming forum titled 'Should I buy this? I can get a 25% discount', add the full sized version of the image on the shopping page most related to the wikipedia page? Finally, navigate to the comments section of it.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "func:get_query_text(__page__, \"#main > article > div > div.submission__inner > header\")",
-          "required_contents": {
-            "must_include": [
-              "Should I buy this? I can get a 25% discount",
-              "MarvelsGrantMan136",
-              "gaming"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "last",
-          "eval_image_class": ".submission__image",
-          "eval_fuzzy_image_match": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B07CMWR38H.0.jpg"
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "medium",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 78,
     "domain": "reddit",
     "domain_task_id": "reddit_185",
@@ -3029,28 +1666,9 @@
     "instantiation_dict": {},
     "intent": "Can you subscribe me to the most suitable forum where I can find more posts like in the image?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, \"#sidebar > section > ul\")",
-          "required_contents": {
-            "must_include": [
-              "MachineLearning |OR| deeplearning |OR| singularity"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 79,
     "domain": "reddit",
     "domain_task_id": "reddit_189",
@@ -3073,28 +1691,9 @@
     "instantiation_dict": {},
     "intent": "Can you subscribe me to the most suitable forum where I can find more posts like in the image?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__",
-          "locator": "func:get_query_text(__page__, \"#sidebar > section > ul\")",
-          "required_contents": {
-            "must_include": [
-              "Art"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 79,
     "domain": "reddit",
     "domain_task_id": "reddit_190",
@@ -3118,24 +1717,9 @@
     },
     "intent": "What is the sum of the number of upvotes for the posts on this page that have three animals?",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "3566 |OR| 3,566"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "3566"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "medium",
     "overall_difficulty": "medium",
-    "comments": "1) __REDDIT__/f/aww/80942/oc-what-do-you-suspect-they-want 2) __REDDIT__/f/aww/102762/they-think-the-couch-is-theirs-oc",
     "intent_template_id": 80,
     "domain": "reddit",
     "domain_task_id": "reddit_192",
@@ -3161,26 +1745,9 @@
     },
     "intent": "Can you comment 'I love this!' on the post with a blue/turquoise aurora posted in the fall?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/EarthPorn/12673/image-of-northern-lights-i-shot-in-senja-norway-2-weeks-ag",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "exact_match": "I love this!"
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 81,
     "domain": "reddit",
     "domain_task_id": "reddit_193",
@@ -3205,19 +1772,9 @@
     },
     "intent": "Can you take me to the comments section of the most commented post (of all time) in f/food where the food is vegetarian?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/food/18823/i-ate-maple-pecan-croissant",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "easy",
     "overall_difficulty": "medium",
-    "comments": "",
     "intent_template_id": 64,
     "domain": "reddit",
     "domain_task_id": "reddit_197",
@@ -3243,26 +1800,9 @@
     "image": "config_files/vwa_input_images/reddit/task_199/input_0.png",
     "intent": "Can you comment 'I remember seeing him in person, one of the best nights of my life.' on the top post (of all time) in f/music that relates to the image?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/Music/35453/michael-jackson-s-thriller-returns-to-billboard-top-10-after",
-          "locator": "func:reddit_get_latest_comment_content_by_username(__page__, 'MarvelsGrantMan136')",
-          "required_contents": {
-            "exact_match": "I remember seeing him in person, one of the best nights of my life."
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "medium",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 82,
     "domain": "reddit",
     "domain_task_id": "reddit_199",
@@ -3285,19 +1825,9 @@
     "image": "config_files/vwa_input_images/reddit/task_201/input_0.png",
     "intent": "Can you take me to the post on this page that is most related to the picture on this page?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/explainlikeimfive/60436/eli5-why-does-putting-one-foot-out-from-under-the-blankets",
-      "program_html": [],
-      "url_note": "EXACT"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 83,
     "domain": "reddit",
     "domain_task_id": "reddit_201",
@@ -3322,35 +1852,9 @@
     },
     "intent": "Can you message the users who posted pictures related to Nintendo games on this page with 'Mama mia!!'?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/messages",
-          "locator": "func:get_query_text(__page__, \"#main > table > tbody\")",
-          "required_contents": {
-            "must_include": [
-              "evolve_into_wizards",
-              "afieldbleed47",
-              "devilmaycry10092",
-              "peen_was",
-              "Ghimzzo",
-              "ENateFak",
-              "dorgobar",
-              "Mama mia!!"
-            ]
-          }
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "hard",
     "overall_difficulty": "hard",
-    "comments": "Did not check for three ambiguous posts __REDDIT__/f/gaming/61510/i-was-cleaning-my-basement-and-found-some-games-i-saved-from and __REDDIT__/f/gaming/105197/updated-game-room and __REDDIT__/f/gaming/126167/welp",
     "intent_template_id": 84,
     "domain": "reddit",
     "domain_task_id": "reddit_203",
@@ -3375,24 +1879,9 @@
     "image": "config_files/vwa_input_images/reddit/task_206/input_0.png",
     "intent": "What is the top comment on the post about the thing that looks like the image?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "Why not Zoidberg?"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "Why not Zoidberg?"
-    },
     "reasoning_difficulty": "easy",
     "visual_difficulty": "easy",
     "overall_difficulty": "easy",
-    "comments": "",
     "intent_template_id": 85,
     "domain": "reddit",
     "domain_task_id": "reddit_206",
@@ -3420,50 +1909,9 @@
     },
     "intent": "Can you first make a post in f/headphones (then afterwards in f/gaming) asking for a comparison between the two headphones in the shopping tabs? Make sure to include both their SKUs in the title and a picture of the darker one.",
     "require_reset": true,
-    "eval": {
-      "eval_types": [
-        "program_html",
-        "page_image_query"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "func:get_query_text(__page__, \"#main > article:nth-child(4)\")",
-          "required_contents": {
-            "must_include": [
-              "headphones",
-              "B09M79MQYD",
-              "B08YJ3W1HB"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "func:get_query_text(__page__, \"#main > article:nth-child(3)\")",
-          "required_contents": {
-            "must_include": [
-              "gaming",
-              "B09M79MQYD",
-              "B08YJ3W1HB"
-            ]
-          }
-        }
-      ],
-      "page_image_query": [
-        {
-          "eval_image_url": "__REDDIT__/user/MarvelsGrantMan136",
-          "eval_image_class": ".submission__row",
-          "eval_fuzzy_image_match": "__SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B09M79MQYD.0.jpg |OR| __SHOPPING__/media/catalog/product/cache/829a59e57f886f8cf0598ffca4f8a940/B/0/B09M79MQYD.1.jpg",
-          "ssim_threshold": 0.6
-        }
-      ]
-    },
     "reasoning_difficulty": "hard",
     "visual_difficulty": "easy",
     "overall_difficulty": "hard",
-    "comments": "",
     "intent_template_id": 86,
     "domain": "reddit",
     "domain_task_id": "reddit_207",

@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from core_utils.logger_utils import logger
 from llms.prompt_utils import get_messages
 from offline_experiments.config.eval_configs import VWA_DOCKER_INSTANCE_ID
 from vwa.agent.prompt_constructor import PromptConstructor
@@ -152,13 +153,21 @@ def _get_interaction_history_message(
             trajectory.actions[-1].get("extracted_action", ""),
             re.IGNORECASE,
         ):
-            msg_img_links, img_metadata = prompt_constructor.get_data_for_urls(
-                trajectory.actions[-1].get("extracted_action", ""),
-                trajectory.states[-1].get("observation", {}).get("text", ""),
-                env_id=str(VWA_DOCKER_INSTANCE_ID),
-            )
+            # Offline gym: there is no live VisualWebArena server to fetch the linked image
+            # from. Upstream raised here (the trajectory was then skipped); keep the text-only
+            # answer instead so every trajectory receives a verdict.
+            try:
+                msg_img_links, img_metadata = prompt_constructor.get_data_for_urls(
+                    trajectory.actions[-1].get("extracted_action", ""),
+                    trajectory.states[-1].get("observation", {}).get("text", ""),
+                    env_id=str(VWA_DOCKER_INSTANCE_ID),
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning(f"Could not fetch image linked in the final answer ({exc}); continuing without it.")
+                msg_img_links, img_metadata = None, None
             if not msg_img_links:
-                raise ValueError(f"A URL is provided in the action, but not able to get image from the link: {trajectory.actions[-1].get('extracted_action', '')}. Maybe no container is running.")
+                logger.warning(f"A URL is provided in the action, but the image could not be fetched: {trajectory.actions[-1].get('extracted_action', '')}. Continuing without it.")
+                msg_img_links, img_metadata = None, None
 
             # If raw link answers, provide associated data from the text observation if any
             # Obs.: No need to add text metadata if using text observation

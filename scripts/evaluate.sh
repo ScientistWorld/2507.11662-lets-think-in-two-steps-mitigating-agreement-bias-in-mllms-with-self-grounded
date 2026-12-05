@@ -1,11 +1,6 @@
 #!/bin/bash
-# Evaluation script for the packaged SGV offline subset environment.
-#
-# Parses the raw verifier traces under `method/official/.../results/` and writes
-# `scoring/scores.json` without importing from `method/`.
-
+# Convenience alias: score every verifier on the visible train split
+# (writes scoring/scores_train.json). See scripts/evaluate_train.sh.
 set -euo pipefail
-
 WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-
-python3 "${WORKSPACE_ROOT}/eval/evaluate.py" "$@"
+exec bash "${WORKSPACE_ROOT}/scripts/evaluate_train.sh" "$@"

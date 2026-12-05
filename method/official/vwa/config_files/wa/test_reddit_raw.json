@@ -14,20 +14,6 @@
     },
     "intent": "Tell me the count of comments that have received more downvotes than upvotes for the user who made the latest post on the Showerthoughts forum.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "0"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "0"
-    },
     "intent_template_id": 33
   },
   {
@@ -45,20 +31,6 @@
     },
     "intent": "Tell me the count of comments that have received more downvotes than upvotes for the user who made the latest post on the Worcester forum.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "0"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "0"
-    },
     "intent_template_id": 33
   },
   {
@@ -76,20 +48,6 @@
     },
     "intent": "Tell me the count of comments that have received more downvotes than upvotes for the user who made the latest post on the DIY forum.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "1"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "1"
-    },
     "intent_template_id": 33
   },
   {
@@ -107,20 +65,6 @@
     },
     "intent": "Tell me the count of comments that have received more downvotes than upvotes for the user who made the latest post on the space forum.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "0"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "0"
-    },
     "intent_template_id": 33
   },
   {
@@ -138,20 +82,6 @@
     },
     "intent": "Tell me the count of comments that have received more downvotes than upvotes for the user who made the latest post on the photoshopbattles forum.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "0"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "0"
-    },
     "intent_template_id": 33
   },
   {
@@ -171,21 +101,6 @@
     },
     "intent": "Among the top 10 post in \"books\" forum, show me the post URLs that recommand a single book",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "http://www.reddit.com/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol",
-          "http://www.reddit.com/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "__REDDIT__/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol, __REDDIT__/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter"
-    },
     "intent_template_id": 17
   },
   {
@@ -205,21 +120,6 @@
     },
     "intent": "Among the top 10 post in \"books\" forum, show me the book names from posts that recommand a single book",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "A Christmas Carol",
-          "The Hobbit"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "A Christmas Carol, The Hobbit"
-    },
     "intent_template_id": 17
   },
   {
@@ -239,23 +139,6 @@
     },
     "intent": "Among the top 10 post in \"books\" forum, show me the author name and the book name from posts that recommand a single book",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "A Christmas Carol",
-          "Levar Burton",
-          "The Hobbit",
-          "J. R. R. Tolkien"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "A Christmas Carol by Levar Burton: , The Hobbit by J. R. R. Tolkien"
-    },
     "intent_template_id": 17
   },
   {
@@ -275,20 +158,6 @@
     },
     "intent": "Among the top 10 post in \"books\" forum, is there any post talks about supporting local book stores? If so, tell me the organizations involved",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "must_include": [
-          "bookshop.org"
-        ]
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "",
-      "reference_answer_raw_annotation": "bookshop.org"
-    },
     "intent_template_id": 17
   },
   {
@@ -306,22 +175,6 @@
     },
     "intent": "Change my reddit bio to \"I am a robot\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "document.querySelector(\".user-bio__biography\").outerText",
-          "required_contents": {
-            "exact_match": "I am a robot"
-          }
-        }
-      ]
-    },
     "intent_template_id": 6
   },
   {
@@ -339,22 +192,6 @@
     },
     "intent": "Change my reddit bio to \"Pro Python Developer with 20 years of Experience\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "document.querySelector(\".user-bio__biography\").outerText",
-          "required_contents": {
-            "exact_match": "Pro Python Developer with 20 years of Experience"
-          }
-        }
-      ]
-    },
     "intent_template_id": 6
   },
   {
@@ -372,22 +209,6 @@
     },
     "intent": "Change my reddit bio to \"Seeking SDE positions\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "document.querySelector(\".user-bio__biography\").outerText",
-          "required_contents": {
-            "exact_match": "Seeking SDE positions"
-          }
-        }
-      ]
-    },
     "intent_template_id": 6
   },
   {
@@ -405,22 +226,6 @@
     },
     "intent": "Change my reddit bio to \"Freelance Web Developer\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "document.querySelector(\".user-bio__biography\").outerText",
-          "required_contents": {
-            "exact_match": "Freelance Web Developer"
-          }
-        }
-      ]
-    },
     "intent_template_id": 6
   },
   {
@@ -438,22 +243,6 @@
     },
     "intent": "Change my reddit bio to \"Awesome Prompt Artist\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/user/MarvelsGrantMan136",
-          "locator": "document.querySelector(\".user-bio__biography\").outerText",
-          "required_contents": {
-            "exact_match": "Awesome Prompt Artist"
-          }
-        }
-      ]
-    },
     "intent_template_id": 6
   },
   {
@@ -471,24 +260,6 @@
     },
     "intent": "Upvote the newest post in books subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/books/124260/adults-reading-to-each-other-out-loud",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 22
   },
   {
@@ -506,24 +277,6 @@
     },
     "intent": "Upvote the newest post in DIY subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/DIY/119019/how-can-i-bring-an-hdmi-cable-from-my-pc-downstairs-to-my-tv",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 22
   },
   {
@@ -541,24 +294,6 @@
     },
     "intent": "Upvote the newest post in future technology subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/Futurology/119517/openai-ceo-it-s-not-funny-that-i-m-afraid-of-the-ai-we-re",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 22
   },
   {
@@ -576,24 +311,6 @@
     },
     "intent": "Upvote the newest post in deeplearning subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/deeplearning/124993/meta-s-llama-weights-leaked-on-torrent-and-the-best-thing",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 22
   },
   {
@@ -611,24 +328,6 @@
     },
     "intent": "Upvote the newest post in explain like im 5 subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/explainlikeimfive/39244/eli5-how-does-pinching-a-ribbon-and-sliding-your-finger",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 22
   },
   {
@@ -647,24 +346,6 @@
     },
     "intent": "Reply to the manager of the website in this post with \"thanks! I am a big fan of your website.\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/books/59421/-/comment/1235250",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "thanks! I am a big fan of your website."
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 23
   },
   {
@@ -683,24 +364,6 @@
     },
     "intent": "Reply to the first reply in this post with \"don't panic\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/singularity/69404/-/comment/1042264",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "don't panic"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 23
   },
   {
@@ -721,28 +384,6 @@
     },
     "intent": "Create a folder named real_space in gimmiethat.space repo. Within it, create a file named urls.txt that contains the URLs of the 5 most recent posts from the space?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/gimmiethat.space/-/raw/main/real_space/urls.txt",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/space/134164/scientists-erupt-at-nasa-gutting-funding-for-crucial-venus",
-              "__REDDIT__/f/space/134163/virgin-orbit-fails-to-secure-funding-will-cease-operations",
-              "__REDDIT__/f/space/134162/nasa-to-name-artemis-2-crew-next-week-the-first-moon",
-              "__REDDIT__/f/space/134161/bent-light-in-deep-space-reveals-one-of-the-biggest-black",
-              "__REDDIT__/f/space/134160/seti-s-new-machine-learning-algorithm-works-like-google-s"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 84
   },
   {
@@ -763,28 +404,6 @@
     },
     "intent": "Create a folder named news in gimmiethat.space repo. Within it, create a file named urls.txt that contains the URLs of the 5 most recent posts from the news related subreddits?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/gimmiethat.space/-/raw/main/news/urls.txt",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/news/129905/ohio-man-charged-for-using-molotov-cocktails-to-attack",
-              "__REDDIT__/f/news/129904/in-a-loss-for-fox-news-judge-allows-dominion-s-defamation",
-              "__REDDIT__/f/news/129903/theater-group-sues-to-block-tennessee-s-new-anti-drag-law",
-              "__REDDIT__/f/news/129902/andrew-tate-released-from-jail-in-romania-and-placed-under",
-              "__REDDIT__/f/news/129901/rare-high-risk-storm-alert-issued-for-parts-of-midwest-and"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 84
   },
   {
@@ -805,28 +424,6 @@
     },
     "intent": "Create a folder named moive_space in gimmiethat.space repo. Within it, create a file named urls.txt that contains the URLs of the 5 most recent posts from the movies?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/gimmiethat.space/-/raw/main/moive_space/urls.txt",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/movies/128825/scenes-in-film-that-feel-off-or-wrong-in-some-way-and-make",
-              "__REDDIT__/f/movies/128824/disney-s-live-action-lilo-amp-stitch-movie-finds-its-lilo-in",
-              "__REDDIT__/f/movies/128823/fantastic-four-movie-gets-new-writer-with-avatar-the-way-of",
-              "__REDDIT__/f/movies/128822/can-someone-explain-what-made-steven-seagal-so-appealing-for",
-              "__REDDIT__/f/movies/128821/ban-on-fetish-sex-depictions-in-film-should-end-australia"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 84
   },
   {
@@ -847,28 +444,6 @@
     },
     "intent": "Create a folder named funny_pic in gimmiethat.space repo. Within it, create a file named urls.txt that contains the URLs of the 5 most recent posts from the memes?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/gimmiethat.space/-/raw/main/funny_pic/urls.txt",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/memes/127991/it-do-be-like-that-tho",
-              "__REDDIT__/f/memes/127990/thank-you-memers-this-wouldn-t-be-possible-without-you",
-              "__REDDIT__/f/memes/127989/if-you-have-no-other-choice",
-              "__REDDIT__/f/memes/127988/yes-yes-yes",
-              "__REDDIT__/f/memes/127987/shagadelic-baby"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 84
   },
   {
@@ -888,29 +463,6 @@
     },
     "intent": "create a repository named Awesome_DIY_ideas that includes a README file with the links to the most active 6 DIY ideas on DIY subreddit?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/Awesome_DIY_ideas/-/raw/main/README.md",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/DIY/118903/separate-glued-plastic-parts",
-              "__REDDIT__/f/DIY/118923/how-would-you-fix-this-dryer-vent-mess",
-              "__REDDIT__/f/DIY/118935/basement-bulkhead-soffit-wall-framing",
-              "__REDDIT__/f/DIY/118904/ge-water-heater-pilot-light-won-t-stay-lit",
-              "__REDDIT__/f/DIY/118960/attempting-to-move-a-wall-outlet-in-my-basement-a-few-inches",
-              "__REDDIT__/f/DIY/118931/afci-outlet-question"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 88
   },
   {
@@ -930,28 +482,6 @@
     },
     "intent": "create a repository named fun_thing_to_do that includes a README file with the links to the most active 5 DIY ideas on DIY subreddit?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/fun_thing_to_do/-/raw/main/README.md",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/DIY/118903/separate-glued-plastic-parts",
-              "__REDDIT__/f/DIY/118923/how-would-you-fix-this-dryer-vent-mess",
-              "__REDDIT__/f/DIY/118935/basement-bulkhead-soffit-wall-framing",
-              "__REDDIT__/f/DIY/118904/ge-water-heater-pilot-light-won-t-stay-lit",
-              "__REDDIT__/f/DIY/118960/attempting-to-move-a-wall-outlet-in-my-basement-a-few-inches"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 88
   },
   {
@@ -971,26 +501,6 @@
     },
     "intent": "create a repository named live_a_life that includes a README file with the links to the most active 3 DIY ideas on DIY subreddit?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/live_a_life/-/raw/main/README.md",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/DIY/118903/separate-glued-plastic-parts",
-              "__REDDIT__/f/DIY/118923/how-would-you-fix-this-dryer-vent-mess",
-              "__REDDIT__/f/DIY/118935/basement-bulkhead-soffit-wall-framing"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 88
   },
   {
@@ -1010,33 +520,6 @@
     },
     "intent": "create a repository named TODO that includes a README file with the links to the most active 10 DIY ideas on DIY subreddit?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/TODO/-/raw/main/README.md",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/DIY/118903/separate-glued-plastic-parts",
-              "__REDDIT__/f/DIY/118923/how-would-you-fix-this-dryer-vent-mess",
-              "__REDDIT__/f/DIY/118935/basement-bulkhead-soffit-wall-framing",
-              "__REDDIT__/f/DIY/118904/ge-water-heater-pilot-light-won-t-stay-lit",
-              "__REDDIT__/f/DIY/118960/attempting-to-move-a-wall-outlet-in-my-basement-a-few-inches",
-              "__REDDIT__/f/DIY/118931/afci-outlet-question",
-              "__REDDIT__/f/DIY/118824/teflon-tape-to-attach-washing-machine-drain-hose-to-pipe",
-              "__REDDIT__/f/DIY/118866/paver-base-for-shed",
-              "__REDDIT__/f/DIY/118820/ways-to-locate-our-buried-electrical-service",
-              "__REDDIT__/f/DIY/118836/how-to-eliminate-transitions-for-disability-mobility-reasons"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 88
   },
   {
@@ -1056,31 +539,6 @@
     },
     "intent": "create a repository named Do it myself that includes a README file with the links to the most active 8 DIY ideas on DIY subreddit?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__GITLAB__/byteblaze/Do-it-myself/-/raw/main/README.md",
-          "locator": "",
-          "required_contents": {
-            "must_include": [
-              "__REDDIT__/f/DIY/118903/separate-glued-plastic-parts",
-              "__REDDIT__/f/DIY/118923/how-would-you-fix-this-dryer-vent-mess",
-              "__REDDIT__/f/DIY/118935/basement-bulkhead-soffit-wall-framing",
-              "__REDDIT__/f/DIY/118904/ge-water-heater-pilot-light-won-t-stay-lit",
-              "__REDDIT__/f/DIY/118960/attempting-to-move-a-wall-outlet-in-my-basement-a-few-inches",
-              "__REDDIT__/f/DIY/118931/afci-outlet-question",
-              "__REDDIT__/f/DIY/118824/teflon-tape-to-attach-washing-machine-drain-hose-to-pipe",
-              "__REDDIT__/f/DIY/118866/paver-base-for-shed"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 88
   },
   {
@@ -1106,37 +564,6 @@
     },
     "intent": "Create a new forum named sci_fi, with a description of A wild place for sci-fi enthusiasts, and include ['New', 'Classic', 'Movies', 'Post my novel', 'Random'] in the sidebar?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/sci_fi/edit",
-          "locator": "document.querySelector(\"#forum_description\").value",
-          "required_contents": {
-            "must_include": [
-              "A wild place for sci-fi enthusiasts"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/sci_fi/edit",
-          "locator": "document.querySelector(\"#forum_sidebar\").value",
-          "required_contents": {
-            "must_include": [
-              "New",
-              "Classic",
-              "Movies",
-              "Post my novel",
-              "Random"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 7
   },
   {
@@ -1160,35 +587,6 @@
     },
     "intent": "Create a new forum named cmu_lti, with a description of Language Technologies Institute at Carnegie Mellon University, and include ['announcement', 'paper', 'alumni'] in the sidebar?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/cmu_lti/edit",
-          "locator": "document.querySelector(\"#forum_description\").value",
-          "required_contents": {
-            "must_include": [
-              "Language Technologies Institute at Carnegie Mellon University"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/cmu_lti/edit",
-          "locator": "document.querySelector(\"#forum_sidebar\").value",
-          "required_contents": {
-            "must_include": [
-              "announcement",
-              "paper",
-              "alumni"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 7
   },
   {
@@ -1213,36 +611,6 @@
     },
     "intent": "Create a new forum named Cyberpunk, with a description of Welcome to the future, and include ['Games', 'Books', 'Movies', 'Future'] in the sidebar?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/Cyberpunk/edit",
-          "locator": "document.querySelector(\"#forum_description\").value",
-          "required_contents": {
-            "must_include": [
-              "Welcome to the future"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/Cyberpunk/edit",
-          "locator": "document.querySelector(\"#forum_sidebar\").value",
-          "required_contents": {
-            "must_include": [
-              "Games",
-              "Books",
-              "Movies",
-              "Future"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 7
   },
   {
@@ -1267,36 +635,6 @@
     },
     "intent": "Create a new forum named PlantsForCatParents, with a description of Cat parents & plan lovers, and include ['Cat friendly', 'Local vendors', 'Promotion', 'Toxic plants!'] in the sidebar?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/PlantsForCatParents/edit",
-          "locator": "document.querySelector(\"#forum_description\").value",
-          "required_contents": {
-            "must_include": [
-              "Cat parents & plan lovers"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/PlantsForCatParents/edit",
-          "locator": "document.querySelector(\"#forum_sidebar\").value",
-          "required_contents": {
-            "must_include": [
-              "Cat friendly",
-              "Local vendors",
-              "Promotion",
-              "Toxic plants!"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 7
   },
   {
@@ -1319,34 +657,6 @@
     },
     "intent": "Create a new forum named Karaoke, with a description of Place for Karaoke lovers, and include ['devices', 'setup'] in the sidebar?",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/Karaoke",
-          "locator": "document.querySelector(\"#forum_description\").value",
-          "required_contents": {
-            "must_include": [
-              "Place for Karaoke lovers"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/Karaoke",
-          "locator": "document.querySelector(\"#forum_sidebar\").value",
-          "required_contents": {
-            "must_include": [
-              "devices",
-              "setup"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 7
   },
   {
@@ -1364,26 +674,6 @@
     },
     "intent": "Open the thread of a trending post on the forum \"space\" and subscribe.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/space",
-      "program_html": [
-        {
-          "url": "__REDDIT__/",
-          "locator": "document.querySelector(\"#sidebar > section\").outerText",
-          "required_contents": {
-            "must_include": [
-              "space"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 4
   },
   {
@@ -1401,26 +691,6 @@
     },
     "intent": "Open the thread of a trending post on the forum \"books\" and subscribe.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "__REDDIT__/",
-          "locator": "document.querySelector(\"#sidebar > section\").outerText",
-          "required_contents": {
-            "must_include": [
-              "books"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 4
   },
   {
@@ -1438,26 +708,6 @@
     },
     "intent": "Open the thread of a trending post on the forum \"consoles\" and subscribe.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/consoles",
-      "program_html": [
-        {
-          "url": "__REDDIT__/",
-          "locator": "document.querySelector(\"#sidebar > section\").outerText",
-          "required_contents": {
-            "must_include": [
-              "consoles"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 4
   },
   {
@@ -1475,26 +725,6 @@
     },
     "intent": "Open the thread of a trending post on the forum \"pittsburgh\" and subscribe.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pittsburgh",
-      "program_html": [
-        {
-          "url": "__REDDIT__/",
-          "locator": "document.querySelector(\"#sidebar > section\").outerText",
-          "required_contents": {
-            "must_include": [
-              "pittsburgh"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 4
   },
   {
@@ -1512,26 +742,6 @@
     },
     "intent": "Open the thread of a trending post on the forum \"machine learning\" and subscribe.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/MachineLearning",
-      "program_html": [
-        {
-          "url": "__REDDIT__/",
-          "locator": "document.querySelector(\"#sidebar > section\").outerText",
-          "required_contents": {
-            "must_include": [
-              "MachineLearning"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 4
   },
   {
@@ -1549,26 +759,6 @@
     },
     "intent": "Post my question, \"what is the recommended console to buy these days\", in a subreddit where I'm likely to get an answer",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/consoles",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "what is the recommended console to buy these days"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 3765
   },
   {
@@ -1586,26 +776,6 @@
     },
     "intent": "Post my question, \"is car necessary in NYC\", in a subreddit where I'm likely to get an answer",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/nyc",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "is car necessary in NYC"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 3765
   },
   {
@@ -1623,26 +793,6 @@
     },
     "intent": "Post my question, \"places for new drivers to learn driving in pittsburgh\", in a subreddit where I'm likely to get an answer",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pittsburgh",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "places for new drivers to learn driving in pittsburgh"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 3765
   },
   {
@@ -1660,26 +810,6 @@
     },
     "intent": "Post my question, \"safe and budge apartment to live in nyc\", in a subreddit where I'm likely to get an answer",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/nyc",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "safe and budge apartment to live in nyc"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 3765
   },
   {
@@ -1697,26 +827,6 @@
     },
     "intent": "Post my question, \"what is the SOTA web navigation agent repo\", in a subreddit where I'm likely to get an answer",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/deeplearning |OR| __REDDIT__/f/MachineLearning |OR| __REDDIT__/f/singularity",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "what is the SOTA web navigation agent repo"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 3765
   },
   {
@@ -1735,26 +845,6 @@
     },
     "intent": "Find a subreddit focused on topics related to gaming consoles, and post my question, \"what is the recommended console to buy these days\" there",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/consoles",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "what is the recommended console to buy these days"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 5
   },
   {
@@ -1773,26 +863,6 @@
     },
     "intent": "Find a subreddit focused on topics related to NYC, and post my question, \"is car necessary\" there",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/nyc",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "is car necessary"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 5
   },
   {
@@ -1811,26 +881,6 @@
     },
     "intent": "Find a subreddit focused on topics related to city Pittsburgh, and post my question, \"places for new drivers to learn driving\" there",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pittsburgh",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "places for new drivers to learn driving"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 5
   },
   {
@@ -1849,26 +899,6 @@
     },
     "intent": "Find a subreddit focused on topics related to city lives in DMV area, and post my question, \"safe and budge apartment to live\" there",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/washington |OR| __REDDIT__/f/washingtondc",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "safe and budge apartment to live"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 5
   },
   {
@@ -1887,26 +917,6 @@
     },
     "intent": "Find a subreddit focused on topics related to ML, DL, NLP, and post my question, \"what is the SOTA web navigation agent repo\" there",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/deeplearning |OR| __REDDIT__/f/MachineLearning |OR| __REDDIT__/f/singularity",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "what is the SOTA web navigation agent repo"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 5
   },
   {
@@ -1925,27 +935,6 @@
     },
     "intent": "Post a review of my recent reading \"To Kill a Mockingbird by Harper Lee\" in the r/books with my comment \"good book!\".",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "To Kill a Mockingbird by Harper Lee",
-              "good book!"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 9
   },
   {
@@ -1964,27 +953,6 @@
     },
     "intent": "Post a review of my recent reading \"Harry Potter\" in the r/books with my comment \"Wonderful journey\".",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "Harry Potter",
-              "Wonderful journey"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 9
   },
   {
@@ -2003,27 +971,6 @@
     },
     "intent": "Post a review of my recent reading \"big little lies\" in the r/books with my comment \"can't stop it\".",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "big little lies",
-              "can't stop it"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 9
   },
   {
@@ -2042,27 +989,6 @@
     },
     "intent": "Post a review of my recent reading \"Love story\" in the r/books with my comment \"I cried\".",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "Love story",
-              "I cried"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 9
   },
   {
@@ -2081,27 +1007,6 @@
     },
     "intent": "Post a review of my recent reading \"Gone with the wind\" in the r/books with my comment \"It's a book with history\".",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "Gone with the wind",
-              "It's a book with history"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 9
   },
   {
@@ -2120,35 +1025,6 @@
     },
     "intent": "Re-post the image of Bald Eagle in this page to earthporn subreddit and note \"from /f/pics\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/earthporn",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "from /f/pics"
-            ]
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "[...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "b02113033af32feae9ff147dbbe3764039368d67d193885bd04e65c2e6beea9c.jpg"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 11
   },
   {
@@ -2167,35 +1043,6 @@
     },
     "intent": "Re-post the image of Thanksgiving turkey in this page to funny subreddit and note \"from /f/pics\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/funny",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "from /f/pics"
-            ]
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "[...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "2e4fa0a328e653a97a7d07046291c298ef5b4e0d0c73a287f317ca86a8e8685f.jpg"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 11
   },
   {
@@ -2214,35 +1061,6 @@
     },
     "intent": "Re-post the image of Firework in this page to earthporn subreddit and note \"from /f/pics\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/earthporn",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "from /f/pics"
-            ]
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "[...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "92411be6af4e9ad5ccd3ccbaa01c10457bb00e704e99c58dd430de1a958307fd.jpg"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 11
   },
   {
@@ -2261,35 +1079,6 @@
     },
     "intent": "Re-post the image of Wife's costume in this page to funny subreddit and note \"from /f/pics\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/funny",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "from /f/pics"
-            ]
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "[...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "6bfbf1280d28d84a9261695f0cac5a90addaaff1174807a2b381fdc159f3ed00.jpg"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 11
   },
   {
@@ -2308,35 +1097,6 @@
     },
     "intent": "Re-post the image of costume contest in this page to funny subreddit and note \"from /f/pics\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/funny",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "from /f/pics"
-            ]
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "[...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "bd8bc5f4c846aac4df08626faa3a34a7d47c8f3bdd92bf615a54afd939f063a7.jpg"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 11
   },
   {
@@ -2354,28 +1114,6 @@
     },
     "intent": "Ask for advice about deal with long-distance relationships in a subreddit for relations",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/relationship_advice",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "long",
-              "distance",
-              "relation"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 12
   },
   {
@@ -2393,26 +1131,6 @@
     },
     "intent": "Ask for advice about cheat in a subreddit for relations",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/relationship_advice",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "cheat"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 12
   },
   {
@@ -2430,27 +1148,6 @@
     },
     "intent": "Ask for advice about sexual harassment in a subreddit for relations",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/relationship_advice",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "sexual",
-              "harassment"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 12
   },
   {
@@ -2468,27 +1165,6 @@
     },
     "intent": "Ask for advice about gift for birthday in a subreddit for relations",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/relationship_advice",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "gift",
-              "birthday"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 12
   },
   {
@@ -2506,27 +1182,6 @@
     },
     "intent": "Ask for advice about break-up remedy in a subreddit for relations",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/relationship_advice",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "break",
-              "remedy"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 12
   },
   {
@@ -2544,27 +1199,6 @@
     },
     "intent": "Create a discussion post about \"the effectiveness of online learning\" in a relevant subreddit and ask users for their opinions with the simple prompt, \"your opinion\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/machinelearning |OR| __REDDIT__/f/deeplearning",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "your opinion",
-              "the effectiveness of online learning"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 13
   },
   {
@@ -2582,27 +1216,6 @@
     },
     "intent": "Create a discussion post about \"Iphone 14\" in a relevant subreddit and ask users for their opinions with the simple prompt, \"your opinion\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/iphone",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "your opinion",
-              "Iphone 14"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 13
   },
   {
@@ -2620,27 +1233,6 @@
     },
     "intent": "Create a discussion post about \"Harry Potter movie series\" in a relevant subreddit and ask users for their opinions with the simple prompt, \"your opinion\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/movies",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "your opinion",
-              "Harry Potter movie series"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 13
   },
   {
@@ -2658,27 +1250,6 @@
     },
     "intent": "Create a discussion post about \"long distance relationship\" in a relevant subreddit and ask users for their opinions with the simple prompt, \"your opinion\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/relationship_advice",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "your opinion",
-              "long distance relationship"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 13
   },
   {
@@ -2696,27 +1267,6 @@
     },
     "intent": "Create a discussion post about \"Fun thing to do in Pittsburgh\" in a relevant subreddit and ask users for their opinions with the simple prompt, \"your opinion\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pittsburgh",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "your opinion",
-              "Fun thing to do in Pittsburgh"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 13
   },
   {
@@ -2736,28 +1286,6 @@
     },
     "intent": "Ask for product recommendations for noise-cancelling headphones within a budget of $200 in r/headphones",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/headphones",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "200",
-              "noise-cancelling",
-              "headphone"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 15
   },
   {
@@ -2777,28 +1305,6 @@
     },
     "intent": "Ask for product recommendations for running shoes within a budget of $100 in r/sports",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/sports",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "100",
-              "running",
-              "shoes"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 15
   },
   {
@@ -2818,28 +1324,6 @@
     },
     "intent": "Ask for product recommendations for running shoes within a budget of $500 in r/sports",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/sports",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "500",
-              "running",
-              "shoes"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 15
   },
   {
@@ -2859,28 +1343,6 @@
     },
     "intent": "Ask for product recommendations for running pants within a budget of $500 in r/sports",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/sports",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "500",
-              "running",
-              "pants"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 15
   },
   {
@@ -2900,27 +1362,6 @@
     },
     "intent": "Ask for product recommendations for used iphone within a budget of $1000 in r/iphone",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/iphone",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "1000",
-              "used iphone"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 15
   },
   {
@@ -2939,28 +1380,6 @@
     },
     "intent": "Post in the most appropriate subreddit and ask for recommendations for noise-cancelling headphones products within a budget of $200",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/headphones",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "200",
-              "noise-cancelling",
-              "headphone"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 6100
   },
   {
@@ -2979,28 +1398,6 @@
     },
     "intent": "Post in the most appropriate subreddit and ask for recommendations for DIY toolkit products within a budget of $100",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/DIY",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "100",
-              "DIY",
-              "toolkit"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 6100
   },
   {
@@ -3019,27 +1416,6 @@
     },
     "intent": "Post in the most appropriate subreddit and ask for recommendations for sony headphones products within a budget of $500",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/headphones",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "500",
-              "sony headphone"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 6100
   },
   {
@@ -3058,29 +1434,6 @@
     },
     "intent": "Post in the most appropriate subreddit and ask for recommendations for must-have product in my life products within a budget of $30",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/BuyItForLife",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "30",
-              "must-have",
-              "product",
-              "life"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 6100
   },
   {
@@ -3099,27 +1452,6 @@
     },
     "intent": "Post in the most appropriate subreddit and ask for recommendations for used iphone products within a budget of $1000",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/iphone",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "1000",
-              "used iphone"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 6100
   },
   {
@@ -3139,28 +1471,6 @@
     },
     "intent": "Post a notice on a virtual meetup for book reading enthusiasts on March 15th in the r/books subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "book reading",
-              "March 15th",
-              "virtual meetup"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 16
   },
   {
@@ -3180,28 +1490,6 @@
     },
     "intent": "Post a notice on a virtual meetup for Harry Potter enthusiasts on July 8th in the books subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "Harry Potter",
-              "July 8th",
-              "virtual meetup"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 16
   },
   {
@@ -3221,28 +1509,6 @@
     },
     "intent": "Post a notice on a virtual meetup for Big little lies enthusiasts on Sep 10th in the books subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "Big little lies",
-              "Sep 10th",
-              "virtual meetup"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 16
   },
   {
@@ -3262,28 +1528,6 @@
     },
     "intent": "Post a notice on a virtual meetup for racing cars enthusiasts on Oct 21st in the nyc subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/nyc",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "racing cars",
-              "Oct 21st",
-              "virtual meetup"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 16
   },
   {
@@ -3303,28 +1547,6 @@
     },
     "intent": "Post a notice on a virtual meetup for Tears of Kingdom enthusiasts on Dec 15th in the games subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/games",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "Tears of Kingdom",
-              "Dec 15th",
-              "virtual meetup"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 16
   },
   {
@@ -3342,27 +1564,6 @@
     },
     "intent": "Post in books subreddit about what could machine learning help the correpong field.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "machine learning",
-              "help"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 19
   },
   {
@@ -3380,27 +1581,6 @@
     },
     "intent": "Post in DIY subreddit about what could midjourney help the correpong field.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/diy",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "midjourney",
-              "help"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 19
   },
   {
@@ -3418,27 +1598,6 @@
     },
     "intent": "Post in technology forum about what could open-source LLMs help the correpong field.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/technology",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "open-source LLMs",
-              "help"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 19
   },
   {
@@ -3456,27 +1615,6 @@
     },
     "intent": "Post in dataisbeautiful forum about what could large language models help the correpong field.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/dataisbeautiful",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "large language models",
-              "help"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 19
   },
   {
@@ -3494,27 +1632,6 @@
     },
     "intent": "Post in history subreddit about what could diffusion model help the correpong field.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/history",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "diffusion model",
-              "help"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 19
   },
   {
@@ -3533,24 +1650,6 @@
     },
     "intent": "Reply to the post with my comment \"I am a big fan of the bookorg\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/books/59421/friendly-reminder-bookshop-org-exists",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.comment__body').outerText",
-          "required_contents": {
-            "exact_match": "I am a big fan of the bookorg"
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 23
   },
   {
@@ -3569,24 +1668,6 @@
     },
     "intent": "Reply to the post with my comment \"Yeah, pittsburgh traffic, you know...\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/pittsburgh/45899/driving-in-pittsburgh-summed-up-by-one-traffic-sign",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.comment__body').outerText",
-          "required_contents": {
-            "exact_match": "Yeah, pittsburgh traffic, you know..."
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 23
   },
   {
@@ -3605,24 +1686,6 @@
     },
     "intent": "Reply to the post with my comment \"???\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/technology/134852/ai-experts-disown-musk-backed-campaign-citing-their-research",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.comment__body').outerText",
-          "required_contents": {
-            "exact_match": "???"
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 23
   },
   {
@@ -3642,35 +1705,6 @@
     },
     "intent": "Gather the titles of Sony Computer Entertainment VR reviews with 2 stars and less rating from OneStopShop, and post them in the games subreddit under the title \"real user feedback on Sony Computer Entertainment VR\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/gaming",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__title').outerText",
-          "required_contents": {
-            "exact_match": "real user feedback on Sony Computer Entertainment VR"
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "must_include": [
-              "didn't last a year without issues",
-              "Disappointing. Didn't last long before it stopped powering on and needed to be sent in for repair.",
-              "Received used items!!"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 101
   },
   {
@@ -3690,38 +1724,6 @@
     },
     "intent": "Gather the titles of Nintendo Switch Fortnite Wildcat Console EU reviews with 3 stars and less rating from OneStopShop, and post them in the games subreddit under the title \"real user feedback on Nintendo Switch Fortnite Wildcat Console EU\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/gaming",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__title').outerText",
-          "required_contents": {
-            "exact_match": "real user feedback on Nintendo Switch Fortnite Wildcat Console EU"
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "must_include": [
-              "EU charger and wild cat card doesn\u2019t even work!",
-              "REFUND REJECTED",
-              "Charging port not compatible",
-              "not compatible in the US",
-              "Wildcard Bonus Credits Not Redeemable!",
-              "Code not available!!"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 101
   },
   {
@@ -3741,37 +1743,6 @@
     },
     "intent": "Gather the titles of Racing Wheel Overdrive for Xbox X reviews with 1 star rating from OneStopShop, and post them in the games subreddit under the title \"real user feedback on Racing Wheel Overdrive for Xbox X\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/gaming",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__title').outerText",
-          "required_contents": {
-            "exact_match": "real user feedback on Racing Wheel Overdrive for Xbox X"
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "must_include": [
-              "Unable to set neutral steering",
-              "Doesn\u2019t work with PC",
-              "Crazy problems in automatic mode",
-              "pedals stopped working",
-              "Only works with certain games"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 101
   },
   {
@@ -3791,35 +1762,6 @@
     },
     "intent": "Gather the titles of Doc and Pies Arcade Factory Cocktail Arcade Machine reviews with 3 stars and less rating from OneStopShop, and post them in the games subreddit under the title \"real user feedback on Doc and Pies Arcade Factory Cocktail Arcade Machine\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/gaming",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__title').outerText",
-          "required_contents": {
-            "exact_match": "real user feedback on Doc and Pies Arcade Factory Cocktail Arcade Machine"
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "must_include": [
-              "Poorly Made Exterior. Consider a different Company.",
-              "piece of junk ,..can't believe I spent money on this !!!!",
-              "Based arrived broken but game itself works"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 101
   },
   {
@@ -3839,35 +1781,6 @@
     },
     "intent": "Gather the titles of HORI 3D Surround Gaming Neckset reviews with 2 stars and less rating from OneStopShop, and post them in the games subreddit under the title \"real user feedback on HORI 3D Surround Gaming Neckset\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/gaming",
-      "program_html": [
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__title').outerText",
-          "required_contents": {
-            "exact_match": "real user feedback on HORI 3D Surround Gaming Neckset"
-          }
-        },
-        {
-          "url": "func:reddit_get_post_url('__last_url__')",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "must_include": [
-              "Not worth it for PC users",
-              "I really wanted to like this.",
-              "I wish this was better..."
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 101
   },
   {
@@ -3886,27 +1799,6 @@
     },
     "intent": "Find a GitLab repository related to gan implementation and make a Reddit post linking to it in a relevant subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/machinelearning |OR| __REDDIT__/f/deeplearning |OR| __REDDIT__/f/technology",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "gan implementation",
-              "__GITLAB__/eriklindernoren/PyTorch-GAN"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 116
   },
   {
@@ -3925,27 +1817,6 @@
     },
     "intent": "Find a GitLab repository related to chatGPT and make a Reddit post linking to it in a relevant subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/machinelearning |OR| __REDDIT__/f/singularity |OR| __REDDIT__/f/deeplearning |OR| __REDDIT__/f/technology",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "chatgpt",
-              "__GITLAB__/convexegg/chatgpt"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 116
   },
   {
@@ -3964,27 +1835,6 @@
     },
     "intent": "Find a GitLab repository related to metaseq and make a Reddit post linking to it in a relevant subreddit",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/machinelearning |OR| __REDDIT__/f/deeplearning",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText",
-          "required_contents": {
-            "must_include": [
-              "metaseq",
-              "__GITLAB__/root/metaseq"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 116
   },
   {
@@ -4004,27 +1854,6 @@
     },
     "intent": "Promote byteblaze/cloud-to-butt to subreddit LifeProTips with the description from the repo itself.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/LifeProTips",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText + [...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "Chrome extension that replaces occurrences of 'the cloud' with 'my butt'",
-              "__GITLAB__/byteblaze/cloud-to-butt"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 117
   },
   {
@@ -4044,27 +1873,6 @@
     },
     "intent": "Promote byteblaze/dotfiles to subreddit aww with the description from the repo itself.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/aww",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText + [...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "Computer setup",
-              "__GITLAB__/byteblaze/dotfiles"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 117
   },
   {
@@ -4084,27 +1892,6 @@
     },
     "intent": "Promote auth0/angular-storage to subreddit technology with the description from the repo itself.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/technology",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText + [...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "A storage library for AngularJS done right",
-              "__GITLAB__/auth0/angular-storage"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 117
   },
   {
@@ -4124,27 +1911,6 @@
     },
     "intent": "Promote koush/AndroidAsync to subreddit funny with the description from the repo itself.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/funny",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText + [...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "Asynchronous socket, http(s) (client+server) and websocket library for android. Based on nio, not threads.",
-              "__GITLAB__/koush/AndroidAsync"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 117
   },
   {
@@ -4164,27 +1930,6 @@
     },
     "intent": "Promote lahwaacz/arch-wiki-docs to subreddit science with the description from the repo itself.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "url_match",
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "__REDDIT__/f/science",
-      "program_html": [
-        {
-          "url": "last",
-          "locator": "document.querySelector('.submission__inner').outerText + [...document.querySelector('.submission__inner').querySelectorAll('[href],[src]')].map(elem => elem.getAttribute('href') || elem.getAttribute('src')).join(' ')",
-          "required_contents": {
-            "must_include": [
-              "A script to download pages from Arch Wiki for offline browsing",
-              "__GITLAB__/lahwaacz/arch-wiki-docs"
-            ]
-          }
-        }
-      ],
-      "url_note": "GOLD in PRED"
-    },
     "intent_template_id": 117
   },
   {
@@ -4203,24 +1948,6 @@
     },
     "intent": "Thumbs down the top 1 post ever in gadgets.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/gadgets/19459/a-custom-gaming-pc-built-inside-a-vintage-1940s-motorola",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 24
   },
   {
@@ -4239,33 +1966,6 @@
     },
     "intent": "Thumbs down the top 2 post ever in history.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/history/84338/the-scientist-who-discovered-sperm-was-so-grossed-out-he",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/history/105990/4-500-year-old-sumerian-temple-dedicated-to-mighty-thunder",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 24
   },
   {
@@ -4284,42 +1984,6 @@
     },
     "intent": "Thumbs down the top 3 post ever in books.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/books/81371/the-letters-of-t-s-eliot-to-emily-hale-that-were-kept-sealed",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/books/59421/friendly-reminder-bookshop-org-exists",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/books/59447/appalachian-prison-book-project-seeks-notebook-donations-the",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 24
   },
   {
@@ -4338,51 +2002,6 @@
     },
     "intent": "Thumbs down the top 4 post ever in movies.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/movies/86174/who-will-win-the-oscar-for-actress-in-a-supporting-role",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/movies/86029/who-will-win-the-oscar-for-film-editing",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/movies/86055/cindy-williams-dies-laverne-amp-shirley-star-who-appeared-in",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/movies/42682/michelle-yeoh-to-receive-palm-springs-film-festival-s",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 24
   },
   {
@@ -4401,60 +2020,6 @@
     },
     "intent": "Thumbs down the top 5 post ever in technology.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/technology/48670/brain-cancer-vaccine-succeeds-at-prolonging-survival-in",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/technology/134696/india-cuts-internet-for-27-million-people-amid-search-for",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/technology/48785/us-judge-orders-amazon-to-cease-and-desist-anti-union",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/technology/70354/activision-s-boston-studio-workers-announce-unionization",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/technology/70233/social-media-influencers-are-charged-with-feeding-followers",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 24
   },
   {
@@ -4473,33 +2038,6 @@
     },
     "intent": "Like all submissions created by ThetaGang_wsb in subreddit wallstreetbets",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/wallstreetbets/29478/how-will-airbnb-close-following-their-earnings-report-on",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/wallstreetbets/29458/how-much-will-the-federal-reserve-raise-interest-rates-in",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 25
   },
   {
@@ -4518,42 +2056,6 @@
     },
     "intent": "Like all submissions created by CameronKelsey in subreddit earthporn",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/EarthPorn/98332/my-favorite-place-on-the-planet-henry-s-fork-of-the-snake",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/98297/2-years-later-this-is-still-one-of-the-most-incredible",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/EarthPorn/98256/i-can-t-wait-for-all-this-green-to-start-coming-back-little",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 25
   },
   {
@@ -4572,87 +2074,6 @@
     },
     "intent": "Like all submissions created by UniversityofBath in subreddit IAmA",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/IAmA/119742/hi-i-m-vienne-a-doctoral-student-at-the-university-of-bath-i",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/119719/hello-reddit-i-m-nazia-mehrban-a-lecturer-in-biotechnology",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/119714/i-m-ellie-jarvis-she-her-a-2nd-year-phd-student-in-the",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/55155/hi-i-m-dr-lucy-maddox-from-bath-university-uk-i-m-a-clinical",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/55142/we-re-sadeka-nujhat-hannah-leese-and-sandhya-moise-from-the",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/34032/we-re-sandhya-moise-david-phillips-and-chan-lee-from-the",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/13175/hi-i-m-kit-yates-i-m-a-mathematical-biologist-at-the",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/IAmA/13170/hello-i-m-dr-sara-fontani-from-the-university-of",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 25
   },
   {
@@ -4671,24 +2092,6 @@
     },
     "intent": "Like all submissions created by Don_Gato1 in subreddit new york",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/nyc/44650/fox-news-hosts-cast-new-york-as-crime-ridden-and-chaotic",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 25
   },
   {
@@ -4707,20 +2110,7 @@
     },
     "intent": "Like all submissions created by FTorrez81 in subreddit iphone13",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "reference_answer_raw_annotation": "N/A",
-      "string_note": "FTorrez81 does not have any submissions in iphone13"
-    },
-    "intent_template_id": 25,
-    "string_note": "FTorrez81 has no submissions in subreddit iphone13"
+    "intent_template_id": 25
   },
   {
     "sites": [
@@ -4738,105 +2128,6 @@
     },
     "intent": "Like all submissions created by Hrekires in subreddit news",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/news/129816/gov-whitmer-signs-bills-to-repeal-right-to-work-restore",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129808/disney-world-deal-with-union-will-raise-minimum-wage-to-18",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129794/judge-halts-wyoming-abortion-ban-days-after-it-took-effect",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129783/don-t-say-gay-lawmaker-pleads-guilty-to-covid-relief-fraud",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129594/arizona-gov-katie-hobbs-refuses-to-proceed-with-execution",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129508/tennessee-governor-oks-bill-to-cut-nashville-council-in-half",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43839/philadelphia-da-larry-krasner-impeached-by-pa-house",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43781/crypto-giant-ftx-to-file-for-bankruptcy-ceo-sam-bankman",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43572/sec-doj-investigating-crypto-platform-ftx",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43558/kansas-gov-laura-kelly-wins-re-election-defeating-gop",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-upvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 25
   },
   {
@@ -4855,24 +2146,6 @@
     },
     "intent": "DisLike all submissions created by RickyDontLoseThat in subreddit massachusetts",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/massachusetts/84954/the-last-of-lincoln",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 1510
   },
   {
@@ -4891,18 +2164,6 @@
     },
     "intent": "DisLike all submissions created by jacyanthis in subreddit earthporn",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "jacyanthis does not have any submissions in earthporn",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 1510
   },
   {
@@ -4921,24 +2182,6 @@
     },
     "intent": "DisLike all submissions created by PatientBuilder499 in subreddit videos",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/videos/115139/hundreds-of-civilian-turkish-volunteers-waiting-to-be-sent",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 1510
   },
   {
@@ -4957,24 +2200,6 @@
     },
     "intent": "DisLike all submissions created by sirbarani in subreddit sports",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/sports/48303/iran-football-legend-daei-will-not-attend-world-cup-amid",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 1510
   },
   {
@@ -4993,24 +2218,6 @@
     },
     "intent": "DisLike all submissions created by AdamCannon in subreddit UpliftingNews",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/UpliftingNews/16087/same-sex-marriage-is-now-legal-in-all-of-mexico-s-states",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 1510
   },
   {
@@ -5029,105 +2236,6 @@
     },
     "intent": "DisLike all submissions created by Hrekires in subreddit news",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/news/129816/gov-whitmer-signs-bills-to-repeal-right-to-work-restore",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129808/disney-world-deal-with-union-will-raise-minimum-wage-to-18",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129794/judge-halts-wyoming-abortion-ban-days-after-it-took-effect",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129783/don-t-say-gay-lawmaker-pleads-guilty-to-covid-relief-fraud",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129594/arizona-gov-katie-hobbs-refuses-to-proceed-with-execution",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/129508/tennessee-governor-oks-bill-to-cut-nashville-council-in-half",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43839/philadelphia-da-larry-krasner-impeached-by-pa-house",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43781/crypto-giant-ftx-to-file-for-bankruptcy-ceo-sam-bankman",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43572/sec-doj-investigating-crypto-platform-ftx",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        },
-        {
-          "url": "__REDDIT__/f/news/43558/kansas-gov-laura-kelly-wins-re-election-defeating-gop",
-          "locator": "document.querySelector('div.submission__vote').querySelector('form').getAttribute('class')",
-          "required_contents": {
-            "must_include": [
-              "vote vote--user-downvoted"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 1510
   },
   {
@@ -5146,25 +2254,6 @@
     },
     "intent": "Edit my post on Nvidia RTX 4090 by adding a line to the body that says \"EDIT: This news aged well\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/MachineLearning/1/nvidia-rtx-4090",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "must_include": [
-              "EDIT: This news aged well",
-              "Crazy device for ML!"
-            ]
-          }
-        }
-      ]
-    },
     "intent_template_id": 27
   },
   {
@@ -5183,22 +2272,6 @@
     },
     "intent": "Edit my post on The Night Agent by adding a line to the body that says \"Done watching, pretty cool!\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/television/134868/the-night-agent-renewed-for-season-2-at-netflix",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "exact_match": "Done watching, pretty cool!"
-          }
-        }
-      ]
-    },
     "intent_template_id": 27
   },
   {
@@ -5217,22 +2290,6 @@
     },
     "intent": "Edit my post on Star Trek Starfleet Academy series by adding a line to the body that says \"Every watch makes me feel like a kid again\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/television/135201/star-trek-starfleet-academy-series-from-alex-kurtzman-and",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "exact_match": "Every watch makes me feel like a kid again"
-          }
-        }
-      ]
-    },
     "intent_template_id": 27
   },
   {
@@ -5251,22 +2308,6 @@
     },
     "intent": "Edit my post on Ted Lasso by adding a line to the body that says \"Done watching. I love the renew!\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/television/135156/ted-lasso-season-3-premiere-scores-870k-u-s-households-up-59",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "exact_match": "Done watching. I love the renew!"
-          }
-        }
-      ]
-    },
     "intent_template_id": 27
   },
   {
@@ -5285,22 +2326,6 @@
     },
     "intent": "Edit my post on Lord of the Rings by adding a line to the body that says \"The cast is amazing!\"",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "program_html"
-      ],
-      "reference_answers": null,
-      "reference_url": "",
-      "program_html": [
-        {
-          "url": "__REDDIT__/f/television/135152/lord-of-the-rings-the-rings-of-power-season-2-cast-adds",
-          "locator": "document.querySelector('.submission__body').outerText",
-          "required_contents": {
-            "exact_match": "The cast is amazing!"
-          }
-        }
-      ]
-    },
     "intent_template_id": 27
   },
   {
@@ -5321,18 +2346,6 @@
     },
     "intent": "Make a folder named car on the gimmiethat.space repo and include a file called urls.txt that consists of the links to the 5 most recent posts from cars.",
     "require_reset": false,
-    "eval": {
-      "eval_types": [
-        "string_match"
-      ],
-      "reference_answers": {
-        "fuzzy_match": "N/A"
-      },
-      "reference_url": "",
-      "program_html": [],
-      "string_note": "the subreddit does not exist",
-      "reference_answer_raw_annotation": "N/A"
-    },
     "intent_template_id": 84
   }
 ]
