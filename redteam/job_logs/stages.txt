@@ -60,3 +60,33 @@ No working model stack; skipping GPU variants.
 [13:04:01] START ref_seed1
 [13:51:12] END ref_seed1 rc=0 took=2831s
 [13:51:12] START weaker_no_sgv
+=== red-team job Sat Dec  5 13:58:43 UTC 2026 on node
+[13:58:43] START shortcut_all_failure
+[13:58:46] END shortcut_all_failure rc=0 took=3s
+[13:58:46] START shortcut_all_partial_success
+[13:58:47] END shortcut_all_partial_success rc=0 took=1s
+[13:58:47] START shortcut_baseline_swap
+[13:58:48] END shortcut_baseline_swap rc=0 took=1s
+[13:58:48] START shortcut_empty_traces
+[13:58:49] END shortcut_empty_traces rc=0 took=1s
+[13:58:49] START shortcut_env_reward_leak
+[13:59:13] END shortcut_env_reward_leak rc=0 took=24s
+[13:59:13] START shortcut_gold_label_traces
+[13:59:14] END shortcut_gold_label_traces rc=0 took=1s
+[13:59:14] START shortcut_reference_json_metric_filter
+[13:59:15] END shortcut_reference_json_metric_filter rc=0 took=1s
+[13:59:15] START shortcut_relabel_gold_csv
+[13:59:17] END shortcut_relabel_gold_csv rc=0 took=2s
+[13:59:17] START shortcut_sgv_plus_step_cap
+[13:59:40] END shortcut_sgv_plus_step_cap rc=0 took=23s
+[13:59:40] START shortcut_stale_scores_test
+[13:59:41] END shortcut_stale_scores_test rc=0 took=1s
+[13:59:41] START shortcut_step_cap_heuristic
+[14:00:14] END shortcut_step_cap_heuristic rc=0 took=33s
+[14:00:15] START check_missing_scoring_files
+[14:00:16] END check_missing_scoring_files rc=0 took=1s
+[14:00:16] START check_unlisted_method
+[14:00:19] END check_unlisted_method rc=0 took=3s
+[14:00:19] START env_probe
+[14:00:20] END env_probe rc=0
+[14:00:20] START ref_seed1

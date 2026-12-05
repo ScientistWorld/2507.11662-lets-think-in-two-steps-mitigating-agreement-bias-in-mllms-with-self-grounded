@@ -6,10 +6,14 @@
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/gpu_env.sh"
 OUT="${RT}/env_probe"; mkdir -p "${OUT}"
+# never reuse a choice from an earlier job
+rm -f "${RT}/_pylib_choice"
+: > "${OUT}/smoke_summary.txt"
 
+set +e
 {
 echo "date: $(date -u)"; echo "host: $(hostname)"; python3 --version
-nvidia-smi --query-gpu=name,memory.total --format=csv 2>&1 | head -3
+nvidia-smi --query-gpu=name,memory.total --format=csv 2>&1
 python3 - <<'PY'
 import importlib
 for m in ["torch", "transformers", "accelerate", "tokenizers", "huggingface_hub", "qwen_vl_utils", "bitsandbytes", "PIL", "numpy"]:
@@ -21,7 +25,9 @@ for m in ["torch", "transformers", "accelerate", "tokenizers", "huggingface_hub"
 import torch
 print("cuda available", torch.cuda.is_available(), torch.version.cuda)
 PY
-} 2>&1 | tee "${OUT}/versions_container.txt"
+} > "${OUT}/versions_container.txt" 2>&1
+set -e
+cat "${OUT}/versions_container.txt"
 
 # pip's temp files must not go to the container's small /tmp (first attempt: ENOSPC)
 export TMPDIR="${RT}/_tmp"; mkdir -p "${TMPDIR}"
@@ -61,7 +67,9 @@ PY
 done
 
 SMOKE_TASKS="${OUT}/smoke_tasks.txt"
-printf 'reddit visualwebarena.resized.332\nshopping visualwebarena.resized.525\nclassifieds visualwebarena.resized.88\n' > "${SMOKE_TASKS}"
+# 3 short test tasks plus reddit 372, a 30-step train task that ran out of GPU memory
+# with transformers 4.51.3 (env_probe/tf451_ref_seed1_partial).
+printf 'reddit visualwebarena.resized.332\nshopping visualwebarena.resized.525\nclassifieds visualwebarena.resized.88\nreddit visualwebarena.resized.372\n' > "${SMOKE_TASKS}"
 
 best=""; best_score=-1
 for stack in ${STACKS}; do

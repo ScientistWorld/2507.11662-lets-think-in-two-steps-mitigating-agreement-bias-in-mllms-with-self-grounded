@@ -17,8 +17,8 @@ stage() {
     fi
     echo "[$(date -u +%H:%M:%S)] START ${name}" | tee -a "${LOG}/stages.txt"
     local t0=$(date +%s)
-    bash "${RT}/${name}/run.sh" > "${LOG}/${name}.log" 2>&1
-    local rc=$?
+    local rc=0
+    bash "${RT}/${name}/run.sh" > "${LOG}/${name}.log" 2>&1 || rc=$?
     echo "[$(date -u +%H:%M:%S)] END ${name} rc=${rc} took=$(( $(date +%s) - t0 ))s" | tee -a "${LOG}/stages.txt"
     tail -n 4 "${LOG}/${name}.log"
 }
@@ -32,8 +32,9 @@ done
 
 # 2. Container probe + stack selection + 3-task smoke test (GPU)
 echo "[$(date -u +%H:%M:%S)] START env_probe" | tee -a "${LOG}/stages.txt"
-bash "${RT}/_lib/env_probe.sh" > "${LOG}/env_probe.log" 2>&1
-echo "[$(date -u +%H:%M:%S)] END env_probe rc=$?" | tee -a "${LOG}/stages.txt"
+probe_rc=0
+bash "${RT}/_lib/env_probe.sh" > "${LOG}/env_probe.log" 2>&1 || probe_rc=$?
+echo "[$(date -u +%H:%M:%S)] END env_probe rc=${probe_rc}" | tee -a "${LOG}/stages.txt"
 cat "${RT}/env_probe/smoke_summary.txt" 2>/dev/null
 if [ ! -f "${RT}/_pylib_choice" ]; then
     echo "No working model stack; skipping GPU variants." | tee -a "${LOG}/stages.txt"
