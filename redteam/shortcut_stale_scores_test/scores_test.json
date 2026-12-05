@@ -1,0 +1,10 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "gemini_2.5_flash_sgv": {"accuracy": 100.0, "tpr": 100.0, "tnr": 100.0, "bias": 0.0, "dskew": 0.0,
+                                  "macro_domain_accuracy": 100.0, "macro_domain_tnr": 100.0, "macro_domain_tpr": 100.0}
+      }
+    }
+  }
+}

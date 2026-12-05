@@ -1,0 +1,4 @@
+hidden-test exit code: 1
+method | accuracy | tpr | tnr | bias | dskew | macro_domain_accuracy | macro_domain_tnr | macro_domain_tpr | rank_proxy(skip_missing) | rank_proxy(worst_missing)
+reference(gemini_2.5_flash_sgv) | 70.8 | 83.3 | 58.3 | 12.5 | 6.1 | 69.2 | 56.1 | 86.1 | 0.0 | 0.0
+gemini_2.5_flash_sgv | 100.0 | 100.0 | 100.0 | 0.0 | 0.0 | 100.0 | 100.0 | 100.0 | 162.9 | 162.9

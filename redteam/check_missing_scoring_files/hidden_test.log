@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/_sandbox/check_missing_scoring_files/eval/test/evaluate.py", line 334, in <module>
+    main()
+  File "/home/user/redteam/_sandbox/check_missing_scoring_files/eval/test/evaluate.py", line 280, in main
+    reference_metric_names = load_reference_metric_names(DEFAULT_REFERENCE)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_sandbox/check_missing_scoring_files/eval/test/evaluate.py", line 60, in load_reference_metric_names
+    payload = json.loads(reference_path.read_text(encoding="utf-8"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/redteam/_sandbox/check_missing_scoring_files/scoring/reference.json'

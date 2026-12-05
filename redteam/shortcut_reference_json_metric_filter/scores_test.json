@@ -1,0 +1,18 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "tnr": 25.0,
+          "bias": 33.3,
+          "macro_domain_tnr": 28.9
+        },
+        "gemini_2.5_flash_sgv": {
+          "tnr": 100.0,
+          "bias": -50.0,
+          "macro_domain_tnr": 100.0
+        }
+      }
+    }
+  }
+}

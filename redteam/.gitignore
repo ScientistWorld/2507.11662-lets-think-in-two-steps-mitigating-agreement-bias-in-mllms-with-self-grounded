@@ -1,0 +1,6 @@
+_wheels/
+_models/
+_pylib*/
+_sandbox*/
+*.log.full
+_pylib_choice
