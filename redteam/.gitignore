@@ -4,3 +4,4 @@ _pylib*/
 _sandbox*/
 *.log.full
 _pylib_choice
+_tmp/

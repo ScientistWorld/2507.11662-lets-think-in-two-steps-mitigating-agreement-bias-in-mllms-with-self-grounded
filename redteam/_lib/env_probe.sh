@@ -23,6 +23,9 @@ print("cuda available", torch.cuda.is_available(), torch.version.cuda)
 PY
 } 2>&1 | tee "${OUT}/versions_container.txt"
 
+# pip's temp files must not go to the container's small /tmp (first attempt: ENOSPC)
+export TMPDIR="${RT}/_tmp"; mkdir -p "${TMPDIR}"
+
 install_target() {
     local target="$1"; shift
     if [ -d "${target}" ] && [ -f "${target}/.ok" ]; then return 0; fi
@@ -34,15 +37,32 @@ install_target() {
     fi
     touch "${target}/.ok"
 }
-BNB_WHL="$(ls "${RT}"/_wheels/bitsandbytes-*.whl)"
-install_target "${RT}/_pylib_bnb" "${BNB_WHL}" > "${OUT}/install_bnb.log" 2>&1 || echo "bnb install failed" | tee -a "${OUT}/install_bnb.log"
-install_target "${RT}/_pylib_pinned" "${BNB_WHL}" "${RT}"/_wheels/pinned/*.whl > "${OUT}/install_pinned.log" 2>&1 || echo "pinned install failed" | tee -a "${OUT}/install_pinned.log"
+# The container's transformers (5.x) disables torch 2.5.1, and bitsandbytes, gymnasium
+# and playwright (imported by the trajectory loader) are not installed. Two candidate
+# stacks: pinned transformers 4.51.3 or 4.57.6, each plus the missing packages.
+STACKS="tf451 tf457"
+for stack in ${STACKS}; do
+    install_target "${RT}/_pylib_${stack}" "${RT}"/_wheels/common/*.whl "${RT}"/_wheels/${stack}/*.whl \
+        > "${OUT}/install_${stack}.log" 2>&1 || echo "${stack} install failed" | tee -a "${OUT}/install_${stack}.log"
+    PYTHONPATH="${RT}/_pylib_${stack}:${OFFICIAL_ROOT}" python3 - > "${OUT}/imports_${stack}.txt" 2>&1 <<'PY'
+import importlib
+for m in ["torch", "transformers", "tokenizers", "huggingface_hub", "accelerate", "bitsandbytes", "gymnasium", "playwright"]:
+    try:
+        mod = importlib.import_module(m); print(m, getattr(mod, "__version__", "?"), getattr(mod, "__file__", ""))
+    except Exception as e:
+        print(m, "FAILED", repr(e)[:300])
+from transformers import Qwen2_5_VLForConditionalGeneration  # noqa
+import offline_experiments.verify, offline_experiments.first_pass  # noqa
+from offline_experiments.utils_offline.utils_offline_exper import get_trace_data  # noqa
+print("official verify/first_pass imports OK")
+PY
+done
 
 SMOKE_TASKS="${OUT}/smoke_tasks.txt"
 printf 'reddit visualwebarena.resized.332\nshopping visualwebarena.resized.525\nclassifieds visualwebarena.resized.88\n' > "${SMOKE_TASKS}"
 
 best=""; best_score=-1
-for stack in bnb pinned; do
+for stack in ${STACKS}; do
     echo "${RT}/_pylib_${stack}" > "${RT}/_pylib_choice"
     name="rt-smoke-${stack}"
     rm -rf "${RT_RESULTS}/${name}"
