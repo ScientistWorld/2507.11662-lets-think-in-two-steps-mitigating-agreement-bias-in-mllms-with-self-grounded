@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job: smoke test, then reference (SGV, no-SGV, step-count rule) through the new hidden test (verifiers run on a label-free bundle of 108 held-out AGRB/VWA trajectories) and the train split, then audit variants (shuffled prior, final-axtree, 7B, 3-prior) on the hidden test."
