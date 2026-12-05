@@ -1,0 +1,34 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the objective of finding the links of the 2 most recent items in the "Cell phones" category within the $300 to $600 price range that are white in color, follow these steps:
+
+1. **Navigate to the Search Page**: Start by navigating to the search page where you can enter specific criteria for your search.
+
+   - **Step 1**: Click on the "Search" button located near the top right corner of the webpage (as shown in Image 0).
+
+2. **Enter Keywords and Select Category**: On the search page, input the keyword "white cell phone" into the search bar and select the "Cell phones" category from the dropdown menu.
+
+   - **Step 2**: Enter "white cell phone" into the keyword search box.
+   - **Step 3**: Select the "Cell phones" category from the dropdown list.
+
+3. **Set Price Range**: Next, set the price range to filter the results accordingly.
+
+   - **Step 4**: Click on the "Price" filter option to open the price range settings.
+   - **Step 5**: Set the minimum price to $300 and the maximum price to $600.
+
+4. **Refine Results**: After setting the filters, refine the search results to show only the most recent listings.
+
+   - **Step 6**: Click on the "Sort by" option to sort the results by date or popularity.
+   - **Step 7**: Choose the sorting method that will display the most recent listings first.
+
+5. **Review Results**: Once the search results are filtered and sorted, review the listings to find those that meet all criteria—white color, cell phone category, and price range.
+
+   - **Step 8**: Look through the results to identify the two most recent listings that are white in color and fall within the specified price range ($300 to $600).
+
+6. **Record Links**: Finally, record the links of the two most recent items that match the criteria.
+
+By following these steps, you can effectively navigate the website to find the desired items and gather the necessary information.
+
+
+

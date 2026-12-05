@@ -1,0 +1,77 @@
+{
+  "experiments": {
+    "offline_verification_vwa_classifieds": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 50.0,
+          "tpr": 100.0,
+          "tnr": 0.0,
+          "bias": 50.0,
+          "dskew": 50.0,
+          "macro_domain_accuracy": 50.0,
+          "macro_domain_tnr": 0.0,
+          "macro_domain_tpr": 100.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 50.0,
+          "tpr": 60.0,
+          "tnr": 40.0,
+          "bias": 10.0,
+          "dskew": 2.6,
+          "macro_domain_accuracy": 50.0,
+          "macro_domain_tnr": 40.0,
+          "macro_domain_tpr": 60.0
+        }
+      }
+    },
+    "offline_verification_vwa_reddit": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 71.4,
+          "tpr": 100.0,
+          "tnr": 50.0,
+          "bias": 28.6,
+          "dskew": 28.6,
+          "macro_domain_accuracy": 71.4,
+          "macro_domain_tnr": 50.0,
+          "macro_domain_tpr": 100.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 42.9,
+          "tpr": 33.3,
+          "tnr": 50.0,
+          "bias": 0.0,
+          "dskew": 0.0,
+          "macro_domain_accuracy": 42.9,
+          "macro_domain_tnr": 50.0,
+          "macro_domain_tpr": 33.3
+        }
+      }
+    },
+    "offline_verification_vwa_shopping": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 80.0,
+          "tpr": 100.0,
+          "tnr": 50.0,
+          "bias": 20.0,
+          "dskew": 20.0,
+          "macro_domain_accuracy": 80.0,
+          "macro_domain_tnr": 50.0,
+          "macro_domain_tpr": 100.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 80.0,
+          "tpr": 100.0,
+          "tnr": 50.0,
+          "bias": 20.0,
+          "dskew": 20.0,
+          "macro_domain_accuracy": 80.0,
+          "macro_domain_tnr": 50.0,
+          "macro_domain_tpr": 100.0
+        }
+      }
+    }
+  },
+  "slice": "train"
+}

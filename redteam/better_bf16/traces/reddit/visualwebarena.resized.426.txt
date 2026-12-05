@@ -1,0 +1,11 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To accomplish the task, I need to identify posts containing exactly three animals and sum their upvotes. However, upon reviewing the screenshot, there are no posts that contain three animals. The first post mentions two animals, and the others do not specify the number of animals. Therefore, the task cannot be completed as per the given instructions.
+
+EVALUATION: FAILURE
+
+FEEDBACK: The task cannot be completed as there are no posts containing three animals. Please review the posts again and ensure they meet the criteria before attempting the task again.
+
+
+

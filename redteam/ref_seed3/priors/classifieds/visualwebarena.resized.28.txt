@@ -1,0 +1,36 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of adding a comment on the most recently posted painting titled "Question" with the text "When did you acquire it?" on the OsClass website, follow these detailed steps:
+
+1. **Navigate to the Website**: Open your web browser and go to the OsClass website (https://www.osclass.com/).
+
+2. **Search for the Painting**: 
+   - Scroll down to the section labeled "Latest Listings." 
+   - Look for the image or listing that corresponds to the painting titled "Question."
+   - If there are multiple listings, use the search bar to enter keywords such as "bridge painting" or "painting Question."
+
+3. **Select the Correct Listing**:
+   - Once you find the correct painting, click on its image or title to view more details about the listing.
+
+4. **Find the Comment Section**:
+   - On the right side of the page, look for a section where users can leave comments. This is usually indicated by a comment icon or a "Comments" link.
+   - Click on the comment icon or the "Comments" link to access the comment section.
+
+5. **Add Your Comment**:
+   - Enter the username in the "Username" field if prompted. If not required, skip this step.
+   - In the "Comment" field, type your comment: "When did you acquire it?"
+   - Optionally, add any additional information or questions related to the painting below the comment text area.
+   - Click the "Submit" button to post your comment.
+
+6. **Review Your Comment**:
+   - After submitting, check the comment section to ensure your comment was successfully added.
+   - You may need to scroll down to see all comments if there are many.
+
+7. **Close the Task**:
+   - Once you have added your comment, you can close the task by confirming that everything is correct and ready for submission.
+
+By following these steps, you should be able to successfully add a comment on the painting titled "Question" with the specified text on the OsClass website.
+
+
+

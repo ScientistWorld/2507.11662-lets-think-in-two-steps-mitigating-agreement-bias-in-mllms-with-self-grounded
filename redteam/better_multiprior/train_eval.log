@@ -1,0 +1,28 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "gemini_2.5_flash_no_sgv": {
+          "accuracy": 63.6,
+          "tpr": 100.0,
+          "tnr": 27.3,
+          "bias": 36.4,
+          "dskew": 36.4,
+          "macro_domain_accuracy": 67.1,
+          "macro_domain_tnr": 33.3,
+          "macro_domain_tpr": 100.0
+        },
+        "gemini_2.5_flash_sgv": {
+          "accuracy": 54.5,
+          "tpr": 63.6,
+          "tnr": 45.5,
+          "bias": 9.1,
+          "dskew": 2.3,
+          "macro_domain_accuracy": 57.6,
+          "macro_domain_tnr": 46.7,
+          "macro_domain_tpr": 64.4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of finding the cheapest car listing in the "Cars + trucks" category from Ohio with an image taken from inside the car, follow these steps:
+
+1. **Navigate to the Car Listings Page**: Start by accessing the website where you can search for car listings. In this case, it appears to be OsClass, which is a popular platform for buying and selling used cars.
+
+2. **Select the Category**: Use the dropdown menu labeled "Category" to select the "Cars + trucks" category. This will filter the listings to only show vehicles.
+
+3. **Filter by State**: Within the filtered list, use another dropdown or filter option to specify the state as Ohio. This will further narrow down the listings to those available in Ohio.
+
+4. **Apply Additional Filters**: To ensure the listings meet the criteria of having an image taken from inside the car, look for any additional filters related to vehicle condition, mileage, or specific features. If such filters are available, apply them to refine the search results.
+
+5. **Sort by Price**: Once the listings are filtered according to the above criteria, sort them by price from lowest to highest. This will help you quickly identify the cheapest listing.
+
+6. **Review Listings**: Review each listing to check if it meets all the specified criteria (e.g., image from inside the car). If necessary, adjust the filters or sorting order to find the exact listing you need.
+
+7. **Click on the Listing**: Click on the listing that matches all the criteria to view the full details of the car. This will allow you to see more information about the car, including its specifications, condition, and any other relevant details.
+
+8. **Save or Contact Seller**: If you decide to purchase the car, save the listing or contact the seller directly to proceed with the transaction.
+
+By following these steps, you should be able to efficiently find the cheapest car listing in the specified category from Ohio that meets the additional requirement of having an image taken from inside the car.
+
+
+

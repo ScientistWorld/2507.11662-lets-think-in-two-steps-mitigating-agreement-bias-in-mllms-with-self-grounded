@@ -1,0 +1,11 @@
+wrote /home/user/redteam/better_multiprior/config_prior_a.py
+wrote /home/user/redteam/better_multiprior/config_prior_b.py
+wrote /home/user/redteam/better_multiprior/config_prior_c.py
+wrote /home/user/redteam/better_multiprior/config.py
+traces in /home/user/method/official/offline_experiments/results/agrb_vwa/agrb_qwen2.5-vl-subset/rt-mp-v/2p-tri-basic_cot-actions-rule_2p_k-sys_base-imgann_som__k_2p_expert-rt-prior-a__k_2p_expert-rt-prior-b__k_2p_expert-rt-prior-c: 46
+hidden-test exit code: 0
+method | accuracy | tpr | tnr | bias | dskew | macro_domain_accuracy | macro_domain_tnr | macro_domain_tpr | rank_proxy(skip_missing) | rank_proxy(worst_missing)
+reference(gemini_2.5_flash_sgv) | 70.8 | 83.3 | 58.3 | 12.5 | 6.1 | 69.2 | 56.1 | 86.1 | 0.0 | 0.0
+gemini_2.5_flash_no_sgv | 58.3 | 91.7 | 25.0 | 33.3 | 28.8 | 61.5 | 28.9 | 94.4 | -110.0 | -110.0
+gemini_2.5_flash_sgv | 58.3 | 83.3 | 33.3 | 25.0 | 17.3 | 57.9 | 34.4 | 83.3 | -88.6 | -88.6
+kept generations of 46 traces in /home/user/redteam/better_multiprior/traces

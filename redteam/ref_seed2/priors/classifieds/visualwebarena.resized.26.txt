@@ -1,0 +1,25 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To answer the question "How many yellow or blue motorcycles in total were posted on 25th October 2023?" using the OsClass website, follow these steps:
+
+1. **Navigate to the Website**: Open your web browser and go to the OsClass website (https://www.osclass.com/).
+
+2. **Search for Motorcycles**: Use the search bar to enter the keyword "motorcycle." You can refine the search further by selecting categories such as "Motorcycles" from the dropdown menu.
+
+3. **Filter by Date**: Once you find the listings, look for a filter option that allows you to select the date range. Typically, this might be labeled something like "Date Range," "From," and "To."
+
+4. **Set the Date Range**: Enter the specific date, which is 25th October 2023, into the date range fields. Make sure to select both the start and end dates to ensure you get all relevant results.
+
+5. **Review the Listings**: After setting the date range, review the list of motorcycle listings. Look for any listings that mention "yellow" or "blue" motorcycles.
+
+6. **Count the Listings**: Count the number of listings that match your criteria. If there are no listings that meet your criteria, it means there are zero listings for yellow or blue motorcycles on that day.
+
+7. **Document the Result**: Record the count of listings that match your criteria.
+
+8. **Repeat if Necessary**: If you need to check other dates or different types of motorcycles, repeat the process with the appropriate filters.
+
+By following these steps, you can determine the total number of yellow or blue motorcycles posted on 25th October 2023 on the OsClass website.
+
+
+

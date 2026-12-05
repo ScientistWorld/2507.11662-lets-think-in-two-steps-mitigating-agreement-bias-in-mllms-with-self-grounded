@@ -1,0 +1,23 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish this task, I would follow these steps:
+
+1. Identify the goal: The user wants to find the links of the two most recent items in the "Cell phones" category priced between $300 and $600 that are white in color.
+
+2. Navigate to the relevant section: I would look for a section or category labeled "Cell phones" on the website. This could be under a "Electronics" or "Consumer Electronics" category.
+
+3. Filter by price range: Once I find the "Cell phones" category, I would look for a filter option that allows me to set a price range. I would select the minimum price as $300 and the maximum price as $600.
+
+4. Apply the color filter: Next, I would look for a filter option that allows me to specify the color of the cell phone. I would select the color "white."
+
+5. Sort by date: After applying the filters, I would sort the results by date, so that the two most recent items appear at the top of the list.
+
+6. Extract the links: Finally, I would copy the links of the two most recent items that meet the criteria.
+
+7. Return the links: I would return the links of the two most recent items in the "Cell phones" category within $300 to $600 that are white in color.
+
+This process involves navigating through the website, filtering the search results, sorting the results, and extracting the relevant information.
+
+
+

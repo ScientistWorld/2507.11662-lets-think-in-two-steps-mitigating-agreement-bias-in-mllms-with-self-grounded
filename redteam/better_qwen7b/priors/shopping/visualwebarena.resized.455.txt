@@ -1,0 +1,23 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of showing the first item with round cookies in the "ice cream sandwiches" search results by descending relevance, follow these steps:
+
+1. **Open the Website**: Start by opening the One Stop Market website as shown in Image 0.
+
+2. **Navigate to the Search Bar**: Locate the search bar at the top right corner of the webpage. It says "Search entire store here..." and has a magnifying glass icon next to it.
+
+3. **Enter the Search Query**: Type "ice cream sandwiches" into the search bar.
+
+4. **Initiate the Search**: Click the magnifying glass icon or press Enter to initiate the search.
+
+5. **Refine the Results**: Once the search results appear, look for a filter or option to sort the items by relevance. This might be labeled as "Sort by Relevance," "Most Relevant," or similar. Click on this option to arrange the items accordingly.
+
+6. **Locate the First Item with Round Cookies**: After sorting by relevance, scroll through the list until you find the first item that mentions round cookies. The item should be clearly labeled or described as having round cookies.
+
+7. **Navigate to the Item Page**: Click on the image or title of the first item with round cookies to navigate to its product page.
+
+By following these steps, you can efficiently find and view the desired item from the search results.
+
+
+

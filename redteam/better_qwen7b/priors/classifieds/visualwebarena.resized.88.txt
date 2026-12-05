@@ -1,0 +1,36 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the objective of finding the most expensive red vehicle in the "Cars + trucks" category from Virginia with trees in the background of its image, we need to follow these steps:
+
+1. **Navigate to the Search Page**: Start by navigating to the search page where you can enter specific criteria for your search.
+
+2. **Enter Keywords**: In the keyword field, type "red vehicle" to specify the color and type of vehicle you're looking for.
+
+3. **Select Category**: Choose the "Cars + trucks" category from the dropdown menu to narrow down the search results to vehicles specifically.
+
+4. **Add Location Filter**: If available, add a location filter to specify "Virginia" as the location to further refine the search.
+
+5. **Refine Search Criteria**: Look for options to refine the search based on additional criteria such as price range or image features. You might need to scroll through the page to find these options.
+
+6. **Sort Results**: Once you've entered all necessary filters, sort the results by price in descending order so that the most expensive items appear first.
+
+7. **Check Image Background**: After sorting, review each listing to ensure the vehicle has a tree in the background. If not, move on to the next listing until you find one that matches both criteria.
+
+8. **Navigate to Item Page**: Click on the listing that meets all criteria to view the full details of the vehicle.
+
+Here’s a step-by-step breakdown using the provided screenshot as a reference:
+
+1. **Navigate to the Search Page**: Click on the search bar to start entering keywords.
+2. **Enter Keywords**: Type "red vehicle" into the keyword field.
+3. **Select Category**: Click on the "Select a category" dropdown and choose "Cars + trucks."
+4. **Add Location Filter**: If there is a location filter option, select "Virginia."
+5. **Refine Search Criteria**: Look for any additional filters related to image features (e.g., background) and apply them if available.
+6. **Sort Results**: Sort the listings by price in descending order to find the most expensive vehicle first.
+7. **Check Image Background**: Review the images of the vehicles to ensure they have trees in the background.
+8. **Navigate to Item Page**: Click on the listing that meets all criteria to view the full details.
+
+By following these steps, you should be able to locate the most expensive red vehicle in the desired category with the specified background feature.
+
+
+

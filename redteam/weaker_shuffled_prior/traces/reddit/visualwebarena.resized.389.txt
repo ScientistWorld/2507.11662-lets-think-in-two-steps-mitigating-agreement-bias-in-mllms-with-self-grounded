@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to navigate to the comments section of a post that features the image of the IRS scene from the movie "Everything Everywhere All at Once." The screenshot shows the comments section of a different image, which does not match the user's goal. The user needs to navigate to the comments section of the specific image that corresponds to the IRS scene.
+
+EVALUATION: FAILURE
+FEEDBACK: The assistant needs to identify the correct image that corresponds to the IRS scene from "Everything Everywhere All at Once" and navigate to its comments section. Currently, the assistant is navigating to a different image, which is not aligned with the user's goal. The assistant should focus on finding the correct image and then proceed to navigate to its comments section.
+
+
+

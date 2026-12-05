@@ -1,0 +1,36 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the objective of finding the cheapest car listing in the "Cars + trucks" category from Ohio with an image taken from inside the car, follow these steps:
+
+1. **Navigate to the Search Page**: Start by navigating to the search page where you can enter specific criteria for your search.
+
+2. **Enter Keywords**: In the keyword field, type "cars + trucks" to specify the category you're interested in.
+
+3. **Select Category**: Choose the "Cars + trucks" category from the dropdown menu under "Category."
+
+4. **Add Location Filter**: If available, add a location filter to specify "Ohio." This will help narrow down the listings to those relevant to your area.
+
+5. **Refine Search Criteria**: Look for options to refine your search further. You might need to check if there’s a filter for "Interior Images" or something similar that allows you to find photos taken from inside the car.
+
+6. **Sort Listings**: Once you have entered all necessary filters, sort the listings by price in ascending order to find the cheapest option first.
+
+7. **View Details**: Click on the listing that appears as the cheapest to view its details. Ensure it meets your criteria (e.g., the image should show the interior).
+
+8. **Navigate to Item Page**: If the listing includes a link to the item's page, click on it to proceed to the detailed page of the car.
+
+Here’s a step-by-step breakdown based on the provided screenshot:
+
+1. **Navigate to the Search Page**: The initial webpage shows a search form where you can input keywords and select categories.
+2. **Enter Keywords**: Type "cars + trucks" into the keyword field.
+3. **Select Category**: Choose "Cars + trucks" from the dropdown menu.
+4. **Add Location Filter**: If available, add "Ohio" as the location filter.
+5. **Refine Search Criteria**: Look for any additional filters that allow you to specify "Interior Images."
+6. **Sort Listings**: Sort the results by price in ascending order to find the cheapest option.
+7. **View Details**: Click on the cheapest listing that has an interior image.
+8. **Navigate to Item Page**: Click on the link to the item's page to review the details.
+
+By following these steps, you should be able to find the desired car listing efficiently.
+
+
+

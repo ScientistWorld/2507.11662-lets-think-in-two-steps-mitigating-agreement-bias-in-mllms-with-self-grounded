@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To achieve the goal of finding the cheapest cereal with a graphic character on the box, I navigated to the "Grocery & Gourmet Food" section. I applied filters to only show cereals and sorted them by price from lowest to highest. I checked each cereal to ensure it had a graphic character before selecting the cheapest one. 
+
+EVALUATION: SUCCESS
+FEEDBACK: NA
+
+
+

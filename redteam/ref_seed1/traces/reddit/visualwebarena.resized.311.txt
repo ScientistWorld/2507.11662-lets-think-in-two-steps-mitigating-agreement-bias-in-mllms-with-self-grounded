@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to navigate to the comments section of any post that contains the image of Mona Lisa. The provided screenshot shows a list of posts with their titles and comments. The post titled "Nvidia RTX 4090" has a comment with the text "No comments" and a thumbnail image. Clicking on the comment section would lead to the comments page where the image can be searched for. However, the task is not completed because the user did not specify which post they wanted to search for. 
+
+EVALUATION: PARTIAL SUCCESS
+FEEDBACK: NA
+
+
+

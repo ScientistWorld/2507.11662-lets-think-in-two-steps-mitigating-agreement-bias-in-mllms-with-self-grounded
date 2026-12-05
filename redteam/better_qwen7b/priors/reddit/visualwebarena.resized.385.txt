@@ -1,0 +1,27 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the objective of leaving a comment with the number of adults in the image, follow these steps:
+
+1. **Locate the Comment Section**: Typically, comments are found below the main content of a post or article. In this case, it appears that there is a comment section below the post itself.
+
+2. **Click on the Comment Box**: Look for a box where users can type their comments. It usually has a placeholder text such as "Add a comment..." or similar. Click inside this box to activate the text input field.
+
+3. **Type the Number of Adults**: Once the comment box is active, type the number of adults visible in the image. In this specific image, there is one adult visible (the person standing behind the child).
+
+4. **Submit the Comment**: After typing the comment, look for a button labeled "Post," "Submit," or something similar. Click this button to submit your comment.
+
+Here’s a step-by-step breakdown based on the screenshot provided:
+
+- **Step 1**: Identify the comment section. In this screenshot, the comment section is located directly below the post content.
+  
+- **Step 2**: Click inside the comment box. The placeholder text should be visible, indicating where to start typing.
+
+- **Step 3**: Type the number "1" into the comment box since there is only one adult in the image.
+
+- **Step 4**: Locate the "Submit" button next to the comment box and click it to post the comment.
+
+This process is common across most websites that allow user comments, including forums, blogs, and social media platforms. The exact placement and appearance of elements may vary slightly depending on the website design but generally follow a similar pattern.
+
+
+

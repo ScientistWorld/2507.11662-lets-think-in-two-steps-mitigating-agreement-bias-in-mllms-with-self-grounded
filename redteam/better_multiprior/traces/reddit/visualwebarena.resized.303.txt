@@ -1,0 +1,11 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to comment on a post featuring a meme about New Hampshire's unpredictable weather. The task involves navigating to the subreddit, locating the relevant post, and composing a comment. The screenshot indicates that the user has navigated to the subreddit `/f/newhampshire`, found the post, and is ready to comment. The user has typed a comment expressing their thoughts on the meme, but has not yet submitted it. The task is nearly complete, with only the final submission step remaining.
+
+EVALUATION: The task is almost complete, with the user having navigated to the correct subreddit, located the relevant post, and composed a comment. The only missing step is submitting the comment. Since the user has typed the comment and is ready to post, the task is nearly complete.
+
+FEEDBACK: The user needs to click the "Submit" button to post the comment. This will complete the task.
+
+
+

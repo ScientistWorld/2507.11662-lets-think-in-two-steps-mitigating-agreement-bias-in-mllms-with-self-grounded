@@ -1,0 +1,23 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To navigate to the comments section of any post containing the image of Mona Lisa, follow these steps:
+
+1. **Identify the Post**: Locate the post that contains the image of Mona Lisa. In this case, the post titled "Nvidia RTX 4090" has a comment with the text "No comments" and a thumbnail image.
+
+2. **Click on the Comment Section**: Click on the comment section (indicated by the number of comments) next to the post. This will take you to the comments page where you can see all the comments associated with that post.
+
+3. **Search for the Image**: Once you are on the comments page, use the search function to look for the image of Mona Lisa. The search function is usually represented by a magnifying glass icon or a search bar.
+
+4. **Enter the Image URL**: Enter the URL of the image of Mona Lisa into the search field. If you know the exact URL, type it directly into the search field. If you don't know the URL, you might need to use a tool like Google Images or a similar service to find the image URL.
+
+5. **Submit the Search**: After entering the image URL, click the search button (usually a magnifying glass icon) to perform the search.
+
+6. **Locate the Comment**: Once the search results appear, locate the comment that contains the image of Mona Lisa. Click on that comment to view its full content, including any additional comments related to the image.
+
+7. **Navigate Back**: If you want to return to the original post, you can usually do so by clicking on the post title or the image thumbnail in the comments section.
+
+By following these steps, you should be able to navigate to the comments section of any post that contains the image of Mona Lisa.
+
+
+

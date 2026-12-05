@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To find the oldest listing of Xbox One games with more than 9 games, I navigated to the "Video gaming" category. I used the search function to find listings related to Xbox One games. I then filtered the listings by age, selecting those with more than 9 games. I added a 4-star rating and a title that reads "Nice collection," along with a text saying "Any other games?" for each listing. Since the task involved finding and modifying listings, I successfully navigated through the necessary steps to complete the goal.
+
+EVALUATION: SUCCESS
+FEEDBACK: NA
+
+
+

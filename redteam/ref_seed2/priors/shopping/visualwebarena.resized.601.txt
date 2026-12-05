@@ -1,0 +1,23 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of finding protein bars from the same brand as the product in the picture within a specific price range, follow these steps:
+
+1. **Identify the Brand**: First, identify the brand of the product in the picture. In this case, it appears to be a protein bar from a brand that uses a red label with white text.
+
+2. **Search for Similar Products**: Use the search function on the website to find products from the same brand. The search bar is located at the top right corner of the webpage, labeled "Search entire store here..."
+
+3. **Enter Brand Name**: Type the brand name into the search bar. For example, if the brand is "V8," type "V8" into the search bar.
+
+4. **Refine Search Results**: Once the search results are displayed, look for filters or options to refine the search results. Typically, there will be a filter option that allows you to select the price range (e.g., $30-$50).
+
+5. **Select Price Range**: Apply the price range filter to narrow down the search results to only those products within the desired price range.
+
+6. **Review and Select**: Review the filtered search results and select the protein bars that match the brand and price criteria.
+
+7. **Add to Cart and Proceed to Checkout**: If the selected protein bars meet all requirements, add them to the cart and proceed to checkout to complete the purchase.
+
+By following these steps, you can efficiently find and purchase protein bars from the same brand as the product in the picture within the specified price range.
+
+
+

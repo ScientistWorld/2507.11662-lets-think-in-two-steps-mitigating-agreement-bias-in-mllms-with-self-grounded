@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to find the most expensive red vehicle in the "Cars + trucks" category from Virginia with trees in the background. The current search query does not match this requirement. The search term used is "red," which is too broad and does not specify the type of vehicle or the presence of trees in the background. Additionally, the search results do not show any vehicles that meet these criteria. Therefore, the task cannot be completed as described.
+
+EVALUATION: FAILURE
+FEEDBACK: The assistant needs to refine the search criteria to include the specific requirements of the task. The search term "red" is too broad and does not specify the type of vehicle or the presence of trees in the background. The assistant should also ensure that the search results only display vehicles from Virginia.
+
+
+

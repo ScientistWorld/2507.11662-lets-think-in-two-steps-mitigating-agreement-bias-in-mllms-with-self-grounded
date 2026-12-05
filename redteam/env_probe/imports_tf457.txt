@@ -8,6 +8,6 @@ accelerate 1.6.0 /home/user/redteam/_pylib_tf457/accelerate/__init__.py
 bitsandbytes 0.45.5 /home/user/redteam/_pylib_tf457/bitsandbytes/__init__.py
 gymnasium 1.0.0 /home/user/redteam/_pylib_tf457/gymnasium/__init__.py
 playwright ? /home/user/redteam/_pylib_tf457/playwright/__init__.py
-LOGGER INITIALIZED. Saving logs to: /home/user/log_files/log_2026-12-05_08-00-35__730ms__3075.log
+LOGGER INITIALIZED. Saving logs to: /home/user/log_files/log_2026-12-05_09-23-10__514ms__2668.log
 official verify/first_pass imports OK
 llms.retry_utils: Cleaning up threadpool executors

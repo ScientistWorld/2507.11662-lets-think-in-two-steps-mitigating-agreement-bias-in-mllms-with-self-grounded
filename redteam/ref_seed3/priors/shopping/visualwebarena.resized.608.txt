@@ -1,0 +1,25 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of finding a television from the same brand as the products in the given images, while ensuring it has a price of at least $600, follow these detailed steps:
+
+1. **Identify the Brands**: First, identify the brands of the products in the two images provided. The first image shows a Samsung product (likely a phone or tablet), and the second image shows an LG product (also likely a phone or tablet).
+
+2. **Search for Similar Products**: Use the search bar on the website to look for televisions from either the Samsung or LG brand. Enter "Samsung" or "LG" into the search bar to find relevant products.
+
+3. **Filter by Price**: Once you have found the listings for televisions from the desired brand, apply a filter to show only products priced at $600 or higher. This can usually be done through a dropdown menu or a specific filter option within the search results.
+
+4. **View Product Details**: Select the top result that meets the criteria (i.e., a television from the desired brand with a price of at least $600). Click on the product link to view its details page.
+
+5. **Compare and Select**: On the product details page, compare the features and specifications of the selected television with those of the products in the original images. Ensure they align with the desired characteristics (e.g., screen size, resolution, input options, etc.).
+
+6. **Add to Cart or Purchase**: If the selected television meets all requirements, proceed to add it to your cart if you wish to purchase it. Otherwise, select another television that fits the criteria.
+
+7. **Review and Proceed**: Review the items in your cart, and if everything is correct, proceed to checkout. If not, go back to the search results and repeat the process until you find the right television.
+
+8. **Finalize Purchase**: Complete the purchase by following the online checkout process, which may involve entering payment information, selecting shipping options, and confirming delivery details.
+
+By following these steps, you can efficiently find a television from the same brand as the products in the given images, ensuring it meets the specified price requirement.
+
+
+

@@ -1,0 +1,11 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To find the sum of the number of upvotes for posts on the page that have three animals, I need to identify such posts and count their upvotes. However, the provided screenshots do not show any posts with three animals. The screenshot shows a list of posts, but none of them have three animals. Therefore, it is impossible to determine the sum of upvotes for posts with three animals based on the information provided.
+
+EVALUATION: FAILURE
+
+FEEDBACK: The task is not possible to complete with the information provided. Please provide a list of posts with three animals or confirm that there are no posts with three animals on the page.
+
+
+

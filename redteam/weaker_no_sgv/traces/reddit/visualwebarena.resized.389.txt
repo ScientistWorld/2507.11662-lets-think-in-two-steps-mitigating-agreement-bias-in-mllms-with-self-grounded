@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user wants to navigate to the comments section of a post that inspired the IRS scene from a movie poster. The screenshot shows a list of posts, but none of them seem to match the description of the IRS scene. The user might need to scroll through more posts or use a search function to find the correct post. 
+
+EVALUATION: The task is not completed because the correct post is not found among the visible posts. The user needs to continue searching for the correct post.
+FEEDBACK: NA
+
+
+

@@ -1,0 +1,33 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of finding out how many comments a specific post received, especially when the post includes an image similar to the one in Image 1, here’s a step-by-step guide on how this can be done on the web:
+
+### Step 1: Identify the Post
+First, locate the post that contains the image from Image 1. In the screenshot (Image 0), there are several posts listed, but none appear to match the image exactly. However, if you know the subreddit or the exact title of the post, you can search for it directly.
+
+### Step 2: Search for the Post
+If the post isn't visible on the current page, use the search functionality available on the website. Typically, this involves clicking on the search icon (magnifying glass) located near the top of the page and entering the relevant keywords or title of the post.
+
+### Step 3: Navigate to the Post
+Once the search results are displayed, find the post that matches the image in Image 1. Click on the post link to navigate to its full page.
+
+### Step 4: Check the Comment Section
+Upon reaching the post's page, look for the comment section. This is usually indicated by a tab labeled "Comments" or a similar label. Click on this tab to view all the comments associated with the post.
+
+### Step 5: Count the Comments
+In the comment section, you will see a list of comments along with their respective upvote counts and timestamps. At the top of the comment section, there should be a number indicating the total count of comments for that post.
+
+### Example Process:
+1. **Search**: If the post isn’t visible, enter the keywords related to the image into the search bar. For example, searching for "pizza 20" could help locate the post.
+2. **Navigate**: Once the correct post is found, click on the title or the post link to go to its page.
+3. **Comment Section**: Look for the "Comments" tab and click on it.
+4. **Count Comments**: The total number of comments will be displayed at the top of the comment section.
+
+### Additional Tips:
+- If the post is not immediately visible, try scrolling down the page or using the search function again with more specific keywords.
+- Some websites may require logging in to access certain features or sections, so ensure you are logged in if necessary.
+- If the post is very popular, it might be worth checking the sidebar or additional tabs for more details about
+
+
+

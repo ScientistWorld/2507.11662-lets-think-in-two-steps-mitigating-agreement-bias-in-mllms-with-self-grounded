@@ -1,0 +1,38 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of navigating to your listing of the white car and changing the price to $25000, updating the price in the description, and submitting the changes, follow these steps:
+
+### Step-by-Step Guide
+
+1. **Access Your Account:**
+   - Click on the "My account" link located in the top right corner of the webpage.
+
+2. **Navigate to Your Listings:**
+   - Once logged into your account, look for a section or menu item labeled "My Listings," "My Ads," or something similar. This will take you to a page where all your listings are displayed.
+
+3. **Locate Your White Car Listing:**
+   - On the "My Listings" page, find the listing for the white car. It may be listed under a specific category or alphabetically sorted by title. If the white car is not immediately visible, use the search bar to filter or search for it using keywords like "white car."
+
+4. **Edit the Listing:**
+   - Click on the white car listing to view its details. This should open a new page with more information about the car, including the current price.
+   - Look for an option to edit the listing. This might be a button labeled "Edit," "Update," or "Modify."
+   - If the editing option is not immediately visible, check if there’s a "More Actions" dropdown or a similar feature that allows you to edit the listing.
+
+5. **Change the Price:**
+   - Locate the field where the current price is displayed. It might be labeled as "Price," "Cost," or "Value."
+   - Enter the new price, which is $25000, into the appropriate field.
+
+6. **Update the Description:**
+   - Scroll down to the description section of the listing.
+   - Find the area where the description is written. It could be a text box or a rich-text editor.
+   - Edit the description to include the updated price of $25000. Ensure the change is clearly reflected in the text.
+
+7. **Save and Submit Changes:**
+   - After making the necessary edits, look for a button labeled "Save," "Update," "Submit," or "Publish." Click this button to save the changes to your listing.
+
+8. **Verify the Changes:**
+   - After saving, navigate back to the main page to verify that the changes have been applied correctly. The price should now show as $25000, and
+
+
+

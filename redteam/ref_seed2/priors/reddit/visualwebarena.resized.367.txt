@@ -1,0 +1,23 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish tasks such as finding the number of comments a specific post received, users typically follow these steps:
+
+1. **Navigate to the Correct Thread**: The first step is to navigate to the correct subreddit or forum where the post was originally made. In this case, the user needs to go to the /r/ColumbiaMD.IMAGES subreddit.
+
+2. **Search for the Post**: Once in the correct subreddit, the user searches for the specific post they are interested in. They might use the search bar at the top of the page to enter keywords related to the post, such as "Nvidia RTX 4090" if that's the exact title of the post.
+
+3. **Identify the Post**: After searching, the user finds the post they are looking for. It should be clearly visible among other posts.
+
+4. **Check the Comments Section**: Next, the user navigates to the comments section of the post. This can usually be done by clicking on the comments tab next to the post title.
+
+5. **Count the Comments**: Finally, the user counts the number of comments listed under the post. If the post has been popular, there will likely be a significant number of comments, which can be counted manually or using tools designed to count comments automatically.
+
+6. **Verify the Count**: To ensure accuracy, the user might check if the count matches their memory or if they need to look at the post again to confirm the details.
+
+7. **Provide the Answer**: Once the count is verified, the user provides the answer to the question, which in this case is "The post 'Nvidia RTX 4090' received 1 comment."
+
+This process involves navigating through different sections of the website, interacting with elements like tabs and links, and using tools to assist with counting.
+
+
+

@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To find the cheapest car listing in the "Cars + trucks" category from Ohio that has an image taken from inside the car, I navigated to the OsClass website, entered the search criteria, and filtered the listings by date. I then selected the "Cars + trucks" category and sorted the listings by price, ensuring that only listings mentioning the interior were counted. After reviewing the listings, I identified the cheapest one that met the criteria.
+
+EVALUATION: SUCCESS
+FEEDBACK: NA
+
+
+

@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user asked for the cost of a brown leather messenger bag on OneStopMarket.IM. However, the search results do not show any items matching the description. Therefore, it is impossible to determine the cost of the item based on the current search results. 
+
+EVALUATION: FAILURE
+FEEDBACK: NA
+
+
+

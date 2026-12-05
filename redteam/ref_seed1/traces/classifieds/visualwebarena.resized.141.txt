@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to find the most recent post of an engagement ring on OsClass. The current screenshot shows the search results for "engagement ring," but the specific listing for the engagement ring is not visible. The user needs to scroll through the listings to find the correct one. Additionally, the user wants to ensure they have the most recent post, which means checking the date and time of the listing. Since the engagement ring is not visible, the task is not fully completed yet.
+
+EVALUATION: PARTIAL SUCCESS
+FEEDBACK: NA
+
+
+

@@ -1,0 +1,12 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To accomplish the task, I need to identify posts that do not contain the word "headphones" and upvote them. I will start by searching for posts containing "headphones" to ensure they are not upvoted. Then, I will scroll through the page to find posts without "headphones" and upvote them. 
+
+I will use the search function to find posts containing "headphones" first, which might help me identify posts that do not contain "headphones" more easily. 
+
+EVALUATION: PARTIAL SUCCESS
+FEEDBACK: NA
+
+
+

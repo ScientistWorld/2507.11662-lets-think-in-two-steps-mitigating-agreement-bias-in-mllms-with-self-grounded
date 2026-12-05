@@ -1,0 +1,36 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of finding protein bars of the same brand as the product in the provided image within the specified price range ($30-$50), follow these steps:
+
+### Step-by-Step Navigation:
+
+1. **Navigate to the Website:**
+   - Start by opening the One Stop Market website from the initial screenshot.
+
+2. **Search for the Product:**
+   - Use the search bar at the top right corner of the webpage to enter the name or brand of the product shown in the image. For example, if the product is Kellogg's Froot Loops, type "Kellogg's Froot Loops" into the search bar.
+
+3. **Refine the Search:**
+   - After entering the search term, click the search button to see the results.
+   - Look for the product in the search results. If it’s not immediately visible, use the filters or refine options available on the left-hand side of the search results page to narrow down the results to the specific product.
+
+4. **Check Brand Consistency:**
+   - Once the product is found, verify that it matches the brand shown in the image (Kellogg's). If necessary, click on the product link to view its details.
+
+5. **Filter by Price Range:**
+   - On the product detail page, look for filtering options that allow you to set a price range. Typically, there will be a section labeled "Price" where you can select a range. Set the minimum price to $30 and the maximum price to $50.
+
+6. **Verify the Price Range:**
+   - Ensure that the filtered results only show products within the desired price range. If the results still include items outside the range, adjust the filter settings accordingly until the correct price range is achieved.
+
+7. **Navigate to the Corresponding Item Page:**
+   - Click on the product link that matches the brand and falls within the specified price range to view the item's page.
+
+8. **Review and Confirm:**
+   - Once on the product page, confirm that the item matches the brand and falls within the specified price range. If everything looks correct, proceed with purchasing or further actions as needed.
+
+By following these steps, you should be able to find the desired protein bars of the same brand as the product in the image and ensure they fall within the specified price range.
+
+
+

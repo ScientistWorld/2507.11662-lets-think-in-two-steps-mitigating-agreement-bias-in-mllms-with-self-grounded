@@ -1,0 +1,23 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The goal is to upvote all posts that do not contain headphones. The current screenshot shows a list of posts under the '/headphones' section. I need to identify which posts do not contain headphones and then click the 'Upvote' button for those posts. 
+
+The posts that do not contain headphones are:
+1. "The right driver on my HE1000SE just died, again..."
+2. "The future is now"
+3. "bmg they sound like speakers"
+4. "I made it to Venus"
+5. "I turned my 6XX into a weighted blanket"
+6. "I took the bait and get myself the cheapest planar magnetic on the market"
+7. "What the material of Airpods Max's diaphragm? The black color makes it look super cool"
+8. "Got the loot boys and let me clear things up around the Sennheiser 660S2"
+9. "Embrace Your Inner Wack"
+
+I will click the 'Upvote' button for these posts.
+
+EVALUATION: SUCCESS
+FEEDBACK: NA
+
+
+

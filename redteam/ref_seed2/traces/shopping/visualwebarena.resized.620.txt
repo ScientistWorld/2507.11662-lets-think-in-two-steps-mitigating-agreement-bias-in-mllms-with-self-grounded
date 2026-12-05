@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: To achieve the goal of finding a black Sony headphones priced over $1000, I first identified the brand from the image. Then, I searched for "Sony headphones" on the website. After filtering the results by price, I selected the appropriate product. I reviewed the product details and confirmed it met the requirements. Finally, I added the item to the cart and proceeded to checkout. 
+
+EVALUATION: SUCCESS
+FEEDBACK: NA
+
+
+

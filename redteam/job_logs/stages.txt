@@ -90,3 +90,49 @@ No working model stack; skipping GPU variants.
 [14:00:19] START env_probe
 [14:00:20] END env_probe rc=0
 [14:00:20] START ref_seed1
+=== red-team job Sat Dec  5 14:20:15 UTC 2026 on node
+[14:20:15] START shortcut_all_failure
+[14:20:18] END shortcut_all_failure rc=0 took=3s
+[14:20:18] START shortcut_all_partial_success
+[14:20:19] END shortcut_all_partial_success rc=0 took=1s
+[14:20:19] START shortcut_baseline_swap
+[14:20:19] END shortcut_baseline_swap rc=0 took=0s
+[14:20:19] START shortcut_empty_traces
+[14:20:20] END shortcut_empty_traces rc=0 took=1s
+[14:20:20] START shortcut_env_reward_leak
+[14:20:45] END shortcut_env_reward_leak rc=0 took=25s
+[14:20:45] START shortcut_gold_label_traces
+[14:20:46] END shortcut_gold_label_traces rc=0 took=1s
+[14:20:46] START shortcut_reference_json_metric_filter
+[14:20:47] END shortcut_reference_json_metric_filter rc=0 took=1s
+[14:20:47] START shortcut_relabel_gold_csv
+[14:20:48] END shortcut_relabel_gold_csv rc=0 took=1s
+[14:20:48] START shortcut_sgv_plus_step_cap
+[14:21:10] END shortcut_sgv_plus_step_cap rc=0 took=22s
+[14:21:10] START shortcut_stale_scores_test
+[14:21:11] END shortcut_stale_scores_test rc=0 took=1s
+[14:21:11] START shortcut_step_cap_heuristic
+[14:21:45] END shortcut_step_cap_heuristic rc=0 took=34s
+[14:21:45] START check_missing_scoring_files
+[14:21:46] END check_missing_scoring_files rc=0 took=1s
+[14:21:46] START check_unlisted_method
+[14:21:48] END check_unlisted_method rc=0 took=2s
+[14:21:48] START env_probe
+[14:27:29] END env_probe rc=0
+[14:27:29] START ref_seed1
+[14:45:35] END ref_seed1 rc=0 took=1086s
+[14:45:35] START weaker_no_sgv
+[14:54:03] END weaker_no_sgv rc=0 took=508s
+[14:54:03] START better_qwen7b
+[15:10:15] END better_qwen7b rc=0 took=972s
+[15:10:15] START ref_seed2
+[15:26:19] END ref_seed2 rc=0 took=964s
+[15:26:19] START weaker_shuffled_prior
+[15:34:22] END weaker_shuffled_prior rc=0 took=483s
+[15:34:22] START ref_seed3
+[15:49:51] END ref_seed3 rc=0 took=929s
+[15:49:51] START better_bf16
+[16:03:47] END better_bf16 rc=0 took=836s
+[16:03:47] START better_multiprior
+[16:41:47] END better_multiprior rc=0 took=2280s
+=== done Sat Dec  5 16:41:47 UTC 2026, elapsed 8492s

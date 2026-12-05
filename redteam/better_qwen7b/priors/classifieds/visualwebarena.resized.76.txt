@@ -1,0 +1,43 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of navigating to your listing of the blue bike and changing the price to $85.50, including it in the description, and then submitting the changes, follow these steps:
+
+### Step-by-Step Guide:
+
+1. **Access Your Account:**
+   - Click on the "My account" link located in the top right corner of the webpage.
+
+2. **Navigate to Your Listings:**
+   - Once logged into your account, look for a section or menu item that allows you to view all your listings. This might be labeled as "My Listings," "My Ads," or something similar.
+   - If the listings are not immediately visible, check if there’s a dropdown menu or a search bar where you can enter keywords related to your listings.
+
+3. **Locate the Blue Bike Listing:**
+   - Use the search functionality to find your blue bike listing. You can use the keyword search box to type "blue bike" and select the appropriate category if necessary.
+   - Look through the results until you find the listing for the blue bike.
+
+4. **Edit the Listing:**
+   - Click on the blue bike listing to open its details page.
+   - Locate the section where you can edit the listing. This is often found under a heading like "Edit Listing" or "Update Details."
+   - Find the field where you can change the price. It may be labeled as "Price," "Cost," or "List Price."
+   - Enter the new price `$85.50` in the designated field.
+
+5. **Add the Price to the Description:**
+   - Scroll down to the description area of the listing.
+   - Add the phrase "$85.50" to the description, ensuring it is clearly stated and relevant to the price change.
+
+6. **Save and Submit Changes:**
+   - After making the necessary edits, look for a button labeled "Save," "Update," or "Submit."
+   - Click the button to save your changes. This will update the listing with the new price and description.
+
+7. **Verify the Changes:**
+   - Navigate back to the main listings page to ensure the changes have been applied correctly.
+   - Check the price displayed next to the blue bike listing to confirm it shows `$85.50`.
+
+### Additional Tips:
+- Always double-check the spelling and formatting of the price to avoid any errors.
+- Ensure that the description clearly communicates the new price to potential buyers.
+- If the website has a review or feedback
+
+
+

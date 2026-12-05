@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to leave a comment with the number of adults in the image. From the screenshot, we see that the comment section is open, and there is a text input field for comments. The user has already typed the number '2' into the comment field. However, the task seems to require leaving a comment with the number of adults in the image, which is not visible in the current screenshot. Therefore, I need to scroll down to find the image and count the number of adults before posting the comment.
+
+EVALUATION: The task is not completed because the image with the number of adults is not visible in the current screenshot. The user needs to scroll down to find the image and count the number of adults before posting the comment.
+FEEDBACK: Scroll down to find the image with the number of adults in the image. Once found, count the number of adults and type it into the comment field. Then, click the 'Post' button to submit the comment.
+
+
+

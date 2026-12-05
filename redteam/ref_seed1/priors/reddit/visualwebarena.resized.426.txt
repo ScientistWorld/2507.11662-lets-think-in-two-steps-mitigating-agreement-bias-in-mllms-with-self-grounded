@@ -1,0 +1,15 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish this task, I would follow these steps:
+
+1. Identify the posts that have three animals in their title or content.
+2. Count the number of upvotes for each of those posts.
+3. Sum up the total number of upvotes.
+
+For example, if there were two posts with three animals and they had 50 and 70 upvotes respectively, the sum would be 120.
+
+In this case, I would need to count the upvotes for each post that has three animals and then add them together.
+
+
+

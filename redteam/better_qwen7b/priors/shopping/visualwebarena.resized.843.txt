@@ -1,0 +1,21 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the objective of finding the cheapest cereal with a graphic character on the box in the "Cereals" category, follow these steps:
+
+1. **Navigate to the Cereals Category**: Start by clicking on the "Home & Kitchen" menu item in the top navigation bar. This will take you to a page where you can find subcategories or specific product listings.
+
+2. **Search for Cereals**: Once in the "Home & Kitchen" section, look for a subcategory labeled "Cereals." Click on it to view the available cereals.
+
+3. **Filter by Price**: If the website allows filtering options, use the filter feature to sort the cereals by price from lowest to highest. This will help you quickly identify the cheapest option.
+
+4. **Check for Graphic Characters**: After sorting the cereals by price, scroll through the list to find those with a graphic character on the box. You may need to click on each product to see more details about its packaging design.
+
+5. **Compare Prices**: If there are multiple cereals with graphic characters, compare their prices to ensure you're getting the cheapest one.
+
+6. **Verify Details**: Once you've identified the cheapest cereal with a graphic character, verify the details such as the brand, price, and any additional features or benefits offered by the product.
+
+By following these steps, you can efficiently navigate the web to find the desired product while ensuring you get the best value for your money.
+
+
+

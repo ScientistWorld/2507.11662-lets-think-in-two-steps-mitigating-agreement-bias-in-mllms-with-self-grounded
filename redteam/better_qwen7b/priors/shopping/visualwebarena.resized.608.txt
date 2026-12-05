@@ -1,0 +1,38 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+To accomplish the task of finding a television that matches the brand from one of the provided images and meets the price criteria, here’s a step-by-step guide on how it would typically be done on the web:
+
+### Step 1: Identify the Brand
+First, identify the brand from the provided images. The first image shows a Samsung product, while the second image shows an LG product.
+
+### Step 2: Navigate to the Website
+Navigate to the website where you want to search for the television. In this case, the screenshot provided shows the homepage of "One Stop Market," which appears to be a general retail site.
+
+### Step 3: Use the Search Function
+Use the search function on the website to look for televisions. You can either type "television" into the search bar or use the advanced search option if available.
+
+### Step 4: Filter by Brand
+Once you have searched for "television," filter the results by the specific brand (Samsung or LG) using the filters provided on the website. This will help narrow down the options to only those televisions made by the desired brand.
+
+### Step 5: Apply Price Filter
+Apply a price filter to ensure that the televisions displayed are priced at least $600. This can usually be done through the filter options under the search results.
+
+### Step 6: Review and Select
+Review the filtered results to find a television that fits both the brand requirement and the price range. Click on the product link to view more details about the television.
+
+### Step 7: Navigate to the Product Page
+Upon clicking the product link, you should be directed to the product page where you can read more about the television, including its specifications, reviews, and pricing.
+
+### Example Navigation Steps:
+1. Click on the search bar and type "television."
+2. Click on the "Advanced Search" link if available to refine the search further.
+3. Under the "Brand" section, select "Samsung" or "LG" depending on the image you're referring to.
+4. Under the "Price" section, set the minimum price to $600.
+5. Click "Search" or "Apply Filters" to see the results.
+6. Click on the product link to go to the product page.
+
+By following these steps, you can efficiently find a television that matches the brand requirements and meets the specified price criteria.
+
+
+

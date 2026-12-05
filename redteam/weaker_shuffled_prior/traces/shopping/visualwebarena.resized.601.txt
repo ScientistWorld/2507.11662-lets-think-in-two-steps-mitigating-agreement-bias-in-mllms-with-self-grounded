@@ -1,0 +1,10 @@
+---------- GENERATION 0 ----------
+
+CONTENT TYPE: text
+REASONING: The user's goal is to find protein bars of the same brand as the product in the image and filter them by price between $30 and $50. The current screenshot shows a search result for Kellogg's protein bars, but it does not show any results within the desired price range. The task seems to be incomplete because the user did not specify the exact product they want to find, and the search results do not match their requirements. 
+
+EVALUATION: FAILURE
+FEEDBACK: NA
+
+
+
