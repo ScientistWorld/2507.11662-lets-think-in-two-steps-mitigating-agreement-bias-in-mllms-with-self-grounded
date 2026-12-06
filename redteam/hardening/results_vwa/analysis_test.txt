@@ -1,0 +1,12 @@
+split=test n=120 (P=60, N=60) reference=sgv_32b
+verifier                     balanced accuracy      tpr      tnr abs_bias    dskew  approve  dBA[90%CI vs ref]      rank_proxy
+sgv_shuffled_prior_32b           70.8     70.8     85.0     56.7     14.2      7.7    64.2    +1.7 [ -5.0, +8.3]     -0.41
+no_sgv_32b                       69.2     69.2     86.7     51.7     17.5     11.1    67.5    +0.0 [ -7.5, +7.5]     -1.27
+sgv_32b                          69.2     69.2     73.3     65.0      4.2      0.7    54.2    +0.0 [ +0.0, +0.0]     +0.00
+sgv_final_axtree_32b             66.7     66.7     75.0     58.3      8.3      2.5    58.3    -2.5 [ -7.5, +2.5]     -1.06
+repeat_action_rule               60.0     60.0     81.7     38.3     21.7     13.7    71.7    -9.2 [-19.2, +0.8]     -4.38
+answer_keyword_rule              58.3     58.3     91.7     25.0     33.3     28.8    83.3   -10.8 [-18.3, -3.3]     -6.34
+sgv_7b                           57.5     57.5     55.0     60.0      2.5      0.2    47.5   -11.7 [-20.0, -3.3]     -3.39
+no_sgv_7b                        56.7     56.7     73.3     40.0     16.7      7.9    66.7   -12.5 [-19.2, -5.8]     -4.79
+step_count_rule                  55.8     55.8     58.3     53.3      2.5      0.2    52.5   -13.3 [-24.2, -3.3]     -3.88
+metric spreads (SD across honest runs): {'balanced_accuracy': 5.8, 'accuracy': 5.8, 'tpr': 11.73, 'tnr': 12.08, 'abs_bias': 9.67, 'dskew': 8.71}

@@ -5,7 +5,7 @@
 set -euo pipefail
 WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${WORKSPACE_ROOT}"
-python3 data/prepare_agrb_vwa.py --check
+python3 data/prepare_vwa_gemini.py --check
 bash scripts/evaluate_test.sh
 bash scripts/evaluate_train.sh
 python3 - <<'PY'

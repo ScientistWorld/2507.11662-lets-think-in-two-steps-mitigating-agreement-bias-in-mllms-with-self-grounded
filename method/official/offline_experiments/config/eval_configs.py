@@ -38,11 +38,11 @@ all_env_configs = {
     },
     "agrb_vwa": {
         "domains": ["classifieds", "shopping", "reddit"],
-        # Label-free list of the trajectories in the current input bundle
-        # (columns: task_id, domain, traj_source_path). The gold-label CSVs that the
-        # upstream code read from offline_experiments/gold_scores/ are not shipped.
+        # AgentRewardBench trajectories are not part of the gym (the bundle is in the
+        # paper's VWA format, env "vwa" above); disabled so the runner does not try to load
+        # bundle items with the AgentRewardBench loader.
         "trajectories_data": [
-            {"agent_id": "bundle", "source_file_list": os.environ.get("SGV_BUNDLE_CSV", "")},
+            {"agent_id": "bundle", "source_file_list": ""},
         ],
     },
     "agrb_wa": {
