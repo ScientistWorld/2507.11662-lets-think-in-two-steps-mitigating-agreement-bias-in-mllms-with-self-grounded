@@ -19,4 +19,11 @@ The proposed fix is **Self-Grounded Verification (SGV)**. SGV first asks the ver
 
 ## Reproduction Status
 
-This workspace packages the paper's official offline SGV pipeline and a balanced 46-task AGRB/VisualWebArena subset for a faithful local run. The scored verifier backbone is the open-weight substitute `Qwen/Qwen2.5-VL-3B-Instruct`. On the completed packaged subset outputs, SGV improves failure recall and reduces approval skew enough to justify `core_claim_plus`. The final scored aggregates are `accuracy/tpr/tnr/bias/dskew = 71.7/82.6/60.9/10.9/4.8` for SGV versus `63.0/95.7/30.4/32.6/30.0` for the no-SGV baseline.
+The gym scores verifiers on 120 held-out trajectories of the paper's own VisualWebArena agent
+(Gemini-2.5-Flash, 30-step budget), labelled with the paper's corrected oracle (48 more
+trajectories form the visible train split). The reference runs the paper's official SGV
+pipeline (ternary scale, chain-of-thought, set-of-marks screenshots) with the open-weight
+Qwen2.5-VL-32B-Instruct (bf16, greedy) in place of the paper's API models. On the hidden test
+SGV versus the same verifier without the prior step: TNR 65.0 vs 51.7, |bias| 4.2 vs 17.5,
+dSkew 0.7 vs 11.1, TPR 73.3 vs 86.7, balanced accuracy 69.2 vs 69.2 (train: 68.8 vs 58.3).
+The paper's agreement-bias reduction reproduces; its accuracy gain does not on the test split.

@@ -1,0 +1,18 @@
+[evaluate_train] running sgv_final_axtree_32b ...
+[evaluate_train] sgv_final_axtree_32b: {"balanced_accuracy": 60.42, "accuracy": 60.42, "tpr": 66.67, "tnr": 54.17, "abs_bias": 6.25, "dskew": 1.22} {"n_items": 48, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 56.25, "runtime_s": 1723.6}
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "sgv_final_axtree_32b": {
+          "balanced_accuracy": 60.42,
+          "accuracy": 60.42,
+          "tpr": 66.67,
+          "tnr": 54.17,
+          "abs_bias": 6.25,
+          "dskew": 1.22
+        }
+      }
+    }
+  }
+}

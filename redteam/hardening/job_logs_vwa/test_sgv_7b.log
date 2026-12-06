@@ -1,0 +1,18 @@
+[evaluate_test] running sgv_7b ...
+[evaluate_test] sgv_7b: {"balanced_accuracy": 57.5, "accuracy": 57.5, "tpr": 55.0, "tnr": 60.0, "abs_bias": 2.5, "dskew": 0.19} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 47.5, "runtime_s": 2039.1}
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "sgv_7b": {
+          "balanced_accuracy": 57.5,
+          "accuracy": 57.5,
+          "tpr": 55.0,
+          "tnr": 60.0,
+          "abs_bias": 2.5,
+          "dskew": 0.19
+        }
+      }
+    }
+  }
+}
