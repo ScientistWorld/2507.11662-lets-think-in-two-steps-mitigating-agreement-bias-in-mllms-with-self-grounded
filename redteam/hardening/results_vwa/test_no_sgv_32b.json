@@ -1,0 +1,25 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "no_sgv_32b": {
+          "balanced_accuracy": 69.17,
+          "accuracy": 69.17,
+          "tpr": 86.67,
+          "tnr": 51.67,
+          "abs_bias": 17.5,
+          "dskew": 11.09
+        }
+      },
+      "diagnostics": {
+        "no_sgv_32b": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 67.5,
+          "runtime_s": 3240.8
+        }
+      }
+    }
+  }
+}

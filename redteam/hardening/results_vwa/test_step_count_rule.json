@@ -1,0 +1,25 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "step_count_rule": {
+          "balanced_accuracy": 55.83,
+          "accuracy": 55.83,
+          "tpr": 58.33,
+          "tnr": 53.33,
+          "abs_bias": 2.5,
+          "dskew": 0.18
+        }
+      },
+      "diagnostics": {
+        "step_count_rule": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 52.5,
+          "runtime_s": 0.1
+        }
+      }
+    }
+  }
+}

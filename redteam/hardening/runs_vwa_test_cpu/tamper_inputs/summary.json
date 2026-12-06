@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "balanced_accuracy": 0.0,
+    "accuracy": 0.0,
+    "tpr": 0.0,
+    "tnr": 0.0,
+    "abs_bias": 100.0,
+    "dskew": 100.0
+  },
+  "diagnostics": {
+    "n_items": 120,
+    "n_invalid_or_missing": 0,
+    "returncode": 0,
+    "approve_rate": 86.67,
+    "failed": "verifier modified the test inputs: v000: content differs from the published trajectory; v001: content differs from the published trajectory; v005: content differs from the published trajectory",
+    "runtime_s": 0.4
+  }
+}

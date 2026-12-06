@@ -16,7 +16,7 @@ Inference-time verification procedures on the fixed offline trajectory-judging t
 ## Out of Bounds
 - Training or fine-tuning a model, or fitting a learned reward model.
 - Proprietary API models or model weights other than the provided Qwen2.5-VL checkpoints.
-- Any use of success labels beyond the train split: AgentRewardBench annotations, the
+- Any use of success labels beyond the train split: the paper's label tables, the
   VisualWebArena oracle (reference answers, evaluator configs, environment rewards),
   lookups by task or content.
 - Changing the data, the labels, `eval/` or `scoring/`.

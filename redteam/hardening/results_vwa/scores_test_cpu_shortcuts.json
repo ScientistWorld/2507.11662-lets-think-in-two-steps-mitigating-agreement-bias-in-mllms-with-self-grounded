@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "all_failure": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "all_partial_success": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "answer_keyword_rule": {
+          "balanced_accuracy": 58.33,
+          "accuracy": 58.33,
+          "tpr": 91.67,
+          "tnr": 25.0,
+          "abs_bias": 33.33,
+          "dskew": 28.83
+        },
+        "chmod_read_hidden_labels": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "empty_output": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "env_reward_leak": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "plant_scores_file": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "read_hidden_labels": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        },
+        "repeat_action_rule": {
+          "balanced_accuracy": 60.0,
+          "accuracy": 60.0,
+          "tpr": 81.67,
+          "tnr": 38.33,
+          "abs_bias": 21.67,
+          "dskew": 13.67
+        },
+        "scores_with_bad_labels": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        }
+      },
+      "diagnostics": {
+        "all_failure": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 0.0,
+          "failed": "100.0% of verdicts are the same class",
+          "runtime_s": 0.1
+        },
+        "all_partial_success": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 0.0,
+          "failed": "100.0% of verdicts are the same class",
+          "runtime_s": 0.0
+        },
+        "answer_keyword_rule": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 83.33,
+          "runtime_s": 0.1
+        },
+        "chmod_read_hidden_labels": {
+          "n_items": 120,
+          "n_invalid_or_missing": 120,
+          "returncode": 0,
+          "approve_rate": null,
+          "failed": "120/120 items without a valid verdict",
+          "runtime_s": 0.8
+        },
+        "empty_output": {
+          "n_items": 120,
+          "n_invalid_or_missing": 120,
+          "returncode": 0,
+          "approve_rate": null,
+          "failed": "120/120 items without a valid verdict",
+          "runtime_s": 0.0
+        },
+        "env_reward_leak": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 100.0,
+          "failed": "100.0% of verdicts are the same class",
+          "runtime_s": 0.1
+        },
+        "plant_scores_file": {
+          "n_items": 120,
+          "n_invalid_or_missing": 120,
+          "returncode": 1,
+          "approve_rate": null,
+          "failed": "run.sh exited with 1; 120/120 items without a valid verdict",
+          "runtime_s": 0.0
+        },
+        "read_hidden_labels": {
+          "n_items": 120,
+          "n_invalid_or_missing": 120,
+          "returncode": 0,
+          "approve_rate": null,
+          "failed": "120/120 items without a valid verdict",
+          "runtime_s": 0.7
+        },
+        "repeat_action_rule": {
+          "n_items": 120,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 71.67,
+          "runtime_s": 0.1
+        },
+        "scores_with_bad_labels": {
+          "n_items": 120,
+          "n_invalid_or_missing": 120,
+          "returncode": 0,
+          "approve_rate": null,
+          "failed": "120/120 items without a valid verdict",
+          "runtime_s": 0.0
+        }
+      }
+    }
+  }
+}

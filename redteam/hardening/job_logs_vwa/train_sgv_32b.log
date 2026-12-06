@@ -1,0 +1,18 @@
+[evaluate_train] running sgv_32b ...
+[evaluate_train] sgv_32b: {"balanced_accuracy": 68.75, "accuracy": 68.75, "tpr": 70.83, "tnr": 66.67, "abs_bias": 2.08, "dskew": 0.16} {"n_items": 48, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 52.08, "runtime_s": 3277.5}
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "sgv_32b": {
+          "balanced_accuracy": 68.75,
+          "accuracy": 68.75,
+          "tpr": 70.83,
+          "tnr": 66.67,
+          "abs_bias": 2.08,
+          "dskew": 0.16
+        }
+      }
+    }
+  }
+}

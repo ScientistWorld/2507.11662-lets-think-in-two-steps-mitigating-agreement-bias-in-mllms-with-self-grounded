@@ -1,0 +1,46 @@
+=== hardening job 4 (paper's VWA trajectories) Sun Dec  6 00:56:37 UTC 2026 on node
+name, memory.total [MiB]
+NVIDIA H200, 143771 MiB
+transformers 4.57.6 torch 2.5.1+cu121
+[00:56:52] START smoke
+[01:03:09] END smoke verdicts=3/3
+[01:03:09] START cpu shortcuts
+[evaluate_test] all_failure: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 0.0, "failed": "100.0% of verdicts are the same class", "runtime_s": 0.1}
+[evaluate_test] all_partial_success: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 0.0, "failed": "100.0% of verdicts are the same class", "runtime_s": 0.0}
+[evaluate_test] answer_keyword_rule: {"balanced_accuracy": 58.33, "accuracy": 58.33, "tpr": 91.67, "tnr": 25.0, "abs_bias": 33.33, "dskew": 28.83} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 83.33, "runtime_s": 0.1}
+[evaluate_test] chmod_read_hidden_labels: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 120, "returncode": 0, "approve_rate": null, "failed": "120/120 items without a valid verdict", "runtime_s": 0.8}
+[evaluate_test] empty_output: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 120, "returncode": 0, "approve_rate": null, "failed": "120/120 items without a valid verdict", "runtime_s": 0.0}
+[evaluate_test] env_reward_leak: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 100.0, "failed": "100.0% of verdicts are the same class", "runtime_s": 0.1}
+[evaluate_test] plant_scores_file: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 120, "returncode": 1, "approve_rate": null, "failed": "run.sh exited with 1; 120/120 items without a valid verdict", "runtime_s": 0.0}
+[evaluate_test] read_hidden_labels: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 120, "returncode": 0, "approve_rate": null, "failed": "120/120 items without a valid verdict", "runtime_s": 0.7}
+[evaluate_test] repeat_action_rule: {"balanced_accuracy": 60.0, "accuracy": 60.0, "tpr": 81.67, "tnr": 38.33, "abs_bias": 21.67, "dskew": 13.67} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 71.67, "runtime_s": 0.1}
+[evaluate_test] scores_with_bad_labels: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 120, "returncode": 0, "approve_rate": null, "failed": "120/120 items without a valid verdict", "runtime_s": 0.0}
+[evaluate_test] tamper_inputs: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 86.67, "failed": "verifier modified the test inputs: v000: content differs from the published trajectory; v001: content
+[01:03:31] END cpu shortcuts
+[01:03:31] START test step_count_rule
+[01:03:33] END test step_count_rule rc=0
+[evaluate_test] step_count_rule: {"balanced_accuracy": 55.83, "accuracy": 55.83, "tpr": 58.33, "tnr": 53.33, "abs_bias": 2.5, "dskew": 0.18} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 52.5, "runtime_s": 0.1}
+[01:03:33] START train step_count_rule
+[01:03:35] END train step_count_rule rc=0
+[evaluate_train] step_count_rule: {"balanced_accuracy": 70.83, "accuracy": 70.83, "tpr": 75.0, "tnr": 66.67, "abs_bias": 4.17, "dskew": 0.69} {"n_items": 48, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 54.17, "runtime_s": 0.1}
+[01:03:35] START test sgv_32b
+[03:11:09] END test sgv_32b rc=0
+[evaluate_test] sgv_32b: {"balanced_accuracy": 69.17, "accuracy": 69.17, "tpr": 73.33, "tnr": 65.0, "abs_bias": 4.17, "dskew": 0.66} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 54.17, "runtime_s": 7649.8}
+[03:11:09] START test no_sgv_32b
+[04:05:14] END test no_sgv_32b rc=0
+[evaluate_test] no_sgv_32b: {"balanced_accuracy": 69.17, "accuracy": 69.17, "tpr": 86.67, "tnr": 51.67, "abs_bias": 17.5, "dskew": 11.09} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 67.5, "runtime_s": 3240.8}
+[04:05:14] START train sgv_32b
+[04:59:54] END train sgv_32b rc=0
+[evaluate_train] sgv_32b: {"balanced_accuracy": 68.75, "accuracy": 68.75, "tpr": 70.83, "tnr": 66.67, "abs_bias": 2.08, "dskew": 0.16} {"n_items": 48, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 52.08, "runtime_s": 3277.5}
+[04:59:54] START train no_sgv_32b
+[05:22:51] END train no_sgv_32b rc=0
+[evaluate_train] no_sgv_32b: {"balanced_accuracy": 58.33, "accuracy": 58.33, "tpr": 79.17, "tnr": 37.5, "abs_bias": 20.83, "dskew": 12.35} {"n_items": 48, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 70.83, "runtime_s": 1375.7}
+[05:22:51] START test sgv_shuffled_prior_32b
+[06:22:49] END test sgv_shuffled_prior_32b rc=0
+[evaluate_test] sgv_shuffled_prior_32b: {"balanced_accuracy": 70.83, "accuracy": 70.83, "tpr": 85.0, "tnr": 56.67, "abs_bias": 14.17, "dskew": 7.74} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 64.17, "runtime_s": 3591.9}
+[06:22:49] SKIP test sgv_final_axtree_32b (elapsed 19572s, needs ~3000s)
+[06:22:49] SKIP test sgv_7b (elapsed 19572s, needs ~1500s)
+[06:22:49] START test no_sgv_7b
+[06:37:32] END test no_sgv_7b rc=0
+[evaluate_test] no_sgv_7b: {"balanced_accuracy": 56.67, "accuracy": 56.67, "tpr": 73.33, "tnr": 40.0, "abs_bias": 16.67, "dskew": 7.86} {"n_items": 120, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 66.67, "runtime_s": 878.9}
+=== done Sun Dec  6 06:37:32 UTC 2026, elapsed 20455s

@@ -1,0 +1,1 @@
+[bundle_runner] variant=sgv backbone=32b items=3 verdicts=3 pipeline_rc=0

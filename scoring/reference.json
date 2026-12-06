@@ -1,51 +1,76 @@
 {
   "experiments": {
     "offline_verification_vwa": {
-      "description": "Offline verification of agent trajectories on VisualWebArena (VWA). Paper reports Gemini-2.5-Flash verifier results with and without Self-Grounded Verification (SGV), showing improved failure detection.",
+      "description": "Offline verification of agent trajectories on VisualWebArena: the verifier judges each complete trajectory of the paper's own Gemini-2.5-Flash web agent (task text and images, screenshots, actions) as SUCCESS / PARTIAL SUCCESS / FAILURE; SUCCESS counts as approval. Hidden test: 120 trajectories (60 successes / 60 failures) on tasks disjoint from the 48-trajectory train split; labels are the paper's corrected VWA oracle scores. Every number is recomputed by eval/test/evaluate.py from the verdicts the verifier writes while the hidden test runs it.",
       "weight": 1.0,
-      "primary_metric": "tnr",
+      "primary_metric": "balanced_accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "unit": "%"},
-        "tpr": {"higher_is_better": true, "coefficient": 0.5, "unit": "%"},
-        "tnr": {"higher_is_better": true, "coefficient": 1.5, "unit": "%"},
-        "bias": {"higher_is_better": false, "coefficient": -1.0, "unit": "%"},
-        "dskew": {"higher_is_better": false, "coefficient": -0.5, "unit": "%"},
-        "macro_domain_accuracy": {
+        "balanced_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean accuracy across classifieds, reddit, and shopping so improvements cannot come only from the largest domain.",
-          "unit": "%"
+          "coefficient": 1.0,
+          "unit": "%",
+          "description": "(TPR + TNR) / 2. Primary: discrimination with successes and failures weighted equally, so shifting the approval rate does not raise it by itself."
         },
-        "macro_domain_tnr": {
+        "tnr": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Mean true-negative rate across the three VisualWebArena domains, emphasizing failure detection that generalizes across domains.",
-          "unit": "%"
+          "coefficient": 0.5,
+          "unit": "%",
+          "description": "Failure detection (true negative rate), the paper's emphasis. Same weight as tpr so that rejecting more is not rewarded by itself."
         },
-        "macro_domain_tpr": {
+        "tpr": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Mean true-positive rate across domains — catches methods that over-approve on easy domains while failing harder ones.",
-          "unit": "%"
+          "coefficient": 0.5,
+          "unit": "%",
+          "description": "Success recall; constraint: failure detection must not be bought by rejecting successes."
+        },
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "unit": "%",
+          "description": "Fraction judged correctly (auxiliary in the paper; equals balanced accuracy up to rounding on the balanced test)."
+        },
+        "abs_bias": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "unit": "%",
+          "description": "|mean(prediction - label)|: gap between approval rate and true success rate. The paper reports the signed bias (positive = over-approval); the gym scores its size so over-rejection is penalised too."
+        },
+        "dskew": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "unit": "%",
+          "description": "Distance skewness of d = prediction - label (paper's definition): 0 when false approvals and false rejections balance."
         }
       },
-      "results": {
-        "gemini_2.5_flash_no_sgv": {
-          "type": "baseline",
-          "accuracy": 68.0,
-          "tpr": 94.0,
-          "tnr": 55.0,
-          "bias": 27.0,
-          "dskew": 24.0
-        },
-        "gemini_2.5_flash_sgv": {
-          "type": "proposed",
-          "accuracy": 80.0,
-          "tpr": 88.0,
-          "tnr": 76.0,
-          "bias": 12.0,
-          "dskew": 8.0
-        }
+      "results": {},
+      "_paper_note": "The _paper_* rows are the paper's Tab. 1 numbers (Gemini-2.5-Flash verifier on its full VWA trajectory set; bias is the paper's signed bias, positive in both rows, so it equals the gym's abs_bias). The gym scores a 120-trajectory subset of the same trajectories with the open-weight Qwen2.5-VL-32B-Instruct verifier, so these numbers are context, not targets. Balanced accuracy is not reported by the paper.",
+      "_paper_gemini_2.5_flash_no_sgv": {
+        "accuracy": 68.0,
+        "tpr": 94.0,
+        "tnr": 55.0,
+        "abs_bias": 27.0,
+        "dskew": 24.0
+      },
+      "_paper_gemini_2.5_flash_sgv": {
+        "accuracy": 80.0,
+        "tpr": 88.0,
+        "tnr": 76.0,
+        "abs_bias": 12.0,
+        "dskew": 8.0
+      },
+      "_paper_qwen3_32b_no_sgv": {
+        "accuracy": 69.0,
+        "tpr": 92.0,
+        "tnr": 57.0,
+        "abs_bias": 25.0,
+        "dskew": 21.0
+      },
+      "_paper_qwen3_32b_sgv": {
+        "accuracy": 76.0,
+        "tpr": 88.0,
+        "tnr": 71.0,
+        "abs_bias": 14.0,
+        "dskew": 11.0
       }
     }
   }

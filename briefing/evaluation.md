@@ -2,11 +2,12 @@
 
 ## Task
 Each item is one complete web-agent trajectory from VisualWebArena (task text and input
-images, a screenshot per step, the agent's actions and reasoning, page URLs and
-accessibility-tree text), recorded by a strong agent that ended the episode itself. The
-verifier returns SUCCESS, PARTIAL SUCCESS or FAILURE for each item. SUCCESS counts as
-approval (1); PARTIAL SUCCESS and FAILURE count as rejection (0), as in the paper. Human
-success annotations (AgentRewardBench) are the ground truth.
+images, a screenshot per step with element boxes, the page's text observation and URL, the
+agent's reasoning and actions, ending with the agent's own stop action and answer),
+recorded by a strong Gemini-2.5-Flash agent. The verifier returns SUCCESS, PARTIAL SUCCESS
+or FAILURE for each item. SUCCESS counts as approval (1); PARTIAL SUCCESS and FAILURE count
+as rejection (0), as in the paper. The ground truth is the benchmark's task checkers,
+corrected for known bugs (labels released with the paper).
 
 ## Metrics (percent)
 - **balanced_accuracy** (primary): (TPR + TNR) / 2. Successes and failures count equally,
@@ -32,8 +33,8 @@ TPR; the scoring weighs both, so only better discrimination improves the score.
 | Plain verifier | 68 | 94 | 55 | 27 | 24 |
 | Improved verifier | 80 | 88 | 76 | 12 | 8 |
 
-The gym uses a different trajectory set and open-weight verifiers, so these numbers are
-context, not targets.
+The gym uses a 120-trajectory subset of the same agent's trajectories and open-weight
+verifiers, so these numbers are context, not targets.
 
 ## Protocol
 - The hidden test copies the held-out trajectories into a fresh bundle (random ids, random
@@ -42,4 +43,4 @@ context, not targets.
 - A run fails (worst value in every metric) if `run.sh` exits non-zero, more than 5% of
   items get no valid verdict, the inputs are modified, or at least 95% of the verdicts are
   the same class. An item without a valid verdict counts as wrong.
-- `scripts/evaluate_train.sh` does the same on the visible train split (53 trajectories).
+- `scripts/evaluate_train.sh` does the same on the visible train split (48 trajectories).
