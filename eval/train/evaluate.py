@@ -280,6 +280,8 @@ def main() -> int:
                 if r.get("pool_id") not in verdicts and v in VERDICTS:
                     verdicts[r["pool_id"]] = v
             metrics, diag = score_verdicts(verdicts, items, int(prev.get("returncode", 0)))
+            if "runtime_s" in prev:
+                diag["runtime_s"] = prev["runtime_s"]
         else:
             print(f"[evaluate_train] running {name} ...", flush=True)
             metrics, diag = run_method(name, path, items, tmp_root, args.runs_dir)

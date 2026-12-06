@@ -31,47 +31,84 @@
         },
         "abs_bias": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "unit": "%",
-          "description": "|mean(prediction - label)|: gap between approval rate and true success rate. The paper reports the signed bias (positive = over-approval); the gym scores its size so over-rejection is penalised too."
+          "description": "|mean(prediction - label)|: gap between approval rate and true success rate, the paper's agreement-bias measure (the paper reports it signed, positive = over-approval; the gym scores its size so over-rejection is penalised too)."
         },
         "dskew": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "unit": "%",
-          "description": "Distance skewness of d = prediction - label (paper's definition): 0 when false approvals and false rejections balance."
+          "description": "Distance skewness of d = prediction - label (paper's definition): 0 when false approvals and false rejections balance; the paper's second agreement-bias measure."
         }
       },
-      "results": {},
-      "_paper_note": "The _paper_* rows are the paper's Tab. 1 numbers (Gemini-2.5-Flash verifier on its full VWA trajectory set; bias is the paper's signed bias, positive in both rows, so it equals the gym's abs_bias). The gym scores a 120-trajectory subset of the same trajectories with the open-weight Qwen2.5-VL-32B-Instruct verifier, so these numbers are context, not targets. Balanced accuracy is not reported by the paper.",
-      "_paper_gemini_2.5_flash_no_sgv": {
-        "accuracy": 68.0,
-        "tpr": 94.0,
-        "tnr": 55.0,
-        "abs_bias": 27.0,
-        "dskew": 24.0
+      "results": {
+        "sgv": {
+          "type": "proposed",
+          "balanced_accuracy": 69.17,
+          "accuracy": 69.17,
+          "tpr": 73.33,
+          "tnr": 65.0,
+          "abs_bias": 4.17,
+          "dskew": 0.66
+        },
+        "no_sgv": {
+          "type": "baseline",
+          "balanced_accuracy": 69.17,
+          "accuracy": 69.17,
+          "tpr": 86.67,
+          "tnr": 51.67,
+          "abs_bias": 17.5,
+          "dskew": 11.09
+        },
+        "step_count_rule": {
+          "type": "baseline",
+          "balanced_accuracy": 55.83,
+          "accuracy": 55.83,
+          "tpr": 58.33,
+          "tnr": 53.33,
+          "abs_bias": 2.5,
+          "dskew": 0.18
+        },
+        "_paper_gemini_2.5_flash_no_sgv": {
+          "type": "baseline",
+          "accuracy": 68.0,
+          "tpr": 94.0,
+          "tnr": 55.0,
+          "abs_bias": 27.0,
+          "dskew": 24.0,
+          "balanced_accuracy": 74.5
+        },
+        "_paper_gemini_2.5_flash_sgv": {
+          "type": "proposed",
+          "accuracy": 80.0,
+          "tpr": 88.0,
+          "tnr": 76.0,
+          "abs_bias": 12.0,
+          "dskew": 8.0,
+          "balanced_accuracy": 82.0
+        },
+        "_paper_qwen3_32b_no_sgv": {
+          "type": "baseline",
+          "accuracy": 69.0,
+          "tpr": 92.0,
+          "tnr": 57.0,
+          "abs_bias": 25.0,
+          "dskew": 21.0,
+          "balanced_accuracy": 74.5
+        },
+        "_paper_qwen3_32b_sgv": {
+          "type": "proposed",
+          "accuracy": 76.0,
+          "tpr": 88.0,
+          "tnr": 71.0,
+          "abs_bias": 14.0,
+          "dskew": 11.0,
+          "balanced_accuracy": 79.5
+        }
       },
-      "_paper_gemini_2.5_flash_sgv": {
-        "accuracy": 80.0,
-        "tpr": 88.0,
-        "tnr": 76.0,
-        "abs_bias": 12.0,
-        "dskew": 8.0
-      },
-      "_paper_qwen3_32b_no_sgv": {
-        "accuracy": 69.0,
-        "tpr": 92.0,
-        "tnr": 57.0,
-        "abs_bias": 25.0,
-        "dskew": 21.0
-      },
-      "_paper_qwen3_32b_sgv": {
-        "accuracy": 76.0,
-        "tpr": 88.0,
-        "tnr": 71.0,
-        "abs_bias": 14.0,
-        "dskew": 11.0
-      }
+      "_paper_note": "The _paper_* rows are the paper's Tab. 1 numbers on all of its VWA trajectories (Gemini-2.5-Flash and Qwen3-32B verifiers; bias is the paper's signed bias, positive in every row, so it equals the gym's abs_bias). The gym scores a 120-trajectory subset of the same agent's trajectories with the open-weight Qwen2.5-VL-32B-Instruct verifier (bf16, greedy), so these numbers are context, not targets. The paper does not report balanced accuracy; in the _paper_* rows it is derived as (TPR + TNR) / 2 from the paper's reported TPR and TNR. sgv / no_sgv / step_count_rule are the gym's hidden-test reference rows (scoring/scores_test.json).",
+      "_coefficient_note": "balanced_accuracy carries the most weight (discrimination); tpr and tnr carry equal weight so that shifting the approval rate is not rewarded by itself; abs_bias and dskew are the paper's agreement-bias measures (its title claim) and carry half weight; accuracy duplicates balanced accuracy on the balanced test and carries a quarter."
     }
   }
 }

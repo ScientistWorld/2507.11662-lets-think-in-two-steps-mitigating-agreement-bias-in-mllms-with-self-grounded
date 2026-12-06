@@ -23,7 +23,7 @@ mkdir -p "${LOG}" "${R}"
 export SGV_PRIOR_CACHE_DIR="${H}/_prior_cache"   # audit-only (see method/bundle_runner.py)
 START=$(date +%s); BUDGET_S=$(( 5 * 3600 + 45 * 60 ))
 stamp() { date -u +%H:%M:%S; }
-echo "=== hardening job 4 (paper's VWA trajectories) $(date -u) on $(hostname)" | tee -a "${LOG}/stages.txt"
+echo "=== hardening job (paper's VWA trajectories) $(date -u) on $(hostname)" | tee -a "${LOG}/stages.txt"
 nvidia-smi --query-gpu=name,memory.total --format=csv 2>&1 | tee -a "${LOG}/stages.txt"
 python3 -c "import transformers, torch; print('transformers', transformers.__version__, 'torch', torch.__version__)" 2>&1 | tail -1 | tee -a "${LOG}/stages.txt"
 python3 data/prepare_vwa_gemini.py --check || exit 1

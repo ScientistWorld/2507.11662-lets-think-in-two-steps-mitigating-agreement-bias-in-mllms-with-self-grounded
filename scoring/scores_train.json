@@ -3,43 +3,51 @@
     "offline_verification_vwa": {
       "results": {
         "no_sgv": {
-          "balanced_accuracy": 71.59,
-          "accuracy": 73.58,
-          "tpr": 86.67,
-          "tnr": 56.52,
-          "abs_bias": 11.32,
-          "dskew": 5.44
+          "balanced_accuracy": 58.33,
+          "accuracy": 58.33,
+          "tpr": 79.17,
+          "tnr": 37.5,
+          "abs_bias": 20.83,
+          "dskew": 12.35
         },
         "sgv": {
-          "balanced_accuracy": 0.0,
-          "accuracy": 0.0,
-          "tpr": 0.0,
-          "tnr": 0.0,
-          "abs_bias": 100.0,
-          "dskew": 100.0
+          "balanced_accuracy": 68.75,
+          "accuracy": 68.75,
+          "tpr": 70.83,
+          "tnr": 66.67,
+          "abs_bias": 2.08,
+          "dskew": 0.16
         },
         "step_count_rule": {
-          "balanced_accuracy": 0.0,
-          "accuracy": 0.0,
-          "tpr": 0.0,
-          "tnr": 0.0,
-          "abs_bias": 100.0,
-          "dskew": 100.0
+          "balanced_accuracy": 70.83,
+          "accuracy": 70.83,
+          "tpr": 75.0,
+          "tnr": 66.67,
+          "abs_bias": 4.17,
+          "dskew": 0.69
         }
       },
       "diagnostics": {
         "no_sgv": {
-          "n_items": 53,
+          "n_items": 48,
           "n_invalid_or_missing": 0,
           "returncode": 0,
-          "approve_rate": 67.92,
-          "runtime_s": 296.1
+          "approve_rate": 70.83,
+          "runtime_s": 1375.7
         },
         "sgv": {
-          "failed": "not run yet"
+          "n_items": 48,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 52.08,
+          "runtime_s": 3277.5
         },
         "step_count_rule": {
-          "failed": "not run yet"
+          "n_items": 48,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 54.17,
+          "runtime_s": 0.1
         }
       }
     }

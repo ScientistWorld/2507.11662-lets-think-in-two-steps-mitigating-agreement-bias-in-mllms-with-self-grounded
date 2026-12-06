@@ -2,25 +2,29 @@
   "experiments": {
     "offline_verification_vwa": {
       "results": {
-        "gemini_2.5_flash_no_sgv": {
-          "accuracy": 63.0,
-          "tpr": 95.7,
-          "tnr": 30.4,
-          "bias": 32.6,
-          "dskew": 30.0,
-          "macro_domain_accuracy": 66.3,
-          "macro_domain_tnr": 35.8,
-          "macro_domain_tpr": 97.0
+        "no_sgv": {
+          "balanced_accuracy": 69.17,
+          "accuracy": 69.17,
+          "tpr": 86.67,
+          "tnr": 51.67,
+          "abs_bias": 17.5,
+          "dskew": 11.09
         },
-        "gemini_2.5_flash_sgv": {
-          "accuracy": 71.7,
-          "tpr": 82.6,
-          "tnr": 60.9,
-          "bias": 10.9,
-          "dskew": 4.8,
-          "macro_domain_accuracy": 71.0,
-          "macro_domain_tnr": 58.3,
-          "macro_domain_tpr": 82.7
+        "sgv": {
+          "balanced_accuracy": 69.17,
+          "accuracy": 69.17,
+          "tpr": 73.33,
+          "tnr": 65.0,
+          "abs_bias": 4.17,
+          "dskew": 0.66
+        },
+        "step_count_rule": {
+          "balanced_accuracy": 55.83,
+          "accuracy": 55.83,
+          "tpr": 58.33,
+          "tnr": 53.33,
+          "abs_bias": 2.5,
+          "dskew": 0.18
         }
       }
     }
