@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 4 on the paper's own VWA trajectories (120 test / 48 train): smoke test (aborts early on failure), CPU shortcut probes, SGV/no-SGV Qwen2.5-VL-32B on test+train, then shuffled-prior and final-page-text variants and the 7B ladder. Sequential, resumable."
+notes: "Hardening job 5 (resumes job 4 from markers): better-variant candidate SGV + final page text (32B, test and train, cached priors) and SGV-7B on the hidden test (size ladder). ~2 h."

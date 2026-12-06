@@ -98,6 +98,7 @@ stage train "${B}" sgv_32b 2400
 stage train "${B}" no_sgv_32b 800
 stage test  "${B}" sgv_shuffled_prior_32b 2400
 stage test  "${B}" sgv_final_axtree_32b 3000
+stage train "${B}" sgv_final_axtree_32b 1500
 stage test  "${B}" sgv_7b 1500
 stage test  "${B}" no_sgv_7b 600
 echo "=== done $(date -u), elapsed $(( $(date +%s) - START ))s" | tee -a "${LOG}/stages.txt"
