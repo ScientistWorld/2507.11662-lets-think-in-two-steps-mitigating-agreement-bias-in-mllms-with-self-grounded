@@ -12,15 +12,11 @@ out_dir_template = f"{results_dir_base}/{{env}}/{{agent_id}}/{{model_name}}/{{fu
 all_env_configs = {
     "vwa": {
         "domains": ["classifieds", "shopping", "reddit"],
+        # Label-free list of the trajectories in the current input bundle (columns:
+        # task_id, domain, traj_source_path), written by method/bundle_runner.py. The
+        # upstream gold-score CSVs (gemini-2.5-30s / -60s) are not shipped.
         "trajectories_data": [
-            {
-                "agent_id": "gemini-2.5-30s",
-                "source_file_list": "",
-            },
-            {
-                "agent_id": "gemini-2.5-60s",
-                "source_file_list": "",
-            },
+            {"agent_id": "bundle", "source_file_list": os.environ.get("SGV_BUNDLE_CSV", "")},
         ],
     },
     "osw": {

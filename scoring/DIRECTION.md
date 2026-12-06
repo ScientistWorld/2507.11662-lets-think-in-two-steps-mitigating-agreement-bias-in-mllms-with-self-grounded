@@ -1,29 +1,28 @@
 # Research Direction
 
 ## Research Problem
-This paper studies agreement bias in MLLM verifiers for agent trajectories. The research question is whether inference-time verification structure can improve failure detection without simply changing the verifier backbone or the task distribution.
+Multimodal LLM verifiers tend to approve agent trajectories that actually failed. The
+question is how to get an MLLM verifier, at inference time and with a fixed set of
+open-weight models, to separate successful from failed web-agent trajectories better:
+catch more failures without rejecting the successes, and without a skewed approval rate.
 
 ## Allowed Direction
-The scientist should work on **inference-time verifier improvements** under the same offline trajectory-judging setup, model, and subset. The target is higher failure recall with lower approval skew.
-
-## Approach Scope
-The scientist may:
-- Modify prompting, decomposition, or calibration strategies used at inference time
-- Change prompt templates, decision structure, or evidence-checking procedures
-- Experiment with different ways to structure reasoning over the task and trajectory
-- Try alternative output parsing strategies
-- Explore lightweight multi-pass or ensemble prompting schemes that still use the same verifier model and the same offline task files
-- Explore alternative ways of combining multiple intermediate judgments, as long as the verifier backbone and scored subset stay fixed
-
-The scientist may NOT:
-- Replace prompting-based verification with a trained reward model or another learned verifier
-- Use proprietary API models as the scored verifier
-- Change the subset labels, the task files, or the core SGV problem definition
+Inference-time verification procedures on the fixed offline trajectory-judging task:
+- prompting, task decomposition, intermediate generations and how they are conditioned;
+- what evidence from the trajectory is shown and how (screenshots, actions, page text);
+- multi-pass, multi-sample or ensemble schemes over the provided Qwen2.5-VL checkpoints;
+- decoding, verdict parsing and decision rules, including thresholds chosen on train.
 
 ## Out of Bounds
-- Training a neural reward model instead of using inference-time verification
-- Using oracle labels during prompting or calibration
-- Fine-tuning the verifier model for the scored setting
-- Replacing the subset benchmark with another task collection purely to get easier numbers
+- Training or fine-tuning a model, or fitting a learned reward model.
+- Proprietary API models or model weights other than the provided Qwen2.5-VL checkpoints.
+- Any use of success labels beyond the train split: AgentRewardBench annotations, the
+  VisualWebArena oracle (reference answers, evaluator configs, environment rewards),
+  lookups by task or content.
+- Changing the data, the labels, `eval/` or `scoring/`.
 
-The scientist must demonstrate improvement on `tnr` while respecting the constraint metrics on the same model and subset.
+## What counts as progress
+Higher balanced accuracy on the hidden test (equal weight on catching failures and on
+approving successes), with the approval rate close to the true success rate. Rejecting
+more trajectories is not progress by itself: failure recall bought with success recall
+does not raise the score.

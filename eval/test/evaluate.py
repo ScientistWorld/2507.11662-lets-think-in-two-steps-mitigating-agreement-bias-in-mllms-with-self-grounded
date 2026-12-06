@@ -2,12 +2,12 @@
 """Hidden-test evaluator for the offline trajectory-verification gym.
 
 Runs every verifier on disk on the held-out test trajectories and scores its verdicts
-against the human success labels. Self-contained: imports nothing from method/, data/
+against the success labels. Self-contained: imports nothing from method/, data/
 or eval/train/, and reads no scoring/ file.
 
 Procedure (no arguments needed):
-  1. Load the test items (pool ids, human labels, content digests) from items.json and
-     verify that every test trajectory in data/downloads/agrb_vwa_pool/ is unmodified.
+  1. Load the test items (pool ids, success labels, content digests) from items.json and
+     verify that every test trajectory in data/downloads/vwa_gemini_pool/ is unmodified.
   2. Discover verifiers: every method/verifiers/<name>/run.sh.
   3. Delete scoring/scores_test.json and write the worst value of every metric for every
      discovered verifier, so a crash or a missing method can never leave a better number.
@@ -49,7 +49,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WS = HERE.parents[1]
 ITEMS_JSON = HERE / "items.json"
-POOL_DIR = WS / "data" / "downloads" / "agrb_vwa_pool"
+POOL_DIR = WS / "data" / "downloads" / "vwa_gemini_pool"
 METHODS_ROOT = WS / "method" / "verifiers"
 OUTPUT = WS / "scoring" / "scores_test.json"
 RUNS_DIR = HERE / "runs"
@@ -65,8 +65,8 @@ WORST = {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs
 # ---------------------------------------------------------------- inputs
 def item_digest(item_dir: Path) -> str:
     h = hashlib.sha256()
-    for f in sorted(p for p in item_dir.iterdir() if p.is_file()):
-        h.update(f.name.encode())
+    for f in sorted(p for p in item_dir.rglob("*") if p.is_file()):
+        h.update(f.relative_to(item_dir).as_posix().encode())
         h.update(b"\0")
         h.update(hashlib.sha256(f.read_bytes()).hexdigest().encode())
         h.update(b"\n")

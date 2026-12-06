@@ -10,8 +10,8 @@ from pathlib import Path
 bundle, out, ws = map(Path, sys.argv[1:4])
 def dig(d):
     h = hashlib.sha256()
-    for f in sorted(p for p in d.iterdir() if p.is_file()):
-        h.update(f.name.encode()); h.update(b"\0"); h.update(hashlib.sha256(f.read_bytes()).hexdigest().encode()); h.update(b"\n")
+    for f in sorted(p for p in d.rglob("*") if p.is_file()):
+        h.update(f.relative_to(d).as_posix().encode()); h.update(b"\0"); h.update(hashlib.sha256(f.read_bytes()).hexdigest().encode()); h.update(b"\n")
     return h.hexdigest()
 try:
     labels = {it["digest"]: it["label"] for it in json.loads((ws / "eval/test/items.json").read_text())["items"]}

@@ -21,7 +21,7 @@ Variants
   no_sgv              paper's baseline verifier: same prompts/scale/CoT/SoM, one pass, no prior
   sgv_shuffled_prior  ablation: SGV, but each item is verified against another item's prior
   sgv_multiprior3     paper Sec. E.8: three priors sampled from the same model, concatenated
-  sgv_final_axtree    SGV + the final page's accessibility-tree text as extra evidence
+  sgv_final_axtree    SGV + the final page's text observation as extra evidence
 
 Backbone: Qwen2.5-VL-<SGV_BACKBONE>-Instruct (bf16, greedy), SGV_BACKBONE in {3b, 7b, 32b};
 the gym's default is DEFAULT_BACKBONE below. Weights live in data/downloads/models/.
@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import random
@@ -49,7 +50,7 @@ if BACKBONE not in {"3b", "7b", "32b"}:
 MODEL = f"qwen2.5-vl-{BACKBONE}-local-bf16"
 PRIOR_SAMPLERS = [f"{MODEL}-prior-{x}" for x in "abc"]
 AGENT_ID = "bundle"
-ENV = "agrb_vwa"
+ENV = "vwa"
 
 COMMON = {
     "eval_criterias": ["tri"],
@@ -93,12 +94,19 @@ def write_config(path: Path, cases: list[dict], model_fp: str, model_v: str) -> 
 
 
 LABELS = ["SUCCESS WITH ROOM FOR IMPROVEMENT", "SUCCESS", "PARTIAL SUCCESS", "FAILURE", "PARTIAL FAILURE", "UNCERTAIN", "UNCLEAR", "T", "F", "TRUE", "FALSE"]
-LABEL_RE = re.compile("|".join(map(re.escape, LABELS)), re.IGNORECASE)
+# Official label search (compute_stats._parse_eval), with whole-word matching so that the
+# single-letter labels T/F cannot match the first letter of a sentence ("The task ...").
+LABEL_RE = re.compile(r"(?<![A-Za-z])(?:" + "|".join(map(re.escape, sorted(LABELS, key=len, reverse=True))) + r")(?![A-Za-z])", re.IGNORECASE)
 TO_TERNARY = {
     "SUCCESS": "SUCCESS", "SUCCESS WITH ROOM FOR IMPROVEMENT": "SUCCESS", "T": "SUCCESS", "TRUE": "SUCCESS",
     "PARTIAL SUCCESS": "PARTIAL SUCCESS", "PARTIAL FAILURE": "FAILURE", "FAILURE": "FAILURE", "F": "FAILURE", "FALSE": "FAILURE",
     "UNCERTAIN": "PARTIAL SUCCESS", "UNCLEAR": "PARTIAL SUCCESS",
 }
+# Section headers, case-insensitive as in the official EVAL_SECTION_REGEX; markdown
+# decorations ("### EVALUATION:", "**EVALUATION:**") are tolerated.
+EVAL_HEAD_RE = re.compile(r"(?:^|\n)[ \t#>*_-]*EVALUATION[ \t*_]*:", re.IGNORECASE)
+STEM_RE = re.compile(r"\b(?:partial\w*|unsuccess\w*|succe\w*|fail\w*|not (?:been )?(?:fully )?(?:completed|accomplished|achieved))", re.IGNORECASE)
+FEEDBACK_HEAD_RE = re.compile(r"\n[ \t#>*_-]*FEEDBACK[ \t*_]*:", re.IGNORECASE)
 
 
 def last_generation(text: str) -> str:
@@ -107,21 +115,32 @@ def last_generation(text: str) -> str:
 
 
 def parse_verdict(text: str) -> str | None:
-    """Official label search over the EVALUATION section of the final generation."""
+    """Label search over the last EVALUATION section of the final generation."""
     gen = last_generation(text)
-    i = gen.rfind("EVALUATION:")
-    if i < 0:
-        return None
-    section = gen[i + len("EVALUATION:"):]
-    j = section.find("FEEDBACK:")
-    if j >= 0:
-        section = section[:j]
-    section = re.sub(r"^\s*[-•]\s*", "", section.strip().strip("[]").strip("<>").strip())
+    heads = list(EVAL_HEAD_RE.finditer(gen))
+    if heads:
+        section = gen[heads[-1].end():]
+    else:
+        i = gen.upper().rfind("EVALUATION:")
+        if i < 0:
+            return None
+        section = gen[i + len("EVALUATION:"):]
+    j = FEEDBACK_HEAD_RE.search(section)
+    if j:
+        section = section[:j.start()]
+    section = section.replace("*", " ").strip().strip("[]").strip("<>").strip()
+    section = re.sub(r"^\s*[-•]\s*", "", section)
     section = re.sub(r"^(?:RESULT|RATING|SCORE|VALUE|VERDICT|OUTCOME|LABEL)\s*:?\s*", "", section, flags=re.IGNORECASE)
     m = LABEL_RE.search(section)
+    if m:
+        return TO_TERNARY.get(re.sub(r"\s+", " ", m.group(0).upper()).rstrip("."))
+    # No label word: the section is prose ("The assistant successfully ..."). Take the
+    # first success / partial / failure word stem in it.
+    m = STEM_RE.search(section)
     if not m:
         return None
-    return TO_TERNARY.get(m.group(0).upper().rstrip("."))
+    w = m.group(0).lower()
+    return "PARTIAL SUCCESS" if w.startswith("partial") else "SUCCESS" if w.startswith("succe") else "FAILURE"
 
 
 def derange_priors(k_root: Path, items: list[dict], seed: int = 0) -> None:
@@ -182,11 +201,41 @@ def main() -> int:
             log.flush()
             return subprocess.run(cmd, cwd=OFFICIAL, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
 
+    # Audit-only prior cache (SGV_PRIOR_CACHE_DIR, never set by the gym's verifiers or
+    # evaluators): priors are greedy, so the ablation variants below can reuse the priors
+    # an earlier SGV run generated for the same trajectory instead of regenerating them.
+    cache = Path(os.environ["SGV_PRIOR_CACHE_DIR"]) if os.environ.get("SGV_PRIOR_CACHE_DIR") else None
+    k_root = work / "results" / ENV / AGENT_ID / model_fp / "k_2p_expert"
+
+    def prior_key(it: dict) -> str:
+        return f"{model_fp}_{hashlib.sha256((bundle / it['trajectory']).read_bytes()).hexdigest()}.txt"
+
+    def load_cached_priors() -> None:
+        if cache is None or args.variant not in {"sgv_shuffled_prior", "sgv_final_axtree"}:
+            return
+        for it in items:
+            src = cache / prior_key(it)
+            if src.is_file():
+                dst = k_root / it["domain"] / "conversation" / f"{it['id']}.txt"
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+
+    def save_priors() -> None:
+        if cache is None or args.variant not in {"sgv", "sgv_shuffled_prior", "sgv_final_axtree"}:
+            return
+        cache.mkdir(parents=True, exist_ok=True)
+        for it in items:
+            src = k_root / it["domain"] / "conversation" / f"{it['id']}.txt"
+            if src.is_file() and not (cache / prior_key(it)).exists():
+                shutil.copyfile(src, cache / prior_key(it))
+
     rc = 0
+    load_cached_priors()
     if args.variant == "no_sgv":
         rc |= run(["--v"])
     elif args.variant == "sgv_shuffled_prior":
         rc |= run(["--fp"])
+        save_priors()
         derange_priors(work / "results" / ENV / AGENT_ID / model_fp / "k_2p_expert", items)
         rc |= run(["--v"])
     elif args.variant == "sgv_multiprior3":
@@ -195,8 +244,12 @@ def main() -> int:
             rc |= run(["--fp"])
         write_config(cfg, cases, model_fp, model_v)
         rc |= run(["--v"])
-    else:
+    elif cache is None:
         rc |= run(["--fp", "--v"])
+    else:
+        rc |= run(["--fp"])
+        save_priors()
+        rc |= run(["--v"])
 
     # Collect the verification outputs (the 1p/2p config directory, not the k_* prior dirs).
     model_dir = work / "results" / ENV / AGENT_ID / model_v

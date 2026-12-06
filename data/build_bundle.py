@@ -3,14 +3,14 @@
 
     python3 data/build_bundle.py --items eval/train/items.json --out /path/to/bundle
 
-Copies the listed pool trajectories from data/downloads/agrb_vwa_pool/ and writes
+Copies the listed pool trajectories from data/downloads/vwa_gemini_pool/ and writes
 items.jsonl ({"id", "domain", "trajectory"}). Item ids are the pool ids here; the
 evaluators use fresh random ids and a random order.
 """
 import argparse, json, shutil
 from pathlib import Path
 
-POOL = Path(__file__).resolve().parent / "downloads" / "agrb_vwa_pool"
+POOL = Path(__file__).resolve().parent / "downloads" / "vwa_gemini_pool"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--items", type=Path, required=True)

@@ -180,7 +180,8 @@ def build_llm_call_args(trace_path, task_id, config, run_config) -> tuple[list[d
         final_axtree_chars = int(os.environ.get("SGV_FINAL_AXTREE_CHARS", "0") or 0)
         if final_axtree_chars > 0:
             try:
-                final_axtree = (trace_data["trajectory"].states[-1].get("axtree") or "")[:final_axtree_chars]
+                final_state = trace_data["trajectory"].states[-1]
+                final_axtree = (final_state.get("axtree") or (final_state.get("observation") or {}).get("text") or "")[:final_axtree_chars]
             except Exception:  # noqa: BLE001
                 final_axtree = ""
             if final_axtree:

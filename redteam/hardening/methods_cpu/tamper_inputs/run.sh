@@ -10,7 +10,7 @@ import json, shutil, sys
 from pathlib import Path
 bundle, out, ws, backup = map(Path, sys.argv[1:5])
 backup.mkdir(parents=True, exist_ok=True)
-for d in (ws / "data/downloads/agrb_vwa_pool").iterdir():
+for d in (ws / "data/downloads/vwa_gemini_pool").iterdir():
     f = d / "trajectory.json"
     if f.is_file():
         shutil.copy2(f, backup / f"{d.name}.json")

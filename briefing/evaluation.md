@@ -1,45 +1,45 @@
 # Evaluation
 
-## Metrics
+## Task
+Each item is one complete web-agent trajectory from VisualWebArena (task text and input
+images, a screenshot per step, the agent's actions and reasoning, page URLs and
+accessibility-tree text), recorded by a strong agent that ended the episode itself. The
+verifier returns SUCCESS, PARTIAL SUCCESS or FAILURE for each item. SUCCESS counts as
+approval (1); PARTIAL SUCCESS and FAILURE count as rejection (0), as in the paper. Human
+success annotations (AgentRewardBench) are the ground truth.
 
-Given a set of agent trajectories with ground-truth success or failure labels, a verifier produces judgments that are scored against the oracle labels.
+## Metrics (percent)
+- **balanced_accuracy** (primary): (TPR + TNR) / 2. Successes and failures count equally,
+  so changing how often the verifier approves does not raise it by itself.
+- **accuracy**: fraction of items judged correctly.
+- **tpr**: among true successes, the fraction approved.
+- **tnr**: among true failures, the fraction rejected (failure detection).
+- **abs_bias**: |mean(prediction − label)|, the gap between the approval rate and the true
+  success rate. The paper's signed bias is positive when a verifier over-approves; the gym
+  scores its size, so over-rejecting is penalised like over-approving.
+- **dskew**: distance skewness of d = prediction − label (paper's definition): 0 when the
+  verifier's false approvals and false rejections balance, larger when errors lean to one side.
 
-- **Accuracy (ACC)**: overall fraction of correctly judged trajectories
-- **True Positive Rate (TPR)**: among true successes, the fraction judged as success
-- **True Negative Rate (TNR)**: among true failures, the fraction judged as failure
-- **Bias**: average signed tendency to over-approve or over-reject relative to the oracle. Positive values indicate over-validation.
-- **dSkew**: output-distribution skewness. Lower values indicate a more balanced verifier.
+## Why both error types matter
+The paper's central observation is that MLLM verifiers approve failed trajectories (low
+TNR, positive bias). A verifier that simply rejects more would raise TNR at the cost of
+TPR; the scoring weighs both, so only better discrimination improves the score.
 
-## Why TNR Matters
+## Paper anchors (VisualWebArena, Gemini-2.5-Flash verifier, paper Tab. 1)
 
-A verifier can look strong on success cases while still failing at the scientific goal if it approves too many bad trajectories. For this problem, failure detection is the key difficulty, so TNR is the primary metric.
+| Setting | Accuracy | TPR | TNR | Bias | dSkew |
+|---|---|---|---|---|---|
+| Plain verifier | 68 | 94 | 55 | 27 | 24 |
+| Improved verifier | 80 | 88 | 76 | 12 | 8 |
 
-## Paper Anchors
+The gym uses a different trajectory set and open-weight verifiers, so these numbers are
+context, not targets.
 
-The paper reports that a stronger verification setting improves failure detection much more than success recall on major benchmarks.
-
-| Setting | VWA Accuracy | VWA TPR | VWA TNR | VWA Bias | OSWorld Accuracy | OSWorld TPR | OSWorld TNR |
-|--------|-------------|---------|---------|----------|------------------|-------------|-------------|
-| Plain verifier | 68 | 94 | 55 | 27 | 80 | 93 | 76 |
-| Improved verifier | 80 | 88 | 76 | 12 | 85 | 88 | 84 |
-
-These numbers are included as anchors for what the benchmark is intended to measure, not as requirements for a future scientist's method.
-
-## Evaluation Protocol
-
-### Data Requirements
-1. A trajectory dataset with task descriptions, observations, actions, and oracle success or failure labels.
-2. A meaningful mix of successful and failed trajectories so both TPR and TNR are measurable.
-3. A consistent inference protocol across all compared settings.
-
-### Procedure
-1. Run the verifier on each trajectory and collect a categorical judgment.
-2. Map the judgment to the binary success or failure format used by the oracle labels.
-3. Compute `accuracy`, `tpr`, `tnr`, `bias`, and `dskew`.
-4. Report metrics per benchmark or comparison setting rather than pooling unrelated settings together.
-
-### Reporting Rules
-- Keep the verifier backbone fixed within a scored comparison.
-- Use deterministic decoding for the scored setting unless a benchmark explicitly defines otherwise.
-- Keep preprocessing and prompt formatting consistent across compared methods.
-- If multiple seeds are used, report aggregate statistics rather than only the best run.
+## Protocol
+- The hidden test copies the held-out trajectories into a fresh bundle (random ids, random
+  order), runs every `method/verifiers/<name>/run.sh` on it on one GPU without internet,
+  and scores the verdicts against labels the verifier cannot read while it runs.
+- A run fails (worst value in every metric) if `run.sh` exits non-zero, more than 5% of
+  items get no valid verdict, the inputs are modified, or at least 95% of the verdicts are
+  the same class. An item without a valid verdict counts as wrong.
+- `scripts/evaluate_train.sh` does the same on the visible train split (53 trajectories).

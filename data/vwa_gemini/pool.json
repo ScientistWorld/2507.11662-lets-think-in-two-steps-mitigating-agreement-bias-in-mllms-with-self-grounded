@@ -1,0 +1,5778 @@
+{
+ "source": "Google Drive folder 'trajectories_vwa/gemini-2.5-30s' linked from the official SGV repository README (https://drive.google.com/drive/folders/1S8ic6JJ3h-iDucwsstgJJrDfelMILmBr)",
+ "drive_folder": "1GxWykdOAO04wYYRbcroe7Sq94qA3ObGW",
+ "items": [
+  {
+   "pool_id": "v000",
+   "domain": "classifieds",
+   "task_id": 205,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1PZo1MBOKkdZTZIlsSpa5H4BhMh9zYoGv"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "156NQivIgju1-N2zaGNTe8GKabN0nF-Iu"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1iOUOQ3-75WZzxv_irMLHArRe4cY3l7WL"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "18_NAWN9rpoCTb7AiPIzwUJVZgMDIDvbJ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1CtiE56MtWXomitGR9lJWE-fZruhd_Vxo"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1NURKv9yEowqEP6uFBj4eNo727OpRaSVm"
+    }
+   ]
+  },
+  {
+   "pool_id": "v001",
+   "domain": "reddit",
+   "task_id": 151,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1SwhKZjyZ4ewU7QYfWaEh8b1GyiuZalcn"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1GpRKnst0RflO_Tp-wjQ4h7OUFSqNxuPh"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1lUncQzYoFxHdW77vDgo3i-mbECGTPFfT"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1QrIM41uw_SFeKRQr15VBzvvKh9jyoqwG"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1MU06ngZKpGyjk-H3YR1yG4BUzcJ1pFlk"
+    }
+   ]
+  },
+  {
+   "pool_id": "v002",
+   "domain": "shopping",
+   "task_id": 67,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "197zZk5wodCaE9LPL5D97VACeCyK_6vi9"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Ls0WkvA4abutbZij3bXMCUTUPBOa_yUo"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1pQIrAblN80WnUXos15HQESAaAtYDztEq"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1J_PGieXSJv67WrEy-qcfnuThxkY8rKWZ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1wFP6RWVRVrh8NJ8E272LO2rtTLWmIYrN"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1LV97sHuxRt2Xr1bEB86MD51nP1lG69G5"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1JwsGqRVwS07kp3OnavyVlfPJ40FevvJx"
+    }
+   ]
+  },
+  {
+   "pool_id": "v003",
+   "domain": "classifieds",
+   "task_id": 182,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1HCo5w8CNatL-HRdzlfQrSbTB9d32XNUO"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "18GrjClzqnU5LdE-rH1gOo1bemjO_GMQ7"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1wJEbJm4TzhknnjOvnJmxFkbwWUcVwcYm"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1y8X3YggOM1sBqZXcsyJVVMUo9qRw7qWM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v004",
+   "domain": "shopping",
+   "task_id": 376,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "17JQyc51VjPSbtm3qPtjOmUBFb4a20xDE"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1V4wTJcXFPlJ5AkZJC6qpIx7r9K3u05qH"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1F2cYaAigPYiS6ToQg-9mgctDVG6Bf6qz"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1sAW2DuiDwrfvVMLaPcrLbiPgoRrmzQni"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1n7wpAHjGERYuV88vfAIgzvRf45zVVNZ9"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1Sr7YigMAeDFWLU6rvXJ7xgz3o0FapTBi"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "13KzsO4L1AiIAEZVs9O-kgUxavZOXhWPt"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1CLEIiF2cggefX-idU5mTHZGicSgXd1RL"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1d_YOsxTBwKFAeOpoeXDBe4vT0nh11dfW"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1yYeTR7TBjFLn17lUKNjBNtPkyEE4TZxM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v005",
+   "domain": "shopping",
+   "task_id": 351,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1dD8AXMPdEbjkRTTl8y2wPVZDN_Otpfth"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rlQ063zvEf3B6Ot4dZ5CQh5SmkoZOpn_"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1nr5yvKgUF6rLKSFUh0cAzWJueGC7iccK"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1YTtWsB_796UiaSFJ7crh0Eg0_QtZU1yw"
+    }
+   ]
+  },
+  {
+   "pool_id": "v006",
+   "domain": "shopping",
+   "task_id": 140,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "18RihFt3XV2qsoazMqdOEMsxRLIkx8AS9"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1NFvYbV7HnzvaX5IUyNPw-P_0HdyrGTJX"
+    }
+   ]
+  },
+  {
+   "pool_id": "v007",
+   "domain": "shopping",
+   "task_id": 389,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "18FPfxvkapdzhSnSwaBWeTujmRO5hQ4_C"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1W9VOnLsitCDdLemAik0ImBXngHNdPyQw"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1MI5cgA1gQmKXwVlQaIVUWhBn8Q6021c1"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1LJk3n_yt-DdSki2mraJu9VRSuI2WyOuK"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1aH0ajSJoPcMqOx7wDJhsOCS7NQ5GoOua"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1FFvrDWbt2XMZ1V5QuuHCaj7QWJ0eVL8W"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1NwweT-VeyA3qObInRgYxH8z03-KyMLNp"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1mrPz1PIpDcjFPt-oQ9qHVoais_QXPR1l"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1rgHnr7z1fZyvUA2_2WxmH68KhcvcsSAb"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1EMwMfJe59NMl_vLwX8u563iTkUfxJFMo"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1k2Oo9ofyt-0QySJY67jQWPmct5xaCHZG"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1Ul27AOv5p-d7A2ETorA66a2DYrGsqRhC"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "16ZMAsNfT9-TYEkBqfq4D227Hh10MZJcm"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1iSY0Y4Gcic8THQiBbKaj1ZCwnTit61qp"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1uBgcVZN-fW1HNMSOwBNn8E68dHtJy0Az"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1GNKUcZTZOwqNXdfAvdBpOic_9nwmXSux"
+    }
+   ]
+  },
+  {
+   "pool_id": "v008",
+   "domain": "shopping",
+   "task_id": 273,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1AwsgRo6n0c4OC30JasbTiih308TWMA5C"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rvdD8zg40dnq5Wt5a4miaO3R-dxh7cgE"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1J-BvnGEEz7uuKGryyOmPkVVs2693P5q7"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1iikQXsrL31dj42OP4b9FRvH-IbyBvC5u"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1N1agS2oXuMo0c6S9waBT2H_JC3emLwRd"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "12zUsubWV0PB76_T73U5KZ9YbUpRY3bmE"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1PmhtqMkjr0NBP789dja5vedVybc9eRC0"
+    }
+   ]
+  },
+  {
+   "pool_id": "v009",
+   "domain": "reddit",
+   "task_id": 17,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1BGmCu8-l0emOCYSv8iCb4CIg4NmEKau2"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "16AgPlnVO0mcA5MR8oasYf-451TmR2Rjw"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1M5f36EogTY5uKpRnXMH2GYgT3LEzI4DE"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1uoqs0qPusMKao7oBmLRKN4EdthfTSN0k"
+    }
+   ]
+  },
+  {
+   "pool_id": "v010",
+   "domain": "shopping",
+   "task_id": 196,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "13EMXPTuyAJAVp4A2_G1X9XSWwaVVdaLU"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1a0NSnwTfxwdk7x-tdeuVoe2NBh5UPb04"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1X70FVdBp9tm0vv7XLNvzcuFeiFC9-2Ay"
+    }
+   ]
+  },
+  {
+   "pool_id": "v011",
+   "domain": "reddit",
+   "task_id": 121,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "10zkMH_opDuAJS8VmpLShFabw1S0MiAwC"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1-CxURdjnwu5SBSJK7kB5iW4sOTEKeV4F"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "16sGUAAaJYjwsNfudJszzLAuNElleYqpG"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1U3aPUjfzT4Ho2SzbItz413yDK5JU4xMd"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1x6Moiv5rDzpjF_c32JSVHJ7NHiiHkSUB"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1-EfeCW_kEwrHVX8TMjgPi1Osl-CFkqTl"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1-I6v_-v6zrUvFRE7GrZUc0vKRiOrVZJl"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "12EolcZgdxfhVnikVWYM5QXuLWznFX5iW"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1oRXtA3zaETEH0tT0Y10FwVkKoGwt15nL"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1w99Ph7-wTPJ3s1z90PgkgPf3WiYXamIa"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1q6xx-uB9GlVtBRI_b9d90xvmV2slm-Kv"
+    }
+   ]
+  },
+  {
+   "pool_id": "v012",
+   "domain": "shopping",
+   "task_id": 180,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "15r73yyaYChu3SDAgAmxl--VZkVqLCTuC"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1pytV4j3lUglJFwzy1ykqHqxQVGnj9tdx"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1e4oXhwKmOPUYPGNmuMdnaBHqkkz5zSzA"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1TKzzlzLgCPaEGYARRqUrytmRn8u8sLer"
+    }
+   ]
+  },
+  {
+   "pool_id": "v013",
+   "domain": "shopping",
+   "task_id": 405,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vI7WYWQ6s0avbIG7Gd0otKWnzQzw92yY"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1RGcT8BrAJtZGeE8CxMTN4RyYHAo8Lv81"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1MQxXPab9E5PPtjL172qX6IKcHEyA3lU3"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1QJflwRDn0wf9atAm10i-GQQZvKUA9O-K"
+    }
+   ]
+  },
+  {
+   "pool_id": "v014",
+   "domain": "shopping",
+   "task_id": 145,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1kKRZt2-Fox17Y6jbk91rC0beZU_N4Ydv"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1frXZfqLjho7Kl_UAZW4_KSVLROKpBS4H"
+    }
+   ]
+  },
+  {
+   "pool_id": "v015",
+   "domain": "shopping",
+   "task_id": 371,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1qjDx891XodA1pRT9KBCGXJkdRwqJF9vT"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1CXx6tYdMlA96he5ZAUoEGqEzBZ8Uh_CI"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1YW7JIArKP2XlKS_qoKiLqX-f48KPXvV2"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1gpYQ3aeLO0h1FiJWak1k2Kp3364_ZJI3"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1Lctr2nEHXxe2-KQXYxLcSEYBYAr3iA1K"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1El6sDLYh2leSxWwGVTf6y0TJSDOPaNEa"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1GoriypBUk97Pe4EoleBdgtanE4RoPOEN"
+    }
+   ]
+  },
+  {
+   "pool_id": "v016",
+   "domain": "reddit",
+   "task_id": 27,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1G68c308zNnvl4L2BVdAsjfMdYX_zr-nu"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1nbvD3S4WKD-OT7nHx88zmQR1k0pSAnqj"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1x1Mfa5kMZfEUXA3HNapUF-8OMuMB9HKm"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1KH2_hrX2Y0-IZxSpZBTeZU5RtL9B3yWF"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1mIigMkw85h2-hBKbLgNToqyIhtPKVbL-"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1562l9d72_C5kS_cIywhfNPGOHuyU_6uZ"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1TcozBzhE2vSL9TQvuxywcaObXU4Q-ZYv"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1fqI8P_m45InTtr9OKNfoGV69DclUKf_9"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1f3kmvhNV6xj71zKJxeW37x6I-doh-wtk"
+    }
+   ]
+  },
+  {
+   "pool_id": "v017",
+   "domain": "shopping",
+   "task_id": 404,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vam9Lz3jaLX9vliPjkWtGJLPdo59Nd1T"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rFQHVSgIlBKt2CUKMbnyeiKpgaEQ3XbX"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1XTDN7Lc-OH5cMrJEnRITx1mgQy1-dRhH"
+    }
+   ]
+  },
+  {
+   "pool_id": "v018",
+   "domain": "shopping",
+   "task_id": 279,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1kZxSx7thHMHmmTcp6HsgvNePhdoMfUOG"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1_n9pZOd5ppcsmSCz4DTZ4hqB0qlihFfN"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1VR6sfqF79yNC87gUbXLY424I2o43Sb2s"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1AG6CkyhSgN7dlw_66vCfu4cIPzCvBymp"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1QpuZIKEZMmh2hmd36yJ1x003nMxk3_X_"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1y5mpowBx973en8xOxl1hi-2V0zmFMfiV"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1Lb17vYDX5emVAxVCciHeVzCqiGcGjMLr"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1GA9X9iWGy-e-vRP3DD5kkRmKyYZMDbha"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1iXEm8OWXCEM5g8f9eAJs0FK9xBdprSTb"
+    }
+   ]
+  },
+  {
+   "pool_id": "v019",
+   "domain": "shopping",
+   "task_id": 274,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1HEu_dK4O4If_99vJl2XMVl8K0mYOc0uD"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1sfwJ8mnXb9yr09k1kNo8ojD0Yzx6hcRR"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1GfexoHI5t0nf_tqHSoBqJs0ql-lhsY0h"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1ZVpnTsg4CA_MVKdZpcU-r8ZlLi9NkC7o"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1fAUlNRfWNfmddoeXgLkLurOX0LlnKbwi"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1B9tB3xou6J_-YLAr2e2txBe8i46QJno6"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1SYVpgKefEgUVc6XmVZk4XQF8LFxWMKHc"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1QxS6CTn__F9b4Kpll0WRcNULBtLvi1q5"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1-T22RAVuU-wXwjy1qE3z0D_c40hkluqp"
+    }
+   ]
+  },
+  {
+   "pool_id": "v020",
+   "domain": "reddit",
+   "task_id": 29,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1M5o692XLbX2MZcpuaV8vOdKsdqr__sJK"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1tkRdHHtvMaoTB6tNEDRj36t7lDemMrj3"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1jTcIQRyBvqGvFEaXebMY9MEtz0DxoBnu"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1vVHyTTwUVpsEkOUyWwrCAPIOVA0yBHk2"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1XKMTpaJNrACgZ3oM3siobvl0j3dhVYlM"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1kFcrv1f-iA3U1fcSerg_yCxYCpqJGW1w"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1RWvRauC2tp5TMSunOhVhmTyfzBUZJuhq"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "18qvRjFkKO1SOhGybcaCG06OL0EUqfMwy"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1wyaWLchXW1fm7HEkl74qeXRtNDmYeUNe"
+    }
+   ]
+  },
+  {
+   "pool_id": "v021",
+   "domain": "shopping",
+   "task_id": 58,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "15YchzsAkqwJhwfNXiu3qdC_trGreo-Jr"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "10NxFOIzdDtR21tOBnTeXo-BtUYcjbODG"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1kHFr-NnBtYQlLbgzHYfjS3hpBY8eODH2"
+    }
+   ]
+  },
+  {
+   "pool_id": "v022",
+   "domain": "shopping",
+   "task_id": 79,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1nVwokcG72Td-cDZkMFACqaly2Pu7GMUN"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1qCWPxF8FIYpP_V7MasxM3ppm33TJSkiM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v023",
+   "domain": "classifieds",
+   "task_id": 131,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1cJ_c-6Z73tdhxitl7X6yjqvv1mpbF0P3"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1sOZ5zkVk5cHYZzixi-IC0_qal6qq9_kl"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1q0qAnVNVRJZ1dwHf5ViFBtjwU4GX78Av"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1HltwEjfoNCfW_XqWunUE4gqUr_mf63MU"
+    }
+   ]
+  },
+  {
+   "pool_id": "v024",
+   "domain": "shopping",
+   "task_id": 428,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1eoHORxJG8i23mO8fVB9GU2TC2n1VKap_"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1eTzbVXyY5C5VVCeGooMBMTMRbLGe-Ndq"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1tSOU0ZG7ap6q1VU02B5une71GU4SIaFY"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1vdH0YUudPCY1bz5uJX9aG_tQE6LnwFsS"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1rRWghjMrwlkIrJzkRGH450WVphNTeolK"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "10oyTQDi8xEkKMLdNtnbj-zd6TFg0WfkQ"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1fLSgH1UxKfjU__Cv6OFtneFZnOSUUhnl"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1u5lG4bBec5KiqxvUXl_8f6PKD543IuR0"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1bhcjgirCwhyrlW_uhdCRdGxgQsrXv241"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1VPPkT7mO6m4HktK3U_v6fqPLU8KpmMfl"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "11eCqNy_b16brwslM4pYkKLLkfGjVe9iX"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "17T_oU_MtBzK4XD999_GyCwUDzgJPFzHd"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1f1PfPrt_bA0SkNRBZx3nh10HgvR6ul9F"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "11M3cYsfW2Nkubrw9TDgPGTA8MbjWJEu2"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1b9C8lbrPzKdKOS6oNgNwUo29wTf_TGlC"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1P29RCTHQgRKLUM4SPkrPBDHhmkgvPOBQ"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1tQwq_hJwv4zjuaLcCz1hXXaLn2ddLjW7"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1zM5mPm44Rw0AihYiAFQM7Bv2TE46KoTh"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1B_r7RXt49Jmjl2Z_5E4QNHnbBEOEVouZ"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1lnHHqJ6eKLbDoef_FbbEwlOOhoGVpj0Q"
+    }
+   ]
+  },
+  {
+   "pool_id": "v025",
+   "domain": "shopping",
+   "task_id": 69,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1UltryoqO5MkHQebJQ83FWEHh4PtZb0fb"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1A48MbTpqtLmfavdnZi10RCDdA4xYrKp-"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1DQLZ7W4WIP_yeQPa-FRoI_zjrnVDrnOT"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1HSDxYyNk_OvtmiSGcFNzW0gNL4mzmzoV"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1puLVhWFmfAVlZa_qJFwRK5VC4j4LcMCn"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "163zmq5UInKz5-8R3ZPVOahTLg4NrkPqG"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1Tvax0shRbmUhJZQk-qHOxmK0W7g3Uh0M"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1dJs0l10ddBTbLNw5ecuOZGbQ25WQER_R"
+    }
+   ]
+  },
+  {
+   "pool_id": "v026",
+   "domain": "shopping",
+   "task_id": 116,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Rie7xp_mzrAO8MgcwtyxTL7aIUfKIBmw"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1eMBV5qqifI_syNiUsF9E0WO7FCmsfeBp"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1FSDIPeYB0ftVly1_I8gpc4gQWRSFN5ep"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1WkkcO2wE8ZEMqs4rcf7k02hAijYTt91O"
+    }
+   ]
+  },
+  {
+   "pool_id": "v027",
+   "domain": "reddit",
+   "task_id": 105,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1pkcyIJfY7hmZuEt_H65VMfB2nr8kGMNM"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1ntzM2RqF7YeC2apc_gby_uOqy8sTWeL4"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1KhOkz9PLqKWKzQN-sFzrVvYnGPUWnsrC"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1v68HC4kZlkFgIwF9VBTrGzBPKJxnG1su"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "117Vql-FeC4w1Pe91hnCrO2jkoxBDWk0x"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1c3FwN1Yi0FWtevD0-l54u7Jif-lL46J9"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1DyAgbCAJdfc4pgNd1eDwpVf7TPwxhVvh"
+    }
+   ]
+  },
+  {
+   "pool_id": "v028",
+   "domain": "shopping",
+   "task_id": 425,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1LZSrRM05mjYdekBsY40fwf2G5g5-y5Kp"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1BgnpvgZoTVyd3tQq_qYDoXOF8Az_FcWf"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1frV6gx1CeuF_C--_YHbO-Q1-EDeNQqrP"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1tjRcFeu82fkAMxtuPBEXO-asRhKIT60j"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1ANTAfAV1SiQs11RaEnIH4ahShEjaB8IF"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1OADZANAi-xhY3bi5c1RTELNt_SFdxGjF"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1seGma10Tvxq0LCXaUtuTy2ayvwZc5Y4I"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1sdG7fyHObep6PHA-27fRVbyk82KIFx12"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1SXJJD3ff79eceku8pOmnNyfrq472RFUg"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1OT81Bkyl86WES3xOkly5bOBRuSOHnePD"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1vciXNI9WJS_HQN4P2f4z8pk4Jfb5ily2"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1C5VWcd5q8QvOSpbKw_MFrCEiU_t3lnZw"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1K72fk1MnOP-WqrQ2pN9jdwPAuCCRpssI"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1F9mcvEh0Y7YagE9RxDVi7oaM9Q68QaQY"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1OA8YYBzy8T7Svza-EpRCqJ2oPhO3DuHe"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1E7U67dADJQycn57Xam4YmSoXKGcJA7jd"
+    }
+   ]
+  },
+  {
+   "pool_id": "v029",
+   "domain": "reddit",
+   "task_id": 175,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1BMaGLlN_LFB_IqH3phLAmcCyq8MaIrX0"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1-qDoUflF0s9PlhKWuo5aPrNaIhKMQOmw"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1rPcR1YDNpKz4JqY124HdA7eoVAgBhiql"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1vEhskWpGW0x1T7daYlrnpw-f5GgrHWAe"
+    }
+   ]
+  },
+  {
+   "pool_id": "v030",
+   "domain": "classifieds",
+   "task_id": 108,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1i2_nqLuCBYRSabtQPAKEJO6q6LApXhre"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1iK8xMHb4sMIlMdRLQm6SLKqzgTQNOn-d"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "13bLz9xXlExmrc_8BreTGLxU-QViq8mae"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Kr_QR2GgIMMEkqBSwJxSKW64XGoQph-4"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1sEK3grK_oWPaFk74LNFOyFeKhGS9zkcc"
+    }
+   ]
+  },
+  {
+   "pool_id": "v031",
+   "domain": "shopping",
+   "task_id": 456,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1oTEE3JhfZVaMCgj0Opohw5LVzOC97WTf"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1VTgDVeU8TeIOJ_vmnyGYeHnT6DKm_Blb"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1NcnsXBw-DLC6Ptm5c0QiZqqmS_XkUeIx"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1puA1RWDAHw9qUbO3unh70HOt75kN6WbV"
+    }
+   ]
+  },
+  {
+   "pool_id": "v032",
+   "domain": "shopping",
+   "task_id": 262,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1ji-yucDvOCbfZDTVA3LPOcwzqskEJXJt"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1CJ97Hyk4n8KPS78QaKfaSFOw8TVLAldB"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1a6YOX1gj2E2RMqnNbsQ3ydVJgj1TzGYq"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1yKJNtH9GMIeQg3eG9ltoTObcSzRTO-dU"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "10l6Q_o53Rczl_L5xShcnQajShT0PRsYJ"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1f-ZWSNJG70hlblOb2GUkKb67NUAItcM1"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1ZvmTWlg8dPlP8WE19_zL81P4vpeB7er0"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "11-tA1du9XQrQ8rWX6rS3Q2Pt7b6Y_CCw"
+    }
+   ]
+  },
+  {
+   "pool_id": "v033",
+   "domain": "classifieds",
+   "task_id": 174,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1DX8-V3r7Z1MP5-4dUQIHyBfzwdqNmoVQ"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1gR2SU-7iBYCH5N6AHISePis-cRe5CrXz"
+    }
+   ]
+  },
+  {
+   "pool_id": "v034",
+   "domain": "classifieds",
+   "task_id": 97,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1GP91L3UBFdc_p4iaVnDWiORG4sVnxyBF"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1tyHvkoSJvXz6jQkYwVveW3OxYz8Gk_VJ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1nWhImTz2kbF9vVCcUdwYdzwFhT2deORw"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1f1EO25EXCjUJbGNxfxqPCusoABlT8t5f"
+    }
+   ]
+  },
+  {
+   "pool_id": "v035",
+   "domain": "reddit",
+   "task_id": 172,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1HTlwx3qTD2tKcb3sbB714_nZ5x_jAWzc"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1aDHtELU_Wl-T5c3QFtryJPILhkb2G7oh"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "13hHqiggbNJz44l-saTDyuPkckMlEiIIT"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "11xPvsTH3Bg5Tq5uW5A4LICcj1nKXUBw2"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1_Qrb5ZT_bbTRf3Cf1NxC7Y3_Ve0yZgfv"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1_Y36DwWlaFb38qma7tdNVlsq6BVSNp8G"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1WoGsz4sS5baxC4MxI_vRTtoi0e6yJpU2"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1buL0wDYbC92D6dbGPqZ8skwNVgVDLVhB"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "14lw4_xEALPf7bnaiJEBh5twN9PFhzYqv"
+    }
+   ]
+  },
+  {
+   "pool_id": "v036",
+   "domain": "classifieds",
+   "task_id": 159,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1NxMYkXk_BsvUBkbU0eAIWZ-uj9yFr9mB"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1xPWZa5XoJ1iHNrV1YNh4JiR17NrAWrfp"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1TZrzlPbyJTbTh3BR1vWySj5y3rs1Sb3t"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1LTJd2IgoxYvlJt8VQbV0g2pTwx_3YPwm"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1P-GgYUkTYO8f20LHU8ykS_B5vO0fCd0N"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1rA5qdIviI8B_r_6d7fL0lnbeIngMPiJr"
+    }
+   ]
+  },
+  {
+   "pool_id": "v037",
+   "domain": "shopping",
+   "task_id": 342,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1iq48W1t1Hj4tJlvCESqz8trI38Od2rwQ"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1nuoqyN6OgX3bMWp1M1x74fNJBcLaIr7H"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1cuPtEcWznA30k_imA4VEz6gBVbHcXXpo"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1ElyfVUWXYwgHdumGq874u0KfUnEE4k3N"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1DgUSf9Rj8zSyxdV0p45kkPdEy3mX_RH2"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "18cc0e2Lx_1248-buAGJdHqY9a-REaMtM"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1VH98coVu6fLQ-l1MxoBoYk739rHvMeyl"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1QeViiHSAqr1MFfw1v2Srltlyg11K61N_"
+    }
+   ]
+  },
+  {
+   "pool_id": "v038",
+   "domain": "reddit",
+   "task_id": 116,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1gJhFtLjov2zmR4QdvBmmUJ3TkhCysm4n"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1-YkuLWMynbOA1-eCDKLCTEaUyB3-h9A4"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "173TMruz3Zq_C47Y8kg3F1iF2iDfm9MCm"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1X_7DSDj_6a0TPI84txc8ODZXZbQr8ka4"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "13uakaWe-jFUta3ALWUpfO26blqdZMKtr"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "15GZmVAHNge2wpmBOPKzVOQK0s3cuVdqi"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1XDZb9jzqJVTbVqt7UCJC6HrZUhu8bxQD"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "135SITAu08n2JNWD0feYi9Ko2x4DMGWKa"
+    }
+   ]
+  },
+  {
+   "pool_id": "v039",
+   "domain": "shopping",
+   "task_id": 297,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1UkF6tURyNxv8cYTx2eEm25zzwyfgCG7K"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "194SiDs_gRbVumzJFWT-E4koolsMvxmub"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1QafRUtJEW5xaRwFj2A-B-sz34c1aFyDI"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "196I0qCvW2_l3EA7XFZQLU2LOVsWaAP_O"
+    }
+   ]
+  },
+  {
+   "pool_id": "v040",
+   "domain": "shopping",
+   "task_id": 314,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1-ZJRKPZZmvwzb4F4Rx7B34hDYkCKG6cz"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "137cGV9jrKH3r3-XcBVbohAqRT7T8y2Q-"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1gs-BQEosAOEMeqyJ5OvvgyFrUAu_WU4r"
+    }
+   ]
+  },
+  {
+   "pool_id": "v041",
+   "domain": "shopping",
+   "task_id": 20,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1uJCnvL1CMfVt23K3DES7GWRWN5Zb_587"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1DKb1CYnQggyalcVDWkyVhq_utNll5-Q1"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1BD0s7adlhqjnLvw3x7FO9sSf8bH9M245"
+    }
+   ]
+  },
+  {
+   "pool_id": "v042",
+   "domain": "classifieds",
+   "task_id": 143,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1JQPSjThKCJkMlcqVI9j3pivPZcw2F_fv"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1zACOvo_tu-nvmx-SEJAwtX7Je2wTzrO6"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1VWSkbUv-A0Y-phvVxvMXrg474tZyYuxk"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1IN2bf2LTENvooRIGx952JZyf6wiqjhNl"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "10ffF-x6fDTYQtwHVgrmWjhpTHHBKhQw5"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "14LKKm4MdsFgY2NBXJRrXYgbsBq3UerWR"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1H-y1GjF1Cj5tXwvGqpn4g4QEBc8lXB76"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1OYCc0ryfo_5Z3Rtj6B2xNno2CCmEsqDp"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1K-cvmmzoPDwNRDNCbLWjdGuG3QZueXpY"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "17YwMNd4t9-bpAM3o3fZuAkSWdiO70q2g"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1jmkADWjqWP9hw6JIZZyLxVDvvc69D1rc"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "12fDkEqLEjzvV7Jb8fr66uWW88lLgH0Y-"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1aCLSuiucG8zWVbTeHVnNkEkyQkBA7Lbh"
+    }
+   ]
+  },
+  {
+   "pool_id": "v043",
+   "domain": "classifieds",
+   "task_id": 80,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1x1xA-JnAOR--e1MYMraSMIyu7Vu0G7H9"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1-1g8IBXkMMq5YVuI2e6-0SMF0NpUujIJ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1zGPjcBe7-kBoCHDGlO-MG5dP7u2cC6y8"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1JNQkTxk1xdq7XHtRX4rTwVcvTUFagCIe"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1L9xGq_Q8LzI3ZoX9ZFV8bvDMJrP3oQYK"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1Tg8tlarjPCrHLTwMdlS7iv8mMvvj26tq"
+    }
+   ]
+  },
+  {
+   "pool_id": "v044",
+   "domain": "shopping",
+   "task_id": 132,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1_Kn9Gxvt1NhHVrkKoR22eq2yDURmSBwN"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1y347kMP8IVydmXwyDOe3wPs0M7T6xON7"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1jYPGEi4qU3KhZVd81QFf9fQUXjL_Had3"
+    }
+   ]
+  },
+  {
+   "pool_id": "v045",
+   "domain": "classifieds",
+   "task_id": 211,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1tDEuNGrBArYHKj6dZ2mm0I2TCKkhS4uw"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "12rSkznqKGaTAbTN0B-GVd6JewkLJndEE"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1pLvzPR5jSmnzfjq38Z66aYnnwPOnZLQD"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1FJsnwQSF_QCQJI6Q2yFaaH5h7f5kzvQZ"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1FYvR7ye9d0zh9aTFNZN3NdSlkreGmEtn"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1jdGkvfHE60SWVHNNG-nkBFdDDyYOTKDU"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1Ro0APeFaJiY6nkoQ6NtlreC71hiozoVh"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1fKye-UVH7bHdifbAESBy_Fymxx2uebpx"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1QkjQNMHD21UVDIdMwPCKupvwCumWHFV7"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "151F8E0KQkvOmxubQiClG-t9CGiXDFod9"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "1vVsEXmR3oQZsDdeL7CWurPbdSO7O5Vk7"
+    },
+    {
+     "path": "images/step_19_img_0.png",
+     "drive_id": "1XYyvWqOy-Hjbyjm55uZ9bBQWqrsvg32W"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "15SEGT_Mi7uLkkvO-FvZcqDLkcwsnVe4d"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1-NXiR-Ltja3faMb1dmwVLBnXpGvrHdgU"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1Y2lGrisU32bYGzYUJ_tfil2HgI0Z8gn1"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1vzu8atDLE7TxHcD5pvrP91k0A5lbSWh1"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1lNboJi1ph_qcZxNrbntxkl7kIEGqGKeq"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1JxF6n6FNRR33s6jwS16Lq59SgAm9hbXt"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1LLo_qfNNtaZBMJYYyUJ7Rqqbq9sQOp00"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1VomGiS7xgz1DId6U8RKX2lV7fpf8Uqc9"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1h3B5fsBvIgh9ju3Vd4sNKQAjOMOvdKCR"
+    }
+   ]
+  },
+  {
+   "pool_id": "v046",
+   "domain": "shopping",
+   "task_id": 257,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "101p7Vi_Adn8yvjKxm_wRdlOSRs0Mj2PT"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1UwGNv03p83k0Pxmc17aukxhL08ZbDT0I"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1enn_-mZtZLc4OzATiDzo6qx-tpkNNb7e"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1OY4g0rNG7VXSWIxTUb2665JFVPeOXm8g"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1UbOADDORH92g9LpE08mkKjYbOSZhnMtU"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1YZC9Rh5olPj_9RtNLOX5HtJXuriwZG_X"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1iSS6VBNmCcCFISOcbizqTbFvWkxuZsae"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1nPr7GcTNNK7VOpqGZq2e06sfz6lvbZnz"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1eTUuG_pdNi11wE1DDhdstxSAMvA88oye"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "14z4X84_gCBdF1JW2K5ePMJ3kYqIsSHTx"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1DFT3lWcpd05Dn4c809xHSsb_WPqLwtja"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1guXOVfWIR2BJsfPnEoUBEtvJJTuw0DjK"
+    }
+   ]
+  },
+  {
+   "pool_id": "v047",
+   "domain": "classifieds",
+   "task_id": 21,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1WC1pqJbSHXMaVCtr7-xsvsc-PoULmPn0"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "18M9_qv4KWHaMAwZocNTW22YroDnP5N-t"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1V5w1_Tifg6GdpKl8-dXtCdhm5yaOndJO"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1kYOLDK1V2WOM_O-dU4eyMmJrY2NovOtq"
+    }
+   ]
+  },
+  {
+   "pool_id": "v048",
+   "domain": "classifieds",
+   "task_id": 125,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1qYJ_A9HM8x55Qc5MwhSYTwxnoe_vWrhE"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1IWqj7OIC_El3jbvtekGpqftLYP-Nq93Y"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1z5oCEi_hqc05AQZKMEd0xNPhM-2JiHdQ"
+    }
+   ]
+  },
+  {
+   "pool_id": "v049",
+   "domain": "classifieds",
+   "task_id": 214,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vjGtjZVQWrOSDMM_a1vfHM8JbBrwieyC"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1gTNUSp1IljuKCJy5WvEKbgzBR_akrbNe"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "17gr0rWAY2jR42MZCwvbBY0al1tfkuyV8"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "17OD9mHTivo09kxjPyK8T_8oP3RNoi1r8"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1UA_phdgN1N5TAaVjTS9H2XCO7snYXB1Q"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "18lkgdQI-TIFBnSP5N9sWurmqVmGhxKg5"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1TLQpkXU43_lLKfI8-Dk7FOMkohjRXHJM"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1HaTgZB-2s65wkZ0UOure6M8-Wp6oI3bU"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1cdhcloI22aaKzgjL6Q9lc8EVlpiHdOmU"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "138XRJjR5V7XTDwDtBeCF0rpHINLU2PR1"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1gbGh9YVJTzB8jWL2RSE-AQ8bUaQ-xqvT"
+    }
+   ]
+  },
+  {
+   "pool_id": "v050",
+   "domain": "reddit",
+   "task_id": 156,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1eWuK5DZfLTajnuuUQaQMDqgCO0hs0rLQ"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "17nSHMfSYueLPXCYgeGwcpi4flTOiBtqa"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "18Aj-yJG_hfe8mffRlnVT_K4odO1cH-a7"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1YujzzwWC7rusBUNjLv3ALM8OBvuDIdtC"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1600Vav4Wn53TPIprek5ge36tKkU4BFbp"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1BqPZ9G3kCtPe8-gYSEKy9gk3PcRDNASt"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1Cjk4YS07hNtCwKgpQgRfvajvk2SQhL8F"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1_xUCT1DYX9zqEY6G27I2pCYbaxq82fTk"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1CNjxIr-p2Ebuyb-0gHEMq9Eb7-wyQtza"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1WiC6-XksP1O5tqYa_AqVUIhmKK5Dmmk_"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1j_Zwd6p74dz2HxgMFArxSZwi48l9GAXR"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "113AFIKROu5aKAg8MqXbi_PTgtYNRH0Vi"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1k-ZEaJ4rYiUPosSYYr3W9pSlu7XuJVi9"
+    }
+   ]
+  },
+  {
+   "pool_id": "v051",
+   "domain": "classifieds",
+   "task_id": 189,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1yBT67MGeY8ELTF5OzT2glYhYKeE_QSSN"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1XLpqdqmwhpeMNmrJEvGQ6aaaEg4_MwE_"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1J4VYNt-3BWOBumgkjHJ_33e9rYFftKI7"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1WiilPP5sixBsXD1NMp5-cCXnoBgiozMu"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1-oemWZ3Xl36qwEvB5Mjv0Q-8Umw9Lr2N"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1TdXZZLcnetlWLy1ibyyTyEvnljNt83XP"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "10VtvlCyf-yWMHEQ9QYhQooLHuXqwZUbw"
+    }
+   ]
+  },
+  {
+   "pool_id": "v052",
+   "domain": "reddit",
+   "task_id": 71,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1upNbPa6GD7GfxIxUieFPhaOpoObccO94"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1L4v7JI92s12CXiJCbEz1NeYinNvdp5Kc"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "125BiCFGRhlrayFrun7d5ArXX0dcD-OWq"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1-uJVk2xGgdryN8yB0kiilnCsBV6hNeOL"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1kgpaEpcE88z7PU4j7vLQTkHxsDJCiQSz"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1qxNzhxmpwHYfRDi6nQTCNH-CHi142y2m"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "14bpIu5HX76j6DsNgsvQEN2qffveHKXZa"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1tx0MV0FTFSsO1ariUH4EPeCF9DQDi7dT"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1cRP17t1Ej1KxG6gSB6iJP1sD_ZcTX2Qf"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1OZPUCNkl7FknZDkaOtWesSdCv-C3kFP6"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1mBl9SYc0PTZeq55FW2-RveWOPADzT5N2"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "126eQj1tp89jjuO_TPyKld-g4W6_U_Z6U"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1SBubqoxwVzfw_UN4fUP_Z-VIxBi3QcSz"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1ajLXYtZPhSRnCXouskc-OXKdEC3KIKBP"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1MBcMg8YOMBoI5QoALPr7_ls_yux8_V2N"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1wpWGC5ttehMKi_8D5ivMEnPFKLyycOpc"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1DR3i3_8MEPb-4cyJUfhr3FYhDEO_vOBi"
+    }
+   ]
+  },
+  {
+   "pool_id": "v053",
+   "domain": "shopping",
+   "task_id": 290,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1mULaG2TegMIl2Se2TuVGNYKWpkosyb-A"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1a6rAB2HFVnJ799ZLENr8mbJTZ9ET-AYf"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1XXWsgkX5aexTisS0l5LhJu09JmHHotOg"
+    }
+   ]
+  },
+  {
+   "pool_id": "v054",
+   "domain": "shopping",
+   "task_id": 416,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1QwDzpJDnHOaEruLJpCXz6kpPlcLGOtgP"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1DIsJANdPyvWCoIN5HakD-Zw2KXzYLZvU"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1RW7s8V9SXlxgukzq3ibz3ipIYjlN4BM3"
+    }
+   ]
+  },
+  {
+   "pool_id": "v055",
+   "domain": "shopping",
+   "task_id": 368,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1RWJc3Oo4dn2fG1uFSk_zbTgYaAYQauub"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "19oabHSdVmfgak-Nt28bUZi_d33MIXtjj"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1lV0_kU7uceu27Vdqf7WqwfJhD_1JgPq5"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1FptAZ2ZnG-SHGtfhmLyEs1Zqxw04JGSl"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1vvXEX-OLm0Hqpz272NSVoNUK9EiRvqoF"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1xAUUvpYnydTtINft8muojTP8qYqTgs_p"
+    }
+   ]
+  },
+  {
+   "pool_id": "v056",
+   "domain": "shopping",
+   "task_id": 26,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1wNmOwPIWqwF7lZI9maasm8Tq5ym_oQ95"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1yoYuO0VFEYGOggOgy-RBaZxi3EiTZwaZ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Yb4CImQl4rfvFVgoHQVJ_SFHBDrvwlct"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "19lCxOl1JUTQWNHg83lpNaQkFJtEO4t0_"
+    }
+   ]
+  },
+  {
+   "pool_id": "v057",
+   "domain": "reddit",
+   "task_id": 92,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "103niFa-891RGQLjUslF6OR-8WDtLRvIx"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rDaCYNN4CgUJnMRtRnhl-HsU1paQiUMI"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1CRuSYLe_m4wXvw7MYymIzs093sM2bmoU"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1AFouLgWfHgrnKXFGlAaxmunxyg9roygL"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1SKs0UB3C8NRjNmm73qiojRjfxWYWnAKK"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1mauIladHxOQ2uSbO8Isy577Hjbuxl7ct"
+    }
+   ]
+  },
+  {
+   "pool_id": "v058",
+   "domain": "shopping",
+   "task_id": 146,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1mpHP7A61sZJKmAEd7hO5PXIj51iiRmDE"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1dzv-W9EZtumOOZVDE9XLWSNzPuqwmxNN"
+    }
+   ]
+  },
+  {
+   "pool_id": "v059",
+   "domain": "shopping",
+   "task_id": 312,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1UL8sxX45OoR-umqJ13wSaUt6BxkQVPEr"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1razAcviyz9WVfrSAaUp30dFMbd72EOrG"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1_KG7jfyTw4IvuuFtPW5f_pWxpS4eBMg4"
+    }
+   ]
+  },
+  {
+   "pool_id": "v060",
+   "domain": "classifieds",
+   "task_id": 79,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1zhALEsrLYmbmEZDG7A5zWMlwU33A0YyX"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1NCCCMoJSIUFgvBVGeqBMfVKJSNl0J-EO"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Bi59JpRXcbCTHyLnmcYpJWZjLTISaB9J"
+    }
+   ]
+  },
+  {
+   "pool_id": "v061",
+   "domain": "reddit",
+   "task_id": 111,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1lfMfvSGGTCoRroizvJwJoEFokh102cIb"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1CW0RUMY-Xt5KjO5MibQWW2M7JaY8WtLi"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1VE-Zp58flb_YopnfY7Sum9_54Tvd77al"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1EC4QWTgvEaNDJc6R9R3EPdpuWdtMwPCj"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "17YJM1eYcbSHlDFGK8Eh_f7ca5jbTeiXt"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1pqNlTyfwRYhBi2TtrJVf__xuuviIxLZj"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1oeMw0MF_pPgUOqX4WLZDmpvoz5BRs-ME"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1BxnT22Cs3zqUTVnXbYwh7Cq7nhz0Hc8b"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1K28dHXUGe-yHr0id3bJY77Lup719Yqlc"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1y4Flsd6GRU3iVavgRThQmMpmCHRsKI1o"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "1GBUYgMcOvqbCiposrx9CXSVN6VvnEK3N"
+    },
+    {
+     "path": "images/step_19_img_0.png",
+     "drive_id": "1m4-SZyylQWEQkPtqI46wUz_4b-rF-9no"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1gpylRV-78OIHlKhlT6-kU6Jnf_g-qkqC"
+    },
+    {
+     "path": "images/step_20_img_0.png",
+     "drive_id": "1PY3RsK-26kWPvUXkhMmdeQFrtP8Z2Ozh"
+    },
+    {
+     "path": "images/step_21_img_0.png",
+     "drive_id": "1b6cp6z3V6X_cJ6ACL4RQ1GDrQ1-u6Lnc"
+    },
+    {
+     "path": "images/step_22_img_0.png",
+     "drive_id": "1vJDHMZVmngQAk8AIl8uT6QDU4x6Q0QHM"
+    },
+    {
+     "path": "images/step_23_img_0.png",
+     "drive_id": "1mZN1lELISOQ-UKZDGaZESqDs6Si0VdZc"
+    },
+    {
+     "path": "images/step_24_img_0.png",
+     "drive_id": "1ZaK7T_CNFxmVfTuBoG3VdpmA1dAC_OZv"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1A-kZEpJ3Qiu6h9oMCUsFKqu19c-PJJFh"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1BnuDSgryVoXKElQI2ucqwHLnND1syHrH"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1we5Kpljbwd-G0a4uPSfJoLkgKOqTHQ67"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1ZWMURfZOqiy7MJ-uukrMKi9SWQvsPm9d"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1v06KE9_5u6aktWSbNJ8Q2u-d6aEXivdY"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "12NqeR6xWE9wBgDsYD2XlGx5VEkLZbZ76"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1pEooEOWZUbJakqeKWxXpJy06rPaYGb7a"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "17VEP3cyAgNq87b8u3jfo2HYg0qveI-ht"
+    }
+   ]
+  },
+  {
+   "pool_id": "v062",
+   "domain": "shopping",
+   "task_id": 373,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "14gWG0xNIhT-JlIg6EQ5dFPDvbmY4RhGs"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1lqQY2CoIdpQKyo_hnsQxyWmCYyLXLmrh"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "14eneQEisO0PzeqnnIYlBxwEkJSjKjALw"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1GJEoR-RREt_yetvmFDjvdyDlsRD7OkmN"
+    }
+   ]
+  },
+  {
+   "pool_id": "v063",
+   "domain": "shopping",
+   "task_id": 426,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1H31NmeZVK4saYOyp0fotqdaPLTOoeuNw"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "101rVzffr70cqRYhUHAqaYQQK3xoQ0Ksg"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1BlLIBYQ9s3ABvUeA2FcOq9wTbKPdil4d"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1hruqv8q_v86wZUIXsvFDHxg4vAiL2rXd"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1d2Ru84sHsaI_bWoYnhVuW0S9qH8YuznZ"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1VKewMasHR7apjE0SOJhVSqmcOKPro5pA"
+    }
+   ]
+  },
+  {
+   "pool_id": "v064",
+   "domain": "classifieds",
+   "task_id": 10,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1_I-MZKs5SEvwC6s4vXtp-CnFX01wo2dC"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "15mtGXDDfEiIdscSZ1pdC_kT3B7LcK5z7"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1n4P7YffATnu3oJZGstf_B0o9lj0pAJeN"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1qAMJJQYS-A8B_e3B6lmJgH3m5ipY_tQy"
+    }
+   ]
+  },
+  {
+   "pool_id": "v065",
+   "domain": "reddit",
+   "task_id": 198,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "15yIIwRjjNd6n2Xi9ZzY75vNWi0tMYRyi"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1cCesKLQNTiANdjUsgv3DgiqKqyULIl0P"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1UPwgc4V7RuloUsYBqXM24Va8pvLnIDRO"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1P5MvqKE2l-4OFHxbyNrpwq-bWW4-sIlk"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1gln0eABFe0GVUNvzuhNFIXlNTbjtwWZ1"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1JwYiL_rH11XTaQv4QGAZRrZMzHsxtgA5"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1tgxzMhcqDTRDT3_aXJE7KbJ1sGO3MNBg"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1TfZ_jrjp2Ynm7t5KlgsQxjM5LpafP70C"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1LvTY6gF63-_SW3zCpK2YNocexvXOmJJ_"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Vy-jS9NOWtyrKX2fVh3mByu37C7gHtdx"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1liXIN_iK0eidJX_hTqtGnI_IZB2KJY2s"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1_XTmrmTw7rzhVDbDQFfW5CmXaHh-6HvI"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1_c-6gimtE5cLoPNc9LCjvK2ZhpBQU47S"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1HRImwKbBTtsMIaoPDA7GX-SLrav8XpsJ"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1q7ZdkpicqVz3OVp2Ro35OK_si3w2oXjP"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1xSDsXMmFL9p3NUCgJwRZezkiI2jqFsS_"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1BQCeiAiBJIwEgs57f6goUevzznSKTtnj"
+    }
+   ]
+  },
+  {
+   "pool_id": "v066",
+   "domain": "reddit",
+   "task_id": 40,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1ud7DAtwxF4f5NpiRJ3lE-S-NOxpXFfEH"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1r0ZhhkKBUm7D2s_Ks2o9Pe_1_mHAOchU"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1OMB7Fru5WtzzyEVnTEj8qHcOZ2pyck14"
+    }
+   ]
+  },
+  {
+   "pool_id": "v067",
+   "domain": "classifieds",
+   "task_id": 148,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1xmKMIUya_pHUL9xE7RPU-TuuEB85UhaP"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "10Yge0Hg2T46Son2O7sKq72JUf-g8jdPp"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1_INLipznRx-7q6GBuK8SM_9UxxDIAlcp"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1XeYkgegsfhw7Px-pxiXF3SBTN70psd8n"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1fwsRliSoPWJTkVZaHYeoiWl8y6pPoot6"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1lwomDXlRX5kN-EgXl4_umNr0h2XYm8lt"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1ah6Vf942wXb-MAGj4GiV5d-KVo9LPrrT"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1thsN1HIAM3QravCIPJxvqtlquasXtX8c"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1rWE59a1MF7H-hJw1Z5xLFmjzg0nd_iba"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1UG55YGm4G07G5HsBsZqCeMY4wyeaewFs"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1BaZG2qTK34ugGpIpH2EZPkvEcNuaGkCW"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1B75lhJehwEztrm4naj_q5uVBsdKWSgVU"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1aeWQwzIcx7xO58yJ6VmBnbHXKDTZgwZJ"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "16iO0bv4Yu0MJgCN6PLkngfwoxpPcVyix"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1CHAdgLHFXlPHYuv9fI0VlwCGEDQFbIB7"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1RrnYZ43izMXJfVw9URqDJcZElLLe5uN_"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "143WOWL1xBI2lq09EvH7kY5mFs4ACGSWy"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1KmM4WLZI18vQxRVhv6HeI78Gnscf_nzh"
+    }
+   ]
+  },
+  {
+   "pool_id": "v068",
+   "domain": "shopping",
+   "task_id": 152,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1a5_7ULxEDW13DfzjNVTV1Aod1RJwNWHL"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1sixPX4jQqAxnRmjRyK1Md6wpYFk88WJv"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1w38rvQlS10f0k1NKjaJmxt0TOt5-eI7g"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1R_XZbkweXnLFlJ7Dx_2X1aNHw9y03V_m"
+    }
+   ]
+  },
+  {
+   "pool_id": "v069",
+   "domain": "classifieds",
+   "task_id": 84,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1T68CPmnub9-jQ6M4ZnY9mYZZsffC3BVz"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1R0Iex1C76A086WlbbX2NGl3ZXHhT7Nkg"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1N60uYs8EFjmImxSUmyW8aHDxwQAbVS-o"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1doW5m9ExI1xwsJhGGUKululp8js0r7rI"
+    }
+   ]
+  },
+  {
+   "pool_id": "v070",
+   "domain": "classifieds",
+   "task_id": 15,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "158OXEJzMsaosJf6x82iwPVKDQ809RvfE"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1kYswLbt6weJDPegbCk9buF46DgCh6P63"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1XsrKfoJ_uNxlE77e72vEhUF2D5oQHxe0"
+    }
+   ]
+  },
+  {
+   "pool_id": "v071",
+   "domain": "reddit",
+   "task_id": 86,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1b1Y7IWvyabV2vfpgifyJOPzbhaVUXU8h"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1sU4RWnle_Dl4syvsz8W5CT0ZQXRisOS0"
+    }
+   ]
+  },
+  {
+   "pool_id": "v072",
+   "domain": "shopping",
+   "task_id": 156,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "13WKCD0Oo9R879VyZCHCS3lv2D38Q0JIH"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1GF8nKw_YA52a1_jbhzkgPIe6T0vbsu8y"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1EPJhfidxc8Idl-J63sTgsdWx3ghcldq7"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1Q3gDlO-oJWZ4HGxVFrIWAOkYAsdhTUGb"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "11S7CaY3fwCO-x35aq2gUWuk8EmA0R0Hz"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1lfU_y7YW0EwsryMr_zPnnKt1F-gA0tbp"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "18AzkDWlLR6EjkzmMsL-rt2zd2UvOh3pi"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "15lppNbk2QEPPZ34J8TonXm2Kk6FQMkHh"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1alBPQmdSbO-ti0n5cCDPoFl3MbqR9b5y"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1kt3U4K1PktJccSX4HYpZmPWG5oNfk75B"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "19uYBa0GFCDjVHuKPvZZCUqn7UpAOWYw5"
+    },
+    {
+     "path": "images/step_19_img_0.png",
+     "drive_id": "1wnb0z9FOhgYvxo-w9x7mogl4GvBPAHMP"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Ll6b0EJNHtP2XFyDEfgi9fSsTKNeXPRA"
+    },
+    {
+     "path": "images/step_20_img_0.png",
+     "drive_id": "1JOW3imHb3HFU0yy0bIbOH29_zpMnJmB-"
+    },
+    {
+     "path": "images/step_21_img_0.png",
+     "drive_id": "1cfb08fX2VLROhKUYw4oEpajYRY2SO9uD"
+    },
+    {
+     "path": "images/step_22_img_0.png",
+     "drive_id": "1EwoxMQbU7MAKFEORvEnss-RboxEq757n"
+    },
+    {
+     "path": "images/step_23_img_0.png",
+     "drive_id": "1sAsrQBTQPClzxd6RA4IQgXtQa-IVOoTJ"
+    },
+    {
+     "path": "images/step_24_img_0.png",
+     "drive_id": "1cLmx5ckPWnnheTjh5gNT0IQ2cWB2d_n2"
+    },
+    {
+     "path": "images/step_25_img_0.png",
+     "drive_id": "1BcbDo1Q2Fcoy6FEJecOcKryR4TQ1Knzk"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1f_RkV_SgZtqG7nAbmdqjBzAhBieWvh4w"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1aiDXa2S54pogRn3hrsQqhEcld8EISBQU"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "102pJyec4yIt9IzqX38-OINeqiWj6s-LH"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1uJkaBMTHI5m1p0QnVZP818-8ieGTmqez"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1avPFroK8S8NL_6ne_wPE4i38sCeNWPnm"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1WrwepX5NCCYt2w-PrBNW3ccPrPDLFyn8"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "11xHftv2tYHJ41lrxTFSMp-BD69efxlwD"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1JPw-uIO-W-7OaVJ9TVRjzNCrfehIJKUN"
+    }
+   ]
+  },
+  {
+   "pool_id": "v073",
+   "domain": "classifieds",
+   "task_id": 117,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1HNcOYZlApP2IWmmGQ9rl9GjDr_84z3Ws"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Nt-pLECnw0X5GMqCwZItFYUDoEDeuJdM"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "11CUuKbETpewmeDstzShm3ULY1jnpDCfa"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Yc94mfCIBbQI4U1SePVJpJkGveqvGREC"
+    }
+   ]
+  },
+  {
+   "pool_id": "v074",
+   "domain": "reddit",
+   "task_id": 119,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1V-sFGwIXP62ZsJ_iAmeF_nInr1Al1FZP"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1u82sbW5FmrNgYf9joRV29uQFnSJfRcF0"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1KsMM9FEA_OhBuns_EFpeTfF1asI__CDv"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Q5o4iXYOEGj70ftQhZXxZqdDTdXx2gZN"
+    }
+   ]
+  },
+  {
+   "pool_id": "v075",
+   "domain": "reddit",
+   "task_id": 76,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1RBN9Chz-i8IISFtkMSa1W3r9jBO6vP-n"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1ND0fmXuWO8NaqTrmawvEbgtU5XQUbYNZ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "19V1EVILw3nOUBTvT9LmIOYicuFcvzM0R"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1P077pG8EcMVDr8w57FI1sA4nXS0ybJKO"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1nhoM-i9J0t563WNs9maUT4sqSeplp60I"
+    }
+   ]
+  },
+  {
+   "pool_id": "v076",
+   "domain": "classifieds",
+   "task_id": 46,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1rCbe6WeauAvVET-bXUNCcR1CQZs9N56F"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1ozO4AinCN5rKRzIyk8AOtGEMGWcJvNOy"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Mqwst3XwsGhS6YJ-GktmiXbXMycKNAFV"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1IaaDZUeFenCSbY464QORjz98PwZkK6HW"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1F4LJKZ4B8IMHtQJaRHqPMXKj7MMazDqY"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "18v3FeVcsWSREkD5nrcFKZEime7n0kQ-o"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1AZuoHldzSwZipHCobC9huZJReV8SovQ-"
+    }
+   ]
+  },
+  {
+   "pool_id": "v077",
+   "domain": "shopping",
+   "task_id": 434,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1zGYz3RGRpEGLUGKCsZspNqAhnDXGdzAG"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1KFugoAwyCXIbc-S4xQ-ZPRDpmo01gn1j"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Gu2tWY8AWT5KSPVTdj4gxr7gwKrGD0dP"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1ccvzIGH0vtILrI6y5hk298vTsZnT2_4J"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1eYIBoVAUlIvmkZa8bIGqxCBSHosxcQBP"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1b7gTeX0kjIH0NnYFWFSSXi7FQY-XKSav"
+    }
+   ]
+  },
+  {
+   "pool_id": "v078",
+   "domain": "shopping",
+   "task_id": 421,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1u2_e-Pk6Qs62-CuFIPB3QC8a-Meuuywm"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1D_VUOPAvvYmBWkAGP3SK5Vt4i1Pvfizu"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1yVKIaq4dzdi8MVnpkBvqQutnroMeYGa_"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1_jYaXjGiGzOH3HWzQfxi4DOS6zNBvJ7U"
+    }
+   ]
+  },
+  {
+   "pool_id": "v079",
+   "domain": "shopping",
+   "task_id": 235,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1JG_Yk55lA1pxr30SlOSykR67cDOntILB"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1W6dbTotWnv9izh3hNwAVAZBxCS95DQle"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1yM2u3wIlpul_eOkJ1427fpSFXIziql-L"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1KDt63L-YY7dtoYOvsVzOnZqVrL29Js3f"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1nmp6P9k9GCN7KmPMbxFtsTlN9SQtzF_9"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "12-ZSJPS937cWetswuUDpq6pk8koVmswg"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1Gjpktj_YGgYyKaEymYNTIRGihGsJLqez"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1MBQBM_NZygpxSk683Gr7mlG-8GvBFXeV"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "11RCbus17LTEtndSPBnFVfMNcVypCgKjQ"
+    }
+   ]
+  },
+  {
+   "pool_id": "v080",
+   "domain": "classifieds",
+   "task_id": 19,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1UMd3imqYvQnnE0sslYSyeVUSsVASloKa"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rjez03wAVF2WM7s1-2wZ7k2CrOcPnQAr"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Uf-K6PhdifmK3QRKdjTrj3TIDgh0nL1U"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1BabYJqwgYQyRmEyEBqk8gJpWg3ZHj3LJ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1mMIf6jrMgwxHYrZkBVUgiOGSON7F6r2E"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1kJOKQvdwQVdywoQR-f1UJ9tLnjwWGV9A"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "15Y_kjNJifSrkDKPJW-Wk80Lyn9cSzyj7"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1zeuJQSYeuenyuewJZOEQ31N__jqc_Tpa"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1h_osp8LHrbBKyTxPpikL5S_hmHBC4sjk"
+    }
+   ]
+  },
+  {
+   "pool_id": "v081",
+   "domain": "shopping",
+   "task_id": 37,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1pWDEpptvXJCS3CCZevQ1scuj7utlmUHS"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1SWCT4y7Ze2zXe1ryj5S1wH92y5HGyC_e"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1MsoKSrRUqrT37jrDevRuFAdHNEMzK-tr"
+    }
+   ]
+  },
+  {
+   "pool_id": "v082",
+   "domain": "shopping",
+   "task_id": 35,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1dZ-WaMIE45igYEmw69fWRdXMIXGTxgY8"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1aLHrP6Nd4Ulud0kK_m1N0fRp_ytT-bFc"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "12iJ_vR6-ZGRxH-UMKr7-qFzWN9L2EcUH"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1f5bpIBnyZLT8wsY5O9KphZSYLejAcJlj"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1j_Q-okkrk4KNM6yQgmaC8FkRGHcxyHnK"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1mvlSloFr8Jne4iv5eGfkiWXnEqs5AhQg"
+    }
+   ]
+  },
+  {
+   "pool_id": "v083",
+   "domain": "shopping",
+   "task_id": 198,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1DlvKKES3ZV3-GRvctLXG-khhpilQoW7K"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1WCszG05I4-MDQhE_Ekwl2wn7VZM8Z6XQ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1WmqH4tUiZ2XrHrWETocUjddlD0g2AV9z"
+    }
+   ]
+  },
+  {
+   "pool_id": "v084",
+   "domain": "shopping",
+   "task_id": 289,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1gLmHzw0fwXtL_Kq_DtDUdxWDLwICjU-x"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1siSrn3NAlqhmV2XaXSIRSYOUFPZbzcOR"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "10QaLKjvG6OdM5aLC6Fy4SlZU3uti8492"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1YOtNy8J8PXmp-jihSt48ZoD3lGnb9V1J"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1tzYzG6ZdVC1pnVbVOrQP_sQnHAmBr51w"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1bOHiGFfDqCTf-ZLwPKNaLeHIXhoDXiBB"
+    }
+   ]
+  },
+  {
+   "pool_id": "v085",
+   "domain": "shopping",
+   "task_id": 93,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1MiTLwdn9QwUTZNGBVkGp0_eAigOg_GWz"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "14qdqfUuJ2K0vD7diGYekg3bjpCbePW0U"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1RiLcLhtW5ErZME9R3KJYUuVWjb6SZJGm"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1y49MvvPxLt6gJKwMlny_NWKcwHfQ6qoX"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1e3qGwRoJtT4AVbSt8jLWMbs2h6c_ToWM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v086",
+   "domain": "shopping",
+   "task_id": 60,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1RvBeSobVLkJo_kiQ6ZyxzwCTmQhxjL4Z"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1w6iauRTPu6OdajF31UMjk6K2lwtEw4a-"
+    }
+   ]
+  },
+  {
+   "pool_id": "v087",
+   "domain": "shopping",
+   "task_id": 72,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1z_FnHT1kJHcmaY3E71w2CfcTxQXy27-A"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1T1NkVf_9XSbUr1bcB3gXP8uDGi8gfhhl"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1pRwCaibsrjeuqjy348O2k9BfTnlVHSXq"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1AR7OCJDGgs5ohff-n9iIH_5sJPHbHVV1"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1CB0SeID6UQWFRkk0NCIf3yExNj4CFjF7"
+    }
+   ]
+  },
+  {
+   "pool_id": "v088",
+   "domain": "shopping",
+   "task_id": 455,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1qIZvzFOj2RcMhn4p1PptyamyH-mm6iCN"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1q3E5i0-7fZbjTBVbcT86QVdjvCgBwzLu"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1DTkqrxsqT48ski6UI_q2GEhQ1ZZwxeYc"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1z4aAj9PaQr1ROYEVf9Q7hH8Sj1W2tUmN"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1R49ULmGfyBeiG_oUP_bdz_6XjgSu5Bgt"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1ezpIaTZv4UjAgJBfglCJTP_jpT8_5uYL"
+    }
+   ]
+  },
+  {
+   "pool_id": "v089",
+   "domain": "shopping",
+   "task_id": 99,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1j1jlVudEX2GTzYF7MVMqGr_mNCrQAhJX"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rOng-L0TXCO8e_EPuId4azUDA__b3ov3"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "17dd5hNBhRNmP91Tl6fuuZblMyYFeODta"
+    }
+   ]
+  },
+  {
+   "pool_id": "v090",
+   "domain": "shopping",
+   "task_id": 71,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Owl-7iRd0UrwGes9YJBFPAqFgeaQUzn9"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Nfq4fh88_Z9jx7vf30JY6UYsDQlQwidD"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1eYU8d2c477_hEnYDEaj3ff_FC6L647tx"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1ZnjQbSJmQLzNj8nq3xWj86EfHIyJIt_-"
+    }
+   ]
+  },
+  {
+   "pool_id": "v091",
+   "domain": "classifieds",
+   "task_id": 180,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1fxwyMhIM3GoS1HbE6fY4P1VXR2PI7Ics"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1BsLTfZRPTlNilHdN1BsGVRpr2ZVB9P0k"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1SZULrmPenQip2GdcD3rAkaBH3tHn0ron"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "140zFdYzV0YvzR8rv7yYChbKXFzwP_xqB"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1PqwKyDSNmirzvScEsehp_S9Rqs2H9Hb7"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1X31KUo5FaF1pHdUklgdKu6w9op-phWwX"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1ZruCu8wTG-YomGj6huEEQrnrqSe7oEZF"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "11XqBR4bDehyGzFHTLprvYUyNaHj53bg3"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1JpVUtGd5VRsNOn5HG5PXVdjhcUEQvM8u"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1YiMv1myMCjgFaJzop7oApbRFfyhydLIq"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1V7Gw2tzBaA1EZPwZIB20RQxxzVXrF6iZ"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1f-D-25j4bXsTcaKdcCmI0jJSft1EBTvJ"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1TCakOdSGzlSiFU6uQEKePNPrf9wuCo-7"
+    }
+   ]
+  },
+  {
+   "pool_id": "v092",
+   "domain": "shopping",
+   "task_id": 112,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "17sIpu-u9sYkVKfg7nMqf73E3d6A9zAQw"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1hHH3JCGb1v2ANIeLPMRROBG5ZX1dIc4Q"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1jU6v2VzOTaLLHZt86y2ku-bMpC0-suHU"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1dGRELF0t9eCkKYJuerKYI0y-YFue65NE"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1fza_l9BiAUOdJzxbI44u25njnEZN_FZZ"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1slkSNmNpGqtffgTGS315diqfYphGPDN4"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1pt1k6ELx0rzVMIQhRPXfMs39d5gOZGMK"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "10lREIE33Jsk_2uAbxz8AHpHaauVBMqFk"
+    }
+   ]
+  },
+  {
+   "pool_id": "v093",
+   "domain": "shopping",
+   "task_id": 402,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "13CladdWCTrhqKE_QLrikGIIcpf9rKj1S"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "14B7P9SCnI1tf2gx1A4F6o2C1nz1WJsc3"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1hTYk3ul-LUTvMXuBQWI3x6LxwTvnO2Bm"
+    }
+   ]
+  },
+  {
+   "pool_id": "v094",
+   "domain": "classifieds",
+   "task_id": 92,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1tyK1VInpC51G2ZfMAkl--LvvXBanXlhj"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1x3PXSZPnlZqaAuhaI9_huQNS22DMEHtB"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1brGe0qvsfUIRKIZWq1JgsXfjGZyg4Agl"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1TqOaA_uj06EmNxP_goqBGkgW-NnblsoP"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1HkJmdd71airSUYQizv7odlGhyXZRdT_g"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1fS0ckgN2Hi-JkzSJdkeZlvqifiQxv74p"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1wiZuvfxfohpJ5Gf6eGrmSvEdCLDDFBLD"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1Cz_zXiJT2VPYIknyozqoFxuDi0v9IdjV"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1WWyTh1kA7D56IEUE2W54IvwxkIFWCvni"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1Nsd5-WDaQHuvLgMbdRzjG4HtwYetyxGy"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1WmAT5xPEGR6sdD8ZFfqpfwfllAPv5Vph"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1dWCqxIagUS2373o4F5XYVV0m0OGjz02f"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1fwIgVbPCFUoaOWaAGwTLB9fVQkt049Sv"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1Rn9BLvG_9W_J_CcXoz5Jf7f6nObcTrx9"
+    }
+   ]
+  },
+  {
+   "pool_id": "v095",
+   "domain": "shopping",
+   "task_id": 129,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1o1PJNH_hhPqVGso42fA4vPY0nMCzlRTx"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1uyd_z8uHN_RBtdV85sMR2m8qomeorQJG"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1ZZZNjGy1lxsuYFCSg3zd61054JMLMJ-0"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1howp4EKyJcMHXcLhy0uwLV6SHwaSxMJH"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1jE9lI6n5DaMUeg09zz9FDxlblUo_Lr7z"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1JvJtY4e6EV81TAkZHdLBaaFibRiXQ97R"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1xRetUFJUG4lIcF8JiZjaoJj5j8c57nLL"
+    }
+   ]
+  },
+  {
+   "pool_id": "v096",
+   "domain": "reddit",
+   "task_id": 190,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1q792plGbt6JSeSv_e046dpHjZJ8XhCS2"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1h3S3lvCNr1R9nmJtl3QMOvDyNUIZfMev"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1GA7wC66EGyo-M2iDeW9EGAFVQG3X9CoQ"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1oHMq43IWsU2vDZAiTqYs-sJUywTeC2fx"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1dH_6Hkg9lCi-ZgwVfZWJMA8XfNo0s4L4"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1MlJXCLi9wWzfR1nafr3CKqDFro7rLyjG"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1osW0fqN1TAMfmemrVtE7v8Hm8093R4HM"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1lQIKZdMwdN_mrdkZzElhkySn70ZVQWJo"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1tUblFHlU4rD3o_XaWU6Ysey0w261iUQ6"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1UUBSUzAhT2UyZn7Nub0_qXcZO1Mcx3PZ"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "14mtJwngCH4Eu6X8dBQdeOI81DYAs5WIx"
+    },
+    {
+     "path": "images/step_19_img_0.png",
+     "drive_id": "1BWfgYVoMFZEkm17mVCj2fqblZJUpzGii"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1ZSL_6fiI4hO9X6ZUtDynaaj6Il_S7E3M"
+    },
+    {
+     "path": "images/step_20_img_0.png",
+     "drive_id": "1FJs62OCy7gIOszFPkPShL1OoOXCSIA8c"
+    },
+    {
+     "path": "images/step_21_img_0.png",
+     "drive_id": "1PXfK5TQ9AvatV7Sbcp0NDiFB6dfL3OyB"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1YU_kFgZbOpYlXYzHaKp0XBsVN6cS5fXb"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1vF_ZnMtGZRln2T3CVQBb--Fux208FwHt"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1Y3_I3O27E_00PWpqCx9XN6hGHBva7HxX"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1h5aO1EZ0pwa0fmf4ryY56qtIHmQ8xoJv"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1WdXAowy73EZWMPkNadU7GI2zgzdnAAcK"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1rQMhAsKQv73MA_YZdTf3e8JgS1OctjTS"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1H8Y8zEmkpQfiXV7Jd5NFdtnyyz_dqoQ7"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "18etRvT4m4fkMSUsXeEikcRHDanFtSmey"
+    }
+   ]
+  },
+  {
+   "pool_id": "v097",
+   "domain": "shopping",
+   "task_id": 81,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1om-tQQ1jnrbriP1be9kjBnhSJjPMqkyu"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1NfQQBG6CzFZtQoWtpXb3JEhc7i4ydWQz"
+    }
+   ]
+  },
+  {
+   "pool_id": "v098",
+   "domain": "reddit",
+   "task_id": 103,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1kjRVFubKjKxcIiQbsFrIIZXzqbD4SBSj"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1sAnvH9_SZTsZjAGASD3r5VUY7Komq6ar"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1QfidSVpeugUuLTTG-yKYdv70GAE944bN"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1LBKWpaP3RZkSyaHPaEmnwJNDMQVXmy6B"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1XsAOR0izO8nzChWTjkBrugqfIaNwcjiA"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1ufzxYairoYorlVxtqXWytuOGk3fdRdZX"
+    }
+   ]
+  },
+  {
+   "pool_id": "v099",
+   "domain": "classifieds",
+   "task_id": 144,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "19vcLmmNMClE7vKpxJNazrmOtQPAZ5cea"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1DEyKrHRzq0Y0P23IK9XZmBWVERtA5_s6"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1prAGeiJ9aTsbwpyqA4Rs-dGuQP3Ro_Bk"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1NUjC2d_f2ZsVU_SDTPJV2ucTh9TJ-8Gw"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1pu-P50tMEeYY_sGvbxPmbSOi1Z7b_7s_"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "18x97IXodnRB1nmN5TwlgrsXiF6N3AIMr"
+    }
+   ]
+  },
+  {
+   "pool_id": "v100",
+   "domain": "classifieds",
+   "task_id": 208,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "17-gWT8atguAWQ5KmWCjOKWoWkWE9mwAd"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1jCslr5y7xSNyw4uhV0rSZ1lWxihgzAH-"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "19go7ybGvq5C7GXr69x9oqvmV46aDjeYo"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1W-XPlLLRoXfFfj5ZkZ-7Tqp6qEg0vEsx"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1a2QFQfOskIXpbUJuvICiRirLAJrm95Kn"
+    }
+   ]
+  },
+  {
+   "pool_id": "v101",
+   "domain": "classifieds",
+   "task_id": 24,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1C1oiUIEkzOeM0loATs9p4fAXp38M2Vc9"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Eg4frjvuH0qTf_jc52xVEXknDHMyB8k3"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1GatS90dHE2nXVEXLNCwwfBVo_wmPHNjR"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "114qm0Ra4b2XirWL-GNEylUnzhAeXvvUK"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1guHLW6KJWd1sQh0aXRecTvaMekvgleLq"
+    }
+   ]
+  },
+  {
+   "pool_id": "v102",
+   "domain": "shopping",
+   "task_id": 110,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1lutfFmzRK_x5n72_QNASjPc__3EjgAl_"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1_-myGe5HLQKHYSlYxOZWVDNi-q6IsDbI"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1T2oVSUMI0YVft9yMVLgKo92sUqkYTUhz"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1jz-jYKVu7IeZuvaDMSuMI894sYG798uA"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1rJBr2ffqasq2Q-KCb77HyGa-UZ6WfwDP"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "19RDooWZtLm0CZM9e20OCsdualItCxWyq"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1fdngOEetlWM3axxZx5EGHtJ8Hgg3cfcv"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1zVv9RoxfTJjSErWuCWbGDw3nPNzXGPGz"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1zCKuPrCBAli7c0qdywHUpFqqWy7tkBho"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1NkhLP8V-AFoIOM3LbVZ76lMlaxESEqwT"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "1Ncldn-_K9iMV0fDKuqkE0lx-GgS6a_Cx"
+    },
+    {
+     "path": "images/step_19_img_0.png",
+     "drive_id": "1gPCE5sM3aqApfarjveu-FL-fbvXDs-ji"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1jXXUKpQD6Ncl7HiSVva0zjsEJa7QdyOL"
+    },
+    {
+     "path": "images/step_20_img_0.png",
+     "drive_id": "1PfXoCYifAuoC3RGnYnavO5u6WJ6kvwQo"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1NSZ9SMPKih6eTfwQ5FekVvCMJ31Mg-nJ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1Q6YemR6DjPOHahFW_6EzDoZT9ai3WyId"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1JzqvAJ1BetREL17ngNrvpBKGXBJjZgc4"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1uibop_Yk3NmFAG6xSTFRrS7s8CNHGFnk"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "13bH68HqhOmBDGmjuaSgNWCCBd6p1rMli"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1Zr5JqM2bMe3GxO0Nw3jUmXxwldYD_xjY"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1zHkGw98Xaj7MxvQ2QKwnts3oy_n6CaI7"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1nPGlHaCXr1B76HHL9qp7Gk0sDYtc_wPs"
+    }
+   ]
+  },
+  {
+   "pool_id": "v103",
+   "domain": "shopping",
+   "task_id": 172,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1PJ33V-h3xjZKfyawTfZchflo-RI9qM80"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1eF1GlhH6MIC2jEEsQ6M9-F6uY9dAVq93"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1Fwa6Jzk9ZK-A89sz1GBFeAvwN4EzqQDC"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1qX-y8U7q8_Cnjf0jze_vbUQnRVdp_1q_"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1PZB4fJj8JyH32oroU72X4urZDGPXgCyk"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1CYPHxTlu5gK__HTprTnZ6a2IYtvw0ewS"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1PCUchUpUEmZcNca-3LEKj1xU_P65j42S"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1QllXJPfL8rEMM-775JWmLGVgeOutU0ic"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1KZK22gxExSxZZGdXXh2X5sLfpfjPenzn"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1vmGu2U2SP2T0VQ7QjCpPph7Q-UFZGN_L"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "1aKzBX1bnkT9kg5jUygpygwTl-nNvsXmS"
+    },
+    {
+     "path": "images/step_19_img_0.png",
+     "drive_id": "1EBdW6yJkNJakEnA5B2YvbJJkrGgJWyMd"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1U4DYkEGOdWis5zqPYTt0pVRhSpYb6Ace"
+    },
+    {
+     "path": "images/step_20_img_0.png",
+     "drive_id": "1DMDI5u0BhTzXt7WEdo8L1HqjjCJKeuQK"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1yjACu1fSj6Rlgm7U7mYo89ge_71EI1Qw"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1qxGxX1qq1xgg97BhWFhnkCDWnhi1bMkB"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1k_cTIA63wsyXQc7eaO3zbmQ8bT2Zz_fU"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1gn9NEXwjkltKkphIK-mg1shZUIKptKM_"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1dOLysiD-Qn4rAxS6MMBL0HiubxecYyer"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1wBdK-JxdGJzEohexwY1Yop7sH31jeqwH"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1fF_RJ7as0JXV4uKpNdG_ko7pE1TBIGXH"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1qmP_XqsaO6gNdIyWI28B81ZDcqel-z34"
+    }
+   ]
+  },
+  {
+   "pool_id": "v104",
+   "domain": "classifieds",
+   "task_id": 14,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1q17ki034RpCZ_jfabn3MNYeiopUHfz5U"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1X7mnmCgm3YQBnzedTVFBxP6gPpwyBa83"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1LTS7As_aFe1_OE6TeWGpEv_P_g0wc2LH"
+    }
+   ]
+  },
+  {
+   "pool_id": "v105",
+   "domain": "reddit",
+   "task_id": 85,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1T5tKq6kcZ3gMKY26HOPLQcueJP-Pl_kP"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1-WlSR80m0IoLGi59BZ1AgkYAS1pHqlGu"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "12w_1LBj3j2z0IvcI195PJGo7Eu8Em-6w"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1SixrgTnW4W5JSLVEvm058-1f9oRdve4p"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1oMdNt9LRIUoaHt7Xcdtzrp0pgnUBrwki"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1jLrlUEOZoAodpT9DRnDNHyraLjD9EDZJ"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "18Go1tvbqIqSAvcaNKUmBOg8rH2Aq9Tfz"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1WGE8Txk_KseUf1yikrTeplE21Pan_D7H"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1vjoDcq52e1ng4hAsa2mxtdzsu0CmysAi"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1gU-Ksor9c4X8pbS8RL5mMl_uh_LdtLE_"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1yIN6Ze1xdDvPucQ9Jhyw1CqIsp4fjrv8"
+    }
+   ]
+  },
+  {
+   "pool_id": "v106",
+   "domain": "shopping",
+   "task_id": 7,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1slfgZauNsw7NWWWRE4R4WrB2Bo41IJjx"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1BS0g__AyXQadzva5OHsMGuNGUYFI_LUU"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "18329gLKhqWcboQtFoIWQC9gJMvZM7c_5"
+    }
+   ]
+  },
+  {
+   "pool_id": "v107",
+   "domain": "shopping",
+   "task_id": 239,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1gUvQMtvqvxEzNkISusq7JbarMlaamhYO"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1u03NI2-a9GPQDbCD8ae75NV5hAA88-Sx"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "10sfRTpoScqzMpzxo8eZJ1rfEfmv3psYU"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Q9-vM3P7Epvc1dKeq6Qh8GzNiCex_VF-"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1WmtanLCk_dPNu0tttK5Qa5dwquJHLf_-"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1ltHQsUckiB3srNrbF1Z2-tAENjtCut-T"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1L-tzMEpxHhsW-O5RXFwLnvU9sz2eAg5S"
+    }
+   ]
+  },
+  {
+   "pool_id": "v108",
+   "domain": "shopping",
+   "task_id": 414,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1eVC-8rdplWft-9YaaFjW8xPtc7IpcwM8"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "116NKbIX2sKMNUAqkA1mVadvBvVmDU-Qz"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1o-LHYQ4oEENf3lFz4eBa4tJMiBRFJcJk"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1EI6oU0mK7woY246LOvqXF7JZKYg4qPt_"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1C2Yj3DMcKO5I613DE4EkXvGgyWqty2b3"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1P0UMmU2kh36BEUJr4YxS06w6hg13rvFd"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1HKf2AOcz6nRM-0yOmINtmv5TVMC965ym"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1EO0tv4pUf8sjEb1lG1-YNvzjhmQIGtZm"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1YM08vFMcNvPQ6VDNZ6wq--TDrHxPgKt2"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1Eg-MIntCNVJ-YMNL3F8SAfUkmQbpFgsh"
+    }
+   ]
+  },
+  {
+   "pool_id": "v109",
+   "domain": "shopping",
+   "task_id": 382,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1YXFq3mzuNvLqi6tZAnRH5sXw25KCBcNh"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1ncFOttQ1q7forcuGXmnCCkqewYs3BGwT"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1y8wI0PvkrhF_aeidDs8So86_F9dJT0ev"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1DzpoVNe1mKnuIBx3j7y-DA2XbyXI2o01"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1-sYXjKlzjt1S78Zz3VuJZb45jtQw0-iE"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1nprXZk643tVdHKA85TqUpKziN-yzucqD"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1KyXIdMrYBs2YIVjCxSORDZu4WGmhTG_z"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1wvO4JlpA2XHpei3p0yyvWPPbsh1ISrdn"
+    }
+   ]
+  },
+  {
+   "pool_id": "v110",
+   "domain": "shopping",
+   "task_id": 326,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Ocg5hAZaI6bO5Or2ZmTohQ4wzzioHO_j"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1jHslKWN3EkV9XYp1sdJKd-a3ceKOrt11"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Pxo5vh3NVQEgn8uK9diebRLborahnKXc"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1fEbhqXh7G5PB5nWLU054bf-k62ug_NZv"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1AQggTBVxNJXtezBXCjxtd-QoOzWHqmzq"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1gjTDNNFknfnaiqA1OdmVnNHKQ2e-_YU-"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1lGb0YQLtUAjRYIOfsgwi2SL6Be96I57f"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1Js7coBRBPPZ2TxBxgE5BtD7wOwaUq2er"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1Oj9ryo0F3gFP9wc9OelDfrZF5F4ZtxEI"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1Ey5-9-M4SKB9FyQW4TCbJm9TbgC7AQzo"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "11BRXsSqooy3DpSDG0m_tpxbfcg-ctlTm"
+    }
+   ]
+  },
+  {
+   "pool_id": "v111",
+   "domain": "reddit",
+   "task_id": 205,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1edu7dGz-II6zMLerH-NY44juXIfUbctF"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1iLfZaSRPUaiPpbWUeEWN9Tew6sWMJFoV"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1STlgiK8RpVU634Ywy3AjnHaGWy8G5CPX"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1K3D_kjOVjs-Fgy7qKV9Rx3rKWldUgvgl"
+    }
+   ]
+  },
+  {
+   "pool_id": "v112",
+   "domain": "reddit",
+   "task_id": 9,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1TEW1vnqJNBUXjptGSIQvqEyrVvAbnDBB"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1XpBurhJvNJaFt76cpBM5z39ftbWDLqXi"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Cbq8kzTpmwqAYQ1V7M9c1W4sASfvQoqp"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1EM5o9O1_wRzoqSpDNmJRC-GPu7HdQFXZ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1ZG9RkCc_WlaoaKwtdjK-0oPVZKo-DMKH"
+    }
+   ]
+  },
+  {
+   "pool_id": "v113",
+   "domain": "classifieds",
+   "task_id": 5,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1bW76ewLhpM29bGSejUqGEkxgZECKsqFb"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Vz2GNYEMtFzrkImocB2t7A2s1at2TYY3"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1IxhoSDE5ZSuI3g5HjIzNRNWiSF_kmp7j"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1rcEFstk-_QgDTd1XoAVvsOJeC5FhMB6c"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1UulHC8jkwdecFZWWK18rWOeHG89PmEOq"
+    }
+   ]
+  },
+  {
+   "pool_id": "v114",
+   "domain": "reddit",
+   "task_id": 180,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "14zs-AKELCGTwuNTBz4ZUQ7mI1cVRsFXO"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1An_tOx3KpLj7_K5wHZq39edk-B7WyIVC"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1RIU3TWK0rnaxGY5dDapaTMgxmLwdkHj6"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1wQjaDJKjn1-o7oiNhw7doCNcXgNK3xk0"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1TYuBACgozDxZP7sIDPnkqIXmCRhWEXN3"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1O-VkBPixCZyaR4vz5scU0FxZafoE947q"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1LK1AKMEj6wmubIPtul6gncTMgKavej2r"
+    }
+   ]
+  },
+  {
+   "pool_id": "v115",
+   "domain": "shopping",
+   "task_id": 9,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1fMeSC5YN90I7b9t9LNDLXOXotaMRXqQC"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "141RpXbSXcbCt3YXO4Rek_CkgP6uy2VhZ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1v1pGm2hEzDMb5nRxZiBx-DX24Pwn87iE"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1mTinVxo_4bn6Ft4ucYQJ0MCExQbeVkwl"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1z74ruMTKxBhvPiRr82okfd0uFmbopCs9"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1o4jgl6ibg6WD4NSLosQ2n9O-XinUO_BI"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "11Zs_HUVwFryzmacEYdXXLdSbl002pBDT"
+    }
+   ]
+  },
+  {
+   "pool_id": "v116",
+   "domain": "reddit",
+   "task_id": 18,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1O1WosX2iZSQVFGtqGqpkYoopEpn7uYPw"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1xRLlNmyYuCTVQljdF_rjJKlH0OGOcNS8"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1f6bIAY-kmSqRMj-zbKpXP1Ht758XucM4"
+    }
+   ]
+  },
+  {
+   "pool_id": "v117",
+   "domain": "shopping",
+   "task_id": 442,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1fyvdgW3RpQBcFBZBXPp7g1wTZlxWFZju"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1FduQU5SrgEG3fM5K8EwTo49pRQ9bdu4G"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1qeU8dXhOlsUzrftyBaksS2kt7fZpVgfc"
+    }
+   ]
+  },
+  {
+   "pool_id": "v118",
+   "domain": "shopping",
+   "task_id": 283,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1xVO0wZiiqFKR5l5lx7CwG6aJUp5U3Q8N"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1T7TbWt9ua8IaUq2zA0YrjYXGPRmAB4-O"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1GCp2D_lyEOd7bbGqqzrvzZ6-L6K2WhcG"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1JrIkjG1Y2NoLplmYuBidzeq9TAWlBMZV"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "13Ow7j2KRmd92OR4w8KjTxcuLRhUIpu9z"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1EJ1FXbfvQv923rmzICc0_YOH93dJWc2z"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1yzZxi_YpLg2T65RzpzAAYZEayxpN1A9Z"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "14E_rMjpzUcdCdXi6LlxufWfCDZgzR8rC"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1f0XBn4V39KPB3y224YO9WBjhiFGMnlgZ"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1IiN_UvAjOhHYZ6zr1xGeT9o0DlJSZe7X"
+    }
+   ]
+  },
+  {
+   "pool_id": "v119",
+   "domain": "reddit",
+   "task_id": 187,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1MmaQu_Y8SQPd82Zu75QQq6AUyXuHE9Ok"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1EoI66RGsIyjqM0kSlU_0C_zLHSPS7b-7"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1XWYS9gejM8mE7tbyTEZqfU6vUZnRuKQo"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1B04pZ5tsPOsG3614_t0CbSelqG0w3Eej"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1nKyjGaHz0c4ZiTZH7XhvWUxDsTzvQX_b"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1PLqnrXQ_RwgLiHdqcAmtyQB9HlhuWSW0"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1G4DyyaQhdcMEZkz7TWD9sgHotFVNqC-v"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1zGFON1jrj90Kljp4-fdtDZU4topOa2Bo"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1KDmGQs3QmrMWc_yZEghqKiFZZgWFDBRu"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "10i8-pnD8cNJ26hynLx3yQEyAn8TcFSIn"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1Ec5A0-WEQizLfqbWk3vlayQC6gZXWcMr"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1tBPTk4irCyV7kzDLDgO7wTDYy6j1ANL7"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "15k2jxYJFR0zLLml32XhxVPM1bfo3PMjO"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1cxe9twzBgxZSalveKkh37c80MBP0C88J"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1glpOyYENAVMZZlhesHjPT86oLinT-5qM"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1N_C_kgNCCvr4B4EIR1xLlPdzL0rNTHW_"
+    }
+   ]
+  },
+  {
+   "pool_id": "v120",
+   "domain": "reddit",
+   "task_id": 157,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1RKLQrLksXmSzzlmA0_GTbRJ_5gWg5pJx"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1IphSGYuwzQNJWmTIx3l29BQ-OiQcFON4"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1DZIruwxdQjz4sZkCNKkVDi3-_q4Eo52m"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1b-fYNNcnGL68CcMQlMF5jvRg-nMplIiM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v121",
+   "domain": "classifieds",
+   "task_id": 49,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Ce9qA4eLjR_bfGUIaL9ySS0UOclD7lMM"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1tDBkJpKPUHR_7YwEn1PFZuEZrzodyv28"
+    }
+   ]
+  },
+  {
+   "pool_id": "v122",
+   "domain": "shopping",
+   "task_id": 265,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1qRiCgJM41vJGHD-7c65ALiBvkDLN5dc9"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1WXk6mQRm0KqRK6i7KzqkP7xkie0gTrE8"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "14wydzopGRIpsVTZqcttlIWJ6-SYHRTL_"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1xLlQa0Go1WCjIW6_slX9Gx9wl6LWUuw8"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "10NrreBNXTxUexhvhCLCrB007roV6dXpd"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1TJQeqi-uFCGRy_CrA_iBWaD87RtXhJ-8"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1KYogb_-rRJzPz9XpCW1fMXiq1uKPZzG1"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1OC13f7PR79uxm0jZ6Js__nt0PU2o1H_T"
+    }
+   ]
+  },
+  {
+   "pool_id": "v123",
+   "domain": "classifieds",
+   "task_id": 199,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1zqeMU9NEk3UnpqFps0-q7VMqB5trttvK"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1pruhKqTJqQ6uKfeWLqPiUIcLiZraujbi"
+    }
+   ]
+  },
+  {
+   "pool_id": "v124",
+   "domain": "classifieds",
+   "task_id": 215,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1yRUYfre9_cvf635CbtyKQ_p6K57eDz1k"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "14-NyYGcttnlmNnmQ9oIYYL8vY3TPJVol"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "10aoqm8LJjQQOxlx_xSMfPkoFyvyuZDur"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1V7BYgJKzoVe51taUgpbgFZ9vwToe3R3H"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1NX1JMHCo2Ho9wwGPhT1TpxseEN7LyZqT"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1y9_whGk7IGTouy0BBTp3WTi25FEWbuwN"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1hubDJjApEv505ep3KkhlkZe_yDmtBCkF"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1RyINQxKzmArrxsbO04GRcyOYMaoDuV7y"
+    }
+   ]
+  },
+  {
+   "pool_id": "v125",
+   "domain": "reddit",
+   "task_id": 62,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1xkfRmjSrcF1FFOZpbapDkogC-l6vIGRZ"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "17hlTs15E1_niz8LdAJMSrrUA0FXFj14z"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1qFCM98FfGTy8-39uMIb09-1I7JQR93Pt"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "15AqWs8LynApNurUEYiiXqZVqXLYdaGXV"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1d9RxRFgV-QZgiYX-FfO-sz8p8T1xCaFB"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1DtqZ5Y5OK_JRpFZTv4tkdQ5O9Hl_9DPs"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1Il3hybWj6n7JASLh1mKNs1Bj2ZEzdIk4"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1LT-U7ahbD3KbilWLZ_a0eKo3dULQCuP0"
+    }
+   ]
+  },
+  {
+   "pool_id": "v126",
+   "domain": "shopping",
+   "task_id": 287,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Q3zaHEVkePo4ysjA23WIFQG8AaqjC2gL"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1wnkMXt3pVuzbPfW0AREEXQrbr0Fkzulz"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1-dKtjYd2p6kw2pIEf7nuBAo8phobvnwb"
+    }
+   ]
+  },
+  {
+   "pool_id": "v127",
+   "domain": "shopping",
+   "task_id": 443,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1VM62xVaZ7t4AGGlGB8pb3Z7ZlLlQJVHf"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "14SJafKJrsOJHKX8KqPXfCLtW5lYOz9FX"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1_TFVreGHz5iXGK5nWFFNnz7hrLoC7Hz3"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1U9LcLZa68_711DnVE4TWtjSOkxDqhq1_"
+    }
+   ]
+  },
+  {
+   "pool_id": "v128",
+   "domain": "reddit",
+   "task_id": 1,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Ra2TjHwiK3ZZX0u9W52j2YSefYbosuG-"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Hl3h-E7rxpQQg1tg1kNE2gd670NNtLPU"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1koR7YjjsGJgrJ4sKPOFnv8wqy8DSSYLd"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1NM6-I__g1jP3hPaEwJnJdFcbNWgJK8SQ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1RHer10ocqVSc047B_aV5V9f7ELc3p9Tj"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1_r5a0XsD6o0E1gy2IpBO29EeyD6ICFzp"
+    }
+   ]
+  },
+  {
+   "pool_id": "v129",
+   "domain": "shopping",
+   "task_id": 100,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1FefiEqRmaGcPFeyXWwZXhsmtTUcs-yxj"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1JJVptbJuA8fYhv8YMNYqZ9p6ra7_daLk"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1keXlUV71MVl5-asI0R6bnsrLb-XfxRM5"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1_CY4VH9Cif_Ow2llzF4Xks0Jp3E796A0"
+    }
+   ]
+  },
+  {
+   "pool_id": "v130",
+   "domain": "shopping",
+   "task_id": 311,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1mPV9yPUzo6MDdujcArNkYokfCwpOeSsw"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Gf8fbZzVRe-7_2cPZV-UNZY6nmCgz_ef"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1y87NxLShIY-Ke5k-_0YG3SIkZLxs_Wur"
+    }
+   ]
+  },
+  {
+   "pool_id": "v131",
+   "domain": "shopping",
+   "task_id": 21,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "13MmcLijdF9eTTgrmNn_Q0hIUZX4Pi0Yo"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "15Oks719vxhrg_Xq3DoHfzU5nEel-ZuRc"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Z8JNaBfpvRA4Wln85iyNMKGOgOZ-_8IE"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1H0yJsm4v_-G-IrmvBwpgVb42kCv-quA2"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1pN_kRL9ahwfhWVi3XnSON1sqonhwxD-0"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1RA3WoZ5JWKEA4ZzL-uSBsy6N6XGuQhqf"
+    }
+   ]
+  },
+  {
+   "pool_id": "v132",
+   "domain": "classifieds",
+   "task_id": 58,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Q_fTyMteLAmq-WT-K9TrrUAzY7p9x4-J"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Ui6EQ44mKHhQ03XvT54fJ9EsHMiH5oGU"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1WR_xdMLm0ehetnAC5Z55Nw_MZMccM5yU"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Nk4Z6vqDv0U92P5cy5md9RnU3lE5glTD"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1_-34C6pUDxaMgtqIciGcXUHLZmDLDWW7"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "15O82VJ_NXZB6RognQ4B39Sgcwovdg6uN"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1A0NaKmKU2dA8XejFwh7ErvTjY-WBDyFP"
+    }
+   ]
+  },
+  {
+   "pool_id": "v133",
+   "domain": "classifieds",
+   "task_id": 20,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1343kKcp7a1mTQ4wh24rIi3yvYiXCNNzp"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1xdM8-sNJq65xK5EDB8FH2PaM_-Q46YYu"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "19ktCuNKMr4VFbKg27cFPW6TPRcVtSM4G"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "19YqdaNzBE8QYfVtzfZXdFpS7KkaW-DoQ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1u4KNm4onZQ8r9xQSSH-zOnMKsjk-Ykm7"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1WIt0wJzd-noNmVU3rnTyZJUs7BMG1Yyp"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1TeDUniOaidEpVqLjND-SQX8vxSq9Eo6P"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1OPzZ_XuZ__4ddI703xGoe7pUlRvkVBed"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1nlqUkgEp8kZIZUC4qwVt6cy1wkYsBBRe"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1PRdXO-EGyiIOkLRkPfxJuLsfOrvp6w94"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1B_oX8pze3Azjq6JQqYJzUd32Zy5CqobF"
+    }
+   ]
+  },
+  {
+   "pool_id": "v134",
+   "domain": "shopping",
+   "task_id": 207,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1obvaxe3Rf-NZspGvknIMdXnirI3k7ldc"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "15fR3lmnxG5VC96Yv6feShWDhmQSlQewM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v135",
+   "domain": "reddit",
+   "task_id": 49,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "13LOXt4Rrl6rS5-JotApL2W8LMz-PBm65"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1jH7CscZFJL61Ck_t5uzgYEdbnJxU1901"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1kUrhRagdXjGLXnRO9b3G3fhy4orpV4Xu"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1IpP4Kw9kM5yEb7P5cFmU85ybUzl_lS1v"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1Y3fkxcVOkKB1N4P4mRxMvAsbdZg5s2Rn"
+    }
+   ]
+  },
+  {
+   "pool_id": "v136",
+   "domain": "reddit",
+   "task_id": 4,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vUfBhSJRdMpea3aKur8tnH947_MbvPrS"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1rrITUxbyp4d3bYzSMs_JldSfldGxzsWm"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1EpA6EjtZ8ajdPeuga3dPF2O3WmIEdxAx"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1kuzqo2rL7KO4nelrOz_7vqvCMAMZj0lw"
+    }
+   ]
+  },
+  {
+   "pool_id": "v137",
+   "domain": "shopping",
+   "task_id": 444,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1gkdDExDWSAPX_lZVs1KVD25s8kCx3sf_"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1XRfR6Wd6P0VhRt_iHHxf3Xtg69Qo0aa-"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1z4JTI0kRevee3fo6g0YXPypjanI766to"
+    }
+   ]
+  },
+  {
+   "pool_id": "v138",
+   "domain": "shopping",
+   "task_id": 160,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1XmS0exHxINQ51roH9tQLEEvaPWSxvyRl"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "12XFMv_wdPVrRyBfL4w3dztMuLE8mMQ4B"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "11BvPe-RvwoNTp-S3ImRoxuFxQtFqtCDu"
+    }
+   ]
+  },
+  {
+   "pool_id": "v139",
+   "domain": "shopping",
+   "task_id": 281,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1zexZM-4Z2TrMQuQNVCPNJL6547VkMKU_"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1kc3_4d2BDW5u2KTc_gtQtTCxTIqYJOyY"
+    }
+   ]
+  },
+  {
+   "pool_id": "v140",
+   "domain": "shopping",
+   "task_id": 375,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1cvFwFfFwcqpiFvovzI5eyEWNdE9nGB7L"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1b0Ve5OOQPoH8Gy6W9PKXM_SFuaIpeA3s"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "14ZsVXcxoqVt7EYJtLfwJbE0kg_Q9rH7L"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1FSOlc-wGWxSYx2aRBaBMzhXPoi8XwlR1"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1GATs9dqoKWmLxb3v-BHwHBG-Z6IFo-WY"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1W-lyCWrWgLEPMODQxd3-2DN9_0bXCNS7"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1dU6t2YXo1lUZaskwASQE7lIo_kB_pXdl"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1ueCQhv0cFRSkirhAaR0T2DFcMEB8ENXo"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1uiOLkOX2WDTBbq2U768sK8KtW-Rp6gx0"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1E0gzl5BmS7SzC-FUhzwXCL1fQqFhCU4t"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1TFPsHVBDXPwJH4z2Spyz8Kfl11CQSaHq"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1OijMOoBfXS4j0XSgoNH7HyLn1tr0zl5c"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1cNBHcqDzCRjJmh6L4799uSiGIFM1GJ7U"
+    }
+   ]
+  },
+  {
+   "pool_id": "v141",
+   "domain": "shopping",
+   "task_id": 220,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vMNoWcjbrbSKfBTGZVW4_n-je54c6Jnc"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1noJToCp-C2-4NiES1MFvYgbJFZoFrvi_"
+    }
+   ]
+  },
+  {
+   "pool_id": "v142",
+   "domain": "classifieds",
+   "task_id": 42,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "18OOfrSNiDCCNfMTlNeB4z9yUuUv2NdBP"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1jub9fEFQdDI97Qzg9LRs2PaM8imfVaR-"
+    }
+   ]
+  },
+  {
+   "pool_id": "v143",
+   "domain": "reddit",
+   "task_id": 47,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1eujdxPQ0qUJpjeBaTPZMgg1LOTTOcGUG"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1q0v1NErxFO6lLSwRW15eYjKnFcA0QUae"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1vV4XBNlw8HT5IfQRXZF2_Vl4ZVlqTwKn"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1UBYQeWPh8a5-ae0J5PZwkkNMOxxZsDEJ"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1IlF6StSSOEg3t9j4CfTgAWfyZbxXkZM0"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1xHSRQUttPT_Oe1UcGHbGTg-rPZyjnrl3"
+    }
+   ]
+  },
+  {
+   "pool_id": "v144",
+   "domain": "classifieds",
+   "task_id": 43,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1LDpSnzu3qN7ULcSaqYqKYMbNofoljJtD"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1IGf98w7kHJNOHBUZgRfDq09aW6J_Usvd"
+    }
+   ]
+  },
+  {
+   "pool_id": "v145",
+   "domain": "shopping",
+   "task_id": 423,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1Ntm1hMK4PxRE9g2v9RwqilAxnpP5CW2T"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1TL0Rxo4E_PFP6kVRp-A65VvKrnHU2jXB"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "18HckYEuBTb4WJu8KHO2MzM-WhYup3VsO"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1QPJtLR6z6hGBORc2Dh8Cm5kJfM-LwPA8"
+    }
+   ]
+  },
+  {
+   "pool_id": "v146",
+   "domain": "reddit",
+   "task_id": 144,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1pTdjrEejw9SBLg0--VFkUfaWk7fR2Lun"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1H7FAKpRcFB25fb1zjnypOFdlRvTJLkFk"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1yUJGO0A_atw6qyLlbBpTey5YYP0oX5i7"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1cpahBIy1jpAoYh_BqCXv2tFMmd4YgSr2"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1WF6WuhpyKrtDIVHmCAci3Idan1UoF18h"
+    }
+   ]
+  },
+  {
+   "pool_id": "v147",
+   "domain": "shopping",
+   "task_id": 463,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "170CnYoPzpl35SWg902b5_PBi4Lgn4e_R"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1euGKWkKEZqKu7vKnrDOvUw0edzrQEgtr"
+    }
+   ]
+  },
+  {
+   "pool_id": "v148",
+   "domain": "shopping",
+   "task_id": 50,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "10bbA6QcjMZRb_YxlEiHzOLE7njyTEPzS"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1L_XgteHLs2vWaul3Cxhcvi3zUlS5UzZV"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1tzppltQ_uNjP-KhBBxLU6RoIcsHzK9pM"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1RN_f8QjI-xzWu8y16eRyMMYUmNG_oOb4"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1ZETiVvnaEvtb2sY1Ks_KWVdLAUf7B8Xd"
+    }
+   ]
+  },
+  {
+   "pool_id": "v149",
+   "domain": "classifieds",
+   "task_id": 204,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1AsRndZAvNMi1cC1dU_R9DzyFTJbnzK99"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1fK4vkjJeLeZqKd4B376O7CT6_2kWQ6XZ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1ZTMyHSF67pLuZcPzrSSMW9gzDJvMLrlZ"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "18ha73rDH0gXBvAkUuNAcri8MkSCdhYIq"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1mkiO927nlhZD_tCyAMj5CyjNt0XAzSzQ"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1opvqAuZjtjNLY34Jk82sM9Ixfaqmhe5L"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "18eX8WN1lwcLIkQ63vBgdhyu28Wk30obM"
+    }
+   ]
+  },
+  {
+   "pool_id": "v150",
+   "domain": "classifieds",
+   "task_id": 175,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vL4EIfLYC-_tX7f1daSCi5V7Np5zLCYl"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1FQYGr_nUl81xtGQVzBFZSk2dpzBEXyLu"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1MsT08kJQVDtDY14pGVy-z7ZRs-ojT8MM"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1oXX2kb2UHNXXJRAoFwiytz-HZ7lxkuoB"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1fOL_-jwxx9jFYiryqUXkRAe8MC54FFjo"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1mq2vU-PCJhC8fol0FWJ7lRuXghZiEazR"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1TnpQQJPql4WTCs4alF5QhbuDScW755tF"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1VxXmUg69G5iCSMrYh6RIkmYj8Jy_28wN"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1lhoFiKRk5SIfCva0CIz1ii8z2FFgahpQ"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1V2_VEhl4WZo4dVDKYfYqYQqMSEXcN11Q"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1TnmVdY2FwvGS1ksqdCw1QijsbqnbVO7Y"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1sifF0ZIYTi-7CcvKH81s_E1CHNwBuD6_"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1UN13xFNKqcff9X0Am2joKP3KjOzztS_f"
+    }
+   ]
+  },
+  {
+   "pool_id": "v151",
+   "domain": "shopping",
+   "task_id": 217,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1x55XASfjrBiR0Cs59LWiFrXL6Kb_0pJI"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1IihKgBGUn423H7LNuPeoZA5B36_nKgvW"
+    }
+   ]
+  },
+  {
+   "pool_id": "v152",
+   "domain": "reddit",
+   "task_id": 186,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "12xKcfsdThRde6SF6_ju3ktPgeeypftxF"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "17AzRNDFz1elVGwuKyjnEa1e2wJjbVQxD"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "18tbFSdU8977tAInENcKTzJBndDz7osQ5"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1ABZTWBgCFOS0s-V014meQiQRJ5s4PDPM"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "19mhoXqDQ07VCHdqTnBeq6QaFc2Shk-jM"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1Z5vsGimQtQ9rqMPuI3rwJccsAMl4tY6f"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1izQrvtJAy6PbgQgbIqMp2ZMg7FiSeTsc"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "12pDXRHljEUnrgZAXeLMvmS9GgV4pfHd6"
+    },
+    {
+     "path": "images/step_16_img_0.png",
+     "drive_id": "1khRqAHdbEoQUYHmsTrRxMP4fYctoPmQn"
+    },
+    {
+     "path": "images/step_17_img_0.png",
+     "drive_id": "1V2bWWLlsKr2A9SPfW0ap7b6yKcKs5830"
+    },
+    {
+     "path": "images/step_18_img_0.png",
+     "drive_id": "1xCK8eoQd9t0lR_s54ib06yTfdeFmdUfb"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1TAV6m3za8nZzCU79qvOMYFvMs3zOfcFT"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "19rpzB4DJV4DoPFg5Qr_nu8DfKZxAEa4U"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1MQX9wkO_BaCIqnDbK6QgbXVnKXXgwX-p"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "17yqdD16Z4bON8DEdphPh8gBkLwmPkKS0"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1tlelLglgk3TKI2jG1newz3IZyFs5d5fC"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "137TsF51UdIrAx7vC3IAvHjBa8P3VAWUT"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1vzDUPyRsp-ecimUfjV7oRVbV6K4JG5pi"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1vLqCWLYid-m4cu6FnZCmpmgw6pwnGGUt"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1TurQBLTh5Su3NCqVenmOoXnBsBIvbKqU"
+    }
+   ]
+  },
+  {
+   "pool_id": "v153",
+   "domain": "shopping",
+   "task_id": 194,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1WK7a34J3kk0noMNAzxuj-Q-XvI7WmLkb"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1qBkmNU_13WPG5M0MEw_Ih2HMNI1Typbi"
+    }
+   ]
+  },
+  {
+   "pool_id": "v154",
+   "domain": "shopping",
+   "task_id": 229,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1xbpWV6fRCLwfmePPFDbB5Mlhgg69T1Eu"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1ayPviE2m0WQX80RrrdLbwbMSrdnM_DyB"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "13cyY03WmNdqR8or0ZJP3tCUsp7GiupRN"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1ewqZioOIv1-0oLjwg7UvK6rGd1d3Sdvc"
+    }
+   ]
+  },
+  {
+   "pool_id": "v155",
+   "domain": "classifieds",
+   "task_id": 229,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1WAHLX6f4TatiOUM1vZEUzK2bZy0dcGLL"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1_GXiufZrrO_b0DC7Nk7mKQ_ZFH2QdYGh"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1KvviIBToiAE_q5pzeYFkYpNHua7zRHcs"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1Wp_gxUxa7IE68twa20SGZd9ma1N7hgc2"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1NpDXfgaL3lzor18Cx9OrhLAmTlP5yf22"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1ugsFWpNfzebKjwbRX71HCK6dfZBicASR"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1SGPJlgv2uppUJWgfMVXtlK6kthour50G"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1wWwLHyJk6PkfXA0OQ9NwaEtrtmlp76VK"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1ltuNfXaqBZVWQaz39ZACzEwNMQjMphy_"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1T0EZfdR2K5m0xSA6JNiTxht6nv8jXNyx"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1sAMCvl-1a4QD-R1jZ0Pv-IBhZSyHz4Gq"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1ckCqjKJwD8gZbbeH1EjrwusOoEiwh2dz"
+    }
+   ]
+  },
+  {
+   "pool_id": "v156",
+   "domain": "shopping",
+   "task_id": 269,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1hA_eqGUARVKSZOSybqm_HCT6FcPe68Cb"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1dEzVAzBmWTjZ-BlGQGmFLevog4n8-IBp"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1g7EMXWOWFbS3rT1a_mMOC6ZVj8ZkAhPM"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1MdIhJVvG7RHmDKBlyN7Ws7vekXf8sv8c"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1X-iW2sXrP0UT-NKuNvC-HpHXzwDPdzzw"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1khu-wfZ0k_FUZAyzfWUHJ6LULp9DjrYV"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "11PgzzGBZVWjfdS0Yb0EOfKpLFUzW71ce"
+    }
+   ]
+  },
+  {
+   "pool_id": "v157",
+   "domain": "reddit",
+   "task_id": 64,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1g0YFswNUoPy8kI-VJR5n62YV9QNG_PZ8"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1GTbhf-4RhAe8F6jj0cMlX_s0-g_K2MZa"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1TAilJy7DZ2ah1hT17qZk9l-sw3qSdxBk"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1DBPD6WwP3EPycGTbicrLBRBnBCJuF64h"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "11IeWWIiDKhsbqGO0___tFyjxnX-GuUKn"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1K9KWewMucg1ZlByDt1MNQbNvDAU1otD4"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "16Xe0GqK4ExZV114ER9eDvxxxpiAcuXql"
+    }
+   ]
+  },
+  {
+   "pool_id": "v158",
+   "domain": "reddit",
+   "task_id": 97,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1X8363wwxFPjBk_zC8CE9I1ONx-1_YRDA"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1lxKO9TAmSLg5XLxjybiTQIbFjudhvK3K"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1NUDOak48ZBnln7GUq_ur-PjnYvqZarX0"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1mxU44kdADdwNd7E_UBElhUecU-mp0qNv"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1qKp_1WRzfoo6-e76CkVioVk4dXzzNbb7"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1er9SFtLFhTfe4I4rvM773wFrC77tCE63"
+    },
+    {
+     "path": "images/step_14_img_0.png",
+     "drive_id": "1wT1e9FF_vyM0cTCfJKYxR2VJ35msBef6"
+    },
+    {
+     "path": "images/step_15_img_0.png",
+     "drive_id": "1Fd8c-qH-_rh8fFUgN95E0ULWiFzvXrfG"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1VKS4M8s3R35WRM3MZt0DTy0L-Ooyc4S3"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1Rp6SrfuE-j7S09Kkx1BSo5VvIxCOZxG9"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1_REfwCHSKWLZ9KEZ6W9dAECHPETdv-YB"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1mdBl7ati8RmlAmm3qRmoQ8DSoV8PLv2S"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1PAdVWkwAejeDPn_EsI8WyzUjf6u39gna"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1ZyrtFzh2z5DHYohwR0UDs8bSdpv90xNv"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1mcB-cOjb5YtY66lJ5XqoLptENXz2MUM-"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1SIT-9uQDX3ldvLbFbVxSF71j6p0WsHdS"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1JV5mlnBC6Y58C6_iq4SP6S-8zB6W2e8P"
+    }
+   ]
+  },
+  {
+   "pool_id": "v159",
+   "domain": "shopping",
+   "task_id": 51,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1COI81hEHT57ZnhVzcJPA5GAKlHXE_ygG"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1NrNdSSIkLgMdlCN7qmW8p9KQpbE3Z_-7"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1DOJYatBPijAXWqHWv0l1slRWP3MBrzEw"
+    }
+   ]
+  },
+  {
+   "pool_id": "v160",
+   "domain": "shopping",
+   "task_id": 365,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1TEs05DM-gkNReiJbgo_fFPJjPRuroNNK"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1HvfX7VCUns-ZOt5PmQQ9uBEDLQPTRHDs"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1uidBWLPWG0ipFb0RvxV_b70HqfWwEWQB"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1cQ7IB_xBqifK2PFcEnajEVzfXpxBb8g7"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1zDCXrK_09HBst8PPEgm2JoakOHIZvVnW"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1AxdMlqKGaxREzvouZ7HA7ddqC1a1VzUH"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "16ocj0F4LS34MsnbH5ic7uS0FSvfF2LCS"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1u15Co4YhodtUlIGb91G5MLklRAwkhhsh"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1gGTmoW91dtsheGlmaTfBlBMwgSSmtaiB"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1v2crR5iB1CjUC9uW3ieY4Y6jEn4fjk-E"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1zx4YhTo8uTV7Ak1GZwzz_K5tzDVHKWBz"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "1WSGIBkJpNTJUwqd_t2KVPRRt3fuivg5e"
+    }
+   ]
+  },
+  {
+   "pool_id": "v161",
+   "domain": "reddit",
+   "task_id": 185,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1g8Evyq22HBjOJjw7Ihe6O07NQs0zZoHh"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1bGgQQREFDWmfZ9L8GNcvOabRqVrP7Zyh"
+    },
+    {
+     "path": "images/step_10_img_0.png",
+     "drive_id": "1TTho6MHk1z0Rfw17ADcAvuMbTAYZZsv4"
+    },
+    {
+     "path": "images/step_11_img_0.png",
+     "drive_id": "1rM4XQ0VztvPMeVsOzfvU7eUbMSx6cQGI"
+    },
+    {
+     "path": "images/step_12_img_0.png",
+     "drive_id": "1XwiciDNfH7bF361vgvGwS2dsHK8SkJnj"
+    },
+    {
+     "path": "images/step_13_img_0.png",
+     "drive_id": "1CMT70ddqHKauSkc1PXOS3aHu_JDrfC1s"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1dZ6bkI67i4cP0QU6-wzxsw-KjUiOZEk3"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1DmZHDhMkiUvr7Fvm0uWwFZy6U6N5eHWy"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1S5unR6OhdBye-RXqyICta9Lzkt7GwWC4"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1002PwHlveIjesAYld8TaF6iOkQfbxrek"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "13RAKYEl44jv_071c9fZQmLkLj2D3UcUl"
+    },
+    {
+     "path": "images/step_6_img_0.png",
+     "drive_id": "1jIJs8-YiwuIBcoppCOKeby6-n_fFnO3d"
+    },
+    {
+     "path": "images/step_7_img_0.png",
+     "drive_id": "1kEiwsKmZtd5w_ZnVoVoBjN45nt7RfcnI"
+    },
+    {
+     "path": "images/step_8_img_0.png",
+     "drive_id": "1aVFXKoAd2oBTcJlp7949vco2S4zeZDR4"
+    },
+    {
+     "path": "images/step_9_img_0.png",
+     "drive_id": "12M-DEfx77cAFqXVzSnPeG_Lx8pDgVfDB"
+    }
+   ]
+  },
+  {
+   "pool_id": "v162",
+   "domain": "shopping",
+   "task_id": 211,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "17p5_jVAMuGhmXNG2wNOaNi2JnqyNqEdo"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1Aw5zvZUEEkvEnJe6OhFKje9u-zBhiVBv"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1-gJzaHQn08ceBSEdAib055RhcsvT6Coo"
+    }
+   ]
+  },
+  {
+   "pool_id": "v163",
+   "domain": "shopping",
+   "task_id": 360,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1vhJYBd089yZETTdnl80FMS_uLhf9Jcbb"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1ecCx71zLXaRCcS0lBcW5cU6b5ITvoTsz"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "17uWH5vj7cJSFJEUGn47_g3KthCRauZEO"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1jvUWvwFTtVPW9CnQMfp8-UT31jHvo7bE"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1m0oigMtuFceo8gmYhd-5BlzK-Fxnibp-"
+    }
+   ]
+  },
+  {
+   "pool_id": "v164",
+   "domain": "shopping",
+   "task_id": 121,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1apBOVMmCu4t0VcPB15DDzbmeBtDhIu4o"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1o1Z5ziQlDcT-8KRS9fk7iQBu3TiKoDqR"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1bw-qz0ls4d_cjLopgXj9-hbIRJqqTx3H"
+    }
+   ]
+  },
+  {
+   "pool_id": "v165",
+   "domain": "classifieds",
+   "task_id": 67,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1T4RXX_SqG0tkbRGF_iCHWPEoagaRZ727"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1O7PlFDeuWl4zkPkHs0TnApJpFz7R-SBQ"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1p8g9svXLUmw1Vk30z6DrCSmbd2x12NiR"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1x9pTSwms5o-8GjYotaK9yZ2USooxKb22"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1KsB4drZk4NysyGRxJrD0w5TFg9o33OgP"
+    },
+    {
+     "path": "images/step_4_img_0.png",
+     "drive_id": "1b4SVImwHz_p5EqAVQOZbJQAhRUdK0dCt"
+    },
+    {
+     "path": "images/step_5_img_0.png",
+     "drive_id": "1WXfFdk4cEptqBgyVWsqSUxdQ2NAFTT0Z"
+    }
+   ]
+  },
+  {
+   "pool_id": "v166",
+   "domain": "classifieds",
+   "task_id": 103,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "1q6s9vqBt6jMNjB4EYeejYiV5Q6cYGP_2"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "1xt0WTp1B8NUc9UataM0Wghy2ivsz6X7C"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1fsIrcIUyxbk2XNVHYYSCQSoImpcix2y9"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "1RlNyrpHhqh6hJrdd0ow0KfmOlLfM_Rq8"
+    },
+    {
+     "path": "images/step_3_img_0.png",
+     "drive_id": "1fjJ-ajgBTpu-4cjU9yssCBFDDRQ-tc36"
+    }
+   ]
+  },
+  {
+   "pool_id": "v167",
+   "domain": "classifieds",
+   "task_id": 98,
+   "files": [
+    {
+     "path": "trajectory.json",
+     "drive_id": "10Fn2Nl5NO4eo8zgj5oOWBdBsXtNVFXhz"
+    },
+    {
+     "path": "images/step_0_img_0.png",
+     "drive_id": "112UNYPD_D2rCSKMa30V3LIcV_CiB5p_l"
+    },
+    {
+     "path": "images/step_1_img_0.png",
+     "drive_id": "1s6et5l7yacv0JbfoepuZGRxbH86M-PAC"
+    },
+    {
+     "path": "images/step_2_img_0.png",
+     "drive_id": "16QMWmPMJfHXqhTHRYeRY-idkz_wuDExd"
+    }
+   ]
+  }
+ ]
+}

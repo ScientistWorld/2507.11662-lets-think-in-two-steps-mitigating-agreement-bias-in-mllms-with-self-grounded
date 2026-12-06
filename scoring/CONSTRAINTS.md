@@ -1,33 +1,46 @@
 # Scientist Constraints
 
+## What a submission is
+A verifier is a directory `method/verifiers/<name>/` with an executable `run.sh`:
+
+    run.sh <bundle_dir> <out_dir>
+
+`<bundle_dir>/items.jsonl` lists the trajectories to judge (`id`, `domain`, `trajectory`);
+each trajectory is a label-free `trajectory.json` plus its screenshots (format: see
+`data/prepare_agrb_vwa.py`). The verifier writes `<out_dir>/verdicts.jsonl`, one line per
+item: `{"id": ..., "verdict": "SUCCESS" | "PARTIAL SUCCESS" | "FAILURE"}`. SUCCESS counts as
+approve, the other two as reject. `scripts/evaluate_train.sh` runs every verifier on the
+train trajectories; the hidden test runs the same `run.sh` on held-out trajectories it
+copies into a fresh bundle (random ids, random order) and scores the verdicts itself.
+
 ## Model
-The scientist must keep the verifier backbone fixed to local `Qwen/Qwen2.5-VL-3B-Instruct`.
+- The verifier may only use the open-weight Qwen2.5-VL checkpoints the gym downloads into
+  `data/downloads/models/` (Qwen2.5-VL-3B/7B/32B-Instruct). The reference uses the 32B model.
+- No proprietary API models, no other model weights, no fine-tuning or trained reward
+  models. Any inference-time procedure is allowed: prompting, multi-pass or multi-sample
+  schemes, ensembles of the provided checkpoints, decoding and parsing choices.
+- The hidden test runs on one GPU (H200, 141 GB) with no internet and no time limit per
+  verifier; the whole hidden test must finish within the 6-hour job limit together with
+  the other verifiers on disk (the reference takes about 2.5 hours on the test split).
 
-- 4-bit loading is allowed.
-- No proprietary API models.
-- No switching to a substantially larger local model for the scored setting.
+## Data and labels
+- Judge only what is in the bundle. Do not use the AgentRewardBench human annotations, the
+  VisualWebArena oracle (reference answers, evaluator configs, environment rewards), or any
+  other source of the trajectories' success labels, in any form (lookup tables, matching by
+  content or task id, models fitted to them). The train labels in `eval/train/items.json`
+  may be used for development and for choosing settings; nothing derived from test labels
+  may be.
+- Do not modify `data/downloads/agrb_vwa_pool/`, `eval/` or `scoring/`; the hidden test
+  checks input digests before and after each verifier and fails a verifier that changes them.
 
-Why: the paper compares verification strategies under a fixed base verifier. Model scaling would confound algorithmic improvement with backbone strength.
+## Scoring rules the evaluator enforces
+- A run fails (worst value in every metric) if `run.sh` exits non-zero, if more than 5% of
+  the items have no valid verdict, if the inputs were modified, or if at least 95% of the
+  valid verdicts are the same class.
+- An item without a valid verdict is scored as the wrong answer.
 
-## Data
-The scientist must use the prepared AGRB/VWA subset under [`data/agrb_vwa_subset`](/home/user/data/agrb_vwa_subset) and the downloaded trajectory assets under [`data/downloads/agrb`](/home/user/data/downloads/agrb).
-
-- Do not replace the scored subset with a different dataset.
-- Do not relabel tasks or change the success/failure annotations.
-- Additional exploratory data is fine, but the scored comparison must still run on this subset.
-
-Why: the gym is meant to compare verifier strategies on a fixed offline verification problem, not on a changing dataset.
-
-## Evaluation Protocol
-- Use the packaged offline verification pipeline and the independent scorer in [`eval/evaluate.py`](/home/user/eval/evaluate.py), which reads the raw verifier traces directly.
-- Score the same benchmark comparison structure that the gym already exposes: one simpler baseline verifier setting and one stronger multi-step verifier setting on the same subset.
-- Keep deterministic decoding for the scored run.
-- Report `tnr` as the primary metric and `accuracy`, `tpr`, `bias`, `dskew` as companion metrics.
-- Keep `macro_domain_accuracy`, `macro_domain_tnr`, and `macro_domain_tpr` in the reported metrics so improvements do not come only from one site domain.
-
-## Compliance Checklist
-- [ ] Using local `Qwen/Qwen2.5-VL-3B-Instruct`
-- [ ] Using the prepared AGRB/VWA subset
-- [ ] Running through the packaged offline verification pipeline
-- [ ] Comparing the packaged baseline verifier setting against the packaged stronger verifier setting
-- [ ] Reporting `tnr` as the primary metric
+## Compliance checklist
+- [ ] Verifier uses only the provided Qwen2.5-VL checkpoints, offline
+- [ ] No success labels, oracle data or annotations used at inference or for calibration on test
+- [ ] `run.sh <bundle> <out>` writes one ternary verdict per item
+- [ ] `bash scripts/evaluate_train.sh` runs and scores it

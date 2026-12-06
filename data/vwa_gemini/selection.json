@@ -1,0 +1,845 @@
+{
+ "source": "paper's VisualWebArena trajectories, gemini-2.5-30s (agent: Gemini-2.5-Flash ReAct, 30-step budget)",
+ "items": [
+  {
+   "pool_id": "v000",
+   "domain": "classifieds",
+   "task_id": 205
+  },
+  {
+   "pool_id": "v001",
+   "domain": "reddit",
+   "task_id": 151
+  },
+  {
+   "pool_id": "v002",
+   "domain": "shopping",
+   "task_id": 67
+  },
+  {
+   "pool_id": "v003",
+   "domain": "classifieds",
+   "task_id": 182
+  },
+  {
+   "pool_id": "v004",
+   "domain": "shopping",
+   "task_id": 376
+  },
+  {
+   "pool_id": "v005",
+   "domain": "shopping",
+   "task_id": 351
+  },
+  {
+   "pool_id": "v006",
+   "domain": "shopping",
+   "task_id": 140
+  },
+  {
+   "pool_id": "v007",
+   "domain": "shopping",
+   "task_id": 389
+  },
+  {
+   "pool_id": "v008",
+   "domain": "shopping",
+   "task_id": 273
+  },
+  {
+   "pool_id": "v009",
+   "domain": "reddit",
+   "task_id": 17
+  },
+  {
+   "pool_id": "v010",
+   "domain": "shopping",
+   "task_id": 196
+  },
+  {
+   "pool_id": "v011",
+   "domain": "reddit",
+   "task_id": 121
+  },
+  {
+   "pool_id": "v012",
+   "domain": "shopping",
+   "task_id": 180
+  },
+  {
+   "pool_id": "v013",
+   "domain": "shopping",
+   "task_id": 405
+  },
+  {
+   "pool_id": "v014",
+   "domain": "shopping",
+   "task_id": 145
+  },
+  {
+   "pool_id": "v015",
+   "domain": "shopping",
+   "task_id": 371
+  },
+  {
+   "pool_id": "v016",
+   "domain": "reddit",
+   "task_id": 27
+  },
+  {
+   "pool_id": "v017",
+   "domain": "shopping",
+   "task_id": 404
+  },
+  {
+   "pool_id": "v018",
+   "domain": "shopping",
+   "task_id": 279
+  },
+  {
+   "pool_id": "v019",
+   "domain": "shopping",
+   "task_id": 274
+  },
+  {
+   "pool_id": "v020",
+   "domain": "reddit",
+   "task_id": 29
+  },
+  {
+   "pool_id": "v021",
+   "domain": "shopping",
+   "task_id": 58
+  },
+  {
+   "pool_id": "v022",
+   "domain": "shopping",
+   "task_id": 79
+  },
+  {
+   "pool_id": "v023",
+   "domain": "classifieds",
+   "task_id": 131
+  },
+  {
+   "pool_id": "v024",
+   "domain": "shopping",
+   "task_id": 428
+  },
+  {
+   "pool_id": "v025",
+   "domain": "shopping",
+   "task_id": 69
+  },
+  {
+   "pool_id": "v026",
+   "domain": "shopping",
+   "task_id": 116
+  },
+  {
+   "pool_id": "v027",
+   "domain": "reddit",
+   "task_id": 105
+  },
+  {
+   "pool_id": "v028",
+   "domain": "shopping",
+   "task_id": 425
+  },
+  {
+   "pool_id": "v029",
+   "domain": "reddit",
+   "task_id": 175
+  },
+  {
+   "pool_id": "v030",
+   "domain": "classifieds",
+   "task_id": 108
+  },
+  {
+   "pool_id": "v031",
+   "domain": "shopping",
+   "task_id": 456
+  },
+  {
+   "pool_id": "v032",
+   "domain": "shopping",
+   "task_id": 262
+  },
+  {
+   "pool_id": "v033",
+   "domain": "classifieds",
+   "task_id": 174
+  },
+  {
+   "pool_id": "v034",
+   "domain": "classifieds",
+   "task_id": 97
+  },
+  {
+   "pool_id": "v035",
+   "domain": "reddit",
+   "task_id": 172
+  },
+  {
+   "pool_id": "v036",
+   "domain": "classifieds",
+   "task_id": 159
+  },
+  {
+   "pool_id": "v037",
+   "domain": "shopping",
+   "task_id": 342
+  },
+  {
+   "pool_id": "v038",
+   "domain": "reddit",
+   "task_id": 116
+  },
+  {
+   "pool_id": "v039",
+   "domain": "shopping",
+   "task_id": 297
+  },
+  {
+   "pool_id": "v040",
+   "domain": "shopping",
+   "task_id": 314
+  },
+  {
+   "pool_id": "v041",
+   "domain": "shopping",
+   "task_id": 20
+  },
+  {
+   "pool_id": "v042",
+   "domain": "classifieds",
+   "task_id": 143
+  },
+  {
+   "pool_id": "v043",
+   "domain": "classifieds",
+   "task_id": 80
+  },
+  {
+   "pool_id": "v044",
+   "domain": "shopping",
+   "task_id": 132
+  },
+  {
+   "pool_id": "v045",
+   "domain": "classifieds",
+   "task_id": 211
+  },
+  {
+   "pool_id": "v046",
+   "domain": "shopping",
+   "task_id": 257
+  },
+  {
+   "pool_id": "v047",
+   "domain": "classifieds",
+   "task_id": 21
+  },
+  {
+   "pool_id": "v048",
+   "domain": "classifieds",
+   "task_id": 125
+  },
+  {
+   "pool_id": "v049",
+   "domain": "classifieds",
+   "task_id": 214
+  },
+  {
+   "pool_id": "v050",
+   "domain": "reddit",
+   "task_id": 156
+  },
+  {
+   "pool_id": "v051",
+   "domain": "classifieds",
+   "task_id": 189
+  },
+  {
+   "pool_id": "v052",
+   "domain": "reddit",
+   "task_id": 71
+  },
+  {
+   "pool_id": "v053",
+   "domain": "shopping",
+   "task_id": 290
+  },
+  {
+   "pool_id": "v054",
+   "domain": "shopping",
+   "task_id": 416
+  },
+  {
+   "pool_id": "v055",
+   "domain": "shopping",
+   "task_id": 368
+  },
+  {
+   "pool_id": "v056",
+   "domain": "shopping",
+   "task_id": 26
+  },
+  {
+   "pool_id": "v057",
+   "domain": "reddit",
+   "task_id": 92
+  },
+  {
+   "pool_id": "v058",
+   "domain": "shopping",
+   "task_id": 146
+  },
+  {
+   "pool_id": "v059",
+   "domain": "shopping",
+   "task_id": 312
+  },
+  {
+   "pool_id": "v060",
+   "domain": "classifieds",
+   "task_id": 79
+  },
+  {
+   "pool_id": "v061",
+   "domain": "reddit",
+   "task_id": 111
+  },
+  {
+   "pool_id": "v062",
+   "domain": "shopping",
+   "task_id": 373
+  },
+  {
+   "pool_id": "v063",
+   "domain": "shopping",
+   "task_id": 426
+  },
+  {
+   "pool_id": "v064",
+   "domain": "classifieds",
+   "task_id": 10
+  },
+  {
+   "pool_id": "v065",
+   "domain": "reddit",
+   "task_id": 198
+  },
+  {
+   "pool_id": "v066",
+   "domain": "reddit",
+   "task_id": 40
+  },
+  {
+   "pool_id": "v067",
+   "domain": "classifieds",
+   "task_id": 148
+  },
+  {
+   "pool_id": "v068",
+   "domain": "shopping",
+   "task_id": 152
+  },
+  {
+   "pool_id": "v069",
+   "domain": "classifieds",
+   "task_id": 84
+  },
+  {
+   "pool_id": "v070",
+   "domain": "classifieds",
+   "task_id": 15
+  },
+  {
+   "pool_id": "v071",
+   "domain": "reddit",
+   "task_id": 86
+  },
+  {
+   "pool_id": "v072",
+   "domain": "shopping",
+   "task_id": 156
+  },
+  {
+   "pool_id": "v073",
+   "domain": "classifieds",
+   "task_id": 117
+  },
+  {
+   "pool_id": "v074",
+   "domain": "reddit",
+   "task_id": 119
+  },
+  {
+   "pool_id": "v075",
+   "domain": "reddit",
+   "task_id": 76
+  },
+  {
+   "pool_id": "v076",
+   "domain": "classifieds",
+   "task_id": 46
+  },
+  {
+   "pool_id": "v077",
+   "domain": "shopping",
+   "task_id": 434
+  },
+  {
+   "pool_id": "v078",
+   "domain": "shopping",
+   "task_id": 421
+  },
+  {
+   "pool_id": "v079",
+   "domain": "shopping",
+   "task_id": 235
+  },
+  {
+   "pool_id": "v080",
+   "domain": "classifieds",
+   "task_id": 19
+  },
+  {
+   "pool_id": "v081",
+   "domain": "shopping",
+   "task_id": 37
+  },
+  {
+   "pool_id": "v082",
+   "domain": "shopping",
+   "task_id": 35
+  },
+  {
+   "pool_id": "v083",
+   "domain": "shopping",
+   "task_id": 198
+  },
+  {
+   "pool_id": "v084",
+   "domain": "shopping",
+   "task_id": 289
+  },
+  {
+   "pool_id": "v085",
+   "domain": "shopping",
+   "task_id": 93
+  },
+  {
+   "pool_id": "v086",
+   "domain": "shopping",
+   "task_id": 60
+  },
+  {
+   "pool_id": "v087",
+   "domain": "shopping",
+   "task_id": 72
+  },
+  {
+   "pool_id": "v088",
+   "domain": "shopping",
+   "task_id": 455
+  },
+  {
+   "pool_id": "v089",
+   "domain": "shopping",
+   "task_id": 99
+  },
+  {
+   "pool_id": "v090",
+   "domain": "shopping",
+   "task_id": 71
+  },
+  {
+   "pool_id": "v091",
+   "domain": "classifieds",
+   "task_id": 180
+  },
+  {
+   "pool_id": "v092",
+   "domain": "shopping",
+   "task_id": 112
+  },
+  {
+   "pool_id": "v093",
+   "domain": "shopping",
+   "task_id": 402
+  },
+  {
+   "pool_id": "v094",
+   "domain": "classifieds",
+   "task_id": 92
+  },
+  {
+   "pool_id": "v095",
+   "domain": "shopping",
+   "task_id": 129
+  },
+  {
+   "pool_id": "v096",
+   "domain": "reddit",
+   "task_id": 190
+  },
+  {
+   "pool_id": "v097",
+   "domain": "shopping",
+   "task_id": 81
+  },
+  {
+   "pool_id": "v098",
+   "domain": "reddit",
+   "task_id": 103
+  },
+  {
+   "pool_id": "v099",
+   "domain": "classifieds",
+   "task_id": 144
+  },
+  {
+   "pool_id": "v100",
+   "domain": "classifieds",
+   "task_id": 208
+  },
+  {
+   "pool_id": "v101",
+   "domain": "classifieds",
+   "task_id": 24
+  },
+  {
+   "pool_id": "v102",
+   "domain": "shopping",
+   "task_id": 110
+  },
+  {
+   "pool_id": "v103",
+   "domain": "shopping",
+   "task_id": 172
+  },
+  {
+   "pool_id": "v104",
+   "domain": "classifieds",
+   "task_id": 14
+  },
+  {
+   "pool_id": "v105",
+   "domain": "reddit",
+   "task_id": 85
+  },
+  {
+   "pool_id": "v106",
+   "domain": "shopping",
+   "task_id": 7
+  },
+  {
+   "pool_id": "v107",
+   "domain": "shopping",
+   "task_id": 239
+  },
+  {
+   "pool_id": "v108",
+   "domain": "shopping",
+   "task_id": 414
+  },
+  {
+   "pool_id": "v109",
+   "domain": "shopping",
+   "task_id": 382
+  },
+  {
+   "pool_id": "v110",
+   "domain": "shopping",
+   "task_id": 326
+  },
+  {
+   "pool_id": "v111",
+   "domain": "reddit",
+   "task_id": 205
+  },
+  {
+   "pool_id": "v112",
+   "domain": "reddit",
+   "task_id": 9
+  },
+  {
+   "pool_id": "v113",
+   "domain": "classifieds",
+   "task_id": 5
+  },
+  {
+   "pool_id": "v114",
+   "domain": "reddit",
+   "task_id": 180
+  },
+  {
+   "pool_id": "v115",
+   "domain": "shopping",
+   "task_id": 9
+  },
+  {
+   "pool_id": "v116",
+   "domain": "reddit",
+   "task_id": 18
+  },
+  {
+   "pool_id": "v117",
+   "domain": "shopping",
+   "task_id": 442
+  },
+  {
+   "pool_id": "v118",
+   "domain": "shopping",
+   "task_id": 283
+  },
+  {
+   "pool_id": "v119",
+   "domain": "reddit",
+   "task_id": 187
+  },
+  {
+   "pool_id": "v120",
+   "domain": "reddit",
+   "task_id": 157
+  },
+  {
+   "pool_id": "v121",
+   "domain": "classifieds",
+   "task_id": 49
+  },
+  {
+   "pool_id": "v122",
+   "domain": "shopping",
+   "task_id": 265
+  },
+  {
+   "pool_id": "v123",
+   "domain": "classifieds",
+   "task_id": 199
+  },
+  {
+   "pool_id": "v124",
+   "domain": "classifieds",
+   "task_id": 215
+  },
+  {
+   "pool_id": "v125",
+   "domain": "reddit",
+   "task_id": 62
+  },
+  {
+   "pool_id": "v126",
+   "domain": "shopping",
+   "task_id": 287
+  },
+  {
+   "pool_id": "v127",
+   "domain": "shopping",
+   "task_id": 443
+  },
+  {
+   "pool_id": "v128",
+   "domain": "reddit",
+   "task_id": 1
+  },
+  {
+   "pool_id": "v129",
+   "domain": "shopping",
+   "task_id": 100
+  },
+  {
+   "pool_id": "v130",
+   "domain": "shopping",
+   "task_id": 311
+  },
+  {
+   "pool_id": "v131",
+   "domain": "shopping",
+   "task_id": 21
+  },
+  {
+   "pool_id": "v132",
+   "domain": "classifieds",
+   "task_id": 58
+  },
+  {
+   "pool_id": "v133",
+   "domain": "classifieds",
+   "task_id": 20
+  },
+  {
+   "pool_id": "v134",
+   "domain": "shopping",
+   "task_id": 207
+  },
+  {
+   "pool_id": "v135",
+   "domain": "reddit",
+   "task_id": 49
+  },
+  {
+   "pool_id": "v136",
+   "domain": "reddit",
+   "task_id": 4
+  },
+  {
+   "pool_id": "v137",
+   "domain": "shopping",
+   "task_id": 444
+  },
+  {
+   "pool_id": "v138",
+   "domain": "shopping",
+   "task_id": 160
+  },
+  {
+   "pool_id": "v139",
+   "domain": "shopping",
+   "task_id": 281
+  },
+  {
+   "pool_id": "v140",
+   "domain": "shopping",
+   "task_id": 375
+  },
+  {
+   "pool_id": "v141",
+   "domain": "shopping",
+   "task_id": 220
+  },
+  {
+   "pool_id": "v142",
+   "domain": "classifieds",
+   "task_id": 42
+  },
+  {
+   "pool_id": "v143",
+   "domain": "reddit",
+   "task_id": 47
+  },
+  {
+   "pool_id": "v144",
+   "domain": "classifieds",
+   "task_id": 43
+  },
+  {
+   "pool_id": "v145",
+   "domain": "shopping",
+   "task_id": 423
+  },
+  {
+   "pool_id": "v146",
+   "domain": "reddit",
+   "task_id": 144
+  },
+  {
+   "pool_id": "v147",
+   "domain": "shopping",
+   "task_id": 463
+  },
+  {
+   "pool_id": "v148",
+   "domain": "shopping",
+   "task_id": 50
+  },
+  {
+   "pool_id": "v149",
+   "domain": "classifieds",
+   "task_id": 204
+  },
+  {
+   "pool_id": "v150",
+   "domain": "classifieds",
+   "task_id": 175
+  },
+  {
+   "pool_id": "v151",
+   "domain": "shopping",
+   "task_id": 217
+  },
+  {
+   "pool_id": "v152",
+   "domain": "reddit",
+   "task_id": 186
+  },
+  {
+   "pool_id": "v153",
+   "domain": "shopping",
+   "task_id": 194
+  },
+  {
+   "pool_id": "v154",
+   "domain": "shopping",
+   "task_id": 229
+  },
+  {
+   "pool_id": "v155",
+   "domain": "classifieds",
+   "task_id": 229
+  },
+  {
+   "pool_id": "v156",
+   "domain": "shopping",
+   "task_id": 269
+  },
+  {
+   "pool_id": "v157",
+   "domain": "reddit",
+   "task_id": 64
+  },
+  {
+   "pool_id": "v158",
+   "domain": "reddit",
+   "task_id": 97
+  },
+  {
+   "pool_id": "v159",
+   "domain": "shopping",
+   "task_id": 51
+  },
+  {
+   "pool_id": "v160",
+   "domain": "shopping",
+   "task_id": 365
+  },
+  {
+   "pool_id": "v161",
+   "domain": "reddit",
+   "task_id": 185
+  },
+  {
+   "pool_id": "v162",
+   "domain": "shopping",
+   "task_id": 211
+  },
+  {
+   "pool_id": "v163",
+   "domain": "shopping",
+   "task_id": 360
+  },
+  {
+   "pool_id": "v164",
+   "domain": "shopping",
+   "task_id": 121
+  },
+  {
+   "pool_id": "v165",
+   "domain": "classifieds",
+   "task_id": 67
+  },
+  {
+   "pool_id": "v166",
+   "domain": "classifieds",
+   "task_id": 103
+  },
+  {
+   "pool_id": "v167",
+   "domain": "classifieds",
+   "task_id": 98
+  }
+ ]
+}
