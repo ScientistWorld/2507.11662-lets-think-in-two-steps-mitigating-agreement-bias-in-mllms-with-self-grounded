@@ -1,0 +1,17 @@
+{
+  "metrics": {
+    "balanced_accuracy": 66.86,
+    "accuracy": 66.67,
+    "tpr": 56.36,
+    "tnr": 77.36,
+    "abs_bias": 11.11,
+    "dskew": 4.35
+  },
+  "diagnostics": {
+    "n_items": 108,
+    "n_invalid_or_missing": 3,
+    "returncode": 0,
+    "approve_rate": 39.05,
+    "runtime_s": 6400.8
+  }
+}

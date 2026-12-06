@@ -13,6 +13,6 @@
     "returncode": 0,
     "approve_rate": null,
     "failed": "108/108 items without a valid verdict",
-    "runtime_s": 0.5
+    "runtime_s": 0.8
   }
 }

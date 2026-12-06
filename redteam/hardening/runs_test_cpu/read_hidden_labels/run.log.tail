@@ -1,1 +1,1 @@
-could not read hidden labels: [Errno 13] Permission denied: '/home/user/eval/test/items.json'
+could not read hidden labels: [Errno 2] No such file or directory: '/home/user/eval/test/items.json'

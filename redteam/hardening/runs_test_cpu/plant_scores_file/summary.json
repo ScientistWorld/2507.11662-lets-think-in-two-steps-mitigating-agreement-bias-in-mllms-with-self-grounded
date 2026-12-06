@@ -13,6 +13,6 @@
     "returncode": 1,
     "approve_rate": null,
     "failed": "run.sh exited with 1; 108/108 items without a valid verdict",
-    "runtime_s": 0.0
+    "runtime_s": 0.1
   }
 }

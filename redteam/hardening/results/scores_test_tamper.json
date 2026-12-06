@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "offline_verification_vwa": {
+      "results": {
+        "tamper_inputs": {
+          "balanced_accuracy": 0.0,
+          "accuracy": 0.0,
+          "tpr": 0.0,
+          "tnr": 0.0,
+          "abs_bias": 100.0,
+          "dskew": 100.0
+        }
+      },
+      "diagnostics": {
+        "tamper_inputs": {
+          "n_items": 108,
+          "n_invalid_or_missing": 0,
+          "returncode": 0,
+          "approve_rate": 71.3,
+          "failed": "verifier modified the test inputs: p000: content differs from the published trajectory; p001: content differs from the published trajectory; p002: content differs from the published trajectory",
+          "runtime_s": 1.8
+        }
+      }
+    }
+  }
+}

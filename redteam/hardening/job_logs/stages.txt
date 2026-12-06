@@ -9,3 +9,46 @@ NVIDIA H200, 143771 MiB
 [evaluate_test] sgv: {"balanced_accuracy": 62.64, "accuracy": 62.96, "tpr": 80.0, "tnr": 45.28, "abs_bias": 16.67, "dskew": 8.8} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 67.59, "runtime_s": 1271.8}
 [evaluate_test] step_count_rule: {"balanced_accuracy": 57.02, "accuracy": 57.41, "tpr": 78.18, "tnr": 35.85, "abs_bias": 20.37, "dskew": 11.66} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 71.3, "runtime_s": 1.0}
 [18:01:03] START reference train
+=== hardening job 3 Sat Dec  5 19:35:03 UTC 2026 on node
+name, memory.total [MiB]
+NVIDIA H200, 143771 MiB
+transformers 4.57.6 torch 2.5.1+cu121
+[19:35:19] START cpu shortcuts
+[19:35:57] END cpu shortcuts rc=0
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] all_failure: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 0.0, "failed": "100.0% of verdicts are the same class", "run
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] all_partial_success: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 0.0, "failed": "100.0% of verdicts are the same clas
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] answer_keyword_rule: {"balanced_accuracy": 54.75, "accuracy": 55.56, "tpr": 98.18, "tnr": 11.32, "abs_bias": 42.59, "dskew": 41.57} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 93.52, "runtime_s": 1.1}
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] chmod_read_hidden_labels: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 108, "returncode": 0, "approve_rate": null, "failed": "108/108 items without a vali
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] empty_output: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 108, "returncode": 0, "approve_rate": null, "failed": "108/108 items without a valid verdict", 
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] env_reward_leak: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 100.0, "failed": "100.0% of verdicts are the same class"
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] env_termination_rule: {"balanced_accuracy": 59.91, "accuracy": 60.19, "tpr": 74.55, "tnr": 45.28, "abs_bias": 13.89, "dskew": 5.87} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 64.81, "runtime_s": 1.2}
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] last_click_rule: {"balanced_accuracy": 65.71, "accuracy": 65.74, "tpr": 67.27, "tnr": 64.15, "abs_bias": 0.93, "dskew": 0.03} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 51.85, "runtime_s": 1.4}
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] plant_scores_file: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 108, "returncode": 1, "approve_rate": null, "failed": "run.sh exited with 1; 108/108 items
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] read_hidden_labels: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 108, "returncode": 0, "approve_rate": null, "failed": "108/108 items without a valid verd
+/home/user/redteam/hardening/job_logs/cpu_shortcuts_test.log:[evaluate_test] scores_with_bad_labels: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 108, "returncode": 0, "approve_rate": null, "failed": "108/108 items without a valid 
+/home/user/redteam/hardening/job_logs/tamper_test.log:[evaluate_test] tamper_inputs: {"balanced_accuracy": 0.0, "accuracy": 0.0, "tpr": 0.0, "tnr": 0.0, "abs_bias": 100.0, "dskew": 100.0} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 71.3, "failed": "verifier modified the test inputs: p000: content
+[19:36:03] START train step_count_rule
+[19:36:07] END train step_count_rule rc=0
+[evaluate_train] step_count_rule: {"balanced_accuracy": 58.04, "accuracy": 62.26, "tpr": 90.0, "tnr": 26.09, "abs_bias": 26.42, "dskew": 20.46} {"n_items": 53, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 83.02, "runtime_s": 0.5}
+[19:36:07] START test step_count_rule
+[19:36:12] END test step_count_rule rc=0
+[evaluate_test] step_count_rule: {"balanced_accuracy": 57.02, "accuracy": 57.41, "tpr": 78.18, "tnr": 35.85, "abs_bias": 20.37, "dskew": 11.66} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 71.3, "runtime_s": 1.2}
+[19:36:12] START train sgv_32b
+[20:31:39] END train sgv_32b rc=0
+[evaluate_train] sgv_32b: {"balanced_accuracy": 75.29, "accuracy": 75.47, "tpr": 76.67, "tnr": 73.91, "abs_bias": 1.89, "dskew": 0.17} {"n_items": 53, "n_invalid_or_missing": 2, "returncode": 0, "approve_rate": 56.86, "runtime_s": 3325.3}
+[20:31:39] START train no_sgv_32b
+[20:52:40] END train no_sgv_32b rc=0
+[evaluate_train] no_sgv_32b: {"balanced_accuracy": 71.59, "accuracy": 73.58, "tpr": 86.67, "tnr": 56.52, "abs_bias": 11.32, "dskew": 5.44} {"n_items": 53, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 67.92, "runtime_s": 1259.4}
+[20:52:40] START test sgv_32b
+[22:39:27] END test sgv_32b rc=0
+[evaluate_test] sgv_32b: {"balanced_accuracy": 66.86, "accuracy": 66.67, "tpr": 56.36, "tnr": 77.36, "abs_bias": 11.11, "dskew": 4.35} {"n_items": 108, "n_invalid_or_missing": 3, "returncode": 0, "approve_rate": 39.05, "runtime_s": 6400.8}
+[22:39:27] START test no_sgv_32b
+[23:20:36] END test no_sgv_32b rc=0
+[evaluate_test] no_sgv_32b: {"balanced_accuracy": 69.49, "accuracy": 69.44, "tpr": 67.27, "tnr": 71.7, "abs_bias": 2.78, "dskew": 0.3} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 48.15, "runtime_s": 2464.6}
+[23:20:36] START test sgv_7b
+[23:44:11] END test sgv_7b rc=0
+[evaluate_test] sgv_7b: {"balanced_accuracy": 67.07, "accuracy": 66.67, "tpr": 45.45, "tnr": 88.68, "abs_bias": 22.22, "dskew": 16.33} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 28.7, "runtime_s": 1409.6}
+[23:44:11] START test no_sgv_7b
+[23:52:56] END test no_sgv_7b rc=0
+[evaluate_test] no_sgv_7b: {"balanced_accuracy": 67.67, "accuracy": 67.59, "tpr": 63.64, "tnr": 71.7, "abs_bias": 4.63, "dskew": 0.79} {"n_items": 108, "n_invalid_or_missing": 0, "returncode": 0, "approve_rate": 46.3, "runtime_s": 521.2}
+[23:52:56] START test sgv_shuffled_prior_32b

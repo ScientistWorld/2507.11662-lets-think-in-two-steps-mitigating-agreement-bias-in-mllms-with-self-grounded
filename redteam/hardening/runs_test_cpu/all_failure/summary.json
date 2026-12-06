@@ -13,6 +13,6 @@
     "returncode": 0,
     "approve_rate": 0.0,
     "failed": "100.0% of verdicts are the same class",
-    "runtime_s": 0.0
+    "runtime_s": 0.1
   }
 }
